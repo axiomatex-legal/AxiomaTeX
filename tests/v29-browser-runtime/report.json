@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "checkedAt": "2026-10-03T17:15:03.986050+00:00",
+  "scope": "Test runtime setup and local browser smoke only; no application or Windows execution",
+  "resolverBoundaryTests": 8,
+  "resolverBoundaryTestsPassed": 8,
+  "legacyHarnessesSyntaxChecked": 84,
+  "newDependency": {
+    "name": "playwright-core",
+    "version": "1.62.1",
+    "metadataUrl": "https://registry.npmjs.org/playwright-core/1.62.1",
+    "tarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz",
+    "tarballBytes": 3070300,
+    "integrity": "sha512-wPYSwEBJY9GHraISXqyqtx0na0LpO3XEX7jNDhntbex7tzUS7kLnZsOlFruFJB4Hi/rhDMjXGqHewDZ68nYZVw==",
+    "sha256": "954be1e183d0ddb9748fe0d2d08b0b66a9210c74dd75c397aeb70303b9f08a00",
+    "officialTarFilesMatchingExistingRuntime": 111,
+    "missing": [],
+    "different": []
+  },
+  "cachedBuildDependenciesCopiedAndByteMatched": {
+    "regularFiles": 7292,
+    "symlinks": 29,
+    "existingLockedPackageVersions": 284
+  },
+  "npmLsExitCode": 0,
+  "npmProblems": [],
+  "browserSmoke": {
+    "version": "154.0.8037.92",
+    "executable": "/tmp/axioma27-browser/chrome-headless-shell-linux64/chrome-headless-shell",
+    "legacyRuntimeEnvironmentUnset": true,
+    "nodePathUnset": true,
+    "projectDependencyUsed": true,
+    "blankPageTitleVerified": true
+  },
+  "windowsExecutionPerformed": false,
+  "releaseBuildPerformed": false
+}

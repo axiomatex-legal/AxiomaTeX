@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "moduleURL": "file:///tmp/axiom-windows-isolated-doasrj8a/payload-extracted/resources/app.asar/app/src/main/assets/active-resources.mjs",
+  "versions": {
+    "node": "24.20.0",
+    "acorn": "8.18.0",
+    "ada": "4.0.0",
+    "amaro": "1.1.11",
+    "ares": "1.34.8",
+    "brotli": "1.2.0",
+    "cldr": "48.0",
+    "icu": "78.2",
+    "llhttp": "9.4.3",
+    "merve": "1.2.2",
+    "modules": "149",
+    "napi": "10",
+    "nbytes": "0.1.4",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.70.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "openssl": "0.0.0",
+    "simdjson": "4.6.6",
+    "simdutf": "7.7.0",
+    "sqlite": "3.53.4",
+    "tz": "2025c",
+    "undici": "7.29.0",
+    "unicode": "17.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "15.2.124.19-electron.0",
+    "zlib": "1.3.2.1-motley",
+    "zstd": "1.6.0",
+    "electron": "44.2.0",
+    "chrome": "152.0.7977.76"
+  },
+  "platform": "linux",
+  "arch": "x64",
+  "direct": [
+    "attachments/active.png",
+    "attachments/live-only.jpg",
+    "attachments/macro.png"
+  ],
+  "collected": [
+    "attachments/active.png",
+    "attachments/effective.png",
+    "attachments/history.png",
+    "attachments/live-only.jpg",
+    "attachments/macro.png",
+    "attachments/preamble.png",
+    "attachments/project.png",
+    "attachments/render.png",
+    "attachments/shared.png"
+  ],
+  "sourceUnchanged": true,
+  "documentLimits": {
+    "sourceCharacters": 2000000,
+    "logicalLines": 10000
+  },
+  "scope": "Linux Electron direct file-URL ESM import from the exact Windows installer ASAR and unpacked sibling. Exercises active-resource dependencies and native/renderer limit modules; no application window, TeX compilation or Windows execution.",
+  "noSandboxArgument": true,
+  "windowsExecutionPerformed": false,
+  "exitCode": 0,
+  "completedAt": "2026-10-03T18:04:17.677744+00:00",
+  "fixtureWorkDirectory": "/tmp/axiom-asar-import-v29-cs2ylc41",
+  "extractedPayloadDirectory": "/tmp/axiom-windows-isolated-doasrj8a/payload-extracted",
+  "installerSHA256": "66531616e70125edca0ca0a7eb27c78e1bff178a1cb61343f93c3ac23e263036",
+  "asarSHA256": "7b8d0803aa136c792e3dbe26951d326cbaa83f2ab0f4cbc9348848f7879bce7c",
+  "inputsByteUnchanged": true,
+  "unpackedFilesHashChecked": 26,
+  "launchArguments": [
+    "--no-sandbox",
+    "--disable-gpu",
+    "--disable-dev-shm-usage",
+    "--ozone-platform=headless"
+  ],
+  "linuxRuntime": {
+    "path": "/workspace/scratch/506e895f2fdd/axiomatex-1.18.0/node_modules/electron/dist/electron",
+    "sha256": "9b827d38aacff0d69933481625c4c8f13b4732cbecd0e3477b1d2bac6102522c",
+    "provenance": "Matches the previously inspected installed/cache distribution; Linux upstream archive was not available for a fresh member check."
+  }
+}

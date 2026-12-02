@@ -1,0 +1,27 @@
+{
+  "version": "1.8.0",
+  "nodeTests": 310,
+  "browser": [
+    {
+      "report": "v18-beamer-ui/report.json",
+      "passed": 10,
+      "servedFilesMatched": 60
+    },
+    {
+      "report": "v18-beamer-regression/report.json",
+      "passed": 18,
+      "servedFilesMatched": 61
+    },
+    {
+      "report": "v18-managed-ui/report.json",
+      "passed": 11,
+      "servedFilesMatched": 60
+    }
+  ],
+  "engine": {
+    "checks": 10,
+    "networkAttempts": 0
+  },
+  "windowsExecutionPerformed": false,
+  "linuxElectron": true
+}

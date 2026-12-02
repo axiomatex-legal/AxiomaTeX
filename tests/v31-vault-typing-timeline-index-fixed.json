@@ -1,0 +1,1370 @@
+{
+  "diagnostic": true,
+  "yieldMode": "immediate",
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "electronBootstrap": "Pinned playwright-core official Electron loader, explicitly preloaded with -r for the custom executable path.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "count": 10000,
+      "characters": 1600,
+      "sourceCharacters": 15998454,
+      "typingMs": 4776.76,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 202.59,
+        "p95Ms": 28.64,
+        "over50": 3,
+        "over100": 2
+      },
+      "inputIntervals": {
+        "maxMs": 457.68,
+        "p95Ms": 73.08
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "startEpoch": 1791097203808.835,
+          "endEpoch": 1791097204008.3801,
+          "capturedChars": 31,
+          "prepareMs": 199.55
+        },
+        {
+          "method": "autosave",
+          "startEpoch": 1791097206210.55,
+          "endEpoch": 1791097206293.3052,
+          "capturedChars": 61,
+          "prepareMs": 82.76
+        },
+        {
+          "method": "autosave",
+          "startEpoch": 1791097206816.575,
+          "endEpoch": 1791097206917.905,
+          "capturedChars": 62,
+          "prepareMs": 101.34
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "async",
+          "startEpoch": 1791097204038.2397,
+          "endEpoch": 1791097204340.3652,
+          "wallMs": 302.14,
+          "bytes": 16606689
+        },
+        {
+          "kind": "async",
+          "startEpoch": 1791097206308.299,
+          "endEpoch": 1791097206515.0015,
+          "wallMs": 206.71,
+          "bytes": 16606719
+        },
+        {
+          "kind": "async",
+          "startEpoch": 1791097206941.7415,
+          "endEpoch": 1791097207149.5662,
+          "wallMs": 207.83,
+          "bytes": 16606720
+        }
+      ],
+      "nativeSlices": [
+        {
+          "phase": 0,
+          "startEpoch": 1791097204038.5505,
+          "endEpoch": 1791097204115.603,
+          "ms": 77.06
+        },
+        {
+          "phase": 1,
+          "startEpoch": 1791097204119.027,
+          "endEpoch": 1791097204208.259,
+          "ms": 89.23
+        },
+        {
+          "phase": 2,
+          "startEpoch": 1791097204209.2039,
+          "endEpoch": 1791097204340.3271,
+          "ms": 131.12
+        },
+        {
+          "phase": 0,
+          "startEpoch": 1791097206308.3464,
+          "endEpoch": 1791097206336.8184,
+          "ms": 28.47
+        },
+        {
+          "phase": 1,
+          "startEpoch": 1791097206339.4067,
+          "endEpoch": 1791097206403.5496,
+          "ms": 64.14
+        },
+        {
+          "phase": 2,
+          "startEpoch": 1791097206404.173,
+          "endEpoch": 1791097206514.9866,
+          "ms": 110.81
+        },
+        {
+          "phase": 0,
+          "startEpoch": 1791097206941.7693,
+          "endEpoch": 1791097206959.1672,
+          "ms": 17.4
+        },
+        {
+          "phase": 1,
+          "startEpoch": 1791097206962.0059,
+          "endEpoch": 1791097207026.8953,
+          "ms": 64.89
+        },
+        {
+          "phase": 2,
+          "startEpoch": 1791097207027.2964,
+          "endEpoch": 1791097207149.5513,
+          "ms": 122.26
+        }
+      ],
+      "maxNativeSliceMs": 131.12,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+        "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+      },
+      "timeline": {
+        "renderer": [
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097201810.98,
+            "endEpoch": 1791097201813.5,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097201807.56,
+            "endEpoch": 1791097201814.74,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097201815.03,
+            "characters": 1
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097201879.6,
+            "endEpoch": 1791097201881.395,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097201876.685,
+            "endEpoch": 1791097201882.23,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097201882.45,
+            "characters": 2
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097201945.3901,
+            "endEpoch": 1791097201946.99,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097201942.6602,
+            "endEpoch": 1791097201947.69,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097201947.84,
+            "characters": 3
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202017.745,
+            "endEpoch": 1791097202019.885,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202010.2952,
+            "endEpoch": 1791097202020.725,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202020.915,
+            "characters": 4
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202084.135,
+            "endEpoch": 1791097202085.695,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202081.5,
+            "endEpoch": 1791097202086.825,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202087.11,
+            "characters": 5
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202148.5352,
+            "endEpoch": 1791097202150.79,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202145.475,
+            "endEpoch": 1791097202151.8,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202152.09,
+            "characters": 6
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202212.97,
+            "endEpoch": 1791097202215.185,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202210.6501,
+            "endEpoch": 1791097202216.32,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202216.54,
+            "characters": 7
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202276.845,
+            "endEpoch": 1791097202279.07,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202275.435,
+            "endEpoch": 1791097202279.8901,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202280.125,
+            "characters": 8
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202341.1501,
+            "endEpoch": 1791097202342.465,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202339.175,
+            "endEpoch": 1791097202343.155,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202343.405,
+            "characters": 9
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202405.4302,
+            "endEpoch": 1791097202406.725,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202403.0352,
+            "endEpoch": 1791097202407.715,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202407.94,
+            "characters": 10
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202470.3,
+            "endEpoch": 1791097202471.985,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202468.34,
+            "endEpoch": 1791097202472.7551,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202472.95,
+            "characters": 11
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202532.7952,
+            "endEpoch": 1791097202534.0151,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202531.5151,
+            "endEpoch": 1791097202534.9001,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202535.0452,
+            "characters": 12
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202595.695,
+            "endEpoch": 1791097202597.21,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202593.78,
+            "endEpoch": 1791097202597.72,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202597.905,
+            "characters": 13
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202661.8,
+            "endEpoch": 1791097202663.955,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202657.97,
+            "endEpoch": 1791097202664.615,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202664.77,
+            "characters": 14
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202726.76,
+            "endEpoch": 1791097202727.98,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202724.82,
+            "endEpoch": 1791097202729.0151,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202729.175,
+            "characters": 15
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202789.6602,
+            "endEpoch": 1791097202790.845,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202788.1,
+            "endEpoch": 1791097202791.5552,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202791.695,
+            "characters": 16
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202852.575,
+            "endEpoch": 1791097202853.915,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202850.49,
+            "endEpoch": 1791097202854.905,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202855.0552,
+            "characters": 17
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202917.8052,
+            "endEpoch": 1791097202919.445,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202916.1301,
+            "endEpoch": 1791097202920.325,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202920.485,
+            "characters": 18
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097202981.585,
+            "endEpoch": 1791097202983.115,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097202979.6702,
+            "endEpoch": 1791097202983.655,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097202983.845,
+            "characters": 19
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203045.315,
+            "endEpoch": 1791097203047.05,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203043.375,
+            "endEpoch": 1791097203048.09,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203048.245,
+            "characters": 20
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203108.9202,
+            "endEpoch": 1791097203110.1602,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203107.1802,
+            "endEpoch": 1791097203111.2952,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203111.46,
+            "characters": 21
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203172.8,
+            "endEpoch": 1791097203174.915,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203170.615,
+            "endEpoch": 1791097203175.9202,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203176.07,
+            "characters": 22
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203236.075,
+            "endEpoch": 1791097203237.595,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203234.03,
+            "endEpoch": 1791097203238.725,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203239.0051,
+            "characters": 23
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203300.615,
+            "endEpoch": 1791097203302.115,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203298.59,
+            "endEpoch": 1791097203303.37,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203303.5452,
+            "characters": 24
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203365.645,
+            "endEpoch": 1791097203367.6802,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203363,
+            "endEpoch": 1791097203369.385,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203369.565,
+            "characters": 25
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203430.485,
+            "endEpoch": 1791097203431.99,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203428.3,
+            "endEpoch": 1791097203433.065,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203433.235,
+            "characters": 26
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203496.215,
+            "endEpoch": 1791097203497.955,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203493.95,
+            "endEpoch": 1791097203498.885,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203499.0251,
+            "characters": 27
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203560.83,
+            "endEpoch": 1791097203562.7751,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203558.75,
+            "endEpoch": 1791097203563.76,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203564.075,
+            "characters": 28
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203626.195,
+            "endEpoch": 1791097203628.3801,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203623.455,
+            "endEpoch": 1791097203629.735,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203629.9202,
+            "characters": 29
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203691.62,
+            "endEpoch": 1791097203693.45,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203688.965,
+            "endEpoch": 1791097203695.48,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203695.6501,
+            "characters": 30
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097203757.245,
+            "endEpoch": 1791097203759.875,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097203754.75,
+            "endEpoch": 1791097203761.05,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097203761.225,
+            "characters": 31
+          },
+          {
+            "kind": "store-start",
+            "epoch": 1791097203808.835,
+            "capturedChars": 31
+          },
+          {
+            "kind": "worker-update",
+            "epoch": 1791097204031.435,
+            "upserts": 1
+          },
+          {
+            "kind": "worker-backlinks",
+            "epoch": 1791097204047
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204215.54,
+            "endEpoch": 1791097204217.61,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204210.84,
+            "endEpoch": 1791097204218.675,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204218.905,
+            "characters": 32
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204350.51,
+            "endEpoch": 1791097204352.1501,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204348.565,
+            "endEpoch": 1791097204353.415,
+            "origin": "source"
+          },
+          {
+            "kind": "store-ack",
+            "epoch": 1791097204353.5051,
+            "ok": true,
+            "current": false,
+            "capturedChars": 31
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204404.4001,
+            "endEpoch": 1791097204405.915,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204401.565,
+            "endEpoch": 1791097204406.53,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204406.695,
+            "characters": 33
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204468.415,
+            "endEpoch": 1791097204469.81,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204465.895,
+            "endEpoch": 1791097204470.7952,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204471.1,
+            "characters": 34
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204534.46,
+            "endEpoch": 1791097204538.6702,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204532.4102,
+            "endEpoch": 1791097204540.995,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204541.135,
+            "characters": 35
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204606.77,
+            "endEpoch": 1791097204608.475,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204604.235,
+            "endEpoch": 1791097204609.03,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204609.19,
+            "characters": 36
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204672.09,
+            "endEpoch": 1791097204673.36,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204669.685,
+            "endEpoch": 1791097204673.9102,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204674.07,
+            "characters": 37
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204735.73,
+            "endEpoch": 1791097204736.97,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204733.6602,
+            "endEpoch": 1791097204737.425,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204737.565,
+            "characters": 38
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204798.2551,
+            "endEpoch": 1791097204799.6,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204796.485,
+            "endEpoch": 1791097204800.1702,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204800.345,
+            "characters": 39
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204859.7751,
+            "endEpoch": 1791097204861.455,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204857.835,
+            "endEpoch": 1791097204861.95,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204862.1,
+            "characters": 40
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204923.925,
+            "endEpoch": 1791097204925.1,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204921.9202,
+            "endEpoch": 1791097204925.61,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204925.7952,
+            "characters": 41
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097204988.23,
+            "endEpoch": 1791097204990.54,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097204986.215,
+            "endEpoch": 1791097204991.08,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097204991.23,
+            "characters": 42
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205052.0452,
+            "endEpoch": 1791097205053.52,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205049.94,
+            "endEpoch": 1791097205054.01,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205054.165,
+            "characters": 43
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205115.365,
+            "endEpoch": 1791097205116.735,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205113.4102,
+            "endEpoch": 1791097205117.335,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205117.52,
+            "characters": 44
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205179.33,
+            "endEpoch": 1791097205180.5452,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205176.55,
+            "endEpoch": 1791097205181.54,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205181.69,
+            "characters": 45
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205243.22,
+            "endEpoch": 1791097205244.45,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205241.12,
+            "endEpoch": 1791097205245.5051,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205245.6702,
+            "characters": 46
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205305.835,
+            "endEpoch": 1791097205307.06,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205304.04,
+            "endEpoch": 1791097205307.5,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205307.645,
+            "characters": 47
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205368.54,
+            "endEpoch": 1791097205369.9102,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205366.72,
+            "endEpoch": 1791097205370.445,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205370.595,
+            "characters": 48
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205434.0251,
+            "endEpoch": 1791097205435.2952,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205431.6802,
+            "endEpoch": 1791097205435.79,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205435.965,
+            "characters": 49
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205496.53,
+            "endEpoch": 1791097205497.9302,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205494.905,
+            "endEpoch": 1791097205498.415,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205498.55,
+            "characters": 50
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205558.715,
+            "endEpoch": 1791097205559.875,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205556.99,
+            "endEpoch": 1791097205560.3052,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205560.485,
+            "characters": 51
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205621.565,
+            "endEpoch": 1791097205622.7651,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205619.7751,
+            "endEpoch": 1791097205623.26,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205623.4001,
+            "characters": 52
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205683.735,
+            "endEpoch": 1791097205684.915,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205681.96,
+            "endEpoch": 1791097205685.35,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205685.5,
+            "characters": 53
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205746.665,
+            "endEpoch": 1791097205747.84,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205744.11,
+            "endEpoch": 1791097205748.335,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205748.475,
+            "characters": 54
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205809.415,
+            "endEpoch": 1791097205811.0552,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205807.565,
+            "endEpoch": 1791097205811.49,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205811.635,
+            "characters": 55
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205872.235,
+            "endEpoch": 1791097205873.34,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205870.325,
+            "endEpoch": 1791097205873.7551,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205873.95,
+            "characters": 56
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205933.985,
+            "endEpoch": 1791097205935.58,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205932.09,
+            "endEpoch": 1791097205936.1301,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205936.27,
+            "characters": 57
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097205996.425,
+            "endEpoch": 1791097205997.94,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097205994.735,
+            "endEpoch": 1791097205998.61,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097205998.82,
+            "characters": 58
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097206058.62,
+            "endEpoch": 1791097206060.1301,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097206056.965,
+            "endEpoch": 1791097206060.6301,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097206060.7651,
+            "characters": 59
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097206120.25,
+            "endEpoch": 1791097206121.615,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097206118.77,
+            "endEpoch": 1791097206122.1802,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097206122.3052,
+            "characters": 60
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097206184.36,
+            "endEpoch": 1791097206185.925,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097206181.465,
+            "endEpoch": 1791097206186.4202,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097206186.56,
+            "characters": 61
+          },
+          {
+            "kind": "store-start",
+            "epoch": 1791097206210.55,
+            "capturedChars": 61
+          },
+          {
+            "kind": "worker-update",
+            "epoch": 1791097206372.53,
+            "upserts": 1
+          },
+          {
+            "kind": "worker-backlinks",
+            "epoch": 1791097206376.2551
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097206406.97,
+            "endEpoch": 1791097206408.1401,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097206405.215,
+            "endEpoch": 1791097206408.655,
+            "origin": "source"
+          },
+          {
+            "kind": "input",
+            "epoch": 1791097206408.835,
+            "characters": 62
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097206517.4202,
+            "endEpoch": 1791097206519.35,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097206515.315,
+            "endEpoch": 1791097206519.96,
+            "origin": "source"
+          },
+          {
+            "kind": "store-ack",
+            "epoch": 1791097206520.02,
+            "ok": true,
+            "current": false,
+            "capturedChars": 61
+          },
+          {
+            "kind": "worker-update",
+            "epoch": 1791097206706.72,
+            "upserts": 1
+          },
+          {
+            "kind": "worker-backlinks",
+            "epoch": 1791097206708.355
+          },
+          {
+            "kind": "store-start",
+            "epoch": 1791097206816.575,
+            "capturedChars": 62
+          },
+          {
+            "kind": "usage-seed",
+            "epoch": 1791097207161.75,
+            "endEpoch": 1791097207163.605,
+            "records": 10000
+          },
+          {
+            "kind": "store-notify",
+            "epoch": 1791097207159.5552,
+            "endEpoch": 1791097207164.35,
+            "origin": "source"
+          },
+          {
+            "kind": "store-ack",
+            "epoch": 1791097207164.375,
+            "ok": true,
+            "current": true,
+            "capturedChars": 62
+          }
+        ],
+        "native": [
+          {
+            "kind": "yield-start",
+            "index": 0,
+            "epoch": 1791097204115.7317
+          },
+          {
+            "kind": "yield-end",
+            "index": 0,
+            "epoch": 1791097204118.921
+          },
+          {
+            "kind": "yield-start",
+            "index": 1,
+            "epoch": 1791097204208.2737
+          },
+          {
+            "kind": "yield-end",
+            "index": 1,
+            "epoch": 1791097204209.1172
+          },
+          {
+            "kind": "yield-start",
+            "index": 0,
+            "epoch": 1791097206336.833
+          },
+          {
+            "kind": "yield-end",
+            "index": 0,
+            "epoch": 1791097206339.316
+          },
+          {
+            "kind": "yield-start",
+            "index": 1,
+            "epoch": 1791097206403.5642
+          },
+          {
+            "kind": "yield-end",
+            "index": 1,
+            "epoch": 1791097206404.1077
+          },
+          {
+            "kind": "yield-start",
+            "index": 0,
+            "epoch": 1791097206959.1836
+          },
+          {
+            "kind": "yield-end",
+            "index": 0,
+            "epoch": 1791097206961.7434
+          },
+          {
+            "kind": "yield-start",
+            "index": 1,
+            "epoch": 1791097207026.9153
+          },
+          {
+            "kind": "yield-end",
+            "index": 1,
+            "epoch": 1791097207027.236
+          }
+        ]
+      },
+      "errors": [],
+      "firstToLastInputMs": 4593.8
+    }
+  ],
+  "scope": "Actual production Linux Electron main/preload and real atomic filesystem commits; typing uses native keyboard input. No Windows execution. Main-process native save timing excludes IPC encoding; renderer preparation timing includes synchronous invoke encoding.",
+  "instrumentation": {
+    "sharedEpochTimeline": true,
+    "rendererCPUProfiler": true,
+    "mainBeforeInputHookObservedEvents": 0,
+    "limitations": "Keyboard events are Playwright CDP-dispatched events in real Electron, not physical OS keyboard measurements. The main before-input-event hook observed no events for this injection path. The timeline establishes renderer event arrival against native phase timing, not exact Chromium pump internals. CPU-profiled diagnostic durations are not directly comparable to the unprofiled final-series timings."
+  }
+}

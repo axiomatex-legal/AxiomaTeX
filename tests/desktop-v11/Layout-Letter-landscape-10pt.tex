@@ -1,0 +1,39 @@
+\documentclass[10pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=279.4mm,paperheight=215.9mm,top=15mm,right=16mm,bottom=17mm,left=18mm}
+\let\AxiomOriginalNormalSize\normalsize
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{10pt}{12pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=279.4mm\pdfpageheight=215.9mm\normalsize}
+\begin{document}
+\begin{center}{\Large\bfseries PDF layout verification}\end{center}
+\noindent\makebox[\linewidth][l]{AxiomLeftMarker\hfill AxiomRightMarker}
+
+Bodyfontsizeprobe. The equation $E=mc^2$ uses the same selected base size.
+\end{document}

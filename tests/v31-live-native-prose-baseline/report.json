@@ -1,0 +1,61 @@
+{
+  "candidate": false,
+  "checks": [
+    {
+      "name": "Plain prose start retains atoms with identical source, selection and widget metadata",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 24\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:16:363\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:9:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:16:111"
+    },
+    {
+      "name": "Plain prose middle retains atoms with identical source, selection and widget metadata",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 24\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:16:363\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:9:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:16:111"
+    },
+    {
+      "name": "Plain prose end retains atoms with identical source, selection and widget metadata",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 24\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:16:363\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:9:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-native-prose-v31.mjs:16:111"
+    },
+    {
+      "name": "Downstream widget clicks still reveal the correct shifted source",
+      "ok": true
+    },
+    {
+      "name": "Undo and redo match the full renderer after native edits",
+      "ok": true
+    },
+    {
+      "name": "Structural math delimiters follows the full renderer",
+      "ok": true
+    },
+    {
+      "name": "Structural wiki links follows the full renderer",
+      "ok": true
+    },
+    {
+      "name": "Structural command text follows the full renderer",
+      "ok": true
+    },
+    {
+      "name": "Selected replacements and newline retain normal source and undo semantics",
+      "ok": true
+    },
+    {
+      "name": "Protected setup uses the normal renderer and preserves author source",
+      "ok": true
+    },
+    {
+      "name": "Native caret after a trailing newline keeps placeholder behavior",
+      "ok": true
+    },
+    {
+      "name": "Composition keeps normal reconciliation",
+      "ok": true
+    },
+    {
+      "name": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

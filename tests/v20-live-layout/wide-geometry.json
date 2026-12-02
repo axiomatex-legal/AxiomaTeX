@@ -1,0 +1,101 @@
+{
+  "font": 21,
+  "context": {
+    "widthEm": 33.5,
+    "lineHeight": 1.65,
+    "key": "33.5:1.65"
+  },
+  "source": "Ordinary prose has the same reading size as the words inside a proof. Inline math $E=mc^2$ stays on the baseline.\n\n\\section{A heading with $x^2$}\n\\textbf{Bold words with \\textit{nested italic} and $x+1$} remain in this sentence. \\textit{Italic prose} also works outside math.\n\n\\begin{proof}\nThis paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. \n\nThis paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. \n\\end{proof}\n\n\\textbf{This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. }\n\n$\\textbf{Inside math}$ and \\[\\textit{Display text}\\]\n",
+  "serialized": "Ordinary prose has the same reading size as the words inside a proof. Inline math $E=mc^2$ stays on the baseline.\n\n\\section{A heading with $x^2$}\n\\textbf{Bold words with \\textit{nested italic} and $x+1$} remain in this sentence. \\textit{Italic prose} also works outside math.\n\n\\begin{proof}\nThis paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. \n\nThis paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. \n\\end{proof}\n\n\\textbf{This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. }\n\n$\\textbf{Inside math}$ and \\[\\textit{Display text}\\]\n",
+  "history": 0,
+  "atoms": [
+    {
+      "source": "$E=mc^2$",
+      "className": "math-widget inline-math",
+      "width": 86.421875,
+      "height": 33.015625,
+      "scale": 20.999782522592135,
+      "imageWidth": 4.11537,
+      "widgetWidth": 86,
+      "scrollWidth": 86,
+      "baseline": "-0.52917em"
+    },
+    {
+      "source": "\\section{A heading with $x^2$}",
+      "className": "math-widget display-math live-heading",
+      "width": 274.015625,
+      "height": 38.640625,
+      "scale": 20.99945780039391,
+      "imageWidth": 13.0487,
+      "widgetWidth": 705,
+      "scrollWidth": 705,
+      "baseline": ""
+    },
+    {
+      "source": "\\textbf{Bold words with \\textit{nested italic} and $x+1$}",
+      "className": "math-widget inline-math formatted-text",
+      "width": 413.84375,
+      "height": 33.015625,
+      "scale": 20.99983508398031,
+      "imageWidth": 19.707,
+      "widgetWidth": 414,
+      "scrollWidth": 414,
+      "baseline": "-0.52917em"
+    },
+    {
+      "source": "\\textit{Italic prose}",
+      "className": "math-widget inline-math formatted-text",
+      "width": 108.203125,
+      "height": 33.015625,
+      "scale": 20.99979524820575,
+      "imageWidth": 5.15258,
+      "widgetWidth": 108,
+      "scrollWidth": 108,
+      "baseline": "-0.52917em"
+    },
+    {
+      "source": "\\begin{proof}\nThis paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. \n\nThis paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. \n\\end{proof}",
+      "className": "math-widget display-math",
+      "width": 702.625,
+      "height": 705.421875,
+      "scale": 21.000020921565053,
+      "imageWidth": 33.4583,
+      "widgetWidth": 705,
+      "scrollWidth": 705,
+      "baseline": ""
+    },
+    {
+      "source": "\\textbf{This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. This paragraph has ordinary mathematical prose whose letters should stay the same size as the surrounding text. }",
+      "className": "math-widget display-math formatted-text",
+      "width": 702.625,
+      "height": 372.390625,
+      "scale": 21.000020921565053,
+      "imageWidth": 33.4583,
+      "widgetWidth": 705,
+      "scrollWidth": 705,
+      "baseline": ""
+    },
+    {
+      "source": "$\\textbf{Inside math}$",
+      "className": "math-widget inline-math",
+      "width": 130.6875,
+      "height": 33.015625,
+      "scale": 20.99987948419234,
+      "imageWidth": 6.22325,
+      "widgetWidth": 131,
+      "scrollWidth": 131,
+      "baseline": "-0.52917em"
+    },
+    {
+      "source": "\\[\\textit{Display text}\\]",
+      "className": "math-widget display-math",
+      "width": 111.703125,
+      "height": 25.984375,
+      "scale": 20.997341100440426,
+      "imageWidth": 5.31987,
+      "widgetWidth": 705,
+      "scrollWidth": 705,
+      "baseline": ""
+    }
+  ]
+}

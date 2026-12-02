@@ -1,0 +1,22 @@
+Dynamic content
+Host before floating content.
+Embedded: Figures and tables
+
+Before embedded floats.
+
+Figure 1: Embedded diagram caption
+Between embedded floats.
+Name
+One
+
+Value
+Two
+
+Table 1: Embedded table caption
+After embedded floats.
+
+Host after floating content. Figure 1 and table 1.
+
+1
+
+

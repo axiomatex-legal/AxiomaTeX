@@ -1,0 +1,3732 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "scenarios": [
+    {
+      "name": "small-notes-live",
+      "workspace": "notes",
+      "mode": "live",
+      "characters": 65,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 9,
+          "publishPaint": 9,
+          "gutters.draw": 6
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 130,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 783.0999999996275,
+            "end": 2511.4000000003725
+          },
+          {
+            "name": "document",
+            "start": 2614.199999999255,
+            "end": 4058.4000000003725
+          },
+          {
+            "name": "fragmentImages",
+            "start": 4058.5,
+            "size": 1,
+            "end": 4421.5999999996275
+          }
+        ],
+        "tasks": [
+          {
+            "start": 336.40000000037253,
+            "duration": 115
+          }
+        ],
+        "mutations": [],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 9,
+          "publishPaint": 9,
+          "gutters.draw": 6
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 130,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 783.0999999996275,
+            "end": 2511.4000000003725
+          },
+          {
+            "name": "document",
+            "start": 2614.199999999255,
+            "end": 4058.4000000003725
+          },
+          {
+            "name": "fragmentImages",
+            "start": 4058.5,
+            "size": 1,
+            "end": 4421.5999999996275
+          }
+        ],
+        "tasks": [
+          {
+            "start": 336.40000000037253,
+            "duration": 115
+          }
+        ],
+        "mutations": [],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 7671.0999999996275,
+      "typingMs": 500.90000000037253,
+      "final": {
+        "clock": 9379.900000000373,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 20,
+            "tokenizeLatex": 37,
+            "syntax.draw": 43,
+            "publishPaint": 43,
+            "gutters.draw": 39
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 2646,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 783.0999999996275,
+              "end": 2511.4000000003725
+            },
+            {
+              "name": "document",
+              "start": 2614.199999999255,
+              "end": 4058.4000000003725
+            },
+            {
+              "name": "fragmentImages",
+              "start": 4058.5,
+              "size": 1,
+              "end": 4421.5999999996275
+            },
+            {
+              "name": "document",
+              "start": 8797.5
+            }
+          ],
+          "tasks": [
+            {
+              "start": 336.40000000037253,
+              "duration": 115
+            }
+          ],
+          "mutations": [],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "small-notes-source",
+      "workspace": "notes",
+      "mode": "source",
+      "characters": 65,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 8,
+          "publishPaint": 8,
+          "gutters.draw": 5
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 130,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 770.6999999992549,
+            "end": 2366.699999999255
+          }
+        ],
+        "tasks": [
+          {
+            "start": 347.5,
+            "duration": 103
+          },
+          {
+            "start": 588.5999999996275,
+            "duration": 68
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 447.8999999985099
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 460
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 460
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 8,
+          "publishPaint": 8,
+          "gutters.draw": 5
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 130,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 770.6999999992549,
+            "end": 2366.699999999255
+          }
+        ],
+        "tasks": [
+          {
+            "start": 347.5,
+            "duration": 103
+          },
+          {
+            "start": 588.5999999996275,
+            "duration": 68
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 447.8999999985099
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 460
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 460
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 5579.89999999851,
+      "typingMs": 408.90000000037253,
+      "final": {
+        "clock": 7191.799999998882,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 20,
+            "tokenizeLatex": 37,
+            "syntax.draw": 25,
+            "publishPaint": 25,
+            "gutters.draw": 32
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 2646,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 770.6999999992549,
+              "end": 2366.699999999255
+            },
+            {
+              "name": "document",
+              "start": 6617.5999999996275
+            }
+          ],
+          "tasks": [
+            {
+              "start": 347.5,
+              "duration": 103
+            },
+            {
+              "start": 588.5999999996275,
+              "duration": 68
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 447.8999999985099
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 460
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 460
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "small-render-source",
+      "workspace": "render",
+      "mode": "source",
+      "characters": 143,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 8,
+          "publishPaint": 8,
+          "gutters.draw": 5
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 286,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 785.8000000007451,
+            "end": 1511.9000000003725
+          }
+        ],
+        "tasks": [
+          {
+            "start": 352.6000000014901,
+            "duration": 101
+          },
+          {
+            "start": 582.3000000007451,
+            "duration": 64
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 451.6000000014901
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 459.30000000074506
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 459.30000000074506
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 8,
+          "publishPaint": 8,
+          "gutters.draw": 5
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 286,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 785.8000000007451,
+            "end": 1511.9000000003725
+          }
+        ],
+        "tasks": [
+          {
+            "start": 352.6000000014901,
+            "duration": 101
+          },
+          {
+            "start": 582.3000000007451,
+            "duration": 64
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 451.6000000014901
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 459.30000000074506
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 459.30000000074506
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 4767.700000001118,
+      "typingMs": 410.59999999962747,
+      "final": {
+        "clock": 6381.60000000149,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 20,
+            "tokenizeLatex": 37,
+            "syntax.draw": 25,
+            "publishPaint": 25,
+            "gutters.draw": 34
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 5454,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 785.8000000007451,
+              "end": 1511.9000000003725
+            },
+            {
+              "name": "document",
+              "start": 5807.9000000003725,
+              "end": 6184.200000001118
+            }
+          ],
+          "tasks": [
+            {
+              "start": 352.6000000014901,
+              "duration": 101
+            },
+            {
+              "start": 582.3000000007451,
+              "duration": 64
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 451.6000000014901
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 459.30000000074506
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 459.30000000074506
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "ready",
+            "text": "PDFLaTeX · up to date"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "small-notes-inactive-long",
+      "workspace": "notes",
+      "mode": "source",
+      "inactive": 8,
+      "characters": 65,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 19,
+          "tokenizeLatex": 19,
+          "syntax.draw": 7,
+          "publishPaint": 7,
+          "gutters.draw": 4
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 3951242,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 1199.7000000011176,
+            "end": 2896.800000000745
+          }
+        ],
+        "tasks": [
+          {
+            "start": 490.30000000074506,
+            "duration": 394
+          },
+          {
+            "start": 1022.4000000003725,
+            "duration": 71
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 881
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 890.5
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 890.5999999996275
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 19,
+          "tokenizeLatex": 19,
+          "syntax.draw": 7,
+          "publishPaint": 7,
+          "gutters.draw": 4
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 3951242,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 1199.7000000011176,
+            "end": 2896.800000000745
+          }
+        ],
+        "tasks": [
+          {
+            "start": 490.30000000074506,
+            "duration": 394
+          },
+          {
+            "start": 1022.4000000003725,
+            "duration": 71
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 881
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 890.5
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 890.5999999996275
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 6121.200000001118,
+      "typingMs": 404.59999999962747,
+      "final": {
+        "clock": 7729.5,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 36,
+            "tokenizeLatex": 53,
+            "syntax.draw": 24,
+            "publishPaint": 24,
+            "gutters.draw": 31
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 3953758,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 1199.7000000011176,
+              "end": 2896.800000000745
+            },
+            {
+              "name": "document",
+              "start": 7157.200000001118
+            }
+          ],
+          "tasks": [
+            {
+              "start": 490.30000000074506,
+              "duration": 394
+            },
+            {
+              "start": 1022.4000000003725,
+              "duration": 71
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 881
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 890.5
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 890.5999999996275
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "long-notes-source",
+      "workspace": "notes",
+      "mode": "source",
+      "long": true,
+      "characters": 493889,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 7,
+          "publishPaint": 7,
+          "gutters.draw": 4
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987778,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2929.2000000011176,
+            "end": 30819.700000001118
+          }
+        ],
+        "tasks": [
+          {
+            "start": 337.40000000037253,
+            "duration": 355
+          },
+          {
+            "start": 692.8000000007451,
+            "duration": 218
+          },
+          {
+            "start": 935.5,
+            "duration": 271
+          },
+          {
+            "start": 1267.9000000003725,
+            "duration": 270
+          },
+          {
+            "start": 1694.6000000014901,
+            "duration": 1236
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 681
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 802.6000000014901
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 802.7000000011176
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 7,
+          "publishPaint": 7,
+          "gutters.draw": 4
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987778,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2929.2000000011176,
+            "end": 30819.700000001118
+          }
+        ],
+        "tasks": [
+          {
+            "start": 337.40000000037253,
+            "duration": 355
+          },
+          {
+            "start": 692.8000000007451,
+            "duration": 218
+          },
+          {
+            "start": 935.5,
+            "duration": 271
+          },
+          {
+            "start": 1267.9000000003725,
+            "duration": 270
+          },
+          {
+            "start": 1694.6000000014901,
+            "duration": 1236
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 681
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 802.6000000014901
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 802.7000000011176
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 34184.70000000112,
+      "typingMs": 1418.5999999996275,
+      "final": {
+        "clock": 36816.800000000745,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 20,
+            "tokenizeLatex": 37,
+            "syntax.draw": 25,
+            "publishPaint": 25,
+            "gutters.draw": 32
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 17780310,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 2929.2000000011176,
+              "end": 30819.700000001118
+            },
+            {
+              "name": "document",
+              "start": 36793.800000000745
+            }
+          ],
+          "tasks": [
+            {
+              "start": 337.40000000037253,
+              "duration": 355
+            },
+            {
+              "start": 692.8000000007451,
+              "duration": 218
+            },
+            {
+              "start": 935.5,
+              "duration": 271
+            },
+            {
+              "start": 1267.9000000003725,
+              "duration": 270
+            },
+            {
+              "start": 1694.6000000014901,
+              "duration": 1236
+            },
+            {
+              "start": 34186.10000000149,
+              "duration": 89
+            },
+            {
+              "start": 34335.5,
+              "duration": 50
+            },
+            {
+              "start": 34419.60000000149,
+              "duration": 51
+            },
+            {
+              "start": 34497.5,
+              "duration": 54
+            },
+            {
+              "start": 34579.20000000112,
+              "duration": 51
+            },
+            {
+              "start": 34799.20000000112,
+              "duration": 118
+            },
+            {
+              "start": 36207.90000000037,
+              "duration": 586
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 681
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 802.6000000014901
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 802.7000000011176
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "long-notes-live",
+      "workspace": "notes",
+      "mode": "live",
+      "long": true,
+      "characters": 493889,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 95,
+          "publishPaint": 95,
+          "gutters.draw": 93
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987778,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2408.199999999255,
+            "end": 32198.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 32199.5,
+            "size": 25,
+            "end": 33064.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 33220.40000000037,
+            "size": 25,
+            "end": 34080.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 34233.09999999963,
+            "size": 25,
+            "end": 35080.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 35227.90000000037,
+            "size": 25,
+            "end": 36113.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 36288.90000000037,
+            "size": 25,
+            "end": 37163.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 37331.699999999255,
+            "size": 25,
+            "end": 38180.199999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 38309.59999999963,
+            "size": 25,
+            "end": 39146.800000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 39284.300000000745,
+            "size": 25,
+            "end": 40096.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 40231.199999999255,
+            "size": 25,
+            "end": 41063.699999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 41191.09999999963,
+            "size": 25,
+            "end": 42146.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 42347.59999999963,
+            "size": 25,
+            "end": 43196.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 43334.300000000745,
+            "size": 25,
+            "end": 44162.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 44301.300000000745,
+            "size": 25,
+            "end": 45097.699999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 45244.5,
+            "size": 25,
+            "end": 46079.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 46211.5,
+            "size": 25,
+            "end": 47046.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 47203.199999999255,
+            "size": 25,
+            "end": 47996.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 48146.699999999255,
+            "size": 25,
+            "end": 48991.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 49193.5,
+            "size": 25,
+            "end": 50013.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 50164,
+            "size": 25,
+            "end": 50981.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 51137,
+            "size": 25,
+            "end": 51962.800000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 52124.699999999255,
+            "size": 25,
+            "end": 52946.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 53115.800000000745,
+            "size": 25,
+            "end": 53929.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 54097,
+            "size": 25,
+            "end": 54912.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 55088.199999999255,
+            "size": 25,
+            "end": 55979.199999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 56150.800000000745,
+            "size": 25,
+            "end": 56962.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 57132.800000000745,
+            "size": 25,
+            "end": 57945.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 58114.90000000037,
+            "size": 25,
+            "end": 58929.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 59107.40000000037,
+            "size": 25,
+            "end": 59922.199999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 60098.09999999963,
+            "size": 25,
+            "end": 60980
+          },
+          {
+            "name": "fragmentImages",
+            "start": 61156.40000000037,
+            "size": 25,
+            "end": 61995.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 62186.90000000037,
+            "size": 25,
+            "end": 63012.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 63193.09999999963,
+            "size": 25,
+            "end": 64012.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 64191.5,
+            "size": 25,
+            "end": 65012.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 65190.90000000037,
+            "size": 25,
+            "end": 66046
+          },
+          {
+            "name": "fragmentImages",
+            "start": 66227.69999999925,
+            "size": 25,
+            "end": 67063.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 67242.19999999925,
+            "size": 25,
+            "end": 68062.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 68245.40000000037,
+            "size": 25,
+            "end": 69095.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 69282.09999999963,
+            "size": 25,
+            "end": 70129.30000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 70318.80000000075,
+            "size": 25,
+            "end": 71162.30000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 71390.09999999963,
+            "size": 25,
+            "end": 72301
+          },
+          {
+            "name": "fragmentImages",
+            "start": 72573,
+            "size": 25,
+            "end": 73462.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 73657.40000000037,
+            "size": 25,
+            "end": 74478.69999999925
+          },
+          {
+            "name": "fragmentImages",
+            "start": 74684.69999999925,
+            "size": 25,
+            "end": 75511.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 75711.69999999925,
+            "size": 25,
+            "end": 76528.59999999963
+          }
+        ],
+        "tasks": [
+          {
+            "start": 455.30000000074506,
+            "duration": 283
+          },
+          {
+            "start": 739.1999999992549,
+            "duration": 66
+          },
+          {
+            "start": 819.1999999992549,
+            "duration": 124
+          },
+          {
+            "start": 975.6999999992549,
+            "duration": 98
+          },
+          {
+            "start": 1551.0999999996275,
+            "duration": 124
+          },
+          {
+            "start": 1693.199999999255,
+            "duration": 717
+          },
+          {
+            "start": 32578.300000000745,
+            "duration": 71
+          },
+          {
+            "start": 33063.699999999255,
+            "duration": 160
+          },
+          {
+            "start": 33224.59999999963,
+            "duration": 57
+          },
+          {
+            "start": 33611.300000000745,
+            "duration": 76
+          },
+          {
+            "start": 34080.300000000745,
+            "duration": 157
+          },
+          {
+            "start": 34237.699999999255,
+            "duration": 56
+          },
+          {
+            "start": 34611.300000000745,
+            "duration": 77
+          },
+          {
+            "start": 35080.09999999963,
+            "duration": 151
+          },
+          {
+            "start": 35611.300000000745,
+            "duration": 95
+          },
+          {
+            "start": 36113.199999999255,
+            "duration": 180
+          },
+          {
+            "start": 36694.5,
+            "duration": 67
+          },
+          {
+            "start": 37163.300000000745,
+            "duration": 171
+          },
+          {
+            "start": 37711.199999999255,
+            "duration": 62
+          },
+          {
+            "start": 38180.09999999963,
+            "duration": 133
+          },
+          {
+            "start": 38677.800000000745,
+            "duration": 61
+          },
+          {
+            "start": 39146.699999999255,
+            "duration": 140
+          },
+          {
+            "start": 39627.699999999255,
+            "duration": 62
+          },
+          {
+            "start": 40096.300000000745,
+            "duration": 138
+          },
+          {
+            "start": 40595.5,
+            "duration": 61
+          },
+          {
+            "start": 41063.59999999963,
+            "duration": 131
+          },
+          {
+            "start": 41627.800000000745,
+            "duration": 71
+          },
+          {
+            "start": 42146.800000000745,
+            "duration": 204
+          },
+          {
+            "start": 42711.199999999255,
+            "duration": 83
+          },
+          {
+            "start": 43196.40000000037,
+            "duration": 141
+          },
+          {
+            "start": 43694.300000000745,
+            "duration": 62
+          },
+          {
+            "start": 44162.90000000037,
+            "duration": 141
+          },
+          {
+            "start": 44644.199999999255,
+            "duration": 61
+          },
+          {
+            "start": 45097.5,
+            "duration": 150
+          },
+          {
+            "start": 45610.800000000745,
+            "duration": 61
+          },
+          {
+            "start": 46079.800000000745,
+            "duration": 137
+          },
+          {
+            "start": 46577.5,
+            "duration": 65
+          },
+          {
+            "start": 47046.199999999255,
+            "duration": 160
+          },
+          {
+            "start": 47234.40000000037,
+            "duration": 55
+          },
+          {
+            "start": 47544.199999999255,
+            "duration": 64
+          },
+          {
+            "start": 47996.199999999255,
+            "duration": 154
+          },
+          {
+            "start": 48510.699999999255,
+            "duration": 64
+          },
+          {
+            "start": 48990.800000000745,
+            "duration": 207
+          },
+          {
+            "start": 49544.09999999963,
+            "duration": 66
+          },
+          {
+            "start": 50012.90000000037,
+            "duration": 155
+          },
+          {
+            "start": 50510.699999999255,
+            "duration": 61
+          },
+          {
+            "start": 50980.5,
+            "duration": 159
+          },
+          {
+            "start": 51494,
+            "duration": 63
+          },
+          {
+            "start": 51962.699999999255,
+            "duration": 165
+          },
+          {
+            "start": 52477.199999999255,
+            "duration": 67
+          },
+          {
+            "start": 52945.90000000037,
+            "duration": 173
+          },
+          {
+            "start": 53443.800000000745,
+            "duration": 68
+          },
+          {
+            "start": 53929.300000000745,
+            "duration": 171
+          },
+          {
+            "start": 54443.800000000745,
+            "duration": 68
+          },
+          {
+            "start": 54912.800000000745,
+            "duration": 179
+          },
+          {
+            "start": 55460.5,
+            "duration": 69
+          },
+          {
+            "start": 55979.09999999963,
+            "duration": 174
+          },
+          {
+            "start": 56494,
+            "duration": 65
+          },
+          {
+            "start": 56962.40000000037,
+            "duration": 174
+          },
+          {
+            "start": 57477,
+            "duration": 68
+          },
+          {
+            "start": 57945.800000000745,
+            "duration": 174
+          },
+          {
+            "start": 58460.40000000037,
+            "duration": 66
+          },
+          {
+            "start": 58929.199999999255,
+            "duration": 182
+          },
+          {
+            "start": 59443.699999999255,
+            "duration": 64
+          },
+          {
+            "start": 59922,
+            "duration": 196
+          },
+          {
+            "start": 60510.199999999255,
+            "duration": 67
+          },
+          {
+            "start": 60979.90000000037,
+            "duration": 180
+          },
+          {
+            "start": 61526.800000000745,
+            "duration": 69
+          },
+          {
+            "start": 61995.5,
+            "duration": 194
+          },
+          {
+            "start": 62543.5,
+            "duration": 65
+          },
+          {
+            "start": 63012,
+            "duration": 184
+          },
+          {
+            "start": 63543.40000000037,
+            "duration": 69
+          },
+          {
+            "start": 64012.199999999255,
+            "duration": 184
+          },
+          {
+            "start": 64543.40000000037,
+            "duration": 63
+          },
+          {
+            "start": 65012.800000000745,
+            "duration": 181
+          },
+          {
+            "start": 65576.69999999925,
+            "duration": 66
+          },
+          {
+            "start": 66045.80000000075,
+            "duration": 186
+          },
+          {
+            "start": 66593.30000000075,
+            "duration": 65
+          },
+          {
+            "start": 67062.80000000075,
+            "duration": 184
+          },
+          {
+            "start": 67593.30000000075,
+            "duration": 66
+          },
+          {
+            "start": 68062.19999999925,
+            "duration": 186
+          },
+          {
+            "start": 68609.90000000037,
+            "duration": 76
+          },
+          {
+            "start": 69095.30000000075,
+            "duration": 191
+          },
+          {
+            "start": 69643.19999999925,
+            "duration": 93
+          },
+          {
+            "start": 70129.09999999963,
+            "duration": 195
+          },
+          {
+            "start": 70680.09999999963,
+            "duration": 82
+          },
+          {
+            "start": 71162.09999999963,
+            "duration": 238
+          },
+          {
+            "start": 71793.19999999925,
+            "duration": 67
+          },
+          {
+            "start": 72299.69999999925,
+            "duration": 277
+          },
+          {
+            "start": 72993.09999999963,
+            "duration": 65
+          },
+          {
+            "start": 73462,
+            "duration": 199
+          },
+          {
+            "start": 74009.69999999925,
+            "duration": 64
+          },
+          {
+            "start": 74478.59999999963,
+            "duration": 210
+          },
+          {
+            "start": 75043.30000000075,
+            "duration": 62
+          },
+          {
+            "start": 75511.5,
+            "duration": 204
+          },
+          {
+            "start": 76059.69999999925,
+            "duration": 64
+          },
+          {
+            "start": 76528.30000000075,
+            "duration": 207
+          }
+        ],
+        "mutations": [],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 95,
+          "publishPaint": 95,
+          "gutters.draw": 93
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987778,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2408.199999999255,
+            "end": 32198.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 32199.5,
+            "size": 25,
+            "end": 33064.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 33220.40000000037,
+            "size": 25,
+            "end": 34080.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 34233.09999999963,
+            "size": 25,
+            "end": 35080.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 35227.90000000037,
+            "size": 25,
+            "end": 36113.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 36288.90000000037,
+            "size": 25,
+            "end": 37163.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 37331.699999999255,
+            "size": 25,
+            "end": 38180.199999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 38309.59999999963,
+            "size": 25,
+            "end": 39146.800000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 39284.300000000745,
+            "size": 25,
+            "end": 40096.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 40231.199999999255,
+            "size": 25,
+            "end": 41063.699999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 41191.09999999963,
+            "size": 25,
+            "end": 42146.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 42347.59999999963,
+            "size": 25,
+            "end": 43196.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 43334.300000000745,
+            "size": 25,
+            "end": 44162.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 44301.300000000745,
+            "size": 25,
+            "end": 45097.699999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 45244.5,
+            "size": 25,
+            "end": 46079.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 46211.5,
+            "size": 25,
+            "end": 47046.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 47203.199999999255,
+            "size": 25,
+            "end": 47996.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 48146.699999999255,
+            "size": 25,
+            "end": 48991.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 49193.5,
+            "size": 25,
+            "end": 50013.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 50164,
+            "size": 25,
+            "end": 50981.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 51137,
+            "size": 25,
+            "end": 51962.800000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 52124.699999999255,
+            "size": 25,
+            "end": 52946.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 53115.800000000745,
+            "size": 25,
+            "end": 53929.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 54097,
+            "size": 25,
+            "end": 54912.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 55088.199999999255,
+            "size": 25,
+            "end": 55979.199999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 56150.800000000745,
+            "size": 25,
+            "end": 56962.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 57132.800000000745,
+            "size": 25,
+            "end": 57945.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 58114.90000000037,
+            "size": 25,
+            "end": 58929.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 59107.40000000037,
+            "size": 25,
+            "end": 59922.199999999255
+          },
+          {
+            "name": "fragmentImages",
+            "start": 60098.09999999963,
+            "size": 25,
+            "end": 60980
+          },
+          {
+            "name": "fragmentImages",
+            "start": 61156.40000000037,
+            "size": 25,
+            "end": 61995.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 62186.90000000037,
+            "size": 25,
+            "end": 63012.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 63193.09999999963,
+            "size": 25,
+            "end": 64012.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 64191.5,
+            "size": 25,
+            "end": 65012.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 65190.90000000037,
+            "size": 25,
+            "end": 66046
+          },
+          {
+            "name": "fragmentImages",
+            "start": 66227.69999999925,
+            "size": 25,
+            "end": 67063.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 67242.19999999925,
+            "size": 25,
+            "end": 68062.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 68245.40000000037,
+            "size": 25,
+            "end": 69095.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 69282.09999999963,
+            "size": 25,
+            "end": 70129.30000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 70318.80000000075,
+            "size": 25,
+            "end": 71162.30000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 71390.09999999963,
+            "size": 25,
+            "end": 72301
+          },
+          {
+            "name": "fragmentImages",
+            "start": 72573,
+            "size": 25,
+            "end": 73462.09999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 73657.40000000037,
+            "size": 25,
+            "end": 74478.69999999925
+          },
+          {
+            "name": "fragmentImages",
+            "start": 74684.69999999925,
+            "size": 25,
+            "end": 75511.59999999963
+          },
+          {
+            "name": "fragmentImages",
+            "start": 75711.69999999925,
+            "size": 25,
+            "end": 76528.59999999963
+          }
+        ],
+        "tasks": [
+          {
+            "start": 455.30000000074506,
+            "duration": 283
+          },
+          {
+            "start": 739.1999999992549,
+            "duration": 66
+          },
+          {
+            "start": 819.1999999992549,
+            "duration": 124
+          },
+          {
+            "start": 975.6999999992549,
+            "duration": 98
+          },
+          {
+            "start": 1551.0999999996275,
+            "duration": 124
+          },
+          {
+            "start": 1693.199999999255,
+            "duration": 717
+          },
+          {
+            "start": 32578.300000000745,
+            "duration": 71
+          },
+          {
+            "start": 33063.699999999255,
+            "duration": 160
+          },
+          {
+            "start": 33224.59999999963,
+            "duration": 57
+          },
+          {
+            "start": 33611.300000000745,
+            "duration": 76
+          },
+          {
+            "start": 34080.300000000745,
+            "duration": 157
+          },
+          {
+            "start": 34237.699999999255,
+            "duration": 56
+          },
+          {
+            "start": 34611.300000000745,
+            "duration": 77
+          },
+          {
+            "start": 35080.09999999963,
+            "duration": 151
+          },
+          {
+            "start": 35611.300000000745,
+            "duration": 95
+          },
+          {
+            "start": 36113.199999999255,
+            "duration": 180
+          },
+          {
+            "start": 36694.5,
+            "duration": 67
+          },
+          {
+            "start": 37163.300000000745,
+            "duration": 171
+          },
+          {
+            "start": 37711.199999999255,
+            "duration": 62
+          },
+          {
+            "start": 38180.09999999963,
+            "duration": 133
+          },
+          {
+            "start": 38677.800000000745,
+            "duration": 61
+          },
+          {
+            "start": 39146.699999999255,
+            "duration": 140
+          },
+          {
+            "start": 39627.699999999255,
+            "duration": 62
+          },
+          {
+            "start": 40096.300000000745,
+            "duration": 138
+          },
+          {
+            "start": 40595.5,
+            "duration": 61
+          },
+          {
+            "start": 41063.59999999963,
+            "duration": 131
+          },
+          {
+            "start": 41627.800000000745,
+            "duration": 71
+          },
+          {
+            "start": 42146.800000000745,
+            "duration": 204
+          },
+          {
+            "start": 42711.199999999255,
+            "duration": 83
+          },
+          {
+            "start": 43196.40000000037,
+            "duration": 141
+          },
+          {
+            "start": 43694.300000000745,
+            "duration": 62
+          },
+          {
+            "start": 44162.90000000037,
+            "duration": 141
+          },
+          {
+            "start": 44644.199999999255,
+            "duration": 61
+          },
+          {
+            "start": 45097.5,
+            "duration": 150
+          },
+          {
+            "start": 45610.800000000745,
+            "duration": 61
+          },
+          {
+            "start": 46079.800000000745,
+            "duration": 137
+          },
+          {
+            "start": 46577.5,
+            "duration": 65
+          },
+          {
+            "start": 47046.199999999255,
+            "duration": 160
+          },
+          {
+            "start": 47234.40000000037,
+            "duration": 55
+          },
+          {
+            "start": 47544.199999999255,
+            "duration": 64
+          },
+          {
+            "start": 47996.199999999255,
+            "duration": 154
+          },
+          {
+            "start": 48510.699999999255,
+            "duration": 64
+          },
+          {
+            "start": 48990.800000000745,
+            "duration": 207
+          },
+          {
+            "start": 49544.09999999963,
+            "duration": 66
+          },
+          {
+            "start": 50012.90000000037,
+            "duration": 155
+          },
+          {
+            "start": 50510.699999999255,
+            "duration": 61
+          },
+          {
+            "start": 50980.5,
+            "duration": 159
+          },
+          {
+            "start": 51494,
+            "duration": 63
+          },
+          {
+            "start": 51962.699999999255,
+            "duration": 165
+          },
+          {
+            "start": 52477.199999999255,
+            "duration": 67
+          },
+          {
+            "start": 52945.90000000037,
+            "duration": 173
+          },
+          {
+            "start": 53443.800000000745,
+            "duration": 68
+          },
+          {
+            "start": 53929.300000000745,
+            "duration": 171
+          },
+          {
+            "start": 54443.800000000745,
+            "duration": 68
+          },
+          {
+            "start": 54912.800000000745,
+            "duration": 179
+          },
+          {
+            "start": 55460.5,
+            "duration": 69
+          },
+          {
+            "start": 55979.09999999963,
+            "duration": 174
+          },
+          {
+            "start": 56494,
+            "duration": 65
+          },
+          {
+            "start": 56962.40000000037,
+            "duration": 174
+          },
+          {
+            "start": 57477,
+            "duration": 68
+          },
+          {
+            "start": 57945.800000000745,
+            "duration": 174
+          },
+          {
+            "start": 58460.40000000037,
+            "duration": 66
+          },
+          {
+            "start": 58929.199999999255,
+            "duration": 182
+          },
+          {
+            "start": 59443.699999999255,
+            "duration": 64
+          },
+          {
+            "start": 59922,
+            "duration": 196
+          },
+          {
+            "start": 60510.199999999255,
+            "duration": 67
+          },
+          {
+            "start": 60979.90000000037,
+            "duration": 180
+          },
+          {
+            "start": 61526.800000000745,
+            "duration": 69
+          },
+          {
+            "start": 61995.5,
+            "duration": 194
+          },
+          {
+            "start": 62543.5,
+            "duration": 65
+          },
+          {
+            "start": 63012,
+            "duration": 184
+          },
+          {
+            "start": 63543.40000000037,
+            "duration": 69
+          },
+          {
+            "start": 64012.199999999255,
+            "duration": 184
+          },
+          {
+            "start": 64543.40000000037,
+            "duration": 63
+          },
+          {
+            "start": 65012.800000000745,
+            "duration": 181
+          },
+          {
+            "start": 65576.69999999925,
+            "duration": 66
+          },
+          {
+            "start": 66045.80000000075,
+            "duration": 186
+          },
+          {
+            "start": 66593.30000000075,
+            "duration": 65
+          },
+          {
+            "start": 67062.80000000075,
+            "duration": 184
+          },
+          {
+            "start": 67593.30000000075,
+            "duration": 66
+          },
+          {
+            "start": 68062.19999999925,
+            "duration": 186
+          },
+          {
+            "start": 68609.90000000037,
+            "duration": 76
+          },
+          {
+            "start": 69095.30000000075,
+            "duration": 191
+          },
+          {
+            "start": 69643.19999999925,
+            "duration": 93
+          },
+          {
+            "start": 70129.09999999963,
+            "duration": 195
+          },
+          {
+            "start": 70680.09999999963,
+            "duration": 82
+          },
+          {
+            "start": 71162.09999999963,
+            "duration": 238
+          },
+          {
+            "start": 71793.19999999925,
+            "duration": 67
+          },
+          {
+            "start": 72299.69999999925,
+            "duration": 277
+          },
+          {
+            "start": 72993.09999999963,
+            "duration": 65
+          },
+          {
+            "start": 73462,
+            "duration": 199
+          },
+          {
+            "start": 74009.69999999925,
+            "duration": 64
+          },
+          {
+            "start": 74478.59999999963,
+            "duration": 210
+          },
+          {
+            "start": 75043.30000000075,
+            "duration": 62
+          },
+          {
+            "start": 75511.5,
+            "duration": 204
+          },
+          {
+            "start": 76059.69999999925,
+            "duration": 64
+          },
+          {
+            "start": 76528.30000000075,
+            "duration": 207
+          }
+        ],
+        "mutations": [],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 80174,
+      "typingMs": 5558.699999999255,
+      "final": {
+        "clock": 86937.09999999963,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 20,
+            "tokenizeLatex": 37,
+            "syntax.draw": 130,
+            "publishPaint": 130,
+            "gutters.draw": 128
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 17780310,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 2408.199999999255,
+              "end": 32198.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 32199.5,
+              "size": 25,
+              "end": 33064.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 33220.40000000037,
+              "size": 25,
+              "end": 34080.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 34233.09999999963,
+              "size": 25,
+              "end": 35080.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 35227.90000000037,
+              "size": 25,
+              "end": 36113.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 36288.90000000037,
+              "size": 25,
+              "end": 37163.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 37331.699999999255,
+              "size": 25,
+              "end": 38180.199999999255
+            },
+            {
+              "name": "fragmentImages",
+              "start": 38309.59999999963,
+              "size": 25,
+              "end": 39146.800000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 39284.300000000745,
+              "size": 25,
+              "end": 40096.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 40231.199999999255,
+              "size": 25,
+              "end": 41063.699999999255
+            },
+            {
+              "name": "fragmentImages",
+              "start": 41191.09999999963,
+              "size": 25,
+              "end": 42146.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 42347.59999999963,
+              "size": 25,
+              "end": 43196.59999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 43334.300000000745,
+              "size": 25,
+              "end": 44162.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 44301.300000000745,
+              "size": 25,
+              "end": 45097.699999999255
+            },
+            {
+              "name": "fragmentImages",
+              "start": 45244.5,
+              "size": 25,
+              "end": 46079.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 46211.5,
+              "size": 25,
+              "end": 47046.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 47203.199999999255,
+              "size": 25,
+              "end": 47996.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 48146.699999999255,
+              "size": 25,
+              "end": 48991.59999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 49193.5,
+              "size": 25,
+              "end": 50013.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 50164,
+              "size": 25,
+              "end": 50981.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 51137,
+              "size": 25,
+              "end": 51962.800000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 52124.699999999255,
+              "size": 25,
+              "end": 52946.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 53115.800000000745,
+              "size": 25,
+              "end": 53929.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 54097,
+              "size": 25,
+              "end": 54912.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 55088.199999999255,
+              "size": 25,
+              "end": 55979.199999999255
+            },
+            {
+              "name": "fragmentImages",
+              "start": 56150.800000000745,
+              "size": 25,
+              "end": 56962.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 57132.800000000745,
+              "size": 25,
+              "end": 57945.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 58114.90000000037,
+              "size": 25,
+              "end": 58929.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 59107.40000000037,
+              "size": 25,
+              "end": 59922.199999999255
+            },
+            {
+              "name": "fragmentImages",
+              "start": 60098.09999999963,
+              "size": 25,
+              "end": 60980
+            },
+            {
+              "name": "fragmentImages",
+              "start": 61156.40000000037,
+              "size": 25,
+              "end": 61995.59999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 62186.90000000037,
+              "size": 25,
+              "end": 63012.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 63193.09999999963,
+              "size": 25,
+              "end": 64012.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 64191.5,
+              "size": 25,
+              "end": 65012.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 65190.90000000037,
+              "size": 25,
+              "end": 66046
+            },
+            {
+              "name": "fragmentImages",
+              "start": 66227.69999999925,
+              "size": 25,
+              "end": 67063.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 67242.19999999925,
+              "size": 25,
+              "end": 68062.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 68245.40000000037,
+              "size": 25,
+              "end": 69095.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 69282.09999999963,
+              "size": 25,
+              "end": 70129.30000000075
+            },
+            {
+              "name": "fragmentImages",
+              "start": 70318.80000000075,
+              "size": 25,
+              "end": 71162.30000000075
+            },
+            {
+              "name": "fragmentImages",
+              "start": 71390.09999999963,
+              "size": 25,
+              "end": 72301
+            },
+            {
+              "name": "fragmentImages",
+              "start": 72573,
+              "size": 25,
+              "end": 73462.09999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 73657.40000000037,
+              "size": 25,
+              "end": 74478.69999999925
+            },
+            {
+              "name": "fragmentImages",
+              "start": 74684.69999999925,
+              "size": 25,
+              "end": 75511.59999999963
+            },
+            {
+              "name": "fragmentImages",
+              "start": 75711.69999999925,
+              "size": 25,
+              "end": 76528.59999999963
+            },
+            {
+              "name": "document",
+              "start": 86606.19999999925
+            }
+          ],
+          "tasks": [
+            {
+              "start": 455.30000000074506,
+              "duration": 283
+            },
+            {
+              "start": 739.1999999992549,
+              "duration": 66
+            },
+            {
+              "start": 819.1999999992549,
+              "duration": 124
+            },
+            {
+              "start": 975.6999999992549,
+              "duration": 98
+            },
+            {
+              "start": 1551.0999999996275,
+              "duration": 124
+            },
+            {
+              "start": 1693.199999999255,
+              "duration": 717
+            },
+            {
+              "start": 32578.300000000745,
+              "duration": 71
+            },
+            {
+              "start": 33063.699999999255,
+              "duration": 160
+            },
+            {
+              "start": 33224.59999999963,
+              "duration": 57
+            },
+            {
+              "start": 33611.300000000745,
+              "duration": 76
+            },
+            {
+              "start": 34080.300000000745,
+              "duration": 157
+            },
+            {
+              "start": 34237.699999999255,
+              "duration": 56
+            },
+            {
+              "start": 34611.300000000745,
+              "duration": 77
+            },
+            {
+              "start": 35080.09999999963,
+              "duration": 151
+            },
+            {
+              "start": 35611.300000000745,
+              "duration": 95
+            },
+            {
+              "start": 36113.199999999255,
+              "duration": 180
+            },
+            {
+              "start": 36694.5,
+              "duration": 67
+            },
+            {
+              "start": 37163.300000000745,
+              "duration": 171
+            },
+            {
+              "start": 37711.199999999255,
+              "duration": 62
+            },
+            {
+              "start": 38180.09999999963,
+              "duration": 133
+            },
+            {
+              "start": 38677.800000000745,
+              "duration": 61
+            },
+            {
+              "start": 39146.699999999255,
+              "duration": 140
+            },
+            {
+              "start": 39627.699999999255,
+              "duration": 62
+            },
+            {
+              "start": 40096.300000000745,
+              "duration": 138
+            },
+            {
+              "start": 40595.5,
+              "duration": 61
+            },
+            {
+              "start": 41063.59999999963,
+              "duration": 131
+            },
+            {
+              "start": 41627.800000000745,
+              "duration": 71
+            },
+            {
+              "start": 42146.800000000745,
+              "duration": 204
+            },
+            {
+              "start": 42711.199999999255,
+              "duration": 83
+            },
+            {
+              "start": 43196.40000000037,
+              "duration": 141
+            },
+            {
+              "start": 43694.300000000745,
+              "duration": 62
+            },
+            {
+              "start": 44162.90000000037,
+              "duration": 141
+            },
+            {
+              "start": 44644.199999999255,
+              "duration": 61
+            },
+            {
+              "start": 45097.5,
+              "duration": 150
+            },
+            {
+              "start": 45610.800000000745,
+              "duration": 61
+            },
+            {
+              "start": 46079.800000000745,
+              "duration": 137
+            },
+            {
+              "start": 46577.5,
+              "duration": 65
+            },
+            {
+              "start": 47046.199999999255,
+              "duration": 160
+            },
+            {
+              "start": 47234.40000000037,
+              "duration": 55
+            },
+            {
+              "start": 47544.199999999255,
+              "duration": 64
+            },
+            {
+              "start": 47996.199999999255,
+              "duration": 154
+            },
+            {
+              "start": 48510.699999999255,
+              "duration": 64
+            },
+            {
+              "start": 48990.800000000745,
+              "duration": 207
+            },
+            {
+              "start": 49544.09999999963,
+              "duration": 66
+            },
+            {
+              "start": 50012.90000000037,
+              "duration": 155
+            },
+            {
+              "start": 50510.699999999255,
+              "duration": 61
+            },
+            {
+              "start": 50980.5,
+              "duration": 159
+            },
+            {
+              "start": 51494,
+              "duration": 63
+            },
+            {
+              "start": 51962.699999999255,
+              "duration": 165
+            },
+            {
+              "start": 52477.199999999255,
+              "duration": 67
+            },
+            {
+              "start": 52945.90000000037,
+              "duration": 173
+            },
+            {
+              "start": 53443.800000000745,
+              "duration": 68
+            },
+            {
+              "start": 53929.300000000745,
+              "duration": 171
+            },
+            {
+              "start": 54443.800000000745,
+              "duration": 68
+            },
+            {
+              "start": 54912.800000000745,
+              "duration": 179
+            },
+            {
+              "start": 55460.5,
+              "duration": 69
+            },
+            {
+              "start": 55979.09999999963,
+              "duration": 174
+            },
+            {
+              "start": 56494,
+              "duration": 65
+            },
+            {
+              "start": 56962.40000000037,
+              "duration": 174
+            },
+            {
+              "start": 57477,
+              "duration": 68
+            },
+            {
+              "start": 57945.800000000745,
+              "duration": 174
+            },
+            {
+              "start": 58460.40000000037,
+              "duration": 66
+            },
+            {
+              "start": 58929.199999999255,
+              "duration": 182
+            },
+            {
+              "start": 59443.699999999255,
+              "duration": 64
+            },
+            {
+              "start": 59922,
+              "duration": 196
+            },
+            {
+              "start": 60510.199999999255,
+              "duration": 67
+            },
+            {
+              "start": 60979.90000000037,
+              "duration": 180
+            },
+            {
+              "start": 61526.800000000745,
+              "duration": 69
+            },
+            {
+              "start": 61995.5,
+              "duration": 194
+            },
+            {
+              "start": 62543.5,
+              "duration": 65
+            },
+            {
+              "start": 63012,
+              "duration": 184
+            },
+            {
+              "start": 63543.40000000037,
+              "duration": 69
+            },
+            {
+              "start": 64012.199999999255,
+              "duration": 184
+            },
+            {
+              "start": 64543.40000000037,
+              "duration": 63
+            },
+            {
+              "start": 65012.800000000745,
+              "duration": 181
+            },
+            {
+              "start": 65576.69999999925,
+              "duration": 66
+            },
+            {
+              "start": 66045.80000000075,
+              "duration": 186
+            },
+            {
+              "start": 66593.30000000075,
+              "duration": 65
+            },
+            {
+              "start": 67062.80000000075,
+              "duration": 184
+            },
+            {
+              "start": 67593.30000000075,
+              "duration": 66
+            },
+            {
+              "start": 68062.19999999925,
+              "duration": 186
+            },
+            {
+              "start": 68609.90000000037,
+              "duration": 76
+            },
+            {
+              "start": 69095.30000000075,
+              "duration": 191
+            },
+            {
+              "start": 69643.19999999925,
+              "duration": 93
+            },
+            {
+              "start": 70129.09999999963,
+              "duration": 195
+            },
+            {
+              "start": 70680.09999999963,
+              "duration": 82
+            },
+            {
+              "start": 71162.09999999963,
+              "duration": 238
+            },
+            {
+              "start": 71793.19999999925,
+              "duration": 67
+            },
+            {
+              "start": 72299.69999999925,
+              "duration": 277
+            },
+            {
+              "start": 72993.09999999963,
+              "duration": 65
+            },
+            {
+              "start": 73462,
+              "duration": 199
+            },
+            {
+              "start": 74009.69999999925,
+              "duration": 64
+            },
+            {
+              "start": 74478.59999999963,
+              "duration": 210
+            },
+            {
+              "start": 75043.30000000075,
+              "duration": 62
+            },
+            {
+              "start": 75511.5,
+              "duration": 204
+            },
+            {
+              "start": 76059.69999999925,
+              "duration": 64
+            },
+            {
+              "start": 76528.30000000075,
+              "duration": 207
+            },
+            {
+              "start": 80175.90000000037,
+              "duration": 274
+            },
+            {
+              "start": 80507.19999999925,
+              "duration": 272
+            },
+            {
+              "start": 80824.90000000037,
+              "duration": 253
+            },
+            {
+              "start": 81135.5,
+              "duration": 260
+            },
+            {
+              "start": 81452.40000000037,
+              "duration": 275
+            },
+            {
+              "start": 81780.80000000075,
+              "duration": 278
+            },
+            {
+              "start": 82107.69999999925,
+              "duration": 273
+            },
+            {
+              "start": 82420,
+              "duration": 53
+            },
+            {
+              "start": 82490.5,
+              "duration": 251
+            },
+            {
+              "start": 82795.59999999963,
+              "duration": 252
+            },
+            {
+              "start": 83101.19999999925,
+              "duration": 251
+            },
+            {
+              "start": 83408.90000000037,
+              "duration": 254
+            },
+            {
+              "start": 83719.19999999925,
+              "duration": 274
+            },
+            {
+              "start": 84041.90000000037,
+              "duration": 253
+            },
+            {
+              "start": 84359.69999999925,
+              "duration": 304
+            },
+            {
+              "start": 84718.09999999963,
+              "duration": 251
+            },
+            {
+              "start": 85021.59999999963,
+              "duration": 243
+            },
+            {
+              "start": 85323.09999999963,
+              "duration": 268
+            },
+            {
+              "start": 86058.69999999925,
+              "duration": 548
+            }
+          ],
+          "mutations": [],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "long-render-source",
+      "workspace": "render",
+      "mode": "source",
+      "long": true,
+      "characters": 493967,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 7,
+          "publishPaint": 7,
+          "gutters.draw": 4
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987934,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2310.5999999996275,
+            "end": 18239.799999998882
+          }
+        ],
+        "tasks": [
+          {
+            "start": 363.59999999962747,
+            "duration": 269
+          },
+          {
+            "start": 633.4000000003725,
+            "duration": 229
+          },
+          {
+            "start": 886.7999999988824,
+            "duration": 267
+          },
+          {
+            "start": 1210.0999999996275,
+            "duration": 273
+          },
+          {
+            "start": 1727.5999999996275,
+            "duration": 589
+          },
+          {
+            "start": 12068.699999999255,
+            "duration": 83
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 631.5999999996275
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 750.5999999996275
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 750.6999999992549
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 3,
+          "tokenizeLatex": 3,
+          "syntax.draw": 7,
+          "publishPaint": 7,
+          "gutters.draw": 4
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987934,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2310.5999999996275,
+            "end": 18239.799999998882
+          }
+        ],
+        "tasks": [
+          {
+            "start": 363.59999999962747,
+            "duration": 269
+          },
+          {
+            "start": 633.4000000003725,
+            "duration": 229
+          },
+          {
+            "start": 886.7999999988824,
+            "duration": 267
+          },
+          {
+            "start": 1210.0999999996275,
+            "duration": 273
+          },
+          {
+            "start": 1727.5999999996275,
+            "duration": 589
+          },
+          {
+            "start": 12068.699999999255,
+            "duration": 83
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 631.5999999996275
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 750.5999999996275
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 750.6999999992549
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 21667.699999999255,
+      "typingMs": 1634.4000000003725,
+      "final": {
+        "clock": 24506.599999999627,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 20,
+            "tokenizeLatex": 37,
+            "syntax.draw": 25,
+            "publishPaint": 25,
+            "gutters.draw": 27
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 17783118,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 2310.5999999996275,
+              "end": 18239.799999998882
+            },
+            {
+              "name": "document",
+              "start": 24329.699999999255
+            }
+          ],
+          "tasks": [
+            {
+              "start": 363.59999999962747,
+              "duration": 269
+            },
+            {
+              "start": 633.4000000003725,
+              "duration": 229
+            },
+            {
+              "start": 886.7999999988824,
+              "duration": 267
+            },
+            {
+              "start": 1210.0999999996275,
+              "duration": 273
+            },
+            {
+              "start": 1727.5999999996275,
+              "duration": 589
+            },
+            {
+              "start": 12068.699999999255,
+              "duration": 83
+            },
+            {
+              "start": 21677.199999999255,
+              "duration": 135
+            },
+            {
+              "start": 21867,
+              "duration": 71
+            },
+            {
+              "start": 22817.199999999255,
+              "duration": 89
+            },
+            {
+              "start": 22906.799999998882,
+              "duration": 66
+            },
+            {
+              "start": 22978.299999998882,
+              "duration": 95
+            },
+            {
+              "start": 23073.400000000373,
+              "duration": 65
+            },
+            {
+              "start": 23144,
+              "duration": 86
+            },
+            {
+              "start": 23230.400000000373,
+              "duration": 61
+            },
+            {
+              "start": 23552.099999999627,
+              "duration": 72
+            },
+            {
+              "start": 23859.699999999255,
+              "duration": 473
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 631.5999999996275
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 750.5999999996275
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 750.6999999992549
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "small-after-long-render",
+      "workspace": "render",
+      "mode": "source",
+      "long": true,
+      "cache": true,
+      "characters": 493967,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 6,
+          "tokenizeLatex": 6,
+          "syntax.draw": 17,
+          "publishPaint": 17,
+          "gutters.draw": 10
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 988064,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2320.699999999255,
+            "end": 18419.099999999627
+          },
+          {
+            "name": "document",
+            "start": 18728.199999999255,
+            "end": 20236.699999999255
+          }
+        ],
+        "tasks": [
+          {
+            "start": 391.19999999925494,
+            "duration": 254
+          },
+          {
+            "start": 645.1999999992549,
+            "duration": 221
+          },
+          {
+            "start": 896.0999999996275,
+            "duration": 264
+          },
+          {
+            "start": 1205.4000000003725,
+            "duration": 261
+          },
+          {
+            "start": 1660.0999999996275,
+            "duration": 681
+          },
+          {
+            "start": 6016.5999999996275,
+            "duration": 84
+          },
+          {
+            "start": 12451.799999998882,
+            "duration": 95
+          },
+          {
+            "start": 18438.299999998882,
+            "duration": 54
+          },
+          {
+            "start": 18658.900000000373,
+            "duration": 51
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 644
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 750.7999999988824
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 750.9000000003725
+          },
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 18491.799999998882
+          },
+          {
+            "name": "class",
+            "value": "source-editor",
+            "time": 18493.400000000373
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 18495.400000000373
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 18495.5
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 6,
+          "tokenizeLatex": 6,
+          "syntax.draw": 17,
+          "publishPaint": 17,
+          "gutters.draw": 10
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 988064,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2320.699999999255,
+            "end": 18419.099999999627
+          },
+          {
+            "name": "document",
+            "start": 18728.199999999255,
+            "end": 20236.699999999255
+          }
+        ],
+        "tasks": [
+          {
+            "start": 391.19999999925494,
+            "duration": 254
+          },
+          {
+            "start": 645.1999999992549,
+            "duration": 221
+          },
+          {
+            "start": 896.0999999996275,
+            "duration": 264
+          },
+          {
+            "start": 1205.4000000003725,
+            "duration": 261
+          },
+          {
+            "start": 1660.0999999996275,
+            "duration": 681
+          },
+          {
+            "start": 6016.5999999996275,
+            "duration": 84
+          },
+          {
+            "start": 12451.799999998882,
+            "duration": 95
+          },
+          {
+            "start": 18438.299999998882,
+            "duration": 54
+          },
+          {
+            "start": 18658.900000000373,
+            "duration": 51
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 644
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 750.7999999988824
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 750.9000000003725
+          },
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 18491.799999998882
+          },
+          {
+            "name": "class",
+            "value": "source-editor",
+            "time": 18493.400000000373
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 18495.400000000373
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 18495.5
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 23544.900000000373,
+      "typingMs": 450.5,
+      "final": {
+        "clock": 25198.5,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 23,
+            "tokenizeLatex": 40,
+            "syntax.draw": 34,
+            "publishPaint": 34,
+            "gutters.draw": 38
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 990580,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 2320.699999999255,
+              "end": 18419.099999999627
+            },
+            {
+              "name": "document",
+              "start": 18728.199999999255,
+              "end": 20236.699999999255
+            },
+            {
+              "name": "document",
+              "start": 24626.099999999627
+            }
+          ],
+          "tasks": [
+            {
+              "start": 391.19999999925494,
+              "duration": 254
+            },
+            {
+              "start": 645.1999999992549,
+              "duration": 221
+            },
+            {
+              "start": 896.0999999996275,
+              "duration": 264
+            },
+            {
+              "start": 1205.4000000003725,
+              "duration": 261
+            },
+            {
+              "start": 1660.0999999996275,
+              "duration": 681
+            },
+            {
+              "start": 6016.5999999996275,
+              "duration": 84
+            },
+            {
+              "start": 12451.799999998882,
+              "duration": 95
+            },
+            {
+              "start": 18438.299999998882,
+              "duration": 54
+            },
+            {
+              "start": 18658.900000000373,
+              "duration": 51
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 644
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 750.7999999988824
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 750.9000000003725
+            },
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 18491.799999998882
+            },
+            {
+              "name": "class",
+              "value": "source-editor",
+              "time": 18493.400000000373
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 18495.400000000373
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 18495.5
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "ready",
+            "text": "PDFLaTeX · up to date"
+          },
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    }
+  ]
+}

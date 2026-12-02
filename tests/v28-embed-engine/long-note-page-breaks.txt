@@ -1,0 +1,208 @@
+Dynamic content
+Embedded: Figures and tables
+
+Before embedded floats.
+
+Figure 1: Embedded diagram caption
+Between embedded floats.
+Name
+One
+
+Value
+Two
+
+Table 1: Embedded table caption
+After embedded floats.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+1
+
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+2
+
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+3
+
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+4
+
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embedded prose remains free to continue on the next page without a surrounding
+fixed-height box.
+Long embed ending sentinel.
+
+5
+
+

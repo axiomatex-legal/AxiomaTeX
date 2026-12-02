@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "scope": "Official host Linux Electron, production main/preload, Native.exportFile, real token validation and exact filesystem writes. Only showSaveDialog selection is stubbed to temporary destinations. AXIOM_SELF_TEST bypasses the single-instance socket; headless CLI uses --no-sandbox.",
+  "windowsExecutionPerformed": false,
+  "nativeWindowsDialogsPerformed": false,
+  "checks": [
+    {
+      "name": "SVG export uses the production bridge, exact bytes and correct save filter",
+      "ok": true,
+      "bytes": 147,
+      "sha256": "7fd68422231a8708d19ad5cddc5ddb3e747b8c701cb363cf21931a1f0809b1b1",
+      "filter": {
+        "name": "SVG drawing",
+        "extensions": [
+          "svg"
+        ]
+      },
+      "defaultFilename": "native-drawing.svg"
+    },
+    {
+      "name": "PDF export uses the production bridge, exact bytes and correct save filter",
+      "ok": true,
+      "bytes": 766,
+      "sha256": "5c2b79edcd1c4f8cd8b9edd39f1634185cdd72a15aed88c17da7a5a85aa1dff1",
+      "filter": {
+        "name": "PDF document",
+        "extensions": [
+          "pdf"
+        ]
+      },
+      "defaultFilename": "native-drawing.pdf"
+    },
+    {
+      "name": "PNG export uses the production bridge, exact bytes and correct save filter",
+      "ok": true,
+      "bytes": 27013,
+      "sha256": "3807c119d3a7034933e5f768fd0c23c1fe2a6eb8bf7aeb82439f7fc87f1cdd6f",
+      "filter": {
+        "name": "PNG image",
+        "extensions": [
+          "png"
+        ]
+      },
+      "defaultFilename": "native-drawing.png"
+    },
+    {
+      "name": "A stale token is rejected before showing a dialog or writing bytes",
+      "ok": true,
+      "dialogsShown": 0,
+      "filesWritten": 0,
+      "error": "Could not save the file: The vault changed. This operation was cancelled to protect your notes."
+    },
+    {
+      "name": "Canceling the save dialog preserves the established cancellation result without writing a file",
+      "ok": true,
+      "filesWritten": 0,
+      "error": "Export cancelled."
+    },
+    {
+      "name": "A token revoked while the dialog is pending cannot write after a real vault reload",
+      "ok": true,
+      "filesWritten": 0,
+      "tokenChanged": true,
+      "sourcePreserved": true,
+      "error": "Could not save the file: The vault changed. This operation was cancelled to protect your notes."
+    }
+  ],
+  "errors": [],
+  "preferences": {
+    "contextIsolation": true,
+    "sandboxPreference": true,
+    "nodeIntegration": false
+  }
+}

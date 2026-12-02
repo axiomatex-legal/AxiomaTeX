@@ -1,0 +1,6 @@
+PASS Collision import creates connected copies without rewriting an existing note or skipped replay deck
+PASS An identical exported research backup imports idempotently
+PASS A failed final save restores note and research metadata and notifies duplicate panes
+PASS Malformed derivation metadata is rejected before copying attachments
+PASS An edit made during delayed attachment restore cannot be overwritten by the imported snapshot
+PASS Attachment restoration preserves current replay snapshots and exact hypothesis locations

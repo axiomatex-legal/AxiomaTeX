@@ -1,0 +1,63 @@
+{
+  "source": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "ok": true,
+  "errors": [],
+  "healthyBeforeFirstFinished": false,
+  "elapsedMs": 213,
+  "downloaded": [
+    "axiom-test-dep",
+    "axiom-test-owner"
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "file": "texlive.tlpdb.xz",
+      "ms": 5
+    },
+    {
+      "index": 0,
+      "file": "texlive.tlpdb.sha512",
+      "ms": 5
+    },
+    {
+      "index": 1,
+      "file": "texlive.tlpdb.xz",
+      "ms": 65
+    },
+    {
+      "index": 1,
+      "file": "texlive.tlpdb.sha512",
+      "ms": 65
+    },
+    {
+      "index": 2,
+      "file": "texlive.tlpdb.xz",
+      "ms": 126
+    },
+    {
+      "index": 2,
+      "file": "texlive.tlpdb.sha512",
+      "ms": 126
+    },
+    {
+      "index": 3,
+      "file": "texlive.tlpdb.xz",
+      "ms": 186
+    },
+    {
+      "index": 3,
+      "file": "texlive.tlpdb.sha512",
+      "ms": 186
+    },
+    {
+      "index": 3,
+      "file": "axiom-test-dep.tar.xz",
+      "ms": 202
+    },
+    {
+      "index": 3,
+      "file": "axiom-test-owner.tar.xz",
+      "ms": 209
+    }
+  ]
+}

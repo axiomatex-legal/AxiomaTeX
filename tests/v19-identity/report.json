@@ -1,0 +1,71 @@
+[
+  {
+    "name": "note-light-baseline",
+    "status": 0,
+    "pdfBytes": 137683,
+    "errors": []
+  },
+  {
+    "name": "note-light-watermark",
+    "status": 0,
+    "pdfBytes": 159081,
+    "errors": []
+  },
+  {
+    "name": "beamer-light-baseline",
+    "status": 0,
+    "pdfBytes": 93252,
+    "errors": []
+  },
+  {
+    "name": "beamer-light-watermark",
+    "status": 0,
+    "pdfBytes": 114637,
+    "errors": []
+  },
+  {
+    "name": "note-dark-baseline",
+    "status": 0,
+    "pdfBytes": 137708,
+    "errors": []
+  },
+  {
+    "name": "note-dark-watermark",
+    "status": 0,
+    "pdfBytes": 159105,
+    "errors": []
+  },
+  {
+    "name": "beamer-dark-baseline",
+    "status": 0,
+    "pdfBytes": 93260,
+    "errors": []
+  },
+  {
+    "name": "beamer-dark-watermark",
+    "status": 0,
+    "pdfBytes": 114645,
+    "errors": []
+  },
+  {
+    "name": "author-and-first-page",
+    "status": 0,
+    "pdfBytes": 160928,
+    "errors": []
+  },
+  {
+    "name": "reimport-author-change",
+    "status": 0,
+    "pdfBytes": 160642,
+    "errors": []
+  },
+  {
+    "name": "live-shared-theorem",
+    "status": 0,
+    "pdfBytes": 38458,
+    "errors": []
+  },
+  {
+    "networkAttempts": 0
+  }
+]

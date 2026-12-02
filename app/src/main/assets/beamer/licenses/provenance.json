@@ -1,0 +1,37 @@
+{
+  "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/beamer.doc.tar.xz",
+  "archiveSHA512": "8893df96934b3325455557a8a4499113c9d69d563452a01a81107054d99bf4ab67308482a70a777491d208d3e008b60d9c8f76cd560f1fb8af82d97a2a121bc6",
+  "archiveBytes": 2548424,
+  "files": [
+    {
+      "file": "LICENSE.md",
+      "bytes": 1353,
+      "sha256": "7d6ce63b716348bcf5ddd05308376769b7045ae884bf3504f02ace6a092c926e"
+    },
+    {
+      "file": "fdl.txt",
+      "bytes": 22964,
+      "sha256": "6adc7b4f7c74882dbe7564f7b8285ff194d760727ab30036dfe9704039fe32d7"
+    },
+    {
+      "file": "gpl-2.0.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "file": "lppl-1-3c.txt",
+      "bytes": 19106,
+      "sha256": "5f05fcf6ef25a6c31bccd2df7c0c46b23107bbeb2ce5cdba74efb5cc357f4dbb"
+    },
+    {
+      "file": "manifest-code.txt",
+      "bytes": 3453,
+      "sha256": "595c4fc063ff06ac272268f86c2c1924437050de374b2b8f1ca3bf00de5bec45"
+    },
+    {
+      "file": "manifest-documentation.txt",
+      "bytes": 2045,
+      "sha256": "e32f5186b629b750aaf5684dc4a071fff1f4c50c5237756a11689afb87a35b38"
+    }
+  ]
+}

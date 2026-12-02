@@ -1,0 +1,31 @@
+{
+  "stage": "Before conservative ack/budget/source-validation edits",
+  "command": "node --test tests/vault-autosave-v31.test.mjs tests/vault-native-validation-v31.test.mjs",
+  "tests": 17,
+  "passed": 13,
+  "failed": 4,
+  "expectedFailures": [
+    {
+      "test": "an async acknowledgement does not serialize complete unchanged sources twice",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "test": "each public native validation checks its own bounds, with one raw UTF8 scan per parse",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "test": "native committed exact-source cache skips only source validation and never metadata or changed-line limits",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "test": "failed transactions never publish candidate sources; reload validates and failed activation restores prior cache",
+      "assertion": "Rolled-back active vault retains only its validated source baseline",
+      "actual": 1,
+      "expected": 0
+    }
+  ],
+  "scope": "Existing ordering/error/currency tests remained passing; these failures establish the repeated work before optimization."
+}

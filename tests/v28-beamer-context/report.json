@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "Beamer compiled panel shows real user deck, additional and inherited context without shims",
+      "ok": true
+    },
+    {
+      "name": "Apply edits and inherited deletion are local to this deck and retain its additional preamble",
+      "ok": true
+    },
+    {
+      "name": "Actual Beamer PDF keeps host navigation and unchanged geometry around opaque generated embeds",
+      "ok": true
+    },
+    {
+      "name": "Another pane changing shared defaults cannot restore a deleted definition to the local deck",
+      "ok": true
+    },
+    {
+      "name": "Rejected preamble transaction preserves saved deck and draft; retry commits exactly once",
+      "ok": true
+    },
+    {
+      "name": "Resume shared inheritance is explicit and retains local overrides and former extra context",
+      "ok": true
+    },
+    {
+      "name": "Editing an embedded note invalidates and recompiles the deck while its reference stays unchanged",
+      "ok": true
+    },
+    {
+      "name": "Deck TeX export expands current included content without overwriting saved references",
+      "ok": true
+    },
+    {
+      "name": "Unchosen embeds remain visible in preview but block PDF and TeX export until inclusion is explicit",
+      "ok": true
+    },
+    {
+      "name": "Reopening the saved deck preserves edited context and current embedded output",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "external": []
+}

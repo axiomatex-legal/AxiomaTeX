@@ -1,0 +1,168 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,xcolor,graphicx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newbox\AxiomBox
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+
+\usepackage{relsize}
+\newcommand{\eps}{\varepsilon}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem*{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\newtheorem*{lemma}{Lemma}}{}
+\@ifundefined{proposition}{\newtheorem*{proposition}{Proposition}}{}
+\@ifundefined{corollary}{\newtheorem*{corollary}{Corollary}}{}
+\@ifundefined{claim}{\newtheorem*{claim}{Claim}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\newtheorem*{definition}{Definition}}{}
+\@ifundefined{example}{\newtheorem*{example}{Example}}{}
+\@ifundefined{exercise}{\newtheorem*{exercise}{Exercise}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\newtheorem*{remark}{Remark}}{}
+\theoremstyle{plain}
+\makeatother
+% Live previews box each fragment. Keep figures and captions in that box instead
+% of asking TeX to float them to another page. Full PDFs retain normal floats.
+\makeatletter
+% Imported report/book headings can also be read in the article-based Live
+% preview. A real document still uses its own class and numbering on export.
+\@ifundefined{chapter}{\newcommand{\chapter}{\section}}{}
+\renewenvironment{figure}[1][]{\par\def\@captype{figure}\centering}{\par}
+\renewenvironment{figure*}[1][]{\par\def\@captype{figure}\centering}{\par}
+\renewenvironment{table}[1][]{\par\def\@captype{table}}{\par}
+\renewenvironment{table*}[1][]{\par\def\@captype{table}}{\par}
+\renewcommand{\fnum@figure}{\figurename}
+\renewcommand{\fnum@table}{\tablename}
+\makeatother
+\setlength{\textheight}{480pt}
+\begin{document}
+\pdfhorigin=0pt\pdfvorigin=0pt
+
+\typeout{AXIOM-FRAGMENT-0}
+
+\setbox\AxiomBox=\hbox{\color[HTML]{000000}\strut $\mathbb{R}$}
+\typeout{AXIOM-SIZE-0:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-1}
+
+\setbox\AxiomBox=\vbox{\color[HTML]{000000}\hsize=418.75pt\linewidth=418.75pt\textwidth=418.75pt\linespread{1.365517}\selectfont\raggedright\emergencystretch=2em\parskip=.6\baselineskip\noindent
+\begin{definition}[Lebesgue Outer Measure]
+Let $A \subseteq \mathbb{R}$. The \textit{(Lebesgue) outer measure} of $A$, denoted $m^{\ast}(A)$, is given by 
+  \begin{equation*}
+m^{\ast}(A) = \inf\underbrace{\left\{\left.\sum_{k=1}^{\infty}\ell(I_{k}) \;\right|\; A \subseteq \bigcup_{k=1}^{\infty} I_{k}\right\}}_{\bigstar_{A}}
+\end{equation*}
+
+where $\ell(I_{k})$ is the length of $I_{k}$ defined by 
+\begin{equation*}
+\ell(I_{k}) = \begin{cases}\left|b-a\right|,& \text{ if $I_{k}$ is bounded with endpoints $a$ and $b$} \\ \infty ,& \text{ otherwise.}\end{cases}
+\end{equation*}
+
+\end{definition}
+\par}
+\typeout{AXIOM-SIZE-1:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-2}
+
+\setbox\AxiomBox=\hbox{\color[HTML]{000000}\strut $I_{k}$}
+\typeout{AXIOM-SIZE-2:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-3}
+
+\setbox\AxiomBox=\vbox{\color[HTML]{000000}\hsize=418.75pt\linewidth=418.75pt\textwidth=418.75pt\linespread{1.365517}\selectfont\raggedright\emergencystretch=2em\parskip=.6\baselineskip\noindent
+\begin{enumerate}
+  \item $\{I_{k}\}_{k=1}^{\infty} $ is an open cover of $A$.
+  \item For any $A \subseteq \mathbb{R}$, $m^{\ast}(A) \geq 0$.
+\end{enumerate}
+\par}
+\typeout{AXIOM-SIZE-3:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-4}
+
+\setbox\AxiomBox=\hbox{\color[HTML]{000000}\strut \textbf{Some properties of Outer Measure:}}
+\typeout{AXIOM-SIZE-4:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-5}
+
+\setbox\AxiomBox=\vbox{\color[HTML]{000000}\hsize=418.75pt\linewidth=418.75pt\textwidth=418.75pt\linespread{1.365517}\selectfont\raggedright\emergencystretch=2em\parskip=.6\baselineskip\noindent
+\begin{enumerate}
+  \item $m^{\ast}(\emptyset) = 0$.
+      \begin{proof}
+        (WTS: Show that $\forall \eps > 0$, we have $0 \leq m^{\ast}(\emptyset) < \eps$). 
+        
+        (Recall: If $a \geq 0$ and $\forall \eps > 0$, $0 \leq a < \eps$, then $a=0$.)
+        
+        Let $\eps > 0$. For any $k \in \mathbb{N}$, take 
+          \begin{equation*}
+I_{k} = \left(-\frac{\eps}{2^{k+2}}, \frac{\eps}{2^{k+2}}\right).
+\end{equation*}
+Then $\mathlarger{\ell(I_{k}) = \frac{\eps}{2^{k+1}}}$. Note that 
+\begin{equation*}
+\emptyset \subset \bigcup_{k=1}^{\infty}I_{k} \qquad \text{and} \qquad \sum_{k=1}^{\infty} \ell(I_{k}) = \sum_{k=1}^{\infty}\frac{\eps}{2^{k+1}} = \frac{\eps}{2}. 
+\end{equation*}
+
+This means that $\mathlarger{\frac{\eps}{2} \in \bigstar_{\emptyset}}$. Since $\inf{\bigstar_{\emptyset}}$ is a lower bound of $\bigstar_{\emptyset}$. Then we have
+\begin{align*}
+\inf{\bigstar_{\emptyset}} &\leq \frac{\eps}{2} < \eps\\
+m^{\ast}(\emptyset) &< \eps.
+\end{align*}
+
+Hence, we have shown that $m^{\ast}(\emptyset) = 0.$
+
+
+
+      \end{proof}
+
+  \item Let $A \subseteq B$. Then, $m^{\ast}(A) \leq m^{\ast}(B)$. This is the monotocity property of outer measure. 
+  
+  \begin{proof}
+Note that any open cover of $B$ is an open cover of $A$. Thus, 
+  \begin{equation*}
+\bigstar_{B} \subseteq \bigstar_{A}. 
+\end{equation*}
+
+Hence, the infimum of $\bigstar_{B}$ is greater than or equal to the infimum of $\bigstar_{A}$. Hence, we have
+\begin{equation*}
+m^{\ast}(A) \leq m^{\ast}(B).
+\end{equation*}
+
+
+\end{proof}
+
+  \item For any $A \subset \mathbb{R}$, $\bigstar_{A}$ is nonempty since $\{I_{k} = (-k,k)\}_{k=1}^{\infty}$ is an open cover of $A$.
+\end{enumerate}
+\par}
+\typeout{AXIOM-SIZE-5:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-6}
+
+\setbox\AxiomBox=\hbox{\color[HTML]{000000}\strut \textbf{Examples:}}
+\typeout{AXIOM-SIZE-6:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\end{document}

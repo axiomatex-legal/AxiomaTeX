@@ -1,0 +1,57 @@
+[
+  {
+    "name": "custom-class-style-bibtex",
+    "status": 0,
+    "bibliographyStatus": 0,
+    "pdfBytes": 46334
+  },
+  {
+    "name": "natbib-citations",
+    "status": 0,
+    "bibliographyStatus": 0,
+    "pdfBytes": 46342
+  },
+  {
+    "name": "missing-bibliography",
+    "status": 2,
+    "bibliographyStatus": 2,
+    "pdfBytes": 0
+  },
+  {
+    "name": "malformed-bibliography",
+    "status": 2,
+    "bibliographyStatus": 2,
+    "pdfBytes": 0
+  },
+  {
+    "name": "database-changes",
+    "status": 0,
+    "bibliographyStatus": 0,
+    "pdfBytes": 45165
+  },
+  {
+    "name": "resource-isolation",
+    "status": 1,
+    "bibliographyStatus": null,
+    "pdfBytes": 0
+  },
+  {
+    "name": "recovery",
+    "status": 0,
+    "bibliographyStatus": 0,
+    "pdfBytes": 46334
+  },
+  {
+    "name": "ordinary-document",
+    "status": 0,
+    "bibliographyStatus": null,
+    "pdfBytes": 13496
+  },
+  {
+    "name": "custom-beamer-class-style-bibtex",
+    "status": 0,
+    "bibliographyStatus": 0,
+    "pdfBytes": 74049,
+    "pageFrames": 2
+  }
+]

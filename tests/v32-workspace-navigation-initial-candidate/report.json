@@ -1,0 +1,6035 @@
+{
+  "assets": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/app/src/main/assets",
+  "geometryOnly": false,
+  "harnessSHA256": "a7c5de39cde358a4f09ad88962aad233a0fd5b53d308bda49362bafc96eb263c",
+  "scope": "Actual production workspace/controller, exact supplied notes, nested embedded theorem, local PDFLaTeX/PDF.js, two independent panes, observed source selection and scroll geometry.",
+  "fixtures": {
+    "outer": {
+      "length": 7653,
+      "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+    },
+    "embedded": {
+      "length": 200,
+      "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+    }
+  },
+  "checks": [
+    {
+      "name": "Definition after the first equation reveals its clicked glyph",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "target": {
+        "x": 131.22914756521783,
+        "y": 574.028727288501,
+        "expected": 401,
+        "tokenStart": 56,
+        "tokenEnd": 653,
+        "rawRun": "where",
+        "normalized": {
+          "x": 0.046741065944444354,
+          "y": 0.6458016180698153
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 32,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -32,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 7653,
+            "end": 7653
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "actual": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 125,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6123,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6123,
+          "relativeTop": -125,
+          "contentBottom": 6123.265625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 401,
+          "end": 401
+        },
+        "caret": {
+          "top": 559.578125,
+          "bottom": 588.578125,
+          "left": 92,
+          "right": 92,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "peerAfter": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Nested second proof remains editable at the clicked glyph",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "target": {
+        "x": 567.1043837312816,
+        "y": 574.2220630925649,
+        "expected": 2051,
+        "tokenStart": 911,
+        "tokenEnd": 2583,
+        "rawRun": "). This is the monotocity property of",
+        "normalized": {
+          "x": 0.7111707155288461,
+          "y": 0.6226025815773631
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 1193,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -1193,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 401,
+            "end": 401
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "actual": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1663,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6625,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6625,
+          "relativeTop": -1663,
+          "contentBottom": 6624.671875,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0.328125,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 2051,
+          "end": 2051
+        },
+        "caret": {
+          "top": 559.21875,
+          "bottom": 588.21875,
+          "left": 150,
+          "right": 150,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "peerAfter": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Host prose immediately before the embedded theorem",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "target": {
+        "x": 187.3528678598302,
+        "y": 574.5034482999313,
+        "expected": 5650,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": "Recall the following:",
+        "normalized": {
+          "x": 0.15664065059069945,
+          "y": 0.5658667425170667
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 3864,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -3864,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 2051,
+            "end": 2051
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "actual": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 5008,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 7378,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 7378,
+          "relativeTop": -5008,
+          "contentBottom": 7378.265625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 559.265625,
+          "bottom": 588.265625,
+          "left": 148,
+          "right": 148,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "peerAfter": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Leaving source at offset 5650 keeps the pre-embed reading context visible",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 5008,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 7378,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 7378,
+          "relativeTop": -5008,
+          "contentBottom": 7378.265625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 559.265625,
+          "bottom": 588.265625,
+          "left": 148,
+          "right": 148,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 3865,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 5974,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 5974,
+          "relativeTop": -3865,
+          "contentBottom": 5974.140625,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "rendered": {
+        "x": 187.3528678598302,
+        "y": 573.5034482999313,
+        "expected": 5650,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": "Recall the following:",
+        "normalized": {
+          "x": 0.15664065059069945,
+          "y": 0.5658667425170667
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 3865,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -3865,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 5650,
+            "end": 5650
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Host prose immediately after the embedded theorem",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "target": {
+        "x": 386.06901874252895,
+        "y": 573.9988546648005,
+        "expected": 5790,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": "is compact and this implies that",
+        "normalized": {
+          "x": 0.4469292460688378,
+          "y": 0.6491798004551026
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 4183,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -4183,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 5650,
+            "end": 5650
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "actual": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 5141,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 7378,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 7378,
+          "relativeTop": -5141,
+          "contentBottom": 7378.265625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 5790,
+          "end": 5790
+        },
+        "caret": {
+          "top": 558.265625,
+          "bottom": 587.265625,
+          "left": 371,
+          "right": 371,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "peerAfter": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Last nested proof sentence reveals its exact source",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "target": {
+        "x": 173.49632361874035,
+        "y": 632.6989006673389,
+        "expected": 7448,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": "This process gives us the following:",
+        "normalized": {
+          "x": 0.1363987288945558,
+          "y": 0.9603853842114479
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 5314,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -5314,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 5790,
+            "end": 5790
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "actual": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 6634,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 7378,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 7378,
+          "relativeTop": -6634,
+          "contentBottom": 7378.265625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7448,
+          "end": 7448
+        },
+        "caret": {
+          "top": 616.265625,
+          "bottom": 645.265625,
+          "left": 132,
+          "right": 132,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "peerAfter": {
+        "top": 1100,
+        "left": 0,
+        "height": 704,
+        "scrollHeight": 5375,
+        "width": 653,
+        "scrollWidth": 653,
+        "overflowY": "auto",
+        "rect": {
+          "top": 252.890625,
+          "bottom": 956.609375,
+          "left": 829.8125,
+          "right": 1483
+        }
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Leaving the revealed late proof keeps its rendered context visible",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 6634,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 7378,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 7378,
+          "relativeTop": -6634,
+          "contentBottom": 7378.265625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7448,
+          "end": 7448
+        },
+        "caret": {
+          "top": 616.265625,
+          "bottom": 645.265625,
+          "left": 132,
+          "right": 132,
+          "height": 29
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 5314,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 5974,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 5974,
+          "relativeTop": -5314,
+          "contentBottom": 5974.140625,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7448,
+          "end": 7448
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "rendered": {
+        "x": 173.49632361874035,
+        "y": 632.6989006673389,
+        "expected": 7448,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": "This process gives us the following:",
+        "normalized": {
+          "x": 0.1363987288945558,
+          "y": 0.9603853842114479
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 5314,
+            "left": 0,
+            "height": 660,
+            "scrollHeight": 5974,
+            "width": 784,
+            "scrollWidth": 784,
+            "overflowY": "auto",
+            "rect": {
+              "top": 297,
+              "bottom": 956.609375,
+              "left": 17,
+              "right": 800.8125
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -297,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 5974,
+            "relativeTop": -5314,
+            "contentBottom": 5974.140625,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host",
+            "top": 0,
+            "height": 660,
+            "hidden": false
+          },
+          "selection": {
+            "start": 7448,
+            "end": 7448
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": false,
+          "commandsOpen": false
+        }
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Scrolled Live to Source has one scroll owner without a reset",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 4039,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 5974,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 5974,
+          "relativeTop": -4039,
+          "contentBottom": 5974.140625,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7448,
+          "end": 7448
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "source",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 660,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "clip",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6183,
+          "relativeTop": 0,
+          "width": 784,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": false
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -297,
+          "contentBottom": 659.609375,
+          "images": 8,
+          "hidden": true
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Ordinary Source wheel scrolls textarea and leaves the PDF peer untouched",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "source",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 660,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "clip",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6183,
+          "relativeTop": 0,
+          "width": 784,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": false
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -297,
+          "contentBottom": 659.609375,
+          "images": 8,
+          "hidden": true
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "source",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 660,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "clip",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 600,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6183,
+          "relativeTop": 0,
+          "width": 784,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": false
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -297,
+          "contentBottom": 659.609375,
+          "images": 8,
+          "hidden": true
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Find and Commands can shrink a scrolled Source editor without double bars",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "source-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "source",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 488,
+          "scrollHeight": 488,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "clip",
+          "rect": {
+            "top": 468.5,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 600,
+          "left": 0,
+          "height": 488,
+          "scrollHeight": 6183,
+          "relativeTop": 0,
+          "width": 784,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": false
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -468.5,
+          "contentBottom": 488.109375,
+          "images": 8,
+          "hidden": true
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 488,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Narrow window and pane zoom keep Source in its bounded viewport",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "source",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 186,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "clip",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 888,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 8269,
+          "relativeTop": 0,
+          "width": 538,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": false
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -521,
+          "contentBottom": 185.609375,
+          "images": 8,
+          "hidden": true
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 5375,
+          "width": 449,
+          "scrollWidth": 649,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4590.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Source to Live after constrained layout has no blank scroll tail",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 5375,
+          "width": 449,
+          "scrollWidth": 649,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4590.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "source",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 186,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "clip",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 888,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 8269,
+          "relativeTop": 0,
+          "width": 538,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": false
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -521,
+          "contentBottom": 185.609375,
+          "images": 8,
+          "hidden": true
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 2316,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 6927,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -521,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6927,
+          "relativeTop": -2316,
+          "contentBottom": 6926.859375,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0.140625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-tab",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Rendered click stays exact with Find and Commands open at narrow zoom",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-tab",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "target": {
+        "x": 562.9569916027667,
+        "y": 599.1532555521771,
+        "expected": 7175,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": ", we will continue the process until it terminates. It",
+        "normalized": {
+          "x": 0.8078914572164492,
+          "y": 0.9145777944111777
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 6287,
+            "left": 0,
+            "height": 186,
+            "scrollHeight": 6927,
+            "width": 538,
+            "scrollWidth": 538,
+            "overflowY": "auto",
+            "rect": {
+              "top": 521,
+              "bottom": 706.609375,
+              "left": 17,
+              "right": 555.359375
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -521,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 6927,
+            "relativeTop": -6287,
+            "contentBottom": 6926.859375,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0.140625,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host language-stacked",
+            "top": 0,
+            "height": 186,
+            "hidden": false
+          },
+          "selection": {
+            "start": 7653,
+            "end": 7653
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": true,
+          "commandsOpen": true
+        }
+      },
+      "actual": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 6287,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 6927,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -521,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6927,
+          "relativeTop": -6287,
+          "contentBottom": 6926.859375,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0.140625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "peerBefore": {
+        "top": 1100,
+        "left": 0,
+        "height": 391,
+        "scrollHeight": 3638,
+        "width": 449,
+        "scrollWidth": 449,
+        "overflowY": "auto",
+        "rect": {
+          "top": 315.890625,
+          "bottom": 706.609375,
+          "left": 584.359375,
+          "right": 1033
+        }
+      },
+      "peerAfter": {
+        "top": 1100,
+        "left": 0,
+        "height": 391,
+        "scrollHeight": 3638,
+        "width": 449,
+        "scrollWidth": 449,
+        "overflowY": "auto",
+        "rect": {
+          "top": 315.890625,
+          "bottom": 706.609375,
+          "left": 584.359375,
+          "right": 1033
+        }
+      },
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: The clicked printed glyph reveals its exact source character\n+ actual - expected\n\n  {\n+   end: 7653,\n+   start: 7653\n-   end: 7175,\n-   start: 7175\n  }\n\n    at probe (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:135:365)\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:129:130)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:172:19",
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Leaving a revealed proof in a short viewport preserves the reading context",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 6287,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 6927,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -521,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6927,
+          "relativeTop": -6287,
+          "contentBottom": 6926.859375,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0.140625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 6287,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 6927,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -521,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6927,
+          "relativeTop": -6287,
+          "contentBottom": 6926.859375,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0.140625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "rendered": {
+        "x": 562.9569916027667,
+        "y": 599.1532555521771,
+        "expected": 7175,
+        "tokenStart": 2603,
+        "tokenEnd": 7651,
+        "rawRun": ", we will continue the process until it terminates. It",
+        "normalized": {
+          "x": 0.8078914572164492,
+          "y": 0.9145777944111777
+        },
+        "mapDisabled": false,
+        "before": {
+          "id": "navigation-live",
+          "mode": "live",
+          "noteId": "outer",
+          "sourceUnchanged": true,
+          "serializedUnchanged": true,
+          "sourceLength": 7653,
+          "outer": {
+            "top": 6287,
+            "left": 0,
+            "height": 186,
+            "scrollHeight": 6927,
+            "width": 538,
+            "scrollWidth": 538,
+            "overflowY": "auto",
+            "rect": {
+              "top": 521,
+              "bottom": 706.609375,
+              "left": 17,
+              "right": 555.359375
+            }
+          },
+          "source": {
+            "top": 0,
+            "left": 0,
+            "height": 0,
+            "scrollHeight": 0,
+            "relativeTop": -521,
+            "width": 0,
+            "selectionStart": 7653,
+            "selectionEnd": 7653,
+            "hidden": true
+          },
+          "live": {
+            "height": 6927,
+            "relativeTop": -6287,
+            "contentBottom": 6926.859375,
+            "images": 8,
+            "hidden": false
+          },
+          "blankExtent": 0.140625,
+          "overlay": {
+            "parent": "language-editor-layout editor-gutter-host language-stacked",
+            "top": 0,
+            "height": 186,
+            "hidden": false
+          },
+          "selection": {
+            "start": 7653,
+            "end": 7653
+          },
+          "caret": null,
+          "caretVisible": false,
+          "caretEditable": false,
+          "focused": "note-title",
+          "embedReferences": 1,
+          "findOpen": true,
+          "commandsOpen": true
+        }
+      },
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(row.rendered.x>=vp.left&&row.rendered.x<=vp.right)\n\n    at blurContext (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:136:417)\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:129:130)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:173:19",
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Minimize and restore preserve the active selection and peer PDF reading position",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "selectionSetup": {
+        "ok": true,
+        "start": 7172,
+        "end": 7182
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 8748,
+          "left": 0,
+          "height": 186,
+          "scrollHeight": 9776,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 521,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -521,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 9776,
+          "relativeTop": -8748,
+          "contentBottom": 9775.640625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0.359375,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 186,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7172,
+          "end": 7182
+        },
+        "caret": {
+          "top": 651.8125,
+          "bottom": 682.8125,
+          "left": 140,
+          "right": 243,
+          "height": 31
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": true,
+        "commandsOpen": true
+      },
+      "peerBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 8748,
+          "left": 0,
+          "height": 226,
+          "scrollHeight": 9776,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 481,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -481,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 9776,
+          "relativeTop": -8748,
+          "contentBottom": 9775.640625,
+          "images": 7,
+          "hidden": false
+        },
+        "blankExtent": 0.359375,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 226,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7172,
+          "end": 7182
+        },
+        "caret": {
+          "top": 611.8125,
+          "bottom": 642.8125,
+          "left": 140,
+          "right": 243,
+          "height": 31
+        },
+        "caretVisible": true,
+        "caretEditable": true,
+        "focused": "live",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": true
+      },
+      "peerAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 8465,
+          "width": 449,
+          "scrollWidth": 1012,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 7680.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 8465,
+          "width": 449,
+          "scrollWidth": 1012,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 7680.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Switching to a short note releases the old extent without manual scrolling",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 8465,
+          "width": 449,
+          "scrollWidth": 1012,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 7680.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "live-editor",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 6031,
+          "left": 0,
+          "height": 226,
+          "scrollHeight": 6927,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 481,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -481,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6927,
+          "relativeTop": -6031,
+          "contentBottom": 6926.859375,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0.140625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 226,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7172,
+          "end": 7182
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "short",
+        "sourceUnchanged": false,
+        "serializedUnchanged": true,
+        "sourceLength": 43,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 226,
+          "scrollHeight": 226,
+          "width": 546,
+          "scrollWidth": 546,
+          "overflowY": "auto",
+          "rect": {
+            "top": 481,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 563
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -481,
+          "width": 0,
+          "selectionStart": 43,
+          "selectionEnd": 43,
+          "hidden": true
+        },
+        "live": {
+          "height": 226,
+          "relativeTop": 0,
+          "contentBottom": 225.609375,
+          "images": 0,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 226,
+          "hidden": false
+        },
+        "selection": {
+          "start": 43,
+          "end": 43
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 0,
+        "findOpen": false,
+        "commandsOpen": true
+      },
+      "returned": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 226,
+          "scrollHeight": 6927,
+          "width": 538,
+          "scrollWidth": 538,
+          "overflowY": "auto",
+          "rect": {
+            "top": 481,
+            "bottom": 706.609375,
+            "left": 17,
+            "right": 555.359375
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -481,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6927,
+          "relativeTop": 0,
+          "contentBottom": 6926.859375,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0.140625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": 0,
+          "height": 226,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": true
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Ordinary Live wheel moves current content without changing the PDF peer",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 391,
+          "scrollHeight": 3638,
+          "width": 449,
+          "scrollWidth": 449,
+          "overflowY": "auto",
+          "rect": {
+            "top": 315.890625,
+            "bottom": 706.609375,
+            "left": 584.359375,
+            "right": 1033
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -315.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -315.890625,
+          "contentBottom": 784.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2853.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host language-stacked",
+          "top": -315.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "before": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 0,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6308,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6308,
+          "relativeTop": 0,
+          "contentBottom": 6308.0625,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 3638,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2790.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "after": {
+        "id": "navigation-live",
+        "mode": "live",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 700,
+          "left": 0,
+          "height": 660,
+          "scrollHeight": 6308,
+          "width": 784,
+          "scrollWidth": 784,
+          "overflowY": "auto",
+          "rect": {
+            "top": 297,
+            "bottom": 956.609375,
+            "left": 17,
+            "right": 800.8125
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -297,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 6308,
+          "relativeTop": -700,
+          "contentBottom": 6308.0625,
+          "images": 8,
+          "hidden": false
+        },
+        "blankExtent": 0,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": 0,
+          "height": 660,
+          "hidden": false
+        },
+        "selection": {
+          "start": 7653,
+          "end": 7653
+        },
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false
+      },
+      "peerAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 3638,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2790.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 3638,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2790.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    },
+    {
+      "name": "Final compiled PDF remains available and exact source survives all navigation",
+      "peerSnapshotBefore": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 3638,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 2790.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "documents": [
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "navigation": true,
+          "ms": 3605.2000000029802
+        },
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "navigation": true,
+          "ms": 4817.699999999255
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 47995,
+          "sourceLength": 3718,
+          "navigation": true,
+          "ms": 1505.4000000022352
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "navigation": true,
+          "ms": 2087.199999999255
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "navigation": true,
+          "ms": 2192.2000000029802
+        }
+      ],
+      "engineRuns": [
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "fragment": false,
+          "ms": 2117.60000000149
+        },
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 31246,
+          "fragment": false,
+          "ms": 876.1999999992549
+        },
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "fragment": false,
+          "ms": 3362.400000002235
+        },
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 31246,
+          "fragment": false,
+          "ms": 1112.199999999255
+        },
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 139936,
+          "sourceLength": 7167,
+          "fragment": true,
+          "ms": 240.80000000074506
+        },
+        {
+          "phase": "Initial production compilation",
+          "status": 0,
+          "pdfBytes": 141829,
+          "sourceLength": 7949,
+          "fragment": true,
+          "ms": 261.6000000014901
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "status": 0,
+          "pdfBytes": 139525,
+          "sourceLength": 6451,
+          "fragment": true,
+          "ms": 253.69999999925494
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "status": 0,
+          "pdfBytes": 139490,
+          "sourceLength": 6472,
+          "fragment": true,
+          "ms": 241.80000000074506
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "status": 0,
+          "pdfBytes": 139525,
+          "sourceLength": 6451,
+          "fragment": true,
+          "ms": 224.09999999776483
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "status": 0,
+          "pdfBytes": 139490,
+          "sourceLength": 6472,
+          "fragment": true,
+          "ms": 222.10000000149012
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "status": 0,
+          "pdfBytes": 141732,
+          "sourceLength": 7946,
+          "fragment": true,
+          "ms": 259.69999999925494
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "status": 0,
+          "pdfBytes": 141850,
+          "sourceLength": 7958,
+          "fragment": true,
+          "ms": 237.19999999925494
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 47995,
+          "sourceLength": 3718,
+          "fragment": false,
+          "ms": 731.0999999977648
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 47995,
+          "sourceLength": 4270,
+          "fragment": false,
+          "ms": 572.3999999985099
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "fragment": false,
+          "ms": 864.6000000014901
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 31246,
+          "fragment": false,
+          "ms": 898.3000000007451
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 11934,
+          "fragment": false,
+          "ms": 818
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 157671,
+          "sourceLength": 31246,
+          "fragment": false,
+          "ms": 874.1000000014901
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 139965,
+          "sourceLength": 7158,
+          "fragment": true,
+          "ms": 242.20000000298023
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 139938,
+          "sourceLength": 7179,
+          "fragment": true,
+          "ms": 234
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 141732,
+          "sourceLength": 7946,
+          "fragment": true,
+          "ms": 255.5
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "status": 0,
+          "pdfBytes": 141850,
+          "sourceLength": 7958,
+          "fragment": true,
+          "ms": 235.5
+        },
+        {
+          "phase": "Final compiled PDF remains available and exact source survives all navigation",
+          "status": 0,
+          "pdfBytes": 139501,
+          "sourceLength": 6460,
+          "fragment": true,
+          "ms": 220.39999999850988
+        },
+        {
+          "phase": "Final compiled PDF remains available and exact source survives all navigation",
+          "status": 0,
+          "pdfBytes": 141829,
+          "sourceLength": 7949,
+          "fragment": true,
+          "ms": 244.89999999850988
+        }
+      ],
+      "fragments": [
+        {
+          "phase": "Initial production compilation",
+          "count": 7,
+          "ok": true,
+          "ms": 715.3000000007451
+        },
+        {
+          "phase": "Initial production compilation",
+          "count": 1,
+          "ok": true,
+          "ms": 712.6999999992549
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "count": 5,
+          "ok": true,
+          "ms": 885.8000000007451
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "count": 5,
+          "ok": true,
+          "ms": 858.3999999985099
+        },
+        {
+          "phase": "Source to Live after constrained layout has no blank scroll tail",
+          "count": 1,
+          "ok": true,
+          "ms": 1048.1000000014901
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "count": 7,
+          "ok": true,
+          "ms": 908.5
+        },
+        {
+          "phase": "Switching to a short note releases the old extent without manual scrolling",
+          "count": 1,
+          "ok": true,
+          "ms": 959.6999999992549
+        },
+        {
+          "phase": "Final compiled PDF remains available and exact source survives all navigation",
+          "count": 5,
+          "ok": true,
+          "ms": 587.3000000007451
+        },
+        {
+          "phase": "Final compiled PDF remains available and exact source survives all navigation",
+          "count": 1,
+          "ok": true,
+          "ms": 975.0999999977648
+        }
+      ],
+      "pdfBytes": 157671,
+      "pdfSHA256": "140df475c0babf7048ebbfaa476c6a75b8208c388a627e806bd9dfb9afb66678",
+      "sources": [
+        {
+          "id": "outer",
+          "length": 7653,
+          "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+        },
+        {
+          "id": "heine",
+          "length": 200,
+          "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+        },
+        {
+          "id": "short",
+          "length": 43,
+          "sha256": "acc970baa04458f91e47a37d0e65362edff3bd893935fd8737edf52024f378f7"
+        }
+      ],
+      "ok": true,
+      "peerSnapshotAfter": {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "noteId": "outer",
+        "sourceUnchanged": true,
+        "serializedUnchanged": true,
+        "sourceLength": 7653,
+        "outer": {
+          "top": 1100,
+          "left": 0,
+          "height": 704,
+          "scrollHeight": 5375,
+          "width": 653,
+          "scrollWidth": 653,
+          "overflowY": "auto",
+          "rect": {
+            "top": 252.890625,
+            "bottom": 956.609375,
+            "left": 829.8125,
+            "right": 1483
+          }
+        },
+        "source": {
+          "top": 0,
+          "left": 0,
+          "height": 0,
+          "scrollHeight": 0,
+          "relativeTop": -252.890625,
+          "width": 0,
+          "selectionStart": 7653,
+          "selectionEnd": 7653,
+          "hidden": true
+        },
+        "live": {
+          "height": 0,
+          "relativeTop": -252.890625,
+          "contentBottom": 847.109375,
+          "images": 0,
+          "hidden": true
+        },
+        "blankExtent": 4527.890625,
+        "overlay": {
+          "parent": "language-editor-layout editor-gutter-host",
+          "top": -252.890625,
+          "height": 0,
+          "hidden": true
+        },
+        "selection": null,
+        "caret": null,
+        "caretVisible": false,
+        "caretEditable": false,
+        "focused": "note-title",
+        "embedReferences": 1,
+        "findOpen": false,
+        "commandsOpen": false,
+        "pdfBytes": 157671,
+        "pdfUnchanged": true
+      },
+      "peerInvariant": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "assetsRead": {
+    "style.css": "9f18aefe05358b25e16b2f650812b64540f08d904fd5f44cb59c5b36952c1c6e",
+    "editor-gutters.css": "4de06b03d72bc26d0d0cbbed43f803a01720fceb65d065b087bd66af76d9f635",
+    "typesetter.mjs": "81c63d488f126421914209ef9d15058d191a1be34f5409262cd3a0d702dd50ac",
+    "editor.mjs": "640189d885b0ece3e1f8e764832351502bfad312350de63bb0e31fec5bbdc3cb",
+    "fragment-cursor.mjs": "1b9c00ad8c19e9efb9cee6f1f6a1201fd5c2b7a8fb80127c1db6cb61e08a10f2",
+    "embed-live.mjs": "2272dcde1017996e8e64d5dd6c92802bb1edaa66791dad7b435ee1dec43b1bc1",
+    "workspace.mjs": "bca317e3bf3b6b7878be0035c3712f564c63368f39dd09ffdbbbd644c13ca48a",
+    "app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6",
+    "editor-gutters.mjs": "3826f906e064674e1a2b6af67c5adf6eb9631fe502bae9565671cdf1dad29b03"
+  },
+  "initialPDFSHA256": "140df475c0babf7048ebbfaa476c6a75b8208c388a627e806bd9dfb9afb66678",
+  "initial": {
+    "id": "navigation-live",
+    "mode": "live",
+    "noteId": "outer",
+    "sourceUnchanged": true,
+    "serializedUnchanged": true,
+    "sourceLength": 7653,
+    "outer": {
+      "top": 0,
+      "left": 0,
+      "height": 660,
+      "scrollHeight": 5974,
+      "width": 784,
+      "scrollWidth": 784,
+      "overflowY": "auto",
+      "rect": {
+        "top": 297,
+        "bottom": 956.609375,
+        "left": 17,
+        "right": 800.8125
+      }
+    },
+    "source": {
+      "top": 0,
+      "left": 0,
+      "height": 0,
+      "scrollHeight": 0,
+      "relativeTop": -297,
+      "width": 0,
+      "selectionStart": 7653,
+      "selectionEnd": 7653,
+      "hidden": true
+    },
+    "live": {
+      "height": 5974,
+      "relativeTop": 0,
+      "contentBottom": 5974.140625,
+      "images": 8,
+      "hidden": false
+    },
+    "blankExtent": 0,
+    "overlay": {
+      "parent": "language-editor-layout editor-gutter-host",
+      "top": 0,
+      "height": 660,
+      "hidden": false
+    },
+    "selection": {
+      "start": 7653,
+      "end": 7653
+    },
+    "caret": null,
+    "caretVisible": false,
+    "caretEditable": false,
+    "focused": "",
+    "embedReferences": 1,
+    "findOpen": false,
+    "commandsOpen": false
+  },
+  "peerInitial": {
+    "id": "navigation-pdf",
+    "mode": "pdf",
+    "noteId": "outer",
+    "sourceUnchanged": true,
+    "serializedUnchanged": true,
+    "sourceLength": 7653,
+    "outer": {
+      "top": 1100,
+      "left": 0,
+      "height": 704,
+      "scrollHeight": 5375,
+      "width": 653,
+      "scrollWidth": 653,
+      "overflowY": "auto",
+      "rect": {
+        "top": 252.890625,
+        "bottom": 956.609375,
+        "left": 829.8125,
+        "right": 1483
+      }
+    },
+    "source": {
+      "top": 0,
+      "left": 0,
+      "height": 0,
+      "scrollHeight": 0,
+      "relativeTop": -252.890625,
+      "width": 0,
+      "selectionStart": 7653,
+      "selectionEnd": 7653,
+      "hidden": true
+    },
+    "live": {
+      "height": 0,
+      "relativeTop": -252.890625,
+      "contentBottom": 847.109375,
+      "images": 0,
+      "hidden": true
+    },
+    "blankExtent": 4527.890625,
+    "overlay": {
+      "parent": "language-editor-layout editor-gutter-host",
+      "top": -252.890625,
+      "height": 0,
+      "hidden": true
+    },
+    "selection": null,
+    "caret": null,
+    "caretVisible": false,
+    "caretEditable": false,
+    "focused": "",
+    "embedReferences": 1,
+    "findOpen": false,
+    "commandsOpen": false,
+    "pdfBytes": 157671,
+    "pdfUnchanged": true
+  },
+  "final": {
+    "id": "navigation-live",
+    "mode": "live",
+    "noteId": "outer",
+    "sourceUnchanged": true,
+    "serializedUnchanged": true,
+    "sourceLength": 7653,
+    "outer": {
+      "top": 700,
+      "left": 0,
+      "height": 660,
+      "scrollHeight": 5974,
+      "width": 784,
+      "scrollWidth": 784,
+      "overflowY": "auto",
+      "rect": {
+        "top": 297,
+        "bottom": 956.609375,
+        "left": 17,
+        "right": 800.8125
+      }
+    },
+    "source": {
+      "top": 0,
+      "left": 0,
+      "height": 0,
+      "scrollHeight": 0,
+      "relativeTop": -297,
+      "width": 0,
+      "selectionStart": 7653,
+      "selectionEnd": 7653,
+      "hidden": true
+    },
+    "live": {
+      "height": 5974,
+      "relativeTop": -700,
+      "contentBottom": 5974.140625,
+      "images": 8,
+      "hidden": false
+    },
+    "blankExtent": 0,
+    "overlay": {
+      "parent": "language-editor-layout editor-gutter-host",
+      "top": 0,
+      "height": 660,
+      "hidden": false
+    },
+    "selection": {
+      "start": 7653,
+      "end": 7653
+    },
+    "caret": null,
+    "caretVisible": false,
+    "caretEditable": false,
+    "focused": "note-title",
+    "embedReferences": 1,
+    "findOpen": false,
+    "commandsOpen": false
+  },
+  "peerFinal": {
+    "id": "navigation-pdf",
+    "mode": "pdf",
+    "noteId": "outer",
+    "sourceUnchanged": true,
+    "serializedUnchanged": true,
+    "sourceLength": 7653,
+    "outer": {
+      "top": 1100,
+      "left": 0,
+      "height": 704,
+      "scrollHeight": 5375,
+      "width": 653,
+      "scrollWidth": 653,
+      "overflowY": "auto",
+      "rect": {
+        "top": 252.890625,
+        "bottom": 956.609375,
+        "left": 829.8125,
+        "right": 1483
+      }
+    },
+    "source": {
+      "top": 0,
+      "left": 0,
+      "height": 0,
+      "scrollHeight": 0,
+      "relativeTop": -252.890625,
+      "width": 0,
+      "selectionStart": 7653,
+      "selectionEnd": 7653,
+      "hidden": true
+    },
+    "live": {
+      "height": 0,
+      "relativeTop": -252.890625,
+      "contentBottom": 847.109375,
+      "images": 0,
+      "hidden": true
+    },
+    "blankExtent": 4527.890625,
+    "overlay": {
+      "parent": "language-editor-layout editor-gutter-host",
+      "top": -252.890625,
+      "height": 0,
+      "hidden": true
+    },
+    "selection": null,
+    "caret": null,
+    "caretVisible": false,
+    "caretEditable": false,
+    "focused": "note-title",
+    "embedReferences": 1,
+    "findOpen": false,
+    "commandsOpen": false,
+    "pdfBytes": 157671,
+    "pdfUnchanged": true
+  },
+  "observed": {
+    "documents": [
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "navigation": true,
+        "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg))\n(/work/texmf/tex/latex/relsize/relsize.sty) (/tex/geometry.sty (/tex/ifvtex.sty\n(/tex/iftex.sty)))\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark-build' from hook\n(hooks)              'begindocument/end' because it does not exist in that\n(hooks)              hook.\n\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark' from hook\n(hooks)              'shipout/foreground' because it does not exist in that\n(hooks)              hook.\n\n(/tex/t1lmr.fd) (/tex/l3backend-pdftex.def) (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n(/tex/ot1lmr.fd) (/tex/omllmm.fd) (/tex/omslmsy.fd) (/tex/omxlmex.fd)\n(/tex/umsa.fd) (/tex/mt-msa.cfg) (/tex/umsb.fd) (/tex/mt-msb.cfg)\n(/tex/uesint.fd) (/tex/Ustmry.fd) [1{/tex/pdftex.map}] [2] [3] [4] [5]\n(/tex/ts1lmr.fd) [6] (main.aux) ){/tex/lm-ts1.enc}{/tex/lm-mathit.enc}{/tex/lm-\nrm.enc}{/tex/lm-mathex.enc}{/tex/lm-mathsy.enc}{/tex/lm-ec.enc}</tex/lmbx12.pfb\n></tex/lmex10.pfb></tex/lmmi12.pfb></tex/lmmi6.pfb></tex/lmmi8.pfb></tex/lmr12.\npfb></tex/lmr8.pfb></tex/lmri12.pfb></tex/lmsy10.pfb></tex/lmsy8.pfb></tex/msam\n10.pfb></tex/msbm10.pfb>\nOutput written on main.pdf (6 pages, 157671 bytes).\nTranscript written on main.log.\n",
+        "ms": 3605.2000000029802
+      },
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "navigation": true,
+        "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg))\n(/work/texmf/tex/latex/relsize/relsize.sty) (/tex/geometry.sty (/tex/ifvtex.sty\n(/tex/iftex.sty)))\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark-build' from hook\n(hooks)              'begindocument/end' because it does not exist in that\n(hooks)              hook.\n\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark' from hook\n(hooks)              'shipout/foreground' because it does not exist in that\n(hooks)              hook.\n\n(/tex/t1lmr.fd) (/tex/l3backend-pdftex.def) (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n(/tex/ot1lmr.fd) (/tex/omllmm.fd) (/tex/omslmsy.fd) (/tex/omxlmex.fd)\n(/tex/umsa.fd) (/tex/mt-msa.cfg) (/tex/umsb.fd) (/tex/mt-msb.cfg)\n(/tex/uesint.fd) (/tex/Ustmry.fd) [1{/tex/pdftex.map}] [2] [3] [4] [5]\n(/tex/ts1lmr.fd) [6] (main.aux) ){/tex/lm-ts1.enc}{/tex/lm-mathit.enc}{/tex/lm-\nrm.enc}{/tex/lm-mathex.enc}{/tex/lm-mathsy.enc}{/tex/lm-ec.enc}</tex/lmbx12.pfb\n></tex/lmex10.pfb></tex/lmmi12.pfb></tex/lmmi6.pfb></tex/lmmi8.pfb></tex/lmr12.\npfb></tex/lmr8.pfb></tex/lmri12.pfb></tex/lmsy10.pfb></tex/lmsy8.pfb></tex/msam\n10.pfb></tex/msbm10.pfb>\nOutput written on main.pdf (6 pages, 157671 bytes).\nTranscript written on main.log.\n",
+        "ms": 4817.699999999255
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 47995,
+        "sourceLength": 3718,
+        "navigation": true,
+        "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg))\n(/work/texmf/tex/latex/relsize/relsize.sty) (/tex/geometry.sty (/tex/ifvtex.sty\n(/tex/iftex.sty)))\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark-build' from hook\n(hooks)              'begindocument/end' because it does not exist in that\n(hooks)              hook.\n\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark' from hook\n(hooks)              'shipout/foreground' because it does not exist in that\n(hooks)              hook.\n\n(/tex/t1lmr.fd) (/tex/l3backend-pdftex.def) (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n[1{/tex/pdftex.map}] (main.aux) ){/tex/lm-ec.enc}</tex/lmbx12.pfb></tex/lmr12.p\nfb>\nOutput written on main.pdf (1 page, 47995 bytes).\nTranscript written on main.log.\n",
+        "ms": 1505.4000000022352
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "navigation": true,
+        "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg))\n(/work/texmf/tex/latex/relsize/relsize.sty) (/tex/geometry.sty (/tex/ifvtex.sty\n(/tex/iftex.sty)))\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark-build' from hook\n(hooks)              'begindocument/end' because it does not exist in that\n(hooks)              hook.\n\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark' from hook\n(hooks)              'shipout/foreground' because it does not exist in that\n(hooks)              hook.\n\n(/tex/t1lmr.fd) (/tex/l3backend-pdftex.def) (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n(/tex/ot1lmr.fd) (/tex/omllmm.fd) (/tex/omslmsy.fd) (/tex/omxlmex.fd)\n(/tex/umsa.fd) (/tex/mt-msa.cfg) (/tex/umsb.fd) (/tex/mt-msb.cfg)\n(/tex/uesint.fd) (/tex/Ustmry.fd) [1{/tex/pdftex.map}] [2] [3] [4] [5]\n(/tex/ts1lmr.fd) [6] (main.aux) ){/tex/lm-ts1.enc}{/tex/lm-mathit.enc}{/tex/lm-\nrm.enc}{/tex/lm-mathex.enc}{/tex/lm-mathsy.enc}{/tex/lm-ec.enc}</tex/lmbx12.pfb\n></tex/lmex10.pfb></tex/lmmi12.pfb></tex/lmmi6.pfb></tex/lmmi8.pfb></tex/lmr12.\npfb></tex/lmr8.pfb></tex/lmri12.pfb></tex/lmsy10.pfb></tex/lmsy8.pfb></tex/msam\n10.pfb></tex/msbm10.pfb>\nOutput written on main.pdf (6 pages, 157671 bytes).\nTranscript written on main.log.\n",
+        "ms": 2087.199999999255
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "navigation": true,
+        "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg))\n(/work/texmf/tex/latex/relsize/relsize.sty) (/tex/geometry.sty (/tex/ifvtex.sty\n(/tex/iftex.sty)))\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark-build' from hook\n(hooks)              'begindocument/end' because it does not exist in that\n(hooks)              hook.\n\n\nLaTeX hooks Warning: Cannot remove chunk 'axiomatex-watermark' from hook\n(hooks)              'shipout/foreground' because it does not exist in that\n(hooks)              hook.\n\n(/tex/t1lmr.fd) (/tex/l3backend-pdftex.def) (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n(/tex/ot1lmr.fd) (/tex/omllmm.fd) (/tex/omslmsy.fd) (/tex/omxlmex.fd)\n(/tex/umsa.fd) (/tex/mt-msa.cfg) (/tex/umsb.fd) (/tex/mt-msb.cfg)\n(/tex/uesint.fd) (/tex/Ustmry.fd) [1{/tex/pdftex.map}] [2] [3] [4] [5]\n(/tex/ts1lmr.fd) [6] (main.aux) ){/tex/lm-ts1.enc}{/tex/lm-mathit.enc}{/tex/lm-\nrm.enc}{/tex/lm-mathex.enc}{/tex/lm-mathsy.enc}{/tex/lm-ec.enc}</tex/lmbx12.pfb\n></tex/lmex10.pfb></tex/lmmi12.pfb></tex/lmmi6.pfb></tex/lmmi8.pfb></tex/lmr12.\npfb></tex/lmr8.pfb></tex/lmri12.pfb></tex/lmsy10.pfb></tex/lmsy8.pfb></tex/msam\n10.pfb></tex/msbm10.pfb>\nOutput written on main.pdf (6 pages, 157671 bytes).\nTranscript written on main.log.\n",
+        "ms": 2192.2000000029802
+      }
+    ],
+    "engineRuns": [
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "fragment": false,
+        "ms": 2117.60000000149
+      },
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 31246,
+        "fragment": false,
+        "ms": 876.1999999992549
+      },
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "fragment": false,
+        "ms": 3362.400000002235
+      },
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 31246,
+        "fragment": false,
+        "ms": 1112.199999999255
+      },
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 139936,
+        "sourceLength": 7167,
+        "fragment": true,
+        "ms": 240.80000000074506
+      },
+      {
+        "phase": "Initial production compilation",
+        "status": 0,
+        "pdfBytes": 141829,
+        "sourceLength": 7949,
+        "fragment": true,
+        "ms": 261.6000000014901
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "status": 0,
+        "pdfBytes": 139525,
+        "sourceLength": 6451,
+        "fragment": true,
+        "ms": 253.69999999925494
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "status": 0,
+        "pdfBytes": 139490,
+        "sourceLength": 6472,
+        "fragment": true,
+        "ms": 241.80000000074506
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "status": 0,
+        "pdfBytes": 139525,
+        "sourceLength": 6451,
+        "fragment": true,
+        "ms": 224.09999999776483
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "status": 0,
+        "pdfBytes": 139490,
+        "sourceLength": 6472,
+        "fragment": true,
+        "ms": 222.10000000149012
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "status": 0,
+        "pdfBytes": 141732,
+        "sourceLength": 7946,
+        "fragment": true,
+        "ms": 259.69999999925494
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "status": 0,
+        "pdfBytes": 141850,
+        "sourceLength": 7958,
+        "fragment": true,
+        "ms": 237.19999999925494
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 47995,
+        "sourceLength": 3718,
+        "fragment": false,
+        "ms": 731.0999999977648
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 47995,
+        "sourceLength": 4270,
+        "fragment": false,
+        "ms": 572.3999999985099
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "fragment": false,
+        "ms": 864.6000000014901
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 31246,
+        "fragment": false,
+        "ms": 898.3000000007451
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 11934,
+        "fragment": false,
+        "ms": 818
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 157671,
+        "sourceLength": 31246,
+        "fragment": false,
+        "ms": 874.1000000014901
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 139965,
+        "sourceLength": 7158,
+        "fragment": true,
+        "ms": 242.20000000298023
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 139938,
+        "sourceLength": 7179,
+        "fragment": true,
+        "ms": 234
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 141732,
+        "sourceLength": 7946,
+        "fragment": true,
+        "ms": 255.5
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "status": 0,
+        "pdfBytes": 141850,
+        "sourceLength": 7958,
+        "fragment": true,
+        "ms": 235.5
+      },
+      {
+        "phase": "Final compiled PDF remains available and exact source survives all navigation",
+        "status": 0,
+        "pdfBytes": 139501,
+        "sourceLength": 6460,
+        "fragment": true,
+        "ms": 220.39999999850988
+      },
+      {
+        "phase": "Final compiled PDF remains available and exact source survives all navigation",
+        "status": 0,
+        "pdfBytes": 141829,
+        "sourceLength": 7949,
+        "fragment": true,
+        "ms": 244.89999999850988
+      }
+    ],
+    "fragments": [
+      {
+        "phase": "Initial production compilation",
+        "count": 7,
+        "ok": true,
+        "ms": 715.3000000007451
+      },
+      {
+        "phase": "Initial production compilation",
+        "count": 1,
+        "ok": true,
+        "ms": 712.6999999992549
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "count": 5,
+        "ok": true,
+        "ms": 885.8000000007451
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "count": 5,
+        "ok": true,
+        "ms": 858.3999999985099
+      },
+      {
+        "phase": "Source to Live after constrained layout has no blank scroll tail",
+        "count": 1,
+        "ok": true,
+        "ms": 1048.1000000014901
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "count": 7,
+        "ok": true,
+        "ms": 908.5
+      },
+      {
+        "phase": "Switching to a short note releases the old extent without manual scrolling",
+        "count": 1,
+        "ok": true,
+        "ms": 959.6999999992549
+      },
+      {
+        "phase": "Final compiled PDF remains available and exact source survives all navigation",
+        "count": 5,
+        "ok": true,
+        "ms": 587.3000000007451
+      },
+      {
+        "phase": "Final compiled PDF remains available and exact source survives all navigation",
+        "count": 1,
+        "ok": true,
+        "ms": 975.0999999977648
+      }
+    ],
+    "statuses": [
+      {
+        "id": "navigation-live",
+        "mode": "live",
+        "label": "PDFLaTeX · up to date",
+        "state": "ready"
+      },
+      {
+        "id": "navigation-pdf",
+        "mode": "pdf",
+        "label": "PDFLaTeX · up to date",
+        "state": "ready"
+      }
+    ]
+  },
+  "ok": false
+}

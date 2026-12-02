@@ -1,0 +1,34 @@
+Workspace appearance QA and responsive follow-up — AxiomaTeX 1.18.0
+
+Scope
+Actual production workspace/app controllers served from this tree, with an explicit in-memory Native fixture and a real local PDF.js one-page document. The fixture has ordinary notes, a full Render document, a two-frame Beamer deck, a managed PDF with three passages/Annotation Notes, and 132 extra ordinary notes for the note chooser. Existing light and dark presets; 1440x1000 and 900x800. Saved fontSize=19, liveSize=19, uiSize=12 are asserted unchanged across every scene. TeX load is deliberately suspended by an HTTP fixture-only appended override; this is chrome/interaction QA, not compilation verification. No production engine override was written.
+
+Found and fixed after root authorization
+1. Narrow research notebook originally opened to a 239px panel containing only help and three wrapped filter rows; no result/count or linked note title was visible. The search remains always visible. Page/type filters and complete instructions now live inside native “Filters & help” disclosure. Its label shows a bullet while an additional filter is active, and programmatic reset clears that indication. Open filters are not sticky, so they cannot cover the entire scrollable result region. At 281px pane width, first linked-note title is fully visible immediately (23 of 23px), along with its page action and quote. Native disclosure preserves keyboard operation and every filter/help string. Original model, pagination, anchor/note joins, note creation and commit paths unchanged.
+2. Dynamically appended beamer-workspace.css overrode the equal-specificity mode styles in static workspace-polish.css. The polish selectors now use .topbar scoping, including responsive/reduced-motion rules. Selected mode uses paper/ink styling as intended, while all three routes retain aria-pressed state and remain visible at both widths.
+3. Narrow formula bar had flex-nowrap plus fixed actions larger than the pane; More collapsed to zero width, English was clipped, and Find/Colors were outside the visible pane. At container widths <=440px only, formula controls now wrap with a reserved shortcut row. This also covers the 402px Beamer editor in the 900px fixture. The ordinary 460px and wider layout retains its prior one-row behavior. The first shortcut row is horizontally scrollable through the existing primary group; More exposes all favorites and additional actions. Live and Source More/English/Find/Colors have both pointer hit-target and keyboard activation checks. Beamer More has the same pointer/keyboard check.
+
+Changes in this QA phase
+- app/src/main/assets/workspace-polish.css: mode-switch specificity and narrow formula wrapping, currently lines 4–6,35–38,40–42.
+- app/src/main/assets/local-pdf-viewer.mjs: notebook disclosure and active-filter indication, lines 47–52; existing reset paths at showAnnotation/closeDocument.
+- app/src/main/assets/local-pdf-viewer.css: compact search and disclosure layout, bottom of file.
+- tools/test-workspace-appearance-v29.mjs: reusable actual-app visual and interaction fixture using the portable browser-test-runtime helper.
+
+Validation
+Latest run: 32 screenshots, 32 scene/state checks, 30 targeted functional checks; zero JS errors, zero measured toolbar/control clipping, no document-wide horizontal overflow. The new harness covers Notes three panes, notebook open, filtered notebook, expanded filters/help, note chooser, full Render Source/PDF, and Beamer Editor/Slides for both themes/sizes. Note chooser’s 137 ordinary/Annotation Note entries remain paginated and text search narrows to one exact requested fixture. Page/type notebook filters return correct 0/3 counts; text query returns 2. First linked-note title is fully visible on opening at both widths. Each mode route responds to its real global selector; Render has both source-owned strips. Reading sizes remain exactly preserved. Mouse hit-testing and keyboard Enter open More/English/Find, and Colors toggles then restores its previous state, in both narrow Live and Source panes. Beamer More opens in both themes.
+Rendered screenshots were directly inspected for text/control clipping, note-chooser bounds, notebook first-entry visibility, wrap quality, mode selection, and light/dark palette behavior. No remaining functional visual blocker was observed in this tested matrix. Long editable headings/selects naturally truncate at minimum-width panes, with the full chooser still available. Narrow toolbar now consumes additional vertical space in exchange for reachable controls.
+Focused rendering Node regressions: 11/11 pass. git diff --check passes. No heavy TeX or large-vault benchmark was run during this QA phase, respecting the parallel graph benchmark request.
+
+Contrast improvement, authorized by root
+Inactive mode labels originally used the light preset muted color on its background at 4.23:1. They now blend 20% existing --ink into --muted without modifying any saved palette. Actual browser-rendered color checks measure 5.12:1 inactive / 13.29:1 selected in light and 9.02:1 inactive / 12.21:1 selected in dark. Selected and inactive hover/focus states are checked in both sizes/palettes, with visible keyboard outlines; the four narrow focus screenshots were directly inspected. General accessibility certification, other saved custom palettes, Windows native dialogs, and operating-system font scaling were not tested by this fixture.
+
+Artifacts
+- report.json: scene geometry/colors/reading settings, functional evidence, errors list and screenshot filenames.
+- run.txt: concise latest run result.
+- rendering-regressions.txt: focused 11-test result.
+- *.png: final screenshots.
+- before/: original screenshots and report demonstrating the two clipping problems and overridden mode styles.
+
+Re-run
+AXIOM_TEST_CHROMIUM=/tmp/axioma27-browser/chrome-headless-shell-linux64/chrome-headless-shell node tools/test-workspace-appearance-v29.mjs
+For other machines use the standard Playwright Chromium cache or configure AXIOM_TEST_CHROMIUM to their local executable; the harness contains no hard-coded executable path.

@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Collision import creates connected copies without rewriting an existing note or skipped replay deck",
+      "ok": true
+    },
+    {
+      "name": "An identical exported research backup imports idempotently",
+      "ok": true
+    },
+    {
+      "name": "A failed final save restores note and research metadata and notifies duplicate panes",
+      "ok": true
+    },
+    {
+      "name": "Malformed derivation metadata is rejected before copying attachments",
+      "ok": true
+    },
+    {
+      "name": "An edit made during delayed attachment restore cannot be overwritten by the imported snapshot",
+      "ok": true
+    },
+    {
+      "name": "Attachment restoration preserves current replay snapshots and exact hypothesis locations",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

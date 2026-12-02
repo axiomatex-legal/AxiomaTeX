@@ -1,0 +1,92 @@
+{
+  "label": "final-baseline-browser",
+  "project": "/workspace/scratch/506e895f2fdd/baseline/AxiomaTeX-Source-1.18.0",
+  "rows": [
+    {
+      "name": "cold",
+      "status": 0,
+      "totalMs": 6333.700000000186,
+      "mapMs": 447.29999999981374,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    },
+    {
+      "name": "warm-1",
+      "status": 0,
+      "totalMs": 5173.799999999814,
+      "mapMs": 378,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    },
+    {
+      "name": "warm-2",
+      "status": 0,
+      "totalMs": 5030.399999999907,
+      "mapMs": 350.39999999990687,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    },
+    {
+      "name": "warm-3",
+      "status": 0,
+      "totalMs": 5241.300000000279,
+      "mapMs": 379.29999999981374,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    },
+    {
+      "name": "edited-1",
+      "status": 0,
+      "totalMs": 5169.200000000186,
+      "mapMs": 298.29999999981374,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    },
+    {
+      "name": "edited-2",
+      "status": 0,
+      "totalMs": 5266.299999999814,
+      "mapMs": 335.60000000009313,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    },
+    {
+      "name": "edited-3",
+      "status": 0,
+      "totalMs": 5501.700000000186,
+      "mapMs": 323.70000000018626,
+      "readyMs": null,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "phases": [],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   2 2   Study 2   3 3   Study 3   4 4   Study 4   5 5   Study 5   6 6   Study 6   7 7   Study 7   8 8   Study 8   9 9   Study 9   10 10 Study 10   11 11 Study 11   12 12 Study 12   13 13 Study 13   14 14 Study 14   15 15 Study 15   16 16 Study 16   17 17 Study 17   18 18 Study 18   19  1"
+    }
+  ],
+  "errors": [],
+  "network": []
+}

@@ -1,0 +1,205 @@
+All sets considered here are subsets of $\mathbb{R}$. 
+
+\begin{definition}[Lebesgue Outer Measure]
+Let $A \subseteq \mathbb{R}$. The \textit{(Lebesgue) outer measure} of $A$, denoted $m^{\ast}(A)$, is given by 
+  \begin{equation*}
+m^{\ast}(A) = \inf\underbrace{\left\{\left.\sum_{k=1}^{\infty}\ell(I_{k}) \;\right|\; A \subseteq \bigcup_{k=1}^{\infty} I_{k}\right\}}_{\bigstar_{A}}
+\end{equation*}
+
+where $\ell(I_{k})$ is the length of $I_{k}$ defined by 
+\begin{equation*}
+\ell(I_{k}) = \begin{cases}\left|b-a\right|,& \text{ if $I_{k}$ is bounded with endpoints $a$ and $b$} \\ \infty ,& \text{ otherwise.}\end{cases}
+\end{equation*}
+
+\end{definition}
+Note that $I_{k}$ is an open bounded interval.
+
+Note: \begin{enumerate}
+  \item $\{I_{k}\}_{k=1}^{\infty} $ is an open cover of $A$.
+  \item For any $A \subseteq \mathbb{R}$, $m^{\ast}(A) \geq 0$.
+\end{enumerate}
+
+\textbf{Some properties of Outer Measure:}
+\begin{enumerate}
+  \item $m^{\ast}(\emptyset) = 0$.
+      \begin{proof}
+        (WTS: Show that $\forall \eps > 0$, we have $0 \leq m^{\ast}(\emptyset) < \eps$). 
+        
+        (Recall: If $a \geq 0$ and $\forall \eps > 0$, $0 \leq a < \eps$, then $a=0$.)
+        
+        Let $\eps > 0$. For any $k \in \mathbb{N}$, take 
+          \begin{equation*}
+I_{k} = \left(-\frac{\eps}{2^{k+2}}, \frac{\eps}{2^{k+2}}\right).
+\end{equation*}
+Then $\mathlarger{\ell(I_{k}) = \frac{\eps}{2^{k+1}}}$. Note that 
+\begin{equation*}
+\emptyset \subset \bigcup_{k=1}^{\infty}I_{k} \qquad \text{and} \qquad \sum_{k=1}^{\infty} \ell(I_{k}) = \sum_{k=1}^{\infty}\frac{\eps}{2^{k+1}} = \frac{\eps}{2}. 
+\end{equation*}
+
+This means that $\mathlarger{\frac{\eps}{2} \in \bigstar_{\emptyset}}$. Since $\inf{\bigstar_{\emptyset}}$ is a lower bound of $\bigstar_{\emptyset}$. Then we have
+\begin{align*}
+\inf{\bigstar_{\emptyset}} &\leq \frac{\eps}{2} < \eps\\
+m^{\ast}(\emptyset) &< \eps.
+\end{align*}
+
+Hence, we have shown that $m^{\ast}(\emptyset) = 0.$
+
+
+
+      \end{proof}
+
+  \item Let $A \subseteq B$. Then, $m^{\ast}(A) \leq m^{\ast}(B)$. This is the monotocity property of outer measure. 
+  
+  \begin{proof}
+Note that any open cover of $B$ is an open cover of $A$. Thus, 
+  \begin{equation*}
+\bigstar_{B} \subseteq \bigstar_{A}. 
+\end{equation*}
+
+Hence, the infimum of $\bigstar_{B}$ is greater than or equal to the infimum of $\bigstar_{A}$. Hence, we have
+\begin{equation*}
+m^{\ast}(A) \leq m^{\ast}(B).
+\end{equation*}
+
+
+\end{proof}
+
+  \item For any $A \subset \mathbb{R}$, $\bigstar_{A}$ is nonempty since $\{I_{k} = (-k,k)\}_{k=1}^{\infty}$ is an open cover of $A$.
+\end{enumerate}
+\textbf{Examples:}
+\begin{enumerate}
+  \item Any countable set has outer measure zero. 
+    \begin{proof}
+        Let $A$ be a countable set. 
+        
+        
+        \textbf{Case 1: $A$ is countably infinite.}
+        
+        Let $A = \{a_{k} \mid k \in \mathbb{N}\}$. We again show that $\forall \eps > 0$, we have $0 \leq m^{\ast}(A) < \eps$. 
+        
+        
+        Take the following
+          \begin{equation*}
+I_{k} = \left(a_{k} - \frac{\eps}{2^{k+2}}, a_{k} + \frac{\eps}{2^{k+2}}\right) \qquad \text{for all } k \in \mathbb{N}.
+\end{equation*}
+Note that for all $k \in \mathbb{N}$, $a_{k} \in I_{k}$ and so, we have
+\begin{equation*}
+A = \bigcup_{k=1}^{\infty} \{a_{k}\} \subseteq \bigcup_{k=1}^{\infty} I_{k}
+\end{equation*}
+and by following the previous arguments, we have
+\begin{equation*}
+\sum_{k=1}^{\infty}\ell(I_{k}) = \frac{\eps}{2}.
+\end{equation*}
+Similar to the proof of $m^{\ast}(\emptyset) = 0$, we also get 
+\begin{equation*}
+m^{\ast}(A) = 0 \qquad \text{for all countable $A$}.
+\end{equation*}
+
+
+\textbf{Case 2: $A$ is finite.}
+
+
+Consider $A \cup \mathbb{N}$. from the monoticity of outer measure $m^{\ast}$ and the previous case, we know that
+\begin{equation*}
+0 \leq m^{\ast}(A) \leq m^{\ast}(A \cup \mathbb{N}) = 0.
+\end{equation*}
+Hence, we have shown that $m^{\ast}(A) = 0$.
+
+\end{proof}
+
+  \item The outer measure of an interval is its length.
+  
+  \begin{proof}
+Let $I$ be an interval.
+
+
+\textbf{Case 1: Let $I$ be a closed and bounded interval, say $I = [a,b], a < b$.}
+
+We need to show that $m^{\ast}(I) = b-a$. 
+
+Let as first show that $m^{\ast}(I) \leq b-a$. Let $\eps > 0$. Construct
+\begin{equation*}
+I_{1} = \left(a - \frac{\eps}{4}, b + \frac{\eps}{4}\right) \qquad \text{and} \qquad I_{k} = \left(-\frac{\eps}{2^{k+2}}, \frac{\eps}{2^{k+2}}\right), k \geq 2.
+\end{equation*}
+
+So $ I \subseteq I_{1}$, and hence, we have
+\begin{equation*}
+I \subseteq \bigcup_{k=1}^{\infty}I_{k}.
+\end{equation*}
+Moreover, we have
+
+\begin{align*}
+\sum_{k=1}^{\infty}\ell(I_{k}) &= \ell(I_{1}) + \sum_{k=2}^{\infty}\ell(I_{k})\\
+&= \left(b+\frac{\eps}{4}\right) - \left(a - \frac{\eps}{4}\right) + \sum_{k=2}^\infty \frac{\eps}{2^{k+1}}\\
+&= b-a + \frac{\eps}{2} + \frac{\eps}{4}\\
+&= b-a + \frac{3\eps}{4}.
+\end{align*}
+Then $\mathlarger{b-a + \frac{3\eps}{4} \in \bigstar_{I}}$. Hence, we have for all $\eps > 0$,
+\begin{align*}
+\inf{\bigstar_{I}} &\leq b-a + \frac{3\eps}{4}\\
+m^{\ast}(I) &\leq b-a + \frac{3\eps}{4}
+\end{align*}
+Taking the limit as $\eps \rightarrow 0$, we obtain
+\begin{equation*}
+m^{\ast}(I) \leq b-a.
+\end{equation*}
+Now, it remains to show that $m^{\ast}(I) \geq b-a$. One way is to show that $b-a$ is a lower bound of $\bigstar_{I}$. (Note that $m^{\ast}(I) = \inf{\bigstar_{I}}$)
+
+That is, we show that for all $r \in \bigstar_{I}, r \geq b-a$. 
+
+
+Let $r \in \bigstar_{I}$. So, there exists an $\{I_{k}\}$, a collection of nonempty open bounded interavls, such that
+\begin{equation*}
+I \subseteq \bigcup_{k=1}^{\infty} I_{k} \qquad \text{and} \qquad r = \sum_{k=1}^{\infty}\ell(I_{k})
+\end{equation*}
+
+Recall the following: 
+![[Heine-Borel Theorem and compact sets|Heine-Borel Theorem and compact sets]]{pdf=include}
+
+Hence, $I$ is compact and this implies that $\mathlarger{\{I_{k}\}_{k=1}^{\infty}}$ has a finite subcover. Let us denote this finite subcover by $\mathlarger{\{I_{k}\}_{k=1}^{N}}$. That is,
+
+\begin{equation*}
+I = [a,b] \subseteq \bigcup_{k=1}^{N}I_{k}
+\end{equation*}
+Observe that $\mathlarger{a \in I \subseteq \bigcup_{k=1}^{N}I_{k}}$. Thus, there exists an interval in $\mathlarger{\{I_{k}\}_{k=1}^{N}}$, which we will denote by $(a_{1}, b_{1})$ such that
+\begin{equation*}
+a \in (a_{1}, b_{1}) \quad \text{ or } \quad a_{1} < a < b_{1}
+\end{equation*}
+
+If $b \leq b_{1}$, then  $b-a \leq b_{1} - a_{1}$. Since $(a_{1}, b_{1})$ is one of the $I_{k}'s$, we have
+\begin{align*}
+(a_{1}, b_{1}) &= \ell\left((a_{1}, b_{1})\right)\\
+&\leq \sum_{k=1}^{\infty} \ell(I_{k})\\
+&= r.
+\end{align*}
+
+If $b > b_{1}$, then $a < b_{1} < b$ or simply, $b_{1} \in I$. Then, there exists $\mathlarger{(a_{2}, b_{2}) \in \{I_{k}\}_{k=1}^{N} \setminus \{(a_{1}, b_{1})\}}$ such that
+\begin{equation*}
+b_{1} \in (a_{2}, b_{2}) \qquad \implies \quad a_{2} < b_{1} < b_{2}.
+\end{equation*}
+
+If $b \leq b_{2}$, then we have
+\begin{align*}
+b-a &\leq b_{2} -a_{1}\\
+&= (b_{2} - a_{2}) + \underbrace{(a_{2} - b_{1})}_{\text{$< 0$}} + (b_{1} - a_{1})\\
+&\leq \ell\left((a_{2}, b_{2})\right) + \ell\left((a_{1}, b_{1})\right)\\
+&\leq \sum_{k=1}^{\infty}\ell(I_{k})\\
+&= r.
+\end{align*}
+
+If $b > b_{2}$, we will continue the process until it terminates. It should terminate since $\{I_{k}\}_{k=1}^{N}$ is a finite collection and there should exists $\mathlarger{(a_{m}, b_{m}) \in \{I_{k}\}_{k=1}^{N}}$ such that
+
+\begin{equation*}
+b \in (a_{m}, b_{m}) \qquad \implies \quad a_{m} < b < b_{m}.
+\end{equation*}
+
+This process gives us the following:
+  \begin{itemize}
+    \item $a_{1} < a \implies -a_{1} > -a$.
+    \item $a_{n+1} < b_{n}, \forall n \in \{1,2, \ldots, m-1\}$
+  \end{itemize}
+  
+
+\end{proof}
+\end{enumerate}
+

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Invalid percent or math headings keep the chooser open and never invoke source replacement",
+      "ok": true
+    },
+    {
+      "name": "Editing a heading retains the source identity and explicit inclusion decision",
+      "ok": true
+    },
+    {
+      "name": "Same-array history replacement refreshes the current Live card and generated PDF immediately",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

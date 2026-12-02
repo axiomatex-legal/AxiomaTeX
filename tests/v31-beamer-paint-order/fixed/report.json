@@ -1,0 +1,39 @@
+{
+  "hashes": {
+    "beamer-preview.mjs": "3391ea23deeae573f0f37b943dfc28e8d0ad20604cccd6831eea59d61b1e740c"
+  },
+  "errors": [],
+  "checks": [
+    "Older getPage resolves first: latest zoom wins.",
+    "Newer getPage resolves first: old completion cannot repaint.",
+    "Identical zoom reuses the completed bitmap and text layer.",
+    "Hide while getPage is pending: no hidden paint; restore uses latest zoom.",
+    "Older completion preserves the newer raster task for cancellation on hide.",
+    "Older completion preserves the newer text layer for cancellation on hide.",
+    "New Slides lease resumes the stale all-hidden deck and displays its current PDF."
+  ],
+  "initial": {
+    "width": 637,
+    "paints": 1
+  },
+  "oldFirst": {
+    "width": 891.8,
+    "paints": 2
+  },
+  "reproduced": false,
+  "newFirst": {
+    "width": 1210.3,
+    "paints": 3
+  },
+  "restored": {
+    "width": 1337.7,
+    "paints": 4
+  },
+  "rasterCancellation": true,
+  "layerCancellation": true,
+  "reacquired": {
+    "visible": true,
+    "resumed": true
+  },
+  "ok": true
+}

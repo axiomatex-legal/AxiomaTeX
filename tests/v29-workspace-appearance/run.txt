@@ -1,0 +1,7 @@
+{
+  "screenshots": 32,
+  "checks": 32,
+  "functional": 30,
+  "errors": [],
+  "clipping": []
+}

@@ -1,0 +1,42 @@
+Current embedded content
+Current heading
+Bold, italic, marked and mathematics E = mc2 .
+Outer callout
+A complete nested explanation.
+Inner callout
+Inside detail with x1 .
+Left
+
+Center
+
+A
+
+B
+
+first
+
+second
+
+• □ Unfinished task
+• ⊠ Finished task
+Inline1 and named2 .
+Before after.
+https://example.invalid/page
+
+1
+2
+
+A formatted footnote with y.
+Named footnote. Continued explanation.
+
+1
+
+Right
+3
+third
+
+Figure 1: Reference image
+
+2
+
+

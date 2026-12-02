@@ -1,0 +1,31 @@
+                 Missing and cyclic host
+
+Safe before.
+
+
+      Embedded: Cycle A
+
+      Cycle A body.
+
+              Embedded: Cycle B
+              Cycle B body.
+                  Embedded: Cycle A
+                 Embed cycle detected.
+
+
+
+
+      Embedded: Missing source
+
+     The embedded note “Missing source” is unavailable.
+
+
+
+
+Safe after.
+
+
+
+
+                                      1
+

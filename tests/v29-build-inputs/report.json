@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checkedAt": "2026-10-03T17:42:57.120324+00:00",
+  "checksPassed": 8,
+  "scope": "Isolated temporary fixtures for build-input freeze and source ZIP verification; no real application freeze or release build",
+  "checks": [
+    "matching original and snapshot accepted",
+    "changed original icon rejected with production unchanged",
+    "changed snapshot lock rejected",
+    "changed build/preparation/verification scripts rejected",
+    "new build resource rejected",
+    "generated evidence and dist outputs excluded",
+    "production changes retain strict original manifest check",
+    "actual source ZIP includes release/nested docs, accepts matching manifests and rejects an unbuilt icon"
+  ],
+  "releaseBuildPerformed": false,
+  "windowsExecutionPerformed": false
+}

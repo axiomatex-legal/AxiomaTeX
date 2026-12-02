@@ -1,0 +1,23 @@
+.live-editor .wiki-link {
+  color: var(--teal, #22695a);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--teal, #22695a) 55%, transparent);
+  text-underline-offset: .15em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.live-editor .wiki-link:hover { color: color-mix(in srgb, var(--teal, #134c41) 82%, var(--ink, #134c41)); text-decoration-color: currentColor; }
+.live-editor .wiki-link:focus-visible { outline: 2px solid var(--teal, #599a89); outline-offset: 3px; }
+.wiki-fragment-content { display: inline-block; position: relative; max-width: 100%; vertical-align: middle; line-height: 0; }
+.math-widget .wiki-fragment-content img { display: block; max-width: 100%; }
+.wiki-fragment-links { position: absolute; inset: 0; pointer-events: none; }
+.live-editor .wiki-link-overlay {
+  position: absolute;
+  pointer-events: auto;
+  text-decoration: none;
+  background: transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--teal, #326e61) 38%, transparent);
+}
+.live-editor .wiki-link-overlay:hover { border-bottom-color: var(--teal, #326e61); }
+.live-editor .wiki-link-overlay:focus-visible { outline: 2px solid var(--teal, #599a89); outline-offset: 2px; }

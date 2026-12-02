@@ -1,0 +1,88 @@
+{
+  "characters": 493889,
+  "lines": 8800,
+  "rows": [
+    {
+      "name": "baseline",
+      "workload": "20 default/actual context pairs",
+      "milliseconds": 101.24926100000002,
+      "parseRequests": 44160,
+      "parses": 0,
+      "contexts": 44000
+    },
+    {
+      "name": "baseline",
+      "workload": "1100 contexts with equal reconstructed source",
+      "milliseconds": 30.70687099999998,
+      "parseRequests": 1100,
+      "parses": 0,
+      "contexts": 1100
+    },
+    {
+      "name": "promotion",
+      "workload": "20 default/actual context pairs",
+      "milliseconds": 131.23485,
+      "parseRequests": 44160,
+      "parses": 0,
+      "contexts": 44000
+    },
+    {
+      "name": "promotion",
+      "workload": "1100 contexts with equal reconstructed source",
+      "milliseconds": 0.6623410000000263,
+      "parseRequests": 1100,
+      "parses": 0,
+      "contexts": 1100
+    },
+    {
+      "name": "variants",
+      "workload": "20 default/actual context pairs",
+      "milliseconds": 8.221992,
+      "parseRequests": 0,
+      "parses": 0,
+      "contexts": 0
+    },
+    {
+      "name": "variants",
+      "workload": "1100 contexts with equal reconstructed source",
+      "milliseconds": 31.93597699999998,
+      "parseRequests": 1100,
+      "parses": 0,
+      "contexts": 1100
+    },
+    {
+      "name": "both",
+      "workload": "20 default/actual context pairs",
+      "milliseconds": 8.813212000000021,
+      "parseRequests": 0,
+      "parses": 0,
+      "contexts": 0
+    },
+    {
+      "name": "both",
+      "workload": "1100 contexts with equal reconstructed source",
+      "milliseconds": 0.8631430000000364,
+      "parseRequests": 1100,
+      "parses": 0,
+      "contexts": 1100
+    }
+  ],
+  "checks": [
+    {
+      "name": "Exact tokens, scoped definitions, hidden setup/replay and incomplete source agree across contexts",
+      "ok": true
+    },
+    {
+      "name": "Projection and selection analysis preserve deep-frozen cached tokens",
+      "ok": true
+    },
+    {
+      "name": "Context cache stays bounded and source replacement invalidates old variants",
+      "ok": true
+    },
+    {
+      "name": "Repeated supported context pairs no longer replay 44000 fragment contexts",
+      "ok": true
+    }
+  ]
+}

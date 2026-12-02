@@ -1,0 +1,8 @@
+{
+  "start": 94,
+  "end": 114,
+  "source": "Host before.\n\n![[Renamed native source#Native heading|Embedded native heading]]{pdf=include}\n\nNavigationAfterEmbed remains original host prose.\n\n![[Whole source]]{pdf=include}\n\n![[Omitted source]]{pdf=omit}\n\n![[Pending source]]\n\n![[Imported/Research#Imported section]]{pdf=include}\n\n![[Imported/Research#^imported-block|Imported block]]{pdf=include}\n\n![[Renamed native source#^native-block|Native block]]{pdf=include}",
+  "exact": true,
+  "kind": "text",
+  "documentId": "host"
+}

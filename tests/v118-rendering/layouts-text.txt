@@ -1,0 +1,7 @@
+First slide  Start writing your presentation here.  E   =   mc 2  1/7
+Two perspectives  First idea  State the first idea and its evidence.  Second idea  Explain the connection or contrast.  2/7
+A result and its proof  Theorem  For every real number   x , we have   x 2   ≥   0 .  Proof.  If   x   ≥   0 , the product   x   ·   x   is nonnegative. If   x <   0 , use   x 2   = ( − x ) 2 .  3/7
+A figure and its meaning  Insert your image here  Figure: Describe what the audience should notice.  One sentence that connects the figure to your argument.  4/7
+Comparing approaches  Approach A  ▶   Assumption: state it.  ▶   Strength: explain it.  ▶   Limitation: name it.  Approach B  ▶   Assumption: state it.  ▶   Strength: explain it.  ▶   Limitation: name it.  5/7
+From assumption to result  ( a   +   b ) 2   = ( a   +   b )( a   +   b ) =   a 2   + 2 ab   +   b 2 .  Key step  Distribute each factor, then collect equal terms.  6/7
+The next question  A new direction  What do we want to understand next?  7/7

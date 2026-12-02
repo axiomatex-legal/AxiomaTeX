@@ -1,0 +1,23 @@
+{
+  "classification": "Two initial-candidate failures are invalid test setup, not application regressions.",
+  "invalidChecks": [
+    "Rendered click stays exact with Find and Commands open at narrow zoom",
+    "Leaving a revealed proof in a short viewport preserves the reading context"
+  ],
+  "cause": "The narrow probe placed the click outside the Live editor and onto the pane divider. The intended glyph was clipped horizontally by the wide formula widget, so the editor click handler was never reached.",
+  "measuredCandidate": {
+    "x": 562.9569916027667,
+    "editorRight": 555.359375,
+    "focusAfter": "note-title"
+  },
+  "baselineSameSetupIssue": {
+    "x": 562.9569916027667,
+    "editorRight": 555.359375,
+    "narrowClickCountsAsProductFailure": false
+  },
+  "baselineInterpretation": "The initial 15-check baseline recorded 9 failures: 8 valid product failures and 1 invalid narrow-click setup. All 4 standard clicked-glyph/caret failures and 4 Source-scroll failures remain valid reproduction evidence.",
+  "correction": "Use visible prose earlier in the same late sentence, require coordinates inside the visible client box and elementFromPoint ownership of the intended math widget before clicking. No post-action scroll correction is introduced.",
+  "productionFilesChanged": false,
+  "initialHarnessSHA256": "a7c5de39cde358a4f09ad88962aad233a0fd5b53d308bda49362bafc96eb263c",
+  "correctedHarnessSHA256": "09656fd3856d95dda7539b20d2dd3c01ffea5e62f8c0382479a3f5faa9e50e41"
+}

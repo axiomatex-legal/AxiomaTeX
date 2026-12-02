@@ -1,0 +1,30 @@
+✔ Actual native worker keeps the main loop responsive while searching large registered vaults (779.014954ms)
+✔ Native worker notices modified saved notes and preserves source offsets without activation or writes (64.591083ms)
+✔ Vault changes during a background job reject its results instead of crossing identities (56.019898ms)
+✔ Cached native results are discarded after containment changes or unreadable state files (57.180049ms)
+✔ Worker deltas retain unchanged note records and preserve precise search and backlink offsets (2.905869ms)
+✔ Client sends only changed note deltas, detects kinds, and clears deleted records (2.290388ms)
+✔ Old queries and vault responses cannot be returned after a new revision or vault switch (2.325891ms)
+✔ Worker errors surface without a main-thread indexing fallback, and retry recovers (0.928965ms)
+✔ Search distinguishes PDF documents and annotation notes while retaining title-only results (0.383728ms)
+✔ Saved searches retain order, phrase syntax and scope, and reject incomplete input (1.249418ms)
+✔ Saved-search persistence rolls back on false return, exceptions and vault races (0.402295ms)
+✔ Explicit annotation identity stays searchable as a whole note despite Beamer document content (1.18965ms)
+✔ Portable backups require matching originals, PDF nodes and annotation selections (2.254706ms)
+✔ PDF and Annotation Note metadata survive copy and collision-safe remapping (1.049783ms)
+✔ History-only IDs cannot attach archived versions to unrelated current notes (0.518537ms)
+✔ Saved search backup merging preserves existing order and refuses silent truncation (1.781726ms)
+✔ Full backup includes attachments used only by old note versions and preserves unsaved source (0.787325ms)
+✔ Backup generation rejects racing edits, missing assets and output-size excesses (0.453161ms)
+✔ Restore preflights history, stages originals and regenerates current annotated copies after commit (0.495693ms)
+✔ A failed import discards only newly staged uncommitted originals (0.58805ms)
+✔ History preflight failures stage no originals; postcommit errors report partial restore explicitly (0.3581ms)
+✔ Annotated-copy generation errors are not reported as a successful full restore (0.34526ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1060.759793

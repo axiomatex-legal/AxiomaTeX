@@ -1,0 +1,10 @@
+{
+  "app/src/main/assets/core.mjs": {
+    "beforeSha256": "28c7b6baecbd12a9fe28a78176d009bf7b740f6600bc407cd79c63681bffefab",
+    "adoptedSha256": "23d6a046b071a2c9ce7182b2364da59358f1368bea0a1346c7a350d51cee52bd"
+  },
+  "app/src/main/assets/live-source.mjs": {
+    "beforeSha256": "e6e766114efa1a3ab9d5b6e50132ab5244df754acb9275a9e4dd529b5279f35a",
+    "adoptedSha256": "d6c12e6b9a56bc6dbf8b09c8f6ba429c55c37e8a04c5f26a7d731769aafa7a17"
+  }
+}

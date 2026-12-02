@@ -1,0 +1,18 @@
+PASS New callouts require an explicit choice and preserve exact source
+PASS A saved callout source remains editable and shared with the duplicate pane
+PASS Undo and redo restore both source and callout metadata
+PASS Source edits before a callout keep its range and exact bytes aligned
+PASS Only the saved local environment suppresses math hover
+PASS Callouts survive reload and follow theme colors without changing glyph size
+PASS Long callout prose reflows inside its padding without shrinking glyphs
+PASS A callout collapses to its header without rebuilding peer editors or the PDF
+PASS Collapse is saved on reload; Enter/Space and Tab operate the header controls
+PASS Colors, bundled fonts and size typeset actual card content while PDF geometry stays unchanged
+PASS Automatic contrast, literal labels and compact appearance controls survive a narrow dialog
+PASS A failed fold save rolls back metadata and leaves the current card expanded
+PASS Folding synchronizes duplicate Live panes without disturbing the other selection
+PASS Custom styles and labels travel in backups and survive a fresh application load
+PASS Reset to theme removes overrides while preserving source, title and custom label
+PASS Removing a callout leaves its LaTeX untouched
+PASS Beamer callouts persist across frames and duplicate with a slide
+PASS Beamer callout appearance and folding survive frame changes and deck reload

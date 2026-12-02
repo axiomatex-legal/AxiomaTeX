@@ -1,0 +1,20 @@
+PASS Exact legacy title containing # wins over a shorter note title
+PASS Section target opens exact source offset in an adjacent note pane
+PASS Block target opens exact source offset without rewriting the marker
+PASS Same-note anchor resolves the originating note and exact section
+PASS Beamer wiki link opens the Beamer workspace and presentation panes
+PASS Render wiki link creates a Render editor with exact complete source
+PASS Global search result routes to Render mode and the matching source range
+PASS Many-note chooser starts at 60 rows, supports paging, and finds the last note
+PASS Header chooser keeps at most 82 options and exposes Search all
+PASS Registered vault chooser shows 50 rows, pages, and filters the last of 1000
+PASS flushAll stages three cached ordinary editors and two active Render editors with one Native save
+PASS flushAll also stages a dirty cached Render Live editor with one save
+PASS No application JavaScript errors occurred
+{
+  "ok": true,
+  "passed": 13,
+  "failed": [],
+  "servedFiles": 144,
+  "changedServedFiles": []
+}

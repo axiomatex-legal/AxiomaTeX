@@ -1,0 +1,19 @@
+{
+  "before": {
+    "x": 128.609375,
+    "width": 71.51263427734375,
+    "font": "sans-serif",
+    "scale": "0.8721053250397742"
+  },
+  "after": {
+    "x": 128.609375,
+    "width": 88.4659423828125,
+    "font": "g_d0_f2",
+    "scale": "0.9829548533373259"
+  },
+  "name": "CLZJGT+LMRoman12-Regular",
+  "loadedName": "g_d0_f2",
+  "fontCheck": true,
+  "measure": 110,
+  "expectedWordWidth": 87.00332337770065
+}

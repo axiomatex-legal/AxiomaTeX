@@ -1,0 +1,8 @@
+{
+  "graphProbe": "contain",
+  "scope": "Full index.html, real Source/Live key input, graph settled and open, bundled PDFLaTeX/Live math, actual desktop/VaultStore note/state/history filesystem writes behind local synchronous HTTP Native bridge. Empty fixtures only for fonts/package discovery/unused project files. Chromium/Linux test machine; no Windows IPC/hardware measurement. Input-to-paint begins at event capture and excludes pre-dispatch queue delay; heartbeat gaps and synchronous save timings expose blocking outside the handler.",
+  "checks": [],
+  "rows": [],
+  "errors": [],
+  "missing": []
+}

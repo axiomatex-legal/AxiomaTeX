@@ -1,0 +1,22 @@
+✔ PDF highlights retain selection, color, text context and a unique source anchor (2.604087ms)
+✔ Rectangles are never serialized in persisted highlight records (0.191909ms)
+✔ Recompiling identical text uses freshly computed current coordinates (0.716668ms)
+✔ Context relocates a source-anchored phrase after insertion before it (0.238328ms)
+✔ Deleting the anchored source phrase suspends an unrelated PDF occurrence (0.256476ms)
+✔ Duplicate passages with indistinguishable context suspend after document changes (0.470348ms)
+✔ Repeated quotes resolve only with a unique context winner (0.35892ms)
+✔ Selections are bounded and malformed imported records are rejected (3.393295ms)
+✔ Selections touching only white space are rejected (0.382044ms)
+✔ Rotated text produces rotated PDF quadrilaterals with retained subword length (0.311628ms)
+✔ Adjacent styled fragments preserve a single word; line breaks preserve spaces (0.275054ms)
+✔ Font advances are frozen before the originating PDF font is destroyed (0.187922ms)
+✔ Text fingerprints change with text and do not change with page geometry (0.185729ms)
+✔ Writing a highlight preserves existing links, metadata, page crop and rotation (46.182344ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.745208

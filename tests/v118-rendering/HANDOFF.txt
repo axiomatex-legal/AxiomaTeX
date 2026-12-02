@@ -1,0 +1,58 @@
+AxiomaTeX 1.18.0 rendering / Beamer / PDF implementation handoff
+All implementation changes are confined to the new /workspace/scratch/506e895f2fdd/axiomatex-1.18.0 copy.
+
+Implemented
+- AXT-12: highlightQuadrilaterals now supports strict overflow detection and a caller-provided remaining limit. Local PDF selections reject the 1001st valid quadrilateral rather than accepting a full quote with truncated geometry. The compiled-PDF highlight creation action also uses strict checking. Existing default bounded geometry behavior remains compatible for display callers.
+- AXT-13: AxiomTeXEngine.close advances an explicit queue epoch; queued jobs check it before and after loading. Already submitted jobs normalize their cancellation through the existing -254 result. Newly submitted compile calls after close/restart may still create a fresh engine. Typesetter remains the owner.
+- Large-deck navigation: frameStore caches its user preamble by exact complete-deck source, eliminating repeated complete-deck scans on every frame selection. The strip retains at most60 nearby tabs, with all-frame Arrow/Home/End and Alt+Shift reorder behavior. All slides searches title/body/both and uses bounded80-row result pages, keyboard row navigation, focus restoration, existing stable IDs, and ordinary session.select.
+- Six slide layouts: two columns, theorem+proof, image+caption, comparison, derivation, section divider. The gallery inserts ordinary editable LaTeX via insertBeamerFrame. It preserves style presets, source, existing IDs and frame adapters. No additional persisted metadata or package dependencies.
+- Speaker notes: standard Beamer \note{...} inside frame source, edited through a bounded dialog and visible as a collapsed rehearsal panel below slide settings. Native Beamer defaults hide them in normal slide output; custom user preambles that enable note pages remain authoritative. Multiple/overlay-specific note commands are left to Source. This is not a separate external-monitor presenter window.
+- PDF research notebook: same per-PDF annotations area now searches note title, body, or original quote; filters by original PDF page and linked-note versus bare-selection entries; renders at most60 rows per result page. Each note retains quick open, origin jump, recolor/remove/highlight controls, and add-another-note action. Notes are indexed by anchor during refresh, avoiding repeated whole-note scans per painted polygon. Existing notes/source are never overwritten by changing a highlight.
+- Note / Calculation / Question / Idea starting points use ordinary editable title/source. The chooser forwards noteTemplate while retaining kind:'note'. Existing staging, validation, commit, rollback, vault identity, native copy, and open-note callback paths remain in force. No category/status/tag metadata was added.
+- PDF highlight indexing has backward-compatible setDocument({bytes,source,id,defer:true}). Unannotated documents return immediately and index when a PDF selection or highlight controls require it. Existing highlights index asynchronously and repaint. Existing synchronous default, exact frozen font advances, export and stale-generation protections remain. Root integrated defer:true into app.showPDF; Beamer preview uses it too. This avoids preprocessing delay but does not change ordinary note PDF canvas rendering to a virtualized implementation.
+- Source bounds: Beamer mutations/paste and annotation PDF export/import use document-limits.mjs (2M UTF-16 /10k logical lines). Automatic guarded-frame management that would exceed this budget preserves the raw original and gives a Deck source diagnostic; freeing enough source space allows management again. Portable annotation preambles retain their pre-existing250k cap via a separate limit, rather than accidentally broadening it with the note source limit.
+- Host batch flush: Beamer preview flush({save:false}) is a no-op success; normal no-argument save behavior is preserved. Beamer editor forwards flush options and commits only a dirty projection before the host's final vault save. Dirty body, preamble, shared mode, callout, and title state remain transactionally materialized. Clean cached editors/previews perform no duplicate native saves.
+
+Integration/API details
+- No new Native APIs. Existing workspace onAnnotate payload spread already preserves noteTemplate.
+- New pure renderer modules: beamer-layouts.mjs and pdf-notebook.mjs. Assets glob packages both.
+- pdf-annotations.mjs and pdf-annotation-export.mjs now import document-limits.mjs. Root/build owner were told to include it in asarUnpack for native PDF worker dependencies.
+- beamer-model adds beamerSpeakerNotes(body) and setBeamerSpeakerNotes(source,metadata,id,text); layout module exports BEAMER_LAYOUTS/insertBeamerLayout.
+- frameStore adds hasPendingChanges(); ordinary adapter save and DeckSession mutation/error contracts remain.
+- PDF state shape, source-origin links, standard annotation geometry, manifest format, note metadata and history schemas stay compatible.
+
+Fresh verification
+1. tests/rendering-v118.test.mjs:11 meaningful tests pass (1000/1001/1100 geometry, exact adapter rejection, queue close/load races and later restart, stable layout source, speaker note preservation/refusal, notebook joins/search, source templates,300k portable source,10001-line rejection, safe Beamer automatic-management boundary).
+2. tools/test-rendering-v118.mjs:9 focused Chromium checks pass with actual PDF.js and packaged PDFLaTeX. Editor/native hosts are explicit fixtures. It checks bounded800-frame UI and keyboard navigation, title/body search, clean/dirty staged flush and preview save counts, gallery insertion, speaker edit, all six layouts compile, notebook360 entries/search/origin, and actual PDFWorkspace calculation-note transaction.
+3. Latest measured profile in browser-report.json:100-page/212999-character PDF highlighter deferred return0.4ms versus683.4ms explicit indexing.800-frame baseline5 selections207.3ms versus5.8ms current; DOM tabs800 versus60. Initial creation303.9ms baseline versus328.4ms current, so no deck-load speedup is claimed. Times are single-machine illustrative measurements, not guaranteed budgets.
+4. Actual gallery PDF:7 pages,158643 bytes, frame mapping7 unique IDs, speaker-only marker absent from extracted slide text. layouts.pdf/layouts-text.txt retained.
+5. tools/test-engine-close-v118.mjs uses real packaged WASM:one worker created/terminated, statuses[-254,-254], no queued PDF and no live worker after owner destruction. lifecycle-result.json retained.
+6. Existing tools/test-local-pdf-highlight-click-v27.mjs rerun:14/14 pass. Real pointer clicks, drag/copy, double-click/modifier behavior, multi-note picker, rotated/cropped geometry, two-page selection, virtualization, portable export, and destruction cancellation retained. Fresh report tests/v27-local-pdf-highlight-click/report.json.
+7. Existing tools/test-pdf-highlights-v15.mjs rerun:10/10 pass. Actual mouse selection, colors, multiline geometry/export, reload/zoom, reflow, deletion/stale safety, cancellation, dark-paper pixels. Fresh output tests/v118-pdf-highlights/.
+8. Full Node suite after integration at this checkpoint:980/980 pass,8.52s, recorded in node-suite.txt. Parent is still integrating other work and will do final exact-tree checks. git diff --check clean.
+9. Gallery and notebook screenshots visually inspected; CSS uses existing theme variables. Research notebook sample uses synthetic host notes; this is not a native Windows screenshot.
+
+Changed owned implementation files
+app/src/main/assets/beamer-model.mjs
+app/src/main/assets/beamer-layouts.mjs (new)
+app/src/main/assets/beamer-workspace.mjs
+app/src/main/assets/beamer-workspace.css
+app/src/main/assets/beamer-preview.mjs
+app/src/main/assets/tex/engine.mjs
+app/src/main/assets/local-pdf-selection.mjs
+app/src/main/assets/local-pdf-viewer.mjs
+app/src/main/assets/local-pdf-viewer.css
+app/src/main/assets/pdf-highlights.mjs
+app/src/main/assets/pdf-workspace.mjs
+app/src/main/assets/pdf-notebook.mjs (new)
+app/src/main/assets/pdf-annotations.mjs
+app/src/main/assets/pdf-annotation-export.mjs
+Tests/harnesses: tests/rendering-v118.test.mjs; tools/test-rendering-v118.mjs; tools/test-engine-close-v118.mjs.
+
+Limits and review notes
+- No native Windows installation/real user vault claim. No external presenter window or persisted notebook categories were added.
+- Complete-deck source and shared DeckSession ownership remain unchanged. Source and navigation offsets remain UTF-16. Plain PDF output remains authoritative; no changes to source-position verification.
+- The 10k source-line cap includes generated envelope lines in a saved deck; near-limit raw imports stay original and editable through Deck source rather than being silently rewritten over budget.
+- The local PDF reader still renders only visible pages, independently from PDFLaTeX. Notebook searching/reading does not compile the whole document.
+- Highlight indexing still performs exact full-document indexing when actually needed; startup deferral changes when it happens. Existing normal-note page rasterization remains eager.
+- The All slides dialog uses the current session snapshot and re-evaluates it on user search/page operations; no new long-lived session listener is retained after its owner is destroyed.

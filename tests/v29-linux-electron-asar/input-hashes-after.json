@@ -1,0 +1,110 @@
+{
+  "resources/app.asar": {
+    "bytes": 136725496,
+    "sha256": "7b8d0803aa136c792e3dbe26951d326cbaa83f2ab0f4cbc9348848f7879bce7c"
+  },
+  "resources/app.asar.unpacked/desktop/note-history.cjs": {
+    "bytes": 34127,
+    "sha256": "ff222f9193cfc40c684730e656abec827a592ecc95bca6ec4f2ecc764f7ef43a"
+  },
+  "resources/app.asar.unpacked/desktop/document-limits.cjs": {
+    "bytes": 860,
+    "sha256": "f949ad916d6399fe110ccc27267475d072f4c53c0d01091541241991a9c575b6"
+  },
+  "resources/app.asar.unpacked/desktop/search-index-worker.cjs": {
+    "bytes": 4674,
+    "sha256": "565c8c561c16a52f46936ae3dc1859bd4231ec8be9fb219233874c2e400fe973"
+  },
+  "resources/app.asar.unpacked/desktop/vault-store.cjs": {
+    "bytes": 46974,
+    "sha256": "94ae0390bb532f8276d0b5455ba3fa0591eb7661e639d6966f6db4fb394ff484"
+  },
+  "resources/app.asar.unpacked/desktop/image-data.cjs": {
+    "bytes": 2600,
+    "sha256": "ccc22a9154b8ea0583ff59746f07f9a94c0b47c5be7df578401038f4dca5cd56"
+  },
+  "resources/app.asar.unpacked/desktop/pdf-store-worker.cjs": {
+    "bytes": 2945,
+    "sha256": "5970b439247741232fd88151b58c99031162382181811d6c50f4bbdff78b5dfa"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/appearance-colors.mjs": {
+    "bytes": 1243,
+    "sha256": "cb8b60e898dc9566605c97ca22dccae25d68876d15780d04ec0d2902800bd9cf"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/research-backup.mjs": {
+    "bytes": 10078,
+    "sha256": "404798443fd3506b4b0506550121d761b0078a030f8fcbc6b517c8bc2356986f"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/pdf-annotation-export.mjs": {
+    "bytes": 24275,
+    "sha256": "20ddd2730f6c367dc97594a0225687b40b06b68b99c0c5b8539f57ab2b8c523f"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/pdf-annotations.mjs": {
+    "bytes": 6595,
+    "sha256": "db9cfdb3550244f2fc78c5c3ed899183a92219a3e2a932177149ffe421eb668e"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/package-preamble.mjs": {
+    "bytes": 6357,
+    "sha256": "afda854fc3fffca9294cc8aa6cb9bb834e62d7eb6ca2c1020228b928c392b7cd"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/document-limits.mjs": {
+    "bytes": 1121,
+    "sha256": "fecdfecc96a23135034494b890421ba4fa84c49794af79396e2bfec96e2cba53"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/callouts.mjs": {
+    "bytes": 51315,
+    "sha256": "06e9a33171810603196c321c71f6f4547d76baed3613a5189a69df96cbe28bb3"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/assumption-tracking.mjs": {
+    "bytes": 17708,
+    "sha256": "121ddc6b3acd2da1f92edba5c31999f33999074fab211923c7eb8acdffec763d"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/core.mjs": {
+    "bytes": 53588,
+    "sha256": "28c7b6baecbd12a9fe28a78176d009bf7b740f6600bc407cd79c63681bffefab"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/shared-latex-core.mjs": {
+    "bytes": 4123,
+    "sha256": "801afb68d776d4a5b34cea6d2517a8c8fc9032c438a1809df6440d8db14dd777"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/live-source.mjs": {
+    "bytes": 12020,
+    "sha256": "e6e766114efa1a3ab9d5b6e50132ab5244df754acb9275a9e4dd529b5279f35a"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/font-catalog.mjs": {
+    "bytes": 10004,
+    "sha256": "e91e6eaba92f7fa88db70ed72667c5671457080f2c7a5337a72e3651beb60675"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/active-resources.mjs": {
+    "bytes": 7968,
+    "sha256": "5c4e037e19b14588603719446fcb5a3cb45be75dcacd509111b1982fc0c29fca"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/callout-transforms.mjs": {
+    "bytes": 9441,
+    "sha256": "22a8cb5ff2ea96906dfaa1c19a2f7ac406cc2fc107fec745a44257e55572788e"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/derivation-replay.mjs": {
+    "bytes": 24116,
+    "sha256": "212822bf5204dace77dd561747dcfa7e644d93878f798eaa2acaaf1e6933ad6c"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/research-context.mjs": {
+    "bytes": 8374,
+    "sha256": "bac8653ff161b71c1f2996e5af9254255f991d9a4c7449d0e0563cb2a1095a77"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/note-discovery.mjs": {
+    "bytes": 9252,
+    "sha256": "5eb65928ae54dcc07d9f1b49f24821fb3cd327a39ce8b9aeb3f565ceca915d38"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/editor-assist.mjs": {
+    "bytes": 28690,
+    "sha256": "9e9ddde10c92e6b331da956327cb5c9cb656cc4d3d5f65238c82eb601b519686"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/beamer-model.mjs": {
+    "bytes": 41953,
+    "sha256": "3a283e94c0855347712bbb7e82719e5555f137bc9779494ebcc3d1e272874c68"
+  },
+  "resources/app.asar.unpacked/app/src/main/assets/vendor/pdf-lib.mjs": {
+    "bytes": 523417,
+    "sha256": "72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969"
+  }
+}

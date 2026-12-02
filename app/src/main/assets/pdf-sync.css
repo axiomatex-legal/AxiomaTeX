@@ -1,0 +1,5 @@
+/* Source/PDF location hints are preview-only and do not intercept selection. */
+.pdf-sync-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4;}
+.pdf-sync-overlay polygon{fill:#ffe35c;fill-opacity:.43;stroke:#b78516;stroke-opacity:.75;stroke-width:1;vector-effect:non-scaling-stroke;animation:axiom-sync-fade 3s linear both;}
+@keyframes axiom-sync-fade{0%,76%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pdf-sync-overlay polygon{animation:none}}

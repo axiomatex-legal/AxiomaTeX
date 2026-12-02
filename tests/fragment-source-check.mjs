@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {unnumberedFragment, fragmentDocument, fragmentOverflow} from '../app/src/main/assets/typesetter.mjs';
+const raw=String.raw;
+const original=raw`\begin{proof}\begin{align}a&=b\tag{A}\\c&=d\end{align}\end{proof}`;
+assert.equal(unnumberedFragment(original),raw`\begin{proof}\begin{align*}a&=b\tag{A}\\c&=d\end{align*}\end{proof}`);
+for(const source of [raw`% \begin{align} comment`,raw`\verb|\begin{equation}|`,raw`\verb*+\end{align}+`,raw`\\begin{align}`,raw`\begin{verbatim}\begin{equation}\end{equation}\end{verbatim}`,raw`\begin{align*}a&=b\end{align*}`]) assert.equal(unnumberedFragment(source),source);
+assert.equal(unnumberedFragment('\\begin% comment\n{equation}a=b\\end{equation}'),'\\begin% comment\n{equation*}a=b\\end{equation*}');
+const log='AXIOM-FRAGMENT-0\nOverfull \\hbox (32.04pt too wide) detected\nAXIOM-FRAGMENT-1\nOverfull \\hbox (5.20pt too wide) detected';
+assert.deepEqual(fragmentOverflow(log,2),{widths:[32.04,5.2],vertical:false,unassigned:false});
+const document=fragmentDocument([{type:'environment',source:raw`\begin{theorem}See [[Vector spaces|the vector space]].\end{theorem}`}]);
+assert(document.includes(raw`\newtheorem*{theorem}{Theorem}`));assert(document.includes(raw`\textit{the vector space}`));assert(!document.includes('[['));
+console.log('Fragment conversion preserves source, explicit tags, comments, verbatim text, escapes and wiki aliases; overflow markers resolve correctly.');

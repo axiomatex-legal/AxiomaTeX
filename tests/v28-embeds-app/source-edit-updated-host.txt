@@ -1,0 +1,60 @@
+               Embed integration host
+
+Host before.
+
+
+      Embedded: Native source / Native heading
+
+
+
+     Native heading
+     NATIVESECTIONUPDATED.
+
+
+
+
+NavigationAfterEmbed remains original host prose.
+
+
+      Embedded: Whole source
+
+     WHOLEINCLUDEDTHETA.
+
+
+
+
+      Embedded: Pending source
+
+     PDF inclusion has not been chosen.
+
+
+
+
+      Embedded: Imported/Research / Imported section
+
+
+
+
+                                  1
+Imported section
+IMPORTEDSECTIONALPHA.
+
+
+
+
+Embedded: Imported/Research / ^imported-block
+
+IMPORTEDBLOCKBETA.
+
+
+
+
+Embedded: Native source / ^native-block
+
+NATIVEBLOCKBETA.
+
+
+
+
+                            2
+

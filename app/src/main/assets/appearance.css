@@ -1,0 +1,145 @@
+/* Default delegates individual cream/green shades to the original CSS. */
+:root{font-family:var(--ui-font,Arial,Helvetica,sans-serif);font-size:calc(16px * var(--ui-scale,1))}
+.live-editor{font-family:var(--live-font,LM,Georgia,serif);color:var(--live-ink,#273b34);caret-color:var(--live-ink,#273b34)}
+.note-heading input{font-family:var(--live-font,LM,Georgia,serif)}
+.packages-panel{font-family:var(--ui-font,Arial,Helvetica,sans-serif);color:var(--ink)}
+:root[data-ui-size="custom"] .packages-panel{font-size:calc(12px * var(--ui-scale))}
+:root[data-ui-size="custom"] .package-status{font-size:calc(11px * var(--ui-scale))}
+:root[data-ui-font="custom"] :is(.brand strong,.brand-sub,.eyebrow,.button,.icon-button,.pane-type-select,.pane-note-select,.pane-note-slot,.pane-zoom button,.pane-options,.workspace-menu,.note-access button,.segmented button,.note-meta,.note-footer,.graph-header h2,.graph-help,.graph-controls,.graph-controls button,.connections button,.connections button span,.graph-footer,.modal,.modal-heading h2,.modal input,.modal select,.setting-label,.settings .muted,.settings summary,.subtle-button,.primary-button,.compile-status,.note-row strong,.note-row small,.vault-row,.pdf-layout-toolbar,.pdf-layout-toolbar input,.pdf-layout-toolbar select,.pdf-layout-toolbar button,.pdf-layout-toolbar label,.quick-sty-button,.project-files-button,.research-tools-button,.image-figure-size-button,.image-edit-drawing-button,.image-workflow-dialog,.image-workflow-dialog select,.image-workflow-dialog button,.overleaf-file-tree,.oft-reopen-btn,.axiom-menu-trigger,.axiom-popover-card,.backlink-results-popover){font-family:var(--ui-font)}
+:root[data-ui-font="custom"] .axiom-graph .ag-label,:root[data-ui-font="custom"] .axiom-graph .ag-empty{font-family:var(--ui-font)}
+:root[data-ui-size="custom"] :is(.button,.workspace-menu,.vault-row,.setting-label,.settings .muted,.graph-help){font-size:calc(12px * var(--ui-scale))}
+:root[data-ui-size="custom"] :is(.workspace-pane-toolbar button,.workspace-pane-toolbar select,.segmented button,.pdf-layout-toolbar input,.pdf-layout-toolbar select,.graph-controls button,.compile-status,.quick-sty-button,.project-files-button,.research-tools-button,.image-figure-size-button,.image-edit-drawing-button,.oft-reopen-btn){font-size:calc(11px * var(--ui-scale))}
+:root[data-ui-size="custom"] :is(.pane-note-slot,.note-access button,.note-meta,.note-footer,.graph-footer,.pdf-layout-toolbar label,.pdf-layout-footer,.subtle-button){font-size:calc(10px * var(--ui-scale))}
+:root[data-ui-size="custom"] .eyebrow{font-size:calc(9px * var(--ui-scale))}
+:root[data-ui-size="custom"] .axiom-graph .ag-label{font-size:calc(11px * var(--ui-scale))}
+:root[data-ui-size="custom"] .topbar{height:auto;min-height:38px}
+:root[data-ui-size="custom"] .workspace-pane-toolbar{flex-wrap:wrap}
+:root[data-ui-size="custom"] .pdf-layout-toolbar select,:root[data-ui-size="custom"] .pdf-layout-toolbar input{height:auto;min-height:calc(31px * var(--ui-scale))}
+:root[data-theme-colors="custom"] :is(.button,.icon-button,:where(.formula-tools button,.workspace-pane-toolbar button:not(.pane-drag-handle):not(.pane-options > div button),.workspace-pane-toolbar select,.workspace-pane-toolbar .pane-options>summary,.pane-body .note-access:not(.axiom-note-popover *) button,.render-source-tools button,.pdf-layout-footer button:not(.apply-layout),.workspace-menu button,.graph-controls button,.round-button,.axiom-menu-trigger)){background:var(--appearance-toolbar);color:var(--ink);border-color:var(--craft-border,var(--line))}
+:root[data-theme-colors="custom"] :is(.workspace-pane-toolbar,.formula-tools,.note-footer,.pdf-layout-toolbar,.tag,.segmented){background:var(--appearance-toolbar);border-color:var(--craft-hairline,var(--line))}
+:root[data-theme-colors="custom"] :is(.modal,.workspace-menu,.pane-options>div,.link-workflow-dialog,.image-workflow-dialog,.axiom-popover-card,.backlink-results-popover){background:var(--paper);color:var(--ink);border-color:var(--craft-border,var(--line))}
+:root[data-theme-colors="custom"] :is(.note-heading input,.pane-note-slot,.note-access:not(.axiom-note-popover *) button,.source-editor,.setting-label,.modal-heading h2,.settings summary,.graph-header h2,.connections button,.note-row strong,.pdf-layout-toolbar select,.pdf-layout-toolbar input,.lw-form label,.lw-form input,.lw-form select){color:var(--ink)}
+:root[data-theme-colors="custom"] :is(.eyebrow,.brand-sub,.offline,.note-meta,.note-footer,.graph-help,.graph-controls,.graph-footer,.connection-title>span:last-child,.connections button span,.settings .muted,.settings details,.setting-label span,.subtle-button,.note-row small,.pdf-layout-toolbar label,.pdf-layout-footer,.pane-note-slot,.workspace-menu small,.lw-intro,.lw-target-hint){color:var(--muted)}
+:root[data-theme-colors="custom"] :is(.segmented button[aria-selected=true],.modal input,.modal textarea,.modal select,.settings code,.pdf-layout-toolbar input,.pdf-layout-toolbar select){background-color:var(--paper);color:var(--ink);border-color:var(--craft-border,var(--line))}
+:root[data-theme-colors="custom"] :is(.segmented button:not([aria-selected=true]),.tag){color:var(--muted)}
+:root[data-theme-colors="custom"] .pdf-navigation-hint{background:var(--appearance-toolbar);color:var(--muted);border-color:var(--craft-border,var(--line))}
+:root[data-theme-colors="custom"] :is(.pdf-margins,.pdf-margins summary,.pdf-margins summary span,.pdf-layout-toolbar .muted){color:var(--muted)}
+:root[data-theme-colors="custom"] :is(.primary-button,.apply-layout,.pane-body .axiom-pdf-layout-popover .pdf-layout-toolbar button.button.apply-layout,.vault-create-actions .vault-create-primary,[data-id="download-name-modal"] .button.primary){background:var(--teal);color:var(--appearance-accent-ink);border-color:var(--teal)}
+:root[data-theme-colors="custom"] :is(.primary-button,.apply-layout,.pane-body .axiom-pdf-layout-popover .pdf-layout-toolbar button.button.apply-layout,.vault-create-actions .vault-create-primary,[data-id="download-name-modal"] .button.primary):hover:not(:disabled){background:var(--craft-primary-hover,var(--teal));color:var(--appearance-accent-ink);border-color:var(--craft-primary-hover,var(--teal))}
+:root[data-theme-colors="custom"] :is(.primary-button,.apply-layout,.pane-body .axiom-pdf-layout-popover .pdf-layout-toolbar button.button.apply-layout,.vault-create-actions .vault-create-primary,[data-id="download-name-modal"] .button.primary):active:not(:disabled){background:var(--craft-primary-active,var(--teal));border-color:var(--craft-primary-active,var(--teal))}
+:root[data-theme-colors="custom"] .button.danger-button{background:var(--appearance-toolbar);color:var(--error-ink,#b23d36);border-color:color-mix(in srgb,var(--error-ink,#b23d36) 44%,var(--craft-border,var(--line)))}
+:root[data-theme-colors="custom"] .button.danger-button:hover:not(:disabled){background:color-mix(in srgb,var(--error-ink,#b23d36) 11%,var(--paper));color:var(--error-ink,#b23d36);border-color:color-mix(in srgb,var(--error-ink,#b23d36) 62%,var(--craft-border,var(--line)))}
+:root[data-theme-colors="custom"] .button.danger-button:active:not(:disabled){background:color-mix(in srgb,var(--error-ink,#b23d36) 18%,var(--paper))}
+:root[data-theme-colors="custom"] :is(.compile-status,.note-row.active strong,.pdf-layout-footer button:not(.apply-layout)){color:var(--teal)}
+:root[data-theme-colors="custom"] .live-editor .wiki-link{color:var(--teal);text-decoration-color:color-mix(in srgb,var(--teal) 60%,transparent)}
+:root[data-theme-colors="custom"] .live-editor .wiki-link:hover{color:var(--teal);text-decoration-color:currentColor}
+:root[data-theme-colors="custom"] .live-editor .wiki-link-overlay{border-bottom-color:var(--teal)}
+:root[data-theme-colors="custom"] .math-widget{color:var(--live-ink)}
+:root[data-theme-colors="custom"] :where(.lw-form input,.image-workflow-dialog .iw-field input,.image-workflow-dialog .iw-field select,.image-workflow-dialog .iw-field textarea,.image-workflow-dialog .iw-empty,.image-workflow-dialog .iw-consent,.image-workflow-dialog .iw-button:not(.iw-primary)){background:var(--appearance-toolbar);color:var(--ink);border-color:var(--craft-border,var(--line))}
+:root[data-theme-colors="custom"] :is(.image-workflow-dialog h2,.image-workflow-dialog .iw-field,.image-workflow-dialog .iw-settings>p:first-child){color:var(--ink)}
+:root[data-theme-colors="custom"] :is(.image-workflow-dialog .iw-intro,.image-workflow-dialog .iw-image-detail,.image-workflow-dialog .iw-empty small,.image-workflow-dialog .iw-field small,.image-workflow-dialog .iw-footnote,.image-workflow-dialog .iw-optional){color:var(--muted)}
+:root[data-theme-colors="custom"] :is(.image-workflow-dialog .iw-text-button,.image-workflow-dialog .iw-status:not([data-error=true]),.image-workflow-dialog .iw-ocr-status){color:var(--teal)}
+:root[data-theme-colors="custom"] .image-workflow-dialog .iw-primary{background:var(--teal);color:var(--appearance-accent-ink);border-color:var(--teal)}
+:root[data-theme-colors="custom"] .image-workflow-dialog .iw-primary:hover:not(:disabled){background:var(--craft-primary-hover,var(--teal));color:var(--appearance-accent-ink);border-color:var(--craft-primary-hover,var(--teal))}
+:root[data-theme-colors="custom"] .image-workflow-dialog .iw-primary:active:not(:disabled){background:var(--craft-primary-active,var(--teal));border-color:var(--craft-primary-active,var(--teal))}
+:root[data-theme-colors="custom"] :is(.graph-pane,.pane-body .graph-pane){background:var(--appearance-graph)}
+:root[data-theme-colors="custom"] :is(.connections,.graph-footer,.connections button,.settings-divider,.note-row,.pdf-layout-toolbar,.formula-tools,.image-workflow-dialog .iw-dialog-footer){border-color:var(--craft-hairline,var(--line))}
+:root[data-theme-colors="custom"] .axiom-graph{background-color:var(--appearance-graph);color:var(--ink);background-image:none}
+:root[data-theme-colors="custom"] .axiom-graph .ag-label{fill:var(--ink);stroke:var(--appearance-graph)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-core{stroke:var(--appearance-graph);fill:var(--teal)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node:nth-of-type(3n):where(:not(.ag-annotation):not(.ag-pdf)) .ag-core{fill:color-mix(in srgb,var(--teal) 65%,var(--ink))}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.ag-annotation .ag-core{fill:color-mix(in srgb,var(--teal) 84%,var(--paper))}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.ag-pdf .ag-core{fill:color-mix(in srgb,var(--teal) 64%,var(--ink))}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.is-missing .ag-core{fill:var(--appearance-graph);stroke:var(--muted)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.is-missing .ag-label,:root[data-theme-colors="custom"] .axiom-graph .ag-empty{fill:var(--muted);color:var(--muted)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.is-active .ag-core{fill:#d4a757;stroke:var(--ink)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.is-active .ag-label{fill:var(--ink)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.is-focus-origin .ag-label{fill:var(--ink)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.is-focus-origin .ag-core{fill:#d4a757;stroke:var(--ink)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node:focus-visible .ag-core{stroke:var(--ink)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-edge{stroke:color-mix(in srgb,var(--muted) 56%,transparent)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-edge.is-active{stroke:color-mix(in srgb,var(--teal) 76%,transparent)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-edge.is-spotlight{stroke:var(--teal)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-edge.is-connected{stroke:var(--teal)}
+:root[data-theme-colors="custom"] .axiom-graph .ag-halo{fill:var(--teal)}
+:root[data-theme-colors="custom"] .graph-help code{color:var(--teal)}
+:root[data-theme-colors="custom"] .graph-container{background-image:none}
+:root[data-theme-colors="custom"] .pdf-preview{background:var(--bg)}
+:root[data-theme-colors="custom"] .pdf-preview canvas{background:var(--pdf-paper)}
+:root[data-theme-colors="custom"] .workspace-pane.active-pane{border-color:var(--craft-border-active,var(--teal))}
+:root[data-theme-colors="custom"] .pane-divider:before{background:var(--muted)}
+:root[data-theme-colors="custom"] .pane-divider:hover:before,:root[data-theme-colors="custom"] .pane-divider:focus-visible:before{background:var(--teal)}
+:root[data-theme-colors="custom"] :is(button,input,textarea,select,[contenteditable],summary):focus-visible{outline-color:var(--craft-focus-ring,var(--teal))}
+:root[data-theme-colors="custom"] .toast{background:var(--teal);color:var(--appearance-accent-ink,#fff)}
+:root[data-theme-colors="custom"] .offline i,:root[data-theme-colors="custom"] .compile-status:not([data-state=working]):not([data-state=error]):not([data-state=waiting]) .status-dot{background:var(--teal)}
+:root[data-theme-colors="custom"] .math-widget:hover{outline-color:color-mix(in srgb,var(--teal) 55%,transparent)}
+:root[data-theme-colors="custom"] .editor-scroll{scrollbar-color:auto}
+:root[data-theme-colors="custom"] .live-editor:empty:before,:root[data-theme-colors="custom"] .empty-preview,:root[data-theme-colors="custom"] .empty-list{color:var(--muted)}
+:root[data-theme-colors="custom"] .settings input[type=range]{accent-color:var(--teal)}
+:root[data-theme-colors="custom"] .modal-backdrop{background:var(--craft-backdrop,color-mix(in srgb,var(--ink) 34%,transparent))}
+:root[data-theme-colors="custom"] :is(.appearance-dialog,.ap-name-dialog,.callout-dialog,.document-identity-dialog,.image-workflow-dialog,.link-workflow-dialog:not(.is-compact),.note-history-dialog,.shortcut-manager-dialog,.shortcut-footnote-dialog)::backdrop{background:var(--craft-backdrop,color-mix(in srgb,var(--ink) 42%,transparent))}
+:root[data-theme-colors="custom"] .beamer-preview:fullscreen,:root[data-theme-colors="custom"] .beamer-preview.presentation-window,:root[data-theme-colors="custom"] .beamer-preview.presenting .beamer-slide-stage{background:#0c090c}
+:root[data-theme-colors="custom"] .beamer-preview.presenting .beamer-preview-toolbar,:root[data-theme-colors="custom"] .beamer-preview.presenting .beamer-preview-footer{background:#0c090c;color:#e7e4e7;border-color:#2a212c}
+:root[data-theme-colors="custom"] .beamer-preview.presenting .beamer-preview-toolbar button,:root[data-theme-colors="custom"] .beamer-preview.presenting .beamer-preview-toolbar input{background:#1d161e;color:#fafafa;border-color:#463947}
+
+.appearance-dialog{padding:0;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-2xl,14px);width:min(760px,calc(100vw - 36px));max-width:none;max-height:min(850px,calc(100dvh - 36px));background:var(--paper);color:var(--ink);box-shadow:var(--craft-shadow-modal,0 2px 6px rgba(0,0,0,.08),0 18px 42px rgba(0,0,0,.18));font-family:var(--ui-font,Arial,Helvetica,sans-serif);font-size:calc(12px * var(--ui-scale,1))}
+.appearance-dialog::backdrop{background:var(--craft-backdrop,#12201880)}
+.ap-shell{display:flex;flex-direction:column;max-height:min(850px,calc(100dvh - 38px));min-height:0}
+.ap-heading{display:flex;justify-content:space-between;gap:20px;align-items:start;padding:22px 25px 14px;flex:none}
+.ap-heading h2{font:400 calc(29px * var(--ui-scale,1))/1.15 var(--live-font,LM,serif);margin:0 0 7px}
+.ap-heading p,.ap-preset-hint,.ap-intro{color:var(--muted);line-height:1.6;margin:0;font-size:calc(12px * var(--ui-scale,1))}
+.ap-close{font-size:27px;line-height:1;border:0;background:transparent;color:var(--ink);padding:2px 3px}
+.ap-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 25px;flex:none}
+.ap-presets>button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:11px 8px;border:1px solid var(--craft-hairline,var(--line));background:var(--craft-surface-bar,var(--appearance-toolbar));border-radius:8px;color:var(--ink);font-size:inherit;white-space:nowrap}
+.ap-presets>button[aria-pressed=true]{background:var(--paper);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal),var(--craft-shadow-xs,none)}
+.ap-swatch{width:20px;height:20px;display:inline-block;border-radius:5px;border:1px solid #8c9488;box-shadow:inset 6px 0 #0001}
+.ap-swatch-mauve{background:#fafafa;border-color:#594c5b;box-shadow:inset 7px 0 #79697b}
+.ap-swatch-default{background:#fffefa;border-color:#326e61;box-shadow:inset 6px 0 #f4f2eb}.ap-swatch-dark{background:#222827}.ap-swatch-light{background:#fff}
+.ap-swatch-default2{background:#f8f5f1;border-color:#d79719;box-shadow:inset 6px 0 #eee7dd}.ap-swatch-dark2{background:#2e261f;border-color:#e5aa1f;box-shadow:inset 6px 0 #26211c}
+.ap-preset-hint{padding:10px 25px 15px;font-size:calc(11px * var(--ui-scale,1))}
+.ap-tabs{display:flex;padding:0 25px;gap:5px;border-bottom:1px solid var(--craft-hairline,var(--line));flex:none;overflow-x:auto}
+.ap-tabs button{padding:10px 14px;color:var(--muted);font:inherit;font-weight:500;border:0;border-bottom:2.5px solid transparent;background:transparent;white-space:nowrap;border-radius:6px 6px 0 0}
+.ap-tabs button:hover:not([aria-selected=true]){color:var(--ink);background:var(--craft-hover-wash,transparent)}
+.ap-tabs button[aria-selected=true]{border-bottom-color:var(--teal);color:var(--ink);font-weight:500}
+.ap-panels{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1}
+.ap-panel{padding:20px 25px 26px;min-height:295px}
+.ap-intro{margin:0 0 18px}
+.ap-field{display:grid;grid-template-columns:minmax(115px,.85fr) minmax(0,1.65fr);align-items:center;gap:15px;padding:11px 0;border-bottom:1px solid var(--craft-hairline,var(--line))}
+.ap-field>label{line-height:1.5;font-size:inherit}
+.ap-field select,.ap-field input[type=text],.ap-field input[type=number]{border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-md,6px);background-color:var(--paper);color:var(--ink);font-family:inherit;font-size:inherit;padding:7px 9px;min-width:0;width:100%;height:34px}
+.ap-size-controls{display:flex;align-items:center;gap:9px;min-width:0}
+.ap-size-controls input[type=range]{flex:1;min-width:0;accent-color:var(--teal)}
+.ap-size-controls input[type=number]{width:64px;flex:none;font-variant-numeric:tabular-nums}
+.ap-size-controls>span{color:var(--muted)}
+.ap-color-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ap-color-controls input[type=color]{width:34px;height:34px;padding:2px;background:var(--paper);border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-md,6px);cursor:pointer;flex:none}
+.ap-color-controls input.ap-hex{width:84px;font-family:LMMono,monospace;font-size:13px;flex:none}
+.ap-palette{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-width:82px}
+.ap-palette button{width:17px;height:17px;padding:0;border:1px solid var(--craft-border-strong,#7b847c77);border-radius:50%;flex:none}
+.ap-palette button:hover{transform:scale(1.12)}
+.ap-palette button:focus-visible{outline-offset:2px}
+.ap-live-sample,.ap-pdf-sample{margin:22px 0 0;padding:22px;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-lg,10px);line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.ap-pdf-sample{font-family:LM,serif;font-size:20px;max-width:350px;margin-inline:auto;aspect-ratio:1.6;box-shadow:var(--craft-shadow-paper,none)}
+.ap-contrast{font-size:calc(11px * var(--ui-scale,1));color:var(--muted);text-align:center;margin:12px 0 20px;font-variant-numeric:tabular-nums}
+.ap-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 25px;border-top:1px solid var(--craft-hairline,var(--line))}
+.ap-status{flex:1;font-size:calc(11px * var(--ui-scale,1));color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.ap-status[data-error=true]{color:var(--error-ink,#ca674f)}
+.appearance-dialog .button,.ap-footer button,.ap-reset-reading{font-family:inherit;background:var(--appearance-toolbar);color:var(--ink);border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-md,6px);padding:8px 12px;cursor:pointer}
+.ap-footer .ap-done{background:var(--teal);border-color:var(--teal);color:var(--craft-accent-ink,var(--appearance-accent-ink,#fff));font-weight:600;padding:8px 16px;box-shadow:var(--craft-shadow-xs,none)}
+.ap-footer .ap-done:hover:not(:disabled){background:var(--craft-primary-hover,var(--teal));border-color:var(--craft-primary-hover,var(--teal));color:var(--craft-accent-ink,var(--appearance-accent-ink,#fff))}
+.ap-footer .ap-done:active:not(:disabled){background:var(--craft-primary-active,var(--teal));border-color:var(--craft-primary-active,var(--teal))}
+.ap-reset-reading{margin:0 0 14px}
+.ap-saved-themes{display:grid;gap:12px;min-width:0}
+.ap-reading-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.ap-reading-card{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;padding:8px;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-xl,12px);background:var(--appearance-toolbar);color:var(--ink);font:inherit;white-space:normal}
+.ap-reading-card[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.ap-reading-sample{display:flex;align-items:center;min-height:75px;padding:12px;border:1px solid var(--craft-hairline,var(--line));border-radius:var(--craft-r-xs,4px);line-height:1.4;overflow-wrap:anywhere}
+.ap-reading-card>strong{font-size:1.05em}.ap-reading-summary,.ap-reading-rationale{font-size:.92em;line-height:1.5}.ap-reading-summary{color:var(--muted)}
+@media(max-width:560px){.ap-reading-cards{grid-template-columns:1fr}.ap-reading-sample{min-height:64px}}
+.ap-saved-themes>label{font-weight:600}.ap-saved-themes>select{min-width:0;width:100%;padding:9px;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-md,6px);font:inherit;color:var(--ink);background-color:var(--paper);text-overflow:ellipsis}
+.ap-saved-preview{margin:0;color:var(--muted);line-height:1.6;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ap-saved-actions{display:flex;gap:7px;flex-wrap:wrap}.ap-saved-actions button,.ap-save-theme,.ap-name-dialog button{padding:8px 11px;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-md,6px);font:inherit;color:var(--ink);background:var(--appearance-toolbar);cursor:pointer}
+.ap-saved-actions button:disabled{opacity:.5;cursor:default}.ap-save-theme{justify-self:start;margin:5px 0}.ap-saved-themes .ap-intro{font-size:calc(11px * var(--ui-scale,1));margin:3px 0 0}
+.ap-name-dialog{width:min(430px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-xl,12px);padding:22px;background:var(--paper);color:var(--ink);font:calc(13px * var(--ui-scale,1))/1.5 var(--ui-font,Arial,sans-serif);box-shadow:var(--craft-shadow-modal,0 2px 6px rgba(0,0,0,.08),0 18px 42px rgba(0,0,0,.18))}
+.ap-name-dialog::backdrop{background:var(--craft-backdrop,#12201880)}.ap-name-dialog h2{font:600 1.35em/1.3 var(--ui-font,Arial,sans-serif);margin:0 0 12px}.ap-name-intro{color:var(--muted);overflow-wrap:anywhere;margin:0 0 16px}.ap-name-dialog label{display:block;margin-bottom:5px}.ap-name-dialog input{display:block;box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-md,6px);padding:9px;background:var(--paper);color:var(--ink);font:inherit}.ap-name-dialog [hidden]{display:none!important}.ap-name-error{font-size:.9em;color:var(--error-ink,#a34437);margin:10px 0;overflow-wrap:anywhere}.ap-name-dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ap-name-dialog button[type=submit]{background:var(--teal);color:var(--appearance-accent-ink,#fff);border-color:var(--teal)}
+@media(max-width:560px){.appearance-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}.ap-shell{max-height:calc(100dvh - 22px)}.ap-heading{padding:18px 17px 12px}.ap-presets{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 17px;gap:6px}.ap-presets>button{padding:10px 5px}.ap-preset-hint{padding:10px 17px}.ap-tabs{padding:0 12px;gap:0}.ap-tabs button{padding:10px 11px}.ap-panel{padding:17px}.ap-field{grid-template-columns:1fr;gap:7px}.ap-footer{padding:12px 17px}.ap-color-controls{flex-wrap:nowrap}.ap-palette{min-width:0}.ap-heading h2{font-size:25px}}

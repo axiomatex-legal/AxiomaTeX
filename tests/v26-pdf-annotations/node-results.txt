@@ -1,0 +1,24 @@
+✔ metadata normalizes dates, page groups, colors, and safe provenance (49.51593ms)
+✔ invalid and crossed quadrilaterals cannot enter persisted metadata (0.782587ms)
+✔ a highlight/comment export preserves original pages, forms, text, and attachments (29.48518ms)
+✔ optional typeset notes append a directory and pages with links in both directions (19.83515ms)
+✔ re-exporting a recovered original does not duplicate annotations or appendix pages (20.611389ms)
+✔ image and project resources round-trip exactly without executing or renaming them (13.275758ms)
+✔ unsafe resource paths and duplicate resources fail rather than silently lose files (6.466084ms)
+✔ comments without visible highlighting and highlights without notes are supported (4.193203ms)
+✔ wrong originals and out-of-page selections fail with actionable diagnostics (2.349316ms)
+✔ unknown, duplicate, or orphan annotation-note identities are rejected (1.275487ms)
+✔ ordinary PDFs return no bundle and corrupt claimed bundles are never imported as originals (2.341985ms)
+✔ signed inputs retain exact originals and report changed-copy signature limitations (9.679238ms)
+✔ encrypted PDFs are refused for annotation with clear unencrypted-copy instructions (2.92752ms)
+✔ inherited preambles and bibliography styles remain portable without overwriting explicit preambles (13.343924ms)
+✔ case-conflicting project files and reserved Windows names are rejected on export (3.987549ms)
+✔ large base64 resources use bounded linear validation and round-trip correctly (124.438372ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 420.729567

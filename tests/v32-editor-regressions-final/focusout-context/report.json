@@ -1,0 +1,563 @@
+{
+  "assets": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/app/src/main/assets",
+  "fixture": "outer-measure.tex",
+  "raster": "Synthetic measured monospace phrase in the real host environment",
+  "checks": [
+    {
+      "name": "Visible caret preserves rendered context across focusout",
+      "zoom": 1,
+      "away": false,
+      "target": {
+        "x": 243.8162109375,
+        "y": 209.12500000000006
+      },
+      "beforeClick": {
+        "scrollTop": 3314,
+        "scrollHeight": 4230,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": null,
+        "caret": null,
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "revealed": {
+        "scrollTop": 6461,
+        "scrollHeight": 9125,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 194.359375,
+          "bottom": 224.359375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "beforeBlur": {
+        "scrollTop": 6461,
+        "scrollHeight": 9125,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 194.359375,
+          "bottom": 224.359375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "collapsed": {
+        "scrollTop": 3314,
+        "scrollHeight": 4230,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "rendered": {
+        "x": 243.8162109375,
+        "y": 209.12500000000006
+      },
+      "renderedVisible": true,
+      "correctCaret": true,
+      "naturalClamp": 3772,
+      "ok": true,
+      "background": {
+        "scrollTop": 3314,
+        "scrollHeight": 4230,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      }
+    },
+    {
+      "name": "Visible caret preserves rendered context across focusout",
+      "zoom": 1.4,
+      "away": false,
+      "target": {
+        "x": 288.6393297467913,
+        "y": 209.677734375
+      },
+      "beforeClick": {
+        "scrollTop": 5582,
+        "scrollHeight": 6762,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "revealed": {
+        "scrollTop": 10962,
+        "scrollHeight": 15027,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 188.078125,
+          "bottom": 230.078125,
+          "height": 42
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "beforeBlur": {
+        "scrollTop": 10962,
+        "scrollHeight": 15027,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 188.078125,
+          "bottom": 230.078125,
+          "height": 42
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "collapsed": {
+        "scrollTop": 5583,
+        "scrollHeight": 6762,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "rendered": {
+        "x": 288.6393297467913,
+        "y": 208.677734375
+      },
+      "renderedVisible": true,
+      "correctCaret": true,
+      "naturalClamp": 6304,
+      "ok": true,
+      "background": {
+        "scrollTop": 5583,
+        "scrollHeight": 6762,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      }
+    },
+    {
+      "name": "Blur after scrolling away from the caret does not return to it",
+      "zoom": 1,
+      "away": true,
+      "target": {
+        "x": 243.8162109375,
+        "y": 209.12500000000006
+      },
+      "beforeClick": {
+        "scrollTop": 3314,
+        "scrollHeight": 4230,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "revealed": {
+        "scrollTop": 6461,
+        "scrollHeight": 9125,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 194.359375,
+          "bottom": 224.359375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "beforeBlur": {
+        "scrollTop": 5087,
+        "scrollHeight": 9125,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 1568.359375,
+          "bottom": 1598.359375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "collapsed": {
+        "scrollTop": 3772,
+        "scrollHeight": 4230,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      },
+      "rendered": {
+        "x": 243.8162109375,
+        "y": -248.87499999999994
+      },
+      "renderedVisible": false,
+      "correctCaret": true,
+      "naturalClamp": 3772,
+      "ok": true,
+      "background": {
+        "scrollTop": 3772,
+        "scrollHeight": 4230,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": false
+      }
+    },
+    {
+      "name": "Without ratio reservation, delayed image reproduces context loss",
+      "reserveRatio": false,
+      "original": {
+        "width": 588,
+        "height": 1008,
+        "naturalWidth": 560,
+        "naturalHeight": 960,
+        "complete": true,
+        "aspectRatio": "auto"
+      },
+      "revealed": {
+        "scrollTop": 6461,
+        "scrollHeight": 9125,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 194.359375,
+          "bottom": 224.359375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "pending": {
+        "view": {
+          "scrollTop": 2764,
+          "scrollHeight": 3222,
+          "clientHeight": 458,
+          "sourceUnchanged": true,
+          "selection": {
+            "start": 0,
+            "end": 0
+          },
+          "caret": {
+            "top": 0,
+            "bottom": 0,
+            "height": 0
+          },
+          "viewport": {
+            "top": 17,
+            "bottom": 475
+          },
+          "visible": false
+        },
+        "image": {
+          "width": 588,
+          "height": 0,
+          "naturalWidth": 0,
+          "naturalHeight": 0,
+          "complete": false,
+          "aspectRatio": "auto"
+        },
+        "point": {
+          "x": 243.8162109375,
+          "y": 297.125
+        }
+      },
+      "loaded": {
+        "view": {
+          "scrollTop": 2764,
+          "scrollHeight": 4230,
+          "clientHeight": 458,
+          "sourceUnchanged": true,
+          "selection": {
+            "start": 0,
+            "end": 0
+          },
+          "caret": {
+            "top": 0,
+            "bottom": 0,
+            "height": 0
+          },
+          "viewport": {
+            "top": 17,
+            "bottom": 475
+          },
+          "visible": false
+        },
+        "image": {
+          "width": 588,
+          "height": 1008,
+          "naturalWidth": 560,
+          "naturalHeight": 960,
+          "complete": true,
+          "aspectRatio": "auto"
+        },
+        "point": {
+          "x": 243.8162109375,
+          "y": 759.125
+        }
+      },
+      "rasterIdentical": true,
+      "dimensionsUnchanged": true,
+      "contextVisible": false,
+      "noPendingIntrinsics": true,
+      "ok": true
+    },
+    {
+      "name": "Delayed image preserves focusout context before and after decode",
+      "reserveRatio": true,
+      "original": {
+        "width": 588,
+        "height": 1008,
+        "naturalWidth": 560,
+        "naturalHeight": 960,
+        "complete": true,
+        "aspectRatio": "28 / 48"
+      },
+      "revealed": {
+        "scrollTop": 6461,
+        "scrollHeight": 9125,
+        "clientHeight": 458,
+        "sourceUnchanged": true,
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "caret": {
+          "top": 194.359375,
+          "bottom": 224.359375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 17,
+          "bottom": 475
+        },
+        "visible": true
+      },
+      "pending": {
+        "view": {
+          "scrollTop": 3314,
+          "scrollHeight": 4230,
+          "clientHeight": 458,
+          "sourceUnchanged": true,
+          "selection": {
+            "start": 0,
+            "end": 0
+          },
+          "caret": {
+            "top": 0,
+            "bottom": 0,
+            "height": 0
+          },
+          "viewport": {
+            "top": 17,
+            "bottom": 475
+          },
+          "visible": false
+        },
+        "image": {
+          "width": 588,
+          "height": 1008,
+          "naturalWidth": 0,
+          "naturalHeight": 0,
+          "complete": false,
+          "aspectRatio": "28 / 48"
+        },
+        "point": {
+          "x": 243.8162109375,
+          "y": 209.12500000000006
+        }
+      },
+      "loaded": {
+        "view": {
+          "scrollTop": 3314,
+          "scrollHeight": 4230,
+          "clientHeight": 458,
+          "sourceUnchanged": true,
+          "selection": {
+            "start": 0,
+            "end": 0
+          },
+          "caret": {
+            "top": 0,
+            "bottom": 0,
+            "height": 0
+          },
+          "viewport": {
+            "top": 17,
+            "bottom": 475
+          },
+          "visible": false
+        },
+        "image": {
+          "width": 588,
+          "height": 1008,
+          "naturalWidth": 560,
+          "naturalHeight": 960,
+          "complete": true,
+          "aspectRatio": "28 / 48"
+        },
+        "point": {
+          "x": 243.8162109375,
+          "y": 209.12500000000006
+        }
+      },
+      "rasterIdentical": true,
+      "dimensionsUnchanged": true,
+      "contextVisible": true,
+      "noPendingIntrinsics": true,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

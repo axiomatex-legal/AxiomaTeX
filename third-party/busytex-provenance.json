@@ -1,0 +1,42 @@
+{
+  "project": "TeXlyre BusyTeX (TeX Live 2026 WASM)",
+  "packageVersion": "1.4.1",
+  "releaseTag": "build_wasm_46ebb6216a5c1fe63dd1dc885831d1a8cef2dc86_31802832436_1",
+  "releaseBaseUrl": "https://github.com/TeXlyre/texlyre-busytex-build/releases/download/build_wasm_46ebb6216a5c1fe63dd1dc885831d1a8cef2dc86_31802832436_1/",
+  "repositories": [
+    "https://github.com/TeXlyre/texlyre-busytex",
+    "https://github.com/TeXlyre/texlyre-busytex-build",
+    "https://github.com/busytex/busytex"
+  ],
+  "runtimeFiles": {
+    "app/src/main/assets/tex/busytex/busytex.wasm": {
+      "bytes": 32507525,
+      "sha256": "8d1988fc58cd1611c3cbd6bd986c3e607e5ff44f1d94252207ff7aae4cee72e0",
+      "sha512": "906f788e3aa2a6b2750f087a03ca4ed912a6fe37dc465776444fa3fbbe26a147c0e04a7ab3e8fb64a43bf9665c72fc57c3591c09a4db06337477ec7b1e997e3b"
+    },
+    "app/src/main/assets/tex/busytex/busytex.js": {
+      "bytes": 271047,
+      "sha256": "875b87795162cb26b15bd93cffa2e8739bcb900d623ab904029b39402508a1a4",
+      "sha512": "b26c3fe23a748d4998ee82f5577cbcb4b9d156bb8a538b4a0630d4ebb8df191d63a6f89a8f57216758dae45d79524bb2604d42dcdf878bbb593a7bc467b59da9"
+    },
+    "app/src/main/assets/tex/busytex/busytex_pipeline.js": {
+      "bytes": 36266,
+      "sha256": "4855e8fec24e8df952e1080d902791752bcdf283f4fae15811c371dd3ba3389e",
+      "sha512": "8e7b87642dddee10e87c04fce10608f8ec1ecbedcba1ab2630153b4a0cc123678ac2e9700c527355d7f350d3c835315f34168cf979d92e69786a29b92d5f3294"
+    },
+    "app/src/main/assets/tex/busytex/texlive-recommended.js": {
+      "bytes": 3929114,
+      "sha256": "4354ad2040462400ca856e595cec970509c95f8d2ac87fb3e06e0e17ffc9033a",
+      "sha512": "b8c559ff8985975531602d94ab6504cefd37bf06996588e75525a197ed64aabd770fc3b7d1da1553c4a12713501ed2fb50cfe82b5247f11afc50833432237ea7"
+    }
+  },
+  "onDemandDataPacks": {
+    "texlive-recommended.data": {
+      "url": "https://github.com/TeXlyre/texlyre-busytex-build/releases/download/build_wasm_46ebb6216a5c1fe63dd1dc885831d1a8cef2dc86_31802832436_1/texlive-recommended.data",
+      "bytes": 201197697,
+      "sha256": "7a912aa15f9e534b1948566771bf2510ca704fab3c3fdece7f75bc6558525a92",
+      "sha512": "637fa3a467507fe9090629ea66796d145f3bb3ee46c7ca100a0adefbe568f43f400a2035804801b2fcc17efbfd11bb2969c540ab284c34be4e5682c39087bc64",
+      "builtinPackageCount": 1572
+    }
+  }
+}

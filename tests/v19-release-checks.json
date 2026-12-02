@@ -1,0 +1,28 @@
+{
+  "version": "1.9.0",
+  "nodeTests": 355,
+  "nodeTestsPassed": 355,
+  "workspaceWorkflows": 14,
+  "workspacePassed": 14,
+  "browserErrors": [],
+  "unexpectedNetworkRequests": [],
+  "servedSourcesMatch": true,
+  "frozenProductionFiles": 1207,
+  "productionSourceMatchesInstaller": true,
+  "installer": {
+    "file": "AxiomaTeX-Setup-1.9.0-x64.exe",
+    "bytes": 150755627,
+    "sha256": "05ae21ecf732584aec5834ef697dc24757457721772e357b8030131d888cd813",
+    "machine": "14c",
+    "subsystem": 2,
+    "certificateTableBytes": 0
+  },
+  "installerZip": {
+    "path": "/workspace/scratch/d43877f79430/release-v19/AxiomaTeX-Windows-Installer-1.9.0.zip",
+    "bytes": 150759056,
+    "sha256": "8749d308a4bf5a802eb196fb2c6f9698e3bf3c0479296b7f65147195f40a1ecd",
+    "contains": "AxiomaTeX-Setup-1.9.0-x64.exe",
+    "installerSha256": "05ae21ecf732584aec5834ef697dc24757457721772e357b8030131d888cd813"
+  },
+  "windowsExecutionPerformed": false
+}

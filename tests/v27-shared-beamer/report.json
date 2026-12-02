@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "Pasting a frame-local macro preserves and synchronously saves its Beamer frame",
+      "ok": true
+    },
+    {
+      "name": "Editing a Beamer preamble retains its new packages and local definition",
+      "ok": true
+    },
+    {
+      "name": "Shared defaults changed from another pane never replace the projected frame",
+      "ok": true
+    },
+    {
+      "name": "Rejected frame save retains the current edit through a shared-default notification and retry",
+      "ok": true
+    },
+    {
+      "name": "Shared-default storage failure cannot interrupt preamble or frame saves",
+      "ok": true
+    },
+    {
+      "name": "Slide switching and restart retain the final source and local preamble",
+      "ok": true
+    },
+    {
+      "name": "Real JSON import preserves shared context with an empty installation and a restored preamble above 20000 characters",
+      "ok": true
+    },
+    {
+      "name": "Real JSON import keeps archived definitions ahead of conflicting installation defaults",
+      "ok": true
+    },
+    {
+      "name": "Reimporting the same shared-context JSON is idempotent",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

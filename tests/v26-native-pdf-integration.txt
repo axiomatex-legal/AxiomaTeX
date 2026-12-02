@@ -1,0 +1,13 @@
+✔ Vault save refuses orphan PDF annotations before changing files or history (234.611656ms)
+✔ Annotation history restores full source and mandatory PDF link through the normal save transaction (303.074042ms)
+✔ Whole-vault deletion recovers exact PDF originals, comments, annotation notes and history together (188.623767ms)
+✔ Background PDF failure never reports failure of the already committed note save (322.751546ms)
+✔ An unrelated damaged retired-PDF index does not prevent saving ordinary notes (190.732567ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1320.861815

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-04T05:30:57.985Z",
+  "assetRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0/app/src/main/assets",
+  "sourceHashes": {
+    "snippets.mjs": "8e3ea86bc65e0124dab0c3cc008c4508564b28199d9d9cf6d5a7b33bc4344bc4",
+    "shortcut-manager.mjs": "57d7de4abb9e7d24c60c03b53033437891d53fca979f54029b2dab291ec410d6",
+    "editor.mjs": "c611a15c77c215778ffff5ed969df508d8277d8c1db970e1206d6fcd6ecb144c",
+    "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70"
+  },
+  "scope": "Actual application editor and shortcut paths; in-memory Native vault; compiler initialization held. No PDF or native filesystem claims.",
+  "checks": [
+    {
+      "name": "source: composing Enter does not generate an environment or change source",
+      "ok": true
+    },
+    {
+      "name": "failure",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   input: true,\n-   input: false,\n    key: false\n  }\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-indentation-v31.mjs:95:14\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:502:9)\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-indentation-v31.mjs:56:128)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-indentation-v31.mjs:86:5",
+      "source": "\t \\begin{equation*}\n"
+    }
+  ],
+  "errors": []
+}

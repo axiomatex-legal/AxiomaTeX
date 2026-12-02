@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "Plain UTF-16, nested native blocks and element boundaries",
+      "ok": true,
+      "comparisons": 174
+    },
+    {
+      "name": "Empty editor and browser trailing BR placeholders",
+      "ok": true,
+      "comparisons": 18
+    },
+    {
+      "name": "Explicit Live placeholder contributes no source",
+      "ok": true,
+      "comparisons": 42
+    },
+    {
+      "name": "Math, wiki links, embeds and partial rendered labels",
+      "ok": true,
+      "comparisons": 234
+    },
+    {
+      "name": "Anchored formulas, wiki links and embeds",
+      "ok": true,
+      "comparisons": 132
+    },
+    {
+      "name": "Protected author setup and postlude retain source and visible offsets",
+      "ok": true,
+      "comparisons": 90
+    },
+    {
+      "name": "Callout wrappers, read-only controls and native empty nested blocks",
+      "ok": true,
+      "comparisons": 162
+    },
+    {
+      "name": "Backward and full selections preserve normalized offsets",
+      "ok": true
+    },
+    {
+      "name": "Unfocused/outside selections and supplied target ranges remain independent",
+      "ok": true
+    },
+    {
+      "name": "Repeated caret reads after1100rendered atoms never clone DOM",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n60 !== 0\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-selection-v31.mjs:35:1067\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-selection-v31.mjs:12:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-live-selection-v31.mjs:35:2"
+    },
+    {
+      "name": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,118 @@
+{
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "electronBootstrap": "Pinned playwright-core official Electron loader, explicitly preloaded with -r for the custom executable path.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "count": 10000,
+      "characters": 1600,
+      "sourceCharacters": 15998454,
+      "typingMs": 4189.37,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 314,
+        "p95Ms": 25.61,
+        "over50": 2,
+        "over100": 2
+      },
+      "inputIntervals": {
+        "maxMs": 310.11,
+        "p95Ms": 65.44
+      },
+      "rendererSaves": [
+        {
+          "method": "save",
+          "prepareMs": 272.77
+        },
+        {
+          "method": "save",
+          "prepareMs": 259.4
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "sync",
+          "wallMs": 182.64,
+          "bytes": 16606690
+        },
+        {
+          "kind": "sync",
+          "wallMs": 172.83,
+          "bytes": 16606720
+        }
+      ],
+      "nativeSlices": [],
+      "maxNativeSliceMs": 182.64,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+        "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+      },
+      "errors": []
+    },
+    {
+      "name": "eight-long",
+      "count": 9,
+      "characters": 1000000,
+      "sourceCharacters": 8000054,
+      "typingMs": 3795.21,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 117.96,
+        "p95Ms": 25.22,
+        "over50": 2,
+        "over100": 1
+      },
+      "inputIntervals": {
+        "maxMs": 128.01,
+        "p95Ms": 63.24
+      },
+      "rendererSaves": [
+        {
+          "method": "save",
+          "prepareMs": 93.22
+        },
+        {
+          "method": "save",
+          "prepareMs": 91.3
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "sync",
+          "wallMs": 47.18,
+          "bytes": 8001007
+        },
+        {
+          "kind": "sync",
+          "wallMs": 47.13,
+          "bytes": 8001035
+        }
+      ],
+      "nativeSlices": [],
+      "maxNativeSliceMs": 47.18,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+        "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+      },
+      "errors": []
+    }
+  ],
+  "scope": "Actual production Linux Electron main/preload and real atomic filesystem commits; typing uses native keyboard input. No Windows execution. Main-process native save timing excludes IPC encoding; renderer preparation timing includes synchronous invoke encoding.",
+  "implementationStage": "Intermediate cooperative persistence series before the later empty command-index record correction. Retained unchanged measurements; final corrected-source confirmation is separate."
+}

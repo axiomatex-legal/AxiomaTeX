@@ -1,0 +1,746 @@
+{
+  "graphProbe": "labels",
+  "scope": "Full index.html, real Source/Live key input, graph settled and open, bundled PDFLaTeX/Live math, actual desktop/VaultStore note/state/history filesystem writes behind local synchronous HTTP Native bridge. Empty fixtures only for fonts/package discovery/unused project files. Chromium/Linux test machine; no Windows IPC/hardware measurement. Input-to-paint begins at event capture and excludes pre-dispatch queue delay; heartbeat gaps and synchronous save timings expose blocking outside the handler.",
+  "checks": [
+    {
+      "name": "10000 notes, source: real text events, graph stable, exact native persistence, caret and scroll retained",
+      "ok": true
+    },
+    {
+      "name": "10000 notes, live: real text events, graph stable, exact native persistence, caret and scroll retained",
+      "ok": true
+    },
+    {
+      "name": "10000-note saved source survives complete application reload",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "size": 10000,
+      "mode": "source",
+      "graphSurface": {
+        "dataNodes": 10000,
+        "dataEdges": 30000,
+        "renderedNodes": 10000,
+        "renderedEdges": 30000,
+        "visibility": "visible",
+        "display": "block",
+        "contain": "none"
+      },
+      "sourceBytes": 10606848,
+      "seedMs": 2488.7566260000003,
+      "startupMs": 46726.422369,
+      "typedCharacters": 82,
+      "typingWallMs": 9333.463265999999,
+      "requestedDelayMs": 45,
+      "inputHandler": {
+        "count": 82,
+        "totalMs": 440.00999996066093,
+        "p50Ms": 5.0150000005960464,
+        "p95Ms": 7.395000010728836,
+        "maxMs": 16.859999999403954
+      },
+      "inputToPaint": {
+        "count": 82,
+        "totalMs": 387463.044999823,
+        "p50Ms": 4752.064999997616,
+        "p95Ms": 8873.245000004768,
+        "maxMs": 9281.004999995232
+      },
+      "keydown": {
+        "count": 82,
+        "totalMs": 10.875000074505806,
+        "p50Ms": 0.11500000953674316,
+        "p95Ms": 0.23000000417232513,
+        "maxMs": 0.46000000834465027
+      },
+      "heartbeat": {
+        "count": 18,
+        "totalMs": 10740.039999991655,
+        "p50Ms": 16.189999997615814,
+        "p95Ms": 9285.740000009537,
+        "maxMs": 9285.740000009537
+      },
+      "longTasks": {
+        "count": 153,
+        "totalMs": 9037,
+        "p50Ms": 52,
+        "p95Ms": 66,
+        "maxMs": 840
+      },
+      "graphSetData": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": 0,
+        "p95Ms": 0,
+        "maxMs": 0,
+        "unchangedCalls": 0
+      },
+      "storeSave": {
+        "count": 1,
+        "totalMs": 840.1650000065565,
+        "p50Ms": 840.1650000065565,
+        "p95Ms": 840.1650000065565,
+        "maxMs": 840.1650000065565
+      },
+      "nativeSaveRoundTrip": {
+        "count": 1,
+        "totalMs": 787.6449999958277,
+        "p50Ms": 787.6449999958277,
+        "p95Ms": 787.6449999958277,
+        "maxMs": 787.6449999958277
+      },
+      "filesystemSave": {
+        "count": 1,
+        "totalMs": 121.5855670000019,
+        "p50Ms": 121.5855670000019,
+        "p95Ms": 121.5855670000019,
+        "maxMs": 121.5855670000019
+      },
+      "savedCalls": 1,
+      "listeners": [
+        {
+          "index": 0,
+          "name": "()=>refreshCommandUsage()",
+          "count": 83,
+          "totalMs": 234.375,
+          "p50Ms": 2.520000010728836,
+          "p95Ms": 4.094999998807907,
+          "maxMs": 14.389999985694885
+        },
+        {
+          "index": 4,
+          "name": "function summary(){ try{ const a=assumptionReviewSummary(store.current.settings.assumptionTracking),replays=getDerivationReplayStatuses(store.current),updates=replays.filter(item=>",
+          "count": 83,
+          "totalMs": 30.35500006377697,
+          "p50Ms": 0.33500000834465027,
+          "p95Ms": 0.5699999928474426,
+          "maxMs": 0.8400000035762787
+        },
+        {
+          "index": 8,
+          "name": "()=>{if(!destroyed&&JSON.stringify(config())!==observed)renderToolbar();}",
+          "count": 83,
+          "totalMs": 5.020000010728836,
+          "p50Ms": 0.05500000715255737,
+          "p95Ms": 0.07500000298023224,
+          "maxMs": 0.1550000011920929
+        },
+        {
+          "index": 1,
+          "name": "function refresh(){if(disposed||saving)return;const nextToken=store.info?.token,signature=appearanceSignature(store.current.settings?.appearance,store.current.settings?.fontSize),p",
+          "count": 83,
+          "totalMs": 3.9199999272823334,
+          "p50Ms": 0.04499998688697815,
+          "p95Ms": 0.07500000298023224,
+          "maxMs": 0.1550000011920929
+        },
+        {
+          "index": 11,
+          "name": "({origin})=>{ if(destroyed)return; if(origin==='flush'){$('saved-status').textContent=store.error||((store.realStore||store).historyWarning?'Saved · history needs attention':'Saved",
+          "count": 83,
+          "totalMs": 1.8150000870227814,
+          "p50Ms": 0.019999995827674866,
+          "p95Ms": 0.04999999701976776,
+          "maxMs": 0.06000000238418579
+        },
+        {
+          "index": 5,
+          "name": "()=>{clearTimeout(panelTimer);panelTimer=setTimeout(()=>{renderSaved();const changed=updateIndex();for(const panel of panels)panel.refresh(changed);if(dialog.open)runSearch();},180",
+          "count": 83,
+          "totalMs": 0.9500000476837158,
+          "p50Ms": 0.01000000536441803,
+          "p95Ms": 0.02000001072883606,
+          "maxMs": 0.04999999701976776
+        },
+        {
+          "index": 7,
+          "name": "()=>{clearTimeout(graphRefreshTimer);graphRefreshTimer=setTimeout(refreshGraphs,120);}",
+          "count": 83,
+          "totalMs": 0.38499997556209564,
+          "p50Ms": 0.004999995231628418,
+          "p95Ms": 0.009999990463256836,
+          "maxMs": 0.01000000536441803
+        },
+        {
+          "index": 10,
+          "name": "()=>{ if(destroyed||!activeNote())return;const next=getEmbedSignature(store,activeNote());if(next===observedEmbeds)return; observedEmbeds=next;generation++;failedFragments.clear();",
+          "count": 83,
+          "totalMs": 0.3449999839067459,
+          "p50Ms": 0.004999995231628418,
+          "p95Ms": 0.01000000536441803,
+          "maxMs": 0.015000000596046448
+        },
+        {
+          "index": 2,
+          "name": "()=>{if(!dialog.open||busy)return;if(token!==store.info.token){invalidate();status('The vault changed. Close and reopen this workflow in the intended vault.',true);controls();}else",
+          "count": 83,
+          "totalMs": 0.30000002682209015,
+          "p50Ms": 0.004999995231628418,
+          "p95Ms": 0.005000010132789612,
+          "maxMs": 0.01000000536441803
+        },
+        {
+          "index": 3,
+          "name": "()=>{if(!dialog.open||committing||disposed)return;try{if(store.info.token!==vaultToken||JSON.stringify(normalizeAssumptionTracking(store.current.settings?.assumptionTracking))!==sn",
+          "count": 83,
+          "totalMs": 0.1600000262260437,
+          "p50Ms": 0,
+          "p95Ms": 0.005000010132789612,
+          "maxMs": 0.025000005960464478
+        },
+        {
+          "index": 6,
+          "name": "()=>{if(dialog.open&&!current()){message('This note or vault changed. Refresh to compare with the current saved version.',true);enabledActions();}}",
+          "count": 83,
+          "totalMs": 0.10999996960163116,
+          "p50Ms": 0,
+          "p95Ms": 0.004999995231628418,
+          "maxMs": 0.05499999225139618
+        },
+        {
+          "index": 9,
+          "name": "()=>{if(dialog.open&&token!==store.info.token){status('The vault changed. Your unsaved text is kept here; copy it if needed, then close and reopen Project files.',true);controls();",
+          "count": 83,
+          "totalMs": 0.0899999588727951,
+          "p50Ms": 0,
+          "p95Ms": 0.004999995231628418,
+          "maxMs": 0.015000000596046448
+        }
+      ],
+      "profileTop": [
+        {
+          "samples": 8068,
+          "fn": "(program)",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 694,
+          "fn": "send",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 100,
+          "fn": "refreshCommandUsage",
+          "url": "/workspace.mjs",
+          "line": 27
+        },
+        {
+          "samples": 88,
+          "fn": "(idle)",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 50,
+          "fn": "update",
+          "url": "/editor-tools.mjs",
+          "line": 136
+        },
+        {
+          "samples": 36,
+          "fn": "render",
+          "url": "/editor.mjs",
+          "line": 412
+        },
+        {
+          "samples": 31,
+          "fn": "query",
+          "url": "",
+          "line": 5607
+        },
+        {
+          "samples": 26,
+          "fn": "seed",
+          "url": "/editor-tools.mjs",
+          "line": 140
+        },
+        {
+          "samples": 24,
+          "fn": "replaceChildren",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 24,
+          "fn": "updateEditorPosition",
+          "url": "/app.mjs",
+          "line": 104
+        },
+        {
+          "samples": 22,
+          "fn": "makeNumber",
+          "url": "/editor-gutters.mjs",
+          "line": 187
+        },
+        {
+          "samples": 22,
+          "fn": "getBoundingClientRect",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 17,
+          "fn": "draw",
+          "url": "/editor-tools.mjs",
+          "line": 233
+        },
+        {
+          "samples": 17,
+          "fn": "sourceLimitError",
+          "url": "/document-limits.mjs",
+          "line": 20
+        },
+        {
+          "samples": 16,
+          "fn": "(garbage collector)",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 15,
+          "fn": "save",
+          "url": "/vault-store.mjs",
+          "line": 69
+        },
+        {
+          "samples": 14,
+          "fn": "update",
+          "url": "/app.mjs",
+          "line": 156
+        },
+        {
+          "samples": 14,
+          "fn": "update",
+          "url": "/core.mjs",
+          "line": 851
+        },
+        {
+          "samples": 14,
+          "fn": "addEdge",
+          "url": "/core.mjs",
+          "line": 873
+        },
+        {
+          "samples": 13,
+          "fn": "sync",
+          "url": "",
+          "line": 4
+        },
+        {
+          "samples": 12,
+          "fn": "",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 11,
+          "fn": "getBoundingClientRect",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 10,
+          "fn": "draw",
+          "url": "/editor-gutters.mjs",
+          "line": 173
+        },
+        {
+          "samples": 9,
+          "fn": "getClientRects",
+          "url": "",
+          "line": 0
+        }
+      ],
+      "exactSource": true,
+      "persistedExact": true,
+      "caret": {
+        "expected": 883,
+        "start": 883,
+        "end": 883
+      },
+      "scroll": {
+        "before": 656,
+        "after": 656,
+        "delta": 0,
+        "lineHeight": 26.25,
+        "scrollHeight": 1405,
+        "clientHeight": 673
+      },
+      "sameGraphNode": true,
+      "sameGraphPositions": true,
+      "graphLayoutFramesDuringTyping": 0,
+      "focused": true,
+      "compile": "working",
+      "saved": "Saved in vault-10000",
+      "mathImages": 0
+    },
+    {
+      "size": 10000,
+      "mode": "live",
+      "graphSurface": {
+        "dataNodes": 10000,
+        "dataEdges": 30000,
+        "renderedNodes": 10000,
+        "renderedEdges": 30000,
+        "visibility": "visible",
+        "display": "block",
+        "contain": "none"
+      },
+      "sourceBytes": 10606930,
+      "seedMs": 2488.7566260000003,
+      "startupMs": 46726.422369,
+      "typedCharacters": 82,
+      "typingWallMs": 11549.794119999991,
+      "requestedDelayMs": 45,
+      "inputHandler": {
+        "count": 82,
+        "totalMs": 724.6600000411272,
+        "p50Ms": 8.765000000596046,
+        "p95Ms": 11.324999988079071,
+        "maxMs": 19.109999999403954
+      },
+      "inputToPaint": {
+        "count": 82,
+        "totalMs": 440472.8400000334,
+        "p50Ms": 5174.354999989271,
+        "p95Ms": 10010.270000010729,
+        "maxMs": 10557.569999992847
+      },
+      "keydown": {
+        "count": 82,
+        "totalMs": 10.514999896287918,
+        "p50Ms": 0.12000000476837158,
+        "p95Ms": 0.17499999701976776,
+        "maxMs": 0.36500000953674316
+      },
+      "heartbeat": {
+        "count": 8,
+        "totalMs": 12966.734999999404,
+        "p50Ms": 153.87999999523163,
+        "p95Ms": 10562.855000004172,
+        "maxMs": 10562.855000004172
+      },
+      "longTasks": {
+        "count": 165,
+        "totalMs": 11225,
+        "p50Ms": 61,
+        "p95Ms": 75,
+        "maxMs": 834
+      },
+      "graphSetData": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": 0,
+        "p95Ms": 0,
+        "maxMs": 0,
+        "unchangedCalls": 0
+      },
+      "storeSave": {
+        "count": 1,
+        "totalMs": 833.9650000035763,
+        "p50Ms": 833.9650000035763,
+        "p95Ms": 833.9650000035763,
+        "maxMs": 833.9650000035763
+      },
+      "nativeSaveRoundTrip": {
+        "count": 1,
+        "totalMs": 774.6300000101328,
+        "p50Ms": 774.6300000101328,
+        "p95Ms": 774.6300000101328,
+        "maxMs": 774.6300000101328
+      },
+      "filesystemSave": {
+        "count": 1,
+        "totalMs": 120.98299300001236,
+        "p50Ms": 120.98299300001236,
+        "p95Ms": 120.98299300001236,
+        "maxMs": 120.98299300001236
+      },
+      "savedCalls": 1,
+      "listeners": [
+        {
+          "index": 0,
+          "name": "()=>refreshCommandUsage()",
+          "count": 83,
+          "totalMs": 207.3099999576807,
+          "p50Ms": 2.260000005364418,
+          "p95Ms": 2.9000000059604645,
+          "maxMs": 13.844999998807907
+        },
+        {
+          "index": 4,
+          "name": "function summary(){ try{ const a=assumptionReviewSummary(store.current.settings.assumptionTracking),replays=getDerivationReplayStatuses(store.current),updates=replays.filter(item=>",
+          "count": 83,
+          "totalMs": 45.835000082850456,
+          "p50Ms": 0.5150000005960464,
+          "p95Ms": 0.8149999976158142,
+          "maxMs": 1.8800000101327896
+        },
+        {
+          "index": 8,
+          "name": "()=>{if(!destroyed&&JSON.stringify(config())!==observed)renderToolbar();}",
+          "count": 83,
+          "totalMs": 4.82499997317791,
+          "p50Ms": 0.05499999225139618,
+          "p95Ms": 0.07999999821186066,
+          "maxMs": 0.10500000417232513
+        },
+        {
+          "index": 1,
+          "name": "function refresh(){if(disposed||saving)return;const nextToken=store.info?.token,signature=appearanceSignature(store.current.settings?.appearance,store.current.settings?.fontSize),p",
+          "count": 83,
+          "totalMs": 3.3349999487400055,
+          "p50Ms": 0.034999996423721313,
+          "p95Ms": 0.06999999284744263,
+          "maxMs": 0.17000000178813934
+        },
+        {
+          "index": 11,
+          "name": "({origin})=>{ if(destroyed)return; if(origin==='flush'){$('saved-status').textContent=store.error||((store.realStore||store).historyWarning?'Saved · history needs attention':'Saved",
+          "count": 83,
+          "totalMs": 1.7149999290704727,
+          "p50Ms": 0.019999995827674866,
+          "p95Ms": 0.034999996423721313,
+          "maxMs": 0.07999999821186066
+        },
+        {
+          "index": 5,
+          "name": "()=>{clearTimeout(panelTimer);panelTimer=setTimeout(()=>{renderSaved();const changed=updateIndex();for(const panel of panels)panel.refresh(changed);if(dialog.open)runSearch();},180",
+          "count": 83,
+          "totalMs": 0.9799998849630356,
+          "p50Ms": 0.01000000536441803,
+          "p95Ms": 0.024999991059303284,
+          "maxMs": 0.04500000178813934
+        },
+        {
+          "index": 10,
+          "name": "()=>{ if(destroyed||!activeNote())return;const next=getEmbedSignature(store,activeNote());if(next===observedEmbeds)return; observedEmbeds=next;generation++;failedFragments.clear();",
+          "count": 83,
+          "totalMs": 0.30500009655952454,
+          "p50Ms": 0.004999995231628418,
+          "p95Ms": 0.01000000536441803,
+          "maxMs": 0.01000000536441803
+        },
+        {
+          "index": 7,
+          "name": "()=>{clearTimeout(graphRefreshTimer);graphRefreshTimer=setTimeout(refreshGraphs,120);}",
+          "count": 83,
+          "totalMs": 0.2950000762939453,
+          "p50Ms": 0.004999995231628418,
+          "p95Ms": 0.01000000536441803,
+          "maxMs": 0.01000000536441803
+        },
+        {
+          "index": 2,
+          "name": "()=>{if(!dialog.open||busy)return;if(token!==store.info.token){invalidate();status('The vault changed. Close and reopen this workflow in the intended vault.',true);controls();}else",
+          "count": 83,
+          "totalMs": 0.22499997913837433,
+          "p50Ms": 0,
+          "p95Ms": 0.005000010132789612,
+          "maxMs": 0.01000000536441803
+        },
+        {
+          "index": 3,
+          "name": "()=>{if(!dialog.open||committing||disposed)return;try{if(store.info.token!==vaultToken||JSON.stringify(normalizeAssumptionTracking(store.current.settings?.assumptionTracking))!==sn",
+          "count": 83,
+          "totalMs": 0.14499996602535248,
+          "p50Ms": 0,
+          "p95Ms": 0.005000010132789612,
+          "maxMs": 0.01000000536441803
+        },
+        {
+          "index": 6,
+          "name": "()=>{if(dialog.open&&!current()){message('This note or vault changed. Refresh to compare with the current saved version.',true);enabledActions();}}",
+          "count": 83,
+          "totalMs": 0.12000000476837158,
+          "p50Ms": 0,
+          "p95Ms": 0.005000010132789612,
+          "maxMs": 0.005000010132789612
+        },
+        {
+          "index": 9,
+          "name": "()=>{if(dialog.open&&token!==store.info.token){status('The vault changed. Your unsaved text is kept here; copy it if needed, then close and reopen Project files.',true);controls();",
+          "count": 83,
+          "totalMs": 0.10499995946884155,
+          "p50Ms": 0,
+          "p95Ms": 0.004999995231628418,
+          "maxMs": 0.015000000596046448
+        }
+      ],
+      "profileTop": [
+        {
+          "samples": 9820,
+          "fn": "(program)",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 686,
+          "fn": "send",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 89,
+          "fn": "refreshCommandUsage",
+          "url": "/workspace.mjs",
+          "line": 27
+        },
+        {
+          "samples": 50,
+          "fn": "removeAllRanges",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 46,
+          "fn": "update",
+          "url": "/editor-tools.mjs",
+          "line": 136
+        },
+        {
+          "samples": 45,
+          "fn": "replaceChildren",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 41,
+          "fn": "rememberSerialized",
+          "url": "/vault-store.mjs",
+          "line": 61
+        },
+        {
+          "samples": 39,
+          "fn": "render",
+          "url": "/editor.mjs",
+          "line": 412
+        },
+        {
+          "samples": 37,
+          "fn": "cloneContents",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 35,
+          "fn": "cloneContents",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 33,
+          "fn": "seed",
+          "url": "/editor-tools.mjs",
+          "line": 140
+        },
+        {
+          "samples": 30,
+          "fn": "(idle)",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 30,
+          "fn": "",
+          "url": "",
+          "line": 5605
+        },
+        {
+          "samples": 30,
+          "fn": "cloneContents",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 28,
+          "fn": "refreshGraphs",
+          "url": "/workspace.mjs",
+          "line": 114
+        },
+        {
+          "samples": 27,
+          "fn": "cloneContents",
+          "url": "",
+          "line": 0
+        },
+        {
+          "samples": 26,
+          "fn": "renderContext",
+          "url": "/editor.mjs",
+          "line": 373
+        },
+        {
+          "samples": 23,
+          "fn": "updateWordCount",
+          "url": "/app.mjs",
+          "line": 154
+        },
+        {
+          "samples": 22,
+          "fn": "summary",
+          "url": "/research-workspace.mjs",
+          "line": 28
+        },
+        {
+          "samples": 21,
+          "fn": "updateCalloutCandidate",
+          "url": "/app.mjs",
+          "line": 95
+        },
+        {
+          "samples": 19,
+          "fn": "updateCalloutCandidate",
+          "url": "/app.mjs",
+          "line": 95
+        },
+        {
+          "samples": 18,
+          "fn": "refreshGraphs",
+          "url": "/workspace.mjs",
+          "line": 114
+        },
+        {
+          "samples": 17,
+          "fn": "updateEditorPosition",
+          "url": "/app.mjs",
+          "line": 104
+        },
+        {
+          "samples": 16,
+          "fn": "status",
+          "url": "/app.mjs",
+          "line": 111
+        }
+      ],
+      "exactSource": true,
+      "persistedExact": true,
+      "caret": {
+        "expected": 883,
+        "start": 883,
+        "end": 883
+      },
+      "scroll": {
+        "before": 865,
+        "after": 865,
+        "delta": 0,
+        "lineHeight": 34.65,
+        "scrollHeight": 1922,
+        "clientHeight": 673
+      },
+      "sameGraphNode": true,
+      "sameGraphPositions": true,
+      "graphLayoutFramesDuringTyping": 0,
+      "focused": true,
+      "compile": "working",
+      "saved": "Saved in vault-10000",
+      "mathImages": 2
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

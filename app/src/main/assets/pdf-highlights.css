@@ -1,0 +1,13 @@
+.pdf-highlights-controls{margin:0;min-width:0;color:var(--ink,#273b34);font:inherit}
+.pdf-highlights-controls[hidden]{display:none!important}
+.pdf-highlights-controls summary{cursor:pointer;font-size:calc(11px * var(--ui-scale,1));line-height:1.4;user-select:none;padding:5px 7px;white-space:nowrap}
+.pdf-highlights-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 7px 8px;max-width:100%;font-size:calc(11px * var(--ui-scale,1))}
+.pdf-highlights-actions button,.pdf-highlights-actions select{font:inherit;min-height:27px;border:1px solid var(--line,#dce3da);border-radius:4px;background:var(--appearance-toolbar,var(--paper,#fffefa));color:inherit;padding:4px 7px;max-width:100%}
+.pdf-highlights-actions select[aria-label="Saved PDF highlights"]{min-width:120px;max-width:230px;flex:1 1 160px}
+.pdf-highlights-actions button:disabled{opacity:.5;cursor:default}
+.pdf-highlights-actions button:focus-visible,.pdf-highlights-actions select:focus-visible,.pdf-highlights-controls summary:focus-visible{outline:2px solid var(--teal,#547763);outline-offset:2px}
+.pdf-highlight-status{flex:1 1 190px;min-width:0;color:var(--muted,#6f7b70);font-size:calc(10px * var(--ui-scale,1));line-height:1.4}
+.pdf-highlight-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none!important;overflow:hidden;mix-blend-mode:normal}
+.pdf-highlight-overlay polygon{fill-opacity:.42;pointer-events:none}
+.pdf-text-layer{isolation:auto}
+@media(max-width:540px){.pdf-highlights-actions{gap:4px}.pdf-highlight-status{flex-basis:100%}.pdf-highlights-actions select[aria-label="Saved PDF highlights"]{max-width:100%}}

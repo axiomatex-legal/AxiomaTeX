@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "name": "Live: generated outer bracket permits nested parentheses and braces",
+      "ok": true
+    },
+    {
+      "name": "Live: imported outer parentheses reserve their closer for all inner delimiter shapes",
+      "ok": true
+    },
+    {
+      "name": "Live: deleting a generated inner pair preserves its enclosing pair",
+      "ok": true
+    },
+    {
+      "name": "Live: a commented right delimiter does not suppress the nested pair",
+      "ok": true
+    },
+    {
+      "name": "Live: Enter completion remains exact and leaves the cursor on its indented blank line",
+      "ok": true
+    },
+    {
+      "name": "Live: prose environment has no hover; nested mathematics keeps an equation-only hover",
+      "ok": true
+    },
+    {
+      "name": "Source: generated outer bracket permits nested parentheses and braces",
+      "ok": true
+    },
+    {
+      "name": "Source: imported outer parentheses reserve their closer for all inner delimiter shapes",
+      "ok": true
+    },
+    {
+      "name": "Source: deleting a generated inner pair preserves its enclosing pair",
+      "ok": true
+    },
+    {
+      "name": "Source: a commented right delimiter does not suppress the nested pair",
+      "ok": true
+    },
+    {
+      "name": "Source: Enter completion remains exact and leaves the cursor on its indented blank line",
+      "ok": true
+    },
+    {
+      "name": "Source: prose environment has no hover; nested mathematics keeps an equation-only hover",
+      "ok": true
+    },
+    {
+      "name": "Source: a callout suppression range hides only that local math hover",
+      "ok": true
+    },
+    {
+      "name": "Source: failed hover shows a concise explanation with the complete error and does not retry repeatedly",
+      "ok": true
+    },
+    {
+      "name": "EquationPreview itself refuses a non-math token or suppressed source range",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

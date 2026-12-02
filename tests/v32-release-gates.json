@@ -1,0 +1,175 @@
+{
+  "version": "1.21.0",
+  "productionFrozen": true,
+  "node": {
+    "tests": 1204,
+    "pass": 1204,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 15828.570732
+  },
+  "linuxSmoke": {
+    "gate": "Linux production main/preload IPC and Note PDF/Beamer smoke",
+    "startedAt": "2026-10-04T08:58:44.617033+00:00",
+    "elapsedSeconds": 16.327,
+    "exitCode": 0,
+    "log": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-linux-electron.log",
+    "report": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-linux-electron/ipc-report.json",
+    "windowsExecutionPerformed": false,
+    "ok": true,
+    "fontResources": 718,
+    "notePdfBytes": 75279,
+    "legacyVaultPreserved": true,
+    "fullscreenEvents": [
+      "enter",
+      "leave"
+    ],
+    "pageErrors": []
+  },
+  "windowsBuild": {
+    "gate": "Isolated pinned Windows build, installer extraction and strict package verification",
+    "startedAt": "2026-10-04T08:59:54.773888+00:00",
+    "elapsedSeconds": 86.745,
+    "exitCode": 0,
+    "log": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-isolated-build.log",
+    "windowsExecutionPerformed": false,
+    "installer": {
+      "file": "AxiomaTeX-Setup-1.21.0-x64.exe",
+      "bytes": 151169524,
+      "sha256": "f32fb02a0110c0ead10769a13f1c8dba2756900a108ca8acd831b4a1783ab45f",
+      "machine": "14c",
+      "subsystem": 2,
+      "certificateTableBytes": 0
+    },
+    "matchedProductionFiles": 1313,
+    "frozenProductionEntries": 1314,
+    "matchedBuildInputs": 41,
+    "matchedInstallerPayloadFiles": 104,
+    "officialArchiveMembers": 73,
+    "unchangedOfficialRuntimeFiles": 72,
+    "isolatedBuildDirectory": "/tmp/axiom-windows-isolated-sbhulr06"
+  },
+  "packagedModules": {
+    "gate": "Linux Electron eight-module execution from extracted Windows ASAR",
+    "startedAt": "2026-10-04T09:02:13.014776+00:00",
+    "elapsedSeconds": 1.306,
+    "exitCode": 0,
+    "log": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-packaged-modules.log",
+    "report": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-packaged-modules.json",
+    "archive": "/tmp/axiom-windows-isolated-sbhulr06/payload-extracted/resources/app.asar",
+    "windowsExecutionPerformed": false,
+    "imported": [
+      "active-resources.mjs",
+      "document-limits.mjs",
+      "research-backup.mjs",
+      "beamer-rehearsal-model.mjs",
+      "pdf-annotation-export.mjs",
+      "vendor/pdf-lib.mjs",
+      "fragment-cursor.mjs",
+      "embed-live.mjs"
+    ],
+    "sourceCursorAliasChecked": true,
+    "liveEmbedMappingExportChecked": true,
+    "packagedFilesUnchanged": 28,
+    "archiveSha256": "802a377a57e0d1080afd9d3f832d4ddf842825c154d7a00188075e07b51c471f"
+  },
+  "originalAndSnapshotStillMatchBothFrozenManifests": true,
+  "packagedModuleHarnessMatchesBuildSnapshot": true,
+  "dependenciesChanged": false,
+  "sourceArchivePackaged": false,
+  "installerZipPackaged": false,
+  "windowsExecutionPerformed": false,
+  "limits": [
+    "Host Linux main/preload and selected extracted-ASAR modules executed; no native Windows installation, application launch, upgrade or uninstall.",
+    "Linux headless Electron required --no-sandbox; BrowserWindow sandbox preference does not establish OS sandbox effectiveness."
+  ],
+  "evidence": [
+    {
+      "path": "tests/v32-node-before-image-reservation.log",
+      "bytes": 118774,
+      "sha256": "85f0b5fa411d3d254ac7b957aa37c20ec6184e0862494cfcf6e10d34b6c14fe2"
+    },
+    {
+      "path": "tests/v32-node.log",
+      "bytes": 118771,
+      "sha256": "e22531aa2f4f56ccd31257e2330681d02fe7eb7bc7fef844cc5381353b100c2d"
+    },
+    {
+      "path": "tests/v32-linux-electron.log",
+      "bytes": 1482,
+      "sha256": "3f26dde30ae609d3c5071780c83d5221360813db1e6be8395777f9739e3e1ae1"
+    },
+    {
+      "path": "tests/v32-linux-electron/ipc-report.json",
+      "bytes": 89928,
+      "sha256": "f504e1bb20c679a757981caf77a7b481351e768850663b6343752954f31ab991"
+    },
+    {
+      "path": "tests/v32-linux-electron/startup.png",
+      "bytes": 71512,
+      "sha256": "9a2509e1f5b43b44c367d8e7f9ad7c0d30eb3875db262fa442c00174b7cd8974"
+    },
+    {
+      "path": "tests/v32-linux-electron/beamer-fullscreen.png",
+      "bytes": 10156,
+      "sha256": "8e0af695e4471bb1e797cd70a7a3a95b0fca99d99e2e8ee35e27d93a1079fb22"
+    },
+    {
+      "path": "tests/v32-isolated-build.log",
+      "bytes": 639,
+      "sha256": "84257d831cd5dce735acc90f697ef7c6c27545e44c9fcc3e10e457ac4db08d8b"
+    },
+    {
+      "path": "tests/windows-build.log",
+      "bytes": 2552,
+      "sha256": "34d20a27129be495518b173488fb7d2f8899ffcc0706fd220ec6274c52694eb5"
+    },
+    {
+      "path": "tests/windows-package-verification.json",
+      "bytes": 267873,
+      "sha256": "cc9f5b58aadc7ad6aa8ca4011589cdf15fbf02fde3e08470051ec0b289f6ec5c"
+    },
+    {
+      "path": "tests/windows-package-verification-summary.json",
+      "bytes": 4047,
+      "sha256": "bbbd9372d3accc96a79f5aee76e77174b3b4a790e6f8502ca6d0f2dce7cf0520"
+    },
+    {
+      "path": "tests/build-toolchain-integrity.json",
+      "bytes": 1598,
+      "sha256": "c6a65703ad8aa74dba4de7e55b98dd56bc62523b2d25f3fa6ba78e031fa85558"
+    },
+    {
+      "path": "tests/frozen-production-source.json",
+      "bytes": 186733,
+      "sha256": "9c8aab26f34dd5a432ed370c3cd51cfa36bb759bf83c61bc37d957d39a0b995f"
+    },
+    {
+      "path": "tests/frozen-build-inputs.json",
+      "bytes": 4070,
+      "sha256": "072c9ccc5f5d996b792bbc8edf4b8f8647804caabc629dd0186c317534059968"
+    },
+    {
+      "path": "tests/v32-packaged-modules.json",
+      "bytes": 1029,
+      "sha256": "1b814da0a150f317b2d9ffe63dbd31b34554abeacb7455a236e201fd56efd1fd"
+    },
+    {
+      "path": "tests/v32-packaged-modules.log",
+      "bytes": 1029,
+      "sha256": "1b814da0a150f317b2d9ffe63dbd31b34554abeacb7455a236e201fd56efd1fd"
+    },
+    {
+      "path": "tools/test-packaged-modules-v30.cjs",
+      "bytes": 5563,
+      "sha256": "f089d77690fe8862c9c3cb3b921163b0fdcc53b5b881b572a0bf7ffde6ceae39"
+    },
+    {
+      "path": "INSTALLER-SHA256.txt",
+      "bytes": 97,
+      "sha256": "fb3548ac5fb6232693109315e0b3bba1afb09b2d84dae3bd99c4446ef1677c6c"
+    }
+  ]
+}

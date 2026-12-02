@@ -1,0 +1,23 @@
+{
+  "renderer": "Poppler pdftocairo at 96 dpi, independent of PDF.js",
+  "checks": [
+    {
+      "name": "sequential-erase",
+      "width": 245,
+      "height": 210,
+      "meanPremultipliedChannelError": 0.14729587072924408,
+      "pixelsWithLargeDifference": 0
+    },
+    {
+      "name": "actual-compiler-math",
+      "width": 690,
+      "height": 274,
+      "meanPremultipliedChannelError": 0.17291171699823482,
+      "pixelsWithLargeDifference": 3
+    }
+  ],
+  "mathematicalPDFBytes": 76016,
+  "mathPDFContainsNoRasterImages": true,
+  "fontAudit": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nPKVWWB+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes      7  0\nOQOULQ+LMMathItalic12-Regular        Type 1            Custom           yes yes yes     13  0\nHBWJPP+LMRoman8-Regular              Type 1            Custom           yes yes yes     19  0\nNDFROG+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     25  0\nHPZQAG+LMRoman12-Regular             Type 1            Custom           yes yes yes     33  0\nGDWKGG+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     38  0\nANTVSN+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes     44  0\nZJYOPT+esint10                       Type 1            Builtin          yes yes yes     55  0\n",
+  "imageAudit": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n"
+}

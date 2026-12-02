@@ -1,0 +1,47 @@
+\documentclass[17pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+
+\newwrite\AxiomNavInternalFile
+\immediate\openout\AxiomNavInternalFile=\jobname.axmap
+\newcount\AxiomNavInternalPage
+\AddToHook{shipout/before}{\global\advance\AxiomNavInternalPage by 1}
+\protected\def\AxiomNavInternalMark#1#2{\pdfsavepos\write\AxiomNavInternalFile{#1,#2,\the\AxiomNavInternalPage,\the\pdflastxpos,\the\pdflastypos}}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=297mm,paperheight=210mm,top=23mm,right=26mm,bottom=24mm,left=25mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.75}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{17pt}{20.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=297mm\pdfpageheight=210mm\linespread{1.75}\normalsize}
+\begin{document}
+\section{A\AxiomNavInternalMark{0}{1} wider\AxiomNavInternalMark{1}{1} experiment\AxiomNavInternalMark{2}{1}}
+First\AxiomNavInternalMark{3}{1} repeated\AxiomNavInternalMark{4}{1} word.\AxiomNavInternalMark{5}{1}\\
+Second\AxiomNavInternalMark{6}{1} repeated\AxiomNavInternalMark{7}{1} word.\AxiomNavInternalMark{8}{1}
+\begin{equation}\AxiomNavInternalMark{9}{0}a^2+b^2=c^2\AxiomNavInternalMark{9}{1}\end{equation}
+Final\AxiomNavInternalMark{10}{1} prose.\AxiomNavInternalMark{11}{1}
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[12pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+\newcommand{\SharedOnly}{\textbf{AVAILABLE}}
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.12}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=148mm\pdfpageheight=210mm\linespread{1.12}\normalsize}
+% Axiom PDF appearance (also applied to exported PDF)
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\familydefault}{\rmdefault}
+\RequirePackage{xcolor}
+\makeatletter
+\AtBeginDocument{\pagecolor[HTML]{FFFFFF}\color[HTML]{000000}\global\let\default@color\current@color}
+\makeatother
+% AXIOMATEX DOCUMENT IDENTITY BEGIN
+% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Inherited%20preview%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Atrue%7D
+\RequirePackage{xcolor}
+\providecommand{\AxiomaTeXDocumentHeader}{}
+\renewcommand{\AxiomaTeXDocumentHeader}{%
+\begin{center}{\Large\bfseries Inherited preview}\end{center}
+%
+}
+\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]
+\RemoveFromHook{shipout/foreground}[axiomatex-watermark]
+% AXIOMATEX DOCUMENT IDENTITY END
+\begin{document}
+\AxiomaTeXDocumentHeader
+Inherited content: \SharedOnly. Appended prose.
+\end{document}

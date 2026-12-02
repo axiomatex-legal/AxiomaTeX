@@ -1,0 +1,198 @@
+{
+  "checks": [
+    {
+      "name": "Actual Note PDF geometry is unchanged, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #2, width 680, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #3, width 680, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #4, width 680, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click italic #1, width 680, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click footnote #2, width 680, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #2, width 390, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #3, width 390, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #4, width 390, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click italic #1, width 390, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click footnote #2, width 390, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #2, width 850, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #3, width 850, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #4, width 850, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click italic #1, width 850, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Native double-click footnote #2, width 850, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Cross-span selected phrase maps to complete source selection, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Missing native selection uses pointer ink, not an earlier selected word, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Generated headings do not jump to editable headings, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Late click from an older compilation is rejected, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Click on equation chooses its complete LaTeX expression, DPR 1",
+      "ok": true
+    },
+    {
+      "name": "Beamer physical mapping covers repeated words and custom theorem prose",
+      "ok": true
+    },
+    {
+      "name": "Repeated Beamer word uses physical frame-local occurrence 0",
+      "ok": true
+    },
+    {
+      "name": "Repeated Beamer word uses physical frame-local occurrence 1",
+      "ok": true
+    },
+    {
+      "name": "Repeated Beamer word uses physical frame-local occurrence 2",
+      "ok": true
+    },
+    {
+      "name": "Repeated Beamer word uses physical frame-local occurrence 3",
+      "ok": true
+    },
+    {
+      "name": "Repeated Beamer word uses physical frame-local occurrence 4",
+      "ok": true
+    },
+    {
+      "name": "Actual Note PDF geometry is unchanged, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #2, width 680, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #3, width 680, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #4, width 680, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click italic #1, width 680, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click footnote #2, width 680, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #2, width 390, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #3, width 390, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #4, width 390, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click italic #1, width 390, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click footnote #2, width 390, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #2, width 850, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #3, width 850, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click repeated #4, width 850, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click italic #1, width 850, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Native double-click footnote #2, width 850, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Cross-span selected phrase maps to complete source selection, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Missing native selection uses pointer ink, not an earlier selected word, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Generated headings do not jump to editable headings, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Late click from an older compilation is rejected, DPR 2",
+      "ok": true
+    },
+    {
+      "name": "Click on equation chooses its complete LaTeX expression, DPR 2",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

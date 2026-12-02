@@ -1,0 +1,18 @@
+{
+  "observed": "Two intermittent 25-second _electron.launch timeouts with explicit executablePath; successful no-loader protocol trace also reported ReferenceError: __playwright_run is not defined.",
+  "dependency": "Pinned playwright-core 1.62.1, Electron 44.2.0; source implementation node_modules/playwright-core/lib/coreBundle.js",
+  "sourcePointers": [
+    {
+      "line": 43995,
+      "code": "if (options.executablePath) { command = options.executablePath; } else { ... electronArguments.unshift(\"-r\", libPath(\"server\", \"electron\", \"loader.js\")); }"
+    },
+    {
+      "line": 43932,
+      "code": "await this._nodeSession.send(\"Runtime.evaluate\", { expression: \"__playwright_run()\" });"
+    }
+  ],
+  "protocolEvidence": "Runtime.evaluate __playwright_run() returned ReferenceError: __playwright_run is not defined in the successful diagnostic run (2026-10-04T05:37:34.470Z).",
+  "mechanism": "Supplying executablePath skips the official bootstrap that gates app.whenReady until the debugger is attached. The app therefore begins startup while Electron/Playwright attach is in progress. This explains a concrete missing bootstrap; a full trace of a timed-out launch was not captured, so its precise blocked command remains unproven.",
+  "testOnlyRemedy": "Retain explicit official Electron executable and prepend [\"-r\", path.join(path.dirname(require.resolve(\"playwright-core/package.json\")), \"lib/server/electron/loader.js\")] to args. Use identical bootstrap for both measured releases. No production source or dependency changes.",
+  "validation": "Two ordinary production Linux Electron autosave correctness runs with official bootstrap passed all seven checks each, with no page errors. Prior no-bootstrap passing runs also passed seven checks. Both native performance measurements will be rerun with the same official bootstrap."
+}

@@ -1,0 +1,148 @@
+# AxiomaTeX 1.18.0 — native implementation handoff
+
+Owner: native_architecture. All implementation edits are in the new working copy at /workspace/scratch/506e895f2fdd/axiomatex-1.18.0. The original reviewed 1.17.0 tree was used read-only as the benchmark baseline. The final handoff rechecked all 16 original audited native-file hashes; none changed.
+
+## Implemented behavior
+
+### AXT-02: completed PDF filename budgeting and narrow legacy repair
+
+The native PDF display-name normalizer reserves four UTF-16 code units for the final .pdf suffix, keeping completed stored names at or below the existing 200-unit index limit. New imports with long names can no longer create an index record which the next native operation rejects.
+
+The synchronous ownership-index reader recognizes only the old writer's overflow shape: 201–204 units, literal lowercase final .pdf, an original stem which did not already end in .pdf, no path/control characters, and no leading/trailing trimming difference. It leaves all original index-field checks in place. Before persisting a display-name repair, the store verifies the raw index checksum, each affected original's recorded checksum and byte size, and the index checksum again immediately before writing. Unsafe/longer/different suffix shapes, invalid page counts or other fields, changed originals, size discrepancies, and concurrent index edits are refused. The original PDF bytes and committed note data are not changed by this repair.
+
+The legacy repair marker is a nonenumerable Symbol on the parsed index and does not alter the disk schema. Existing staged-import, pending-save, discard recovery, and annotated-copy ownership checks remain in force.
+
+### AXT-08: automatic history detects effective inherited context changes
+
+Native history now considers both actual shared declaration-source changes and inherited default-preamble changes. A batch normalizes the previous and next declaration registries once, then compares each affected note's actual effective preamble. It records the previous source, metadata, and effective preamble through the existing immutable checkpoint format. Explicit local overrides, source-owned declarations, isolated Render documents, and locally isolated notes do not receive checkpoints for irrelevant shared-registry edits. Registry origin/ignored-entry bookkeeping and layout-only changes do not initiate context resolution or automatic history noise.
+
+Automatic captures retain the existing interval, 90-second new-editing-run rule, substantial-replacement rule, and deduplication. A rapid shared-definition editing run therefore preserves its initial eligible context and coalesces subsequent changes. At the next eligible capture, the previous effective context is correct. Named checkpoints, deletion recovery, and existing forced recovery behavior remain unchanged. Disabling automatic history still permits current saves and named checkpoints.
+
+Capturing a shared-context change across many notes uses one conservative quota reservation ledger per synchronous save. The initial scan verifies the existing history storage scope; each planned new snapshot and both potential index writes debit that budget. File-count and byte limits remain explicit. Every individual snapshot/index operation retains its containment checks, checksum checks, stale-index check, token checks, and atomic writes. The reservation is discarded after the batch. It is conservative near capacity and does not credit files which cleanup might later remove.
+
+### Document limits
+
+The new pure CJS document-limits.cjs module matches the renderer module's 2,000,000 UTF-16 source-character and 10,000-logical-line contract. CRLF is one line ending; CR and LF also work independently; one final line terminator closes the final line without adding an extra empty line. Empty text has zero logical lines.
+
+Native note files now have an explicit 8 MiB UTF-8 bound, which safely admits a valid two-million-unit source made entirely of three-byte Unicode characters. Native save, direct vault-folder scan/reload, and history validation enforce the source/line contract. Render kind is retained even when the raw documentclass is beamer. Source limits, ordinary save/reload/history, and actual PDF annotation export/recovery are covered by regressions.
+
+Existing aggregate limits still apply: a vault supports at most 10,000 notes and 24,000,000 serialized data characters / 32 MiB encoded data; history checkpoints remain at 8 MiB, with the existing per-note and 512 MiB total-history limits. PDF metadata, original, annotated-copy and portable-backup aggregate limits remain unchanged. The renderer, native Markdown selector, and packaging integration are owned/coordinated by the parent and other agents.
+
+### Registered vaults and background search
+
+The native registry now retains up to 1,000 custom vault registrations, with an explicit 8 MiB registry byte bound. All silent 30-entry slicing was removed from load, open, and deletion/replacement. Opening a new vault past capacity fails before changing the active token or registry file. Existing registrations still open, switch and reload at capacity; deleting a registered vault and creating the existing replacement vault retains the other registrations. Deleting the legacy vault at full custom capacity is rejected before deletion, because its normal replacement would require a new registration.
+
+Malformed or oversized registry files are preserved and surfaced as recovery errors instead of being silently overwritten. This preserves currently stored registrations going forward; folders already forgotten by an older release's slicing cannot be reconstructed from a registry which no longer contains them and must be reopened explicitly.
+
+Registered-vault search remains read-only and worker based, with active-token verification before and after the worker job. It now validates already-parsed vault data without redundant parse/stringify cycles, bounds retained global top results throughout the query, and uses an explicit 512 MiB worker old-generation limit. The existing 50-million-character aggregate search budget is accompanied by a 100,000-note bound. Every vault excluded by either budget appears in skipped[] with an actionable reason; no registration is silently sliced away. An additive scope object reports registered/searched/skipped vaults, indexed notes/characters, and both bounds. The existing discovery UI already displays skipped reasons. Fractional result limits are normalized to the same floor behavior that array slicing previously provided.
+
+## Save/PDF derivation work preserved and reduced
+
+VaultStore.save remains synchronous and returns a Boolean. No preload operation, IPC channel, routing setup, app/profile identity, schema version, or result error convention was changed by this owner.
+
+Each save still checks every known source file's containment, inode/device/size/mtime/ctime identity before accepting its cached checksum. The final-component stat used for containment is now reused for the identity check, eliminating a redundant lstat per source file. Changed contents are still read and rehashed, and post-read identity changes still fail. Cache invalidation on reload, switch, missing files, symlinks, equal-size edits with restored mtime, and atomic replacements remains intact.
+
+The validated raw data JSON is reused when building the native metadata envelope, avoiding a second traversal of every unchanged note source. Rare literal lone-surrogate JSON inputs are escaped through JSON.stringify to preserve their original UTF-16 code units; their resulting encoded aggregate size is checked before writing. All required previous-state backups, edited-source backups, metadata writes, readback hashes, and legacy compatibility JSON writes remain.
+
+PDF onVaultSaved and flush build a per-batch Map of PDF documents and linked annotation notes. They normalize shared declarations lazily once when actually needed and read the ownership index once for the batch rather than again for every queued document. This state lives only for that synchronous batch. Resource callbacks still run freshly for each document, and the worker's final current-revision, vault-token, ownership and external-edit guards remain unchanged. The shared core also returns the explicit preamble immediately when no inherited declarations exist, avoiding pointless source scans.
+
+## Validation
+
+The final native/regression command completed with 146 tests, 146 passed, 0 failed. The complete output is native-v29-final-gates.txt.
+
+The gate spans document limits, native PDF store/integration, PDF legacy recovery, native vault saves/deletions, version history/integration, registered search and capacity, source-file cache conflicts/recovery, shared LaTeX, native TeX/PDF export, native embed import, project files, and permission guards. Concrete cases include:
+
+- A two-million-unit CJK source (6,000,000 UTF-8 bytes) saves and reloads exactly; overlength and over-line candidates fail without replacing current data.
+- A 10,000-line CRLF note with a terminal newline saves, reloads and checkpoints exactly.
+- A 10,000-line annotation exceeding the old 250,000-unit ceiling survives native save, a named checkpoint, a real PDF worker export, extraction/recovery, and an unchanged immutable original.
+- Safe long-name repairs persist only the display name; unsafe shapes, unrelated invalid fields, mismatched sizes/checksums and a concurrent index edit preserve existing bytes.
+- Shared/default context snapshots preserve previous effective preambles; rapid edits coalesce; explicit overrides and irrelevant metadata changes create no automatic noise.
+- A full history quota warns through the existing current-save result path without discarding current source. Deletion recovery still has its stricter existing failure behavior.
+- 1,000 registrations survive reopen/switch/reload and safe replacement; the next registration is refused before activation; malformed registry files stay byte-identical.
+- Actual worker search over 110,000 fixture notes reports the omitted eleventh vault at the 100,000-note scope bound. Cached repeat searches return the same scoped matches. Equal-size external source/state edits with restored mtime, symlink replacements, interrupted metadata replacement and external changes during commit remain covered.
+
+## Benchmark conditions and ordinary saves
+
+Runtime: Node v24.19.0 on Linux in this workspace. These are reproducible local development measurements, not Windows device guarantees. All fixtures use real files in disposable OS temporary directories. Test processes and the benchmark phases were run serially within this agent; the shared workspace was not CPU-pinned or filesystem-cache isolated. The baseline uses the immutable reviewed 1.17.0 source, and the current runs use the new 1.18.0 working copy.
+
+Each ordinary-save fixture contains 1,000 / 5,000 / 10,000 notes with 1,600 source characters each. Setup performs a real initial save, reload, and first edit, then times seven successive one-note saves including caller JSON serialization. The reported upper sample is the maximum of seven, also the nearest-rank empirical 95th percentile for seven samples; it is not a statistically stable population p95. Full sample arrays and read/write counts are retained in JSON. These are custom vaults: the legacy/default vault's compatibility JSON copies add additional I/O.
+
+| Notes | Baseline median ms | Current median ms | Baseline upper sample ms | Current upper sample ms | lstats/save |
+|---:|---:|---:|---:|---:|---:|
+| 1,000 | 18.97 | 21.19 | 26.07 | 25.12 | 2,052 → 1,050 |
+| 5,000 | 128.21 | 96.39 | 294.40 | 105.41 | 10,052 → 5,050 |
+| 10,000 | 260.08 | 194.89 | 325.26 | 205.10 | 20,052 → 10,050 |
+
+The 1,000-note case is a small absolute regression in this run (about 2.2 ms), so there is no claim that every size gets faster. The 5,000- and 10,000-note medians improve by about 25%. At 10,000 notes, both versions still read 18,479,393 bytes and write 36,956,846 bytes per measured custom-vault save, and both average one edited-note content read. The remaining full metadata and backup copies are a real synchronous latency floor; no snapshot/source data was dropped to improve timing.
+
+## Registered search measurements
+
+For the 1k/5k/10k fixtures, a separate empty current vault makes the worker search the completed saved fixture. A 1 ms main-loop interval runs during the awaited worker search. All notes match and 50 ranked results are returned.
+
+| Saved notes | Cold ms, baseline → current | Warm ms, baseline → current | Current cold main-loop ticks |
+|---:|---:|---:|---:|
+| 1,000 | 230.16 → 217.33 | 37.38 → 24.40 | 199 |
+| 5,000 | 1007.74 → 683.69 | 97.06 → 69.91 | 622 |
+| 10,000 | 1660.94 → 1262.49 | 149.72 → 135.49 | 1151 |
+
+The 40 × 250-note workload now retains 41 custom registrations (including its empty current vault) and finds all 10,000 remote notes with zero skipped vaults. The old registry retained only 30 custom registrations and returned 7,250 notes, so its lower many-vault timing was searching less data. Current cold/warm times are 918.36 / 148.98 ms; the old incomplete workload was 787.65 / 87.54 ms.
+
+At the actual registry bound, the benchmark creates and saves 1,000 custom vaults with 10 notes each. The active vault's 10 notes are intentionally searched locally by the application; the native registered-vault worker finds all 9,990 other saved notes, with zero skipped vaults. Setup took 5117.93 ms. Cold/warm search took 1119.98 / 201.31 ms, while the main interval recorded 947 / 173 ticks. The worker also checked the empty legacy registration, producing scope.registeredVaults = scope.searchedVaults = 1,000.
+
+## PDF batch and shared-context measurements
+
+The PDF fixture has 500 valid one-page originals with ownership records plus 9,500 text notes (10,000 notes total). Three actual one-note saves exercise native validation and PDF queueing; workers are deliberately debounced and closed after timing so this measures the synchronous save/queue path rather than PDF export duration. There are no attachment payloads, and the fresh resource callback returns an empty object. Median save time changes from 683.29 ms to 209.23 ms; PDF ownership-index reads per save fall from 502 to 2. Every save still performs 500 fresh resource callbacks and retains all 500 queued documents. Attachment/project-heavy resource adapters can add cost beyond this fixture.
+
+Shared-context fixtures contain 1,600-character notes and change an inherited \R definition while leaving all source texts intact. They perform real synchronous saves and real immutable history writes. The controlled per-note-quota-scan comparison uses the same corrected capture implementation with only the new reservation callback disabled. It is not the old 1.17.0 bug, which would have incorrectly omitted these versions.
+
+| Notes | Quota strategy | First context-edit ms | Prior contexts captured | Quota scans | Immediate coalesced edit ms | New versions on coalesced edit |
+|---:|---|---:|---:|---:|---:|---:|
+| 500 | Per-note quota scan comparison | 6963.56 | 500 | 500 | 47.67 | 0 |
+| 500 | Current batch reservation | 581.90 | 500 | 1 | 58.07 | 0 |
+| 1,000 | Current batch reservation | 887.27 | 1,000 | 1 | 88.95 | 0 |
+| 5,000 | Current batch reservation | 3158.31 | 5,000 | 1 | 395.73 | 0 |
+| 10,000 | Current batch reservation | 5760.81 | 10,000 | 1 | 893.83 | 0 |
+
+The 10,000-note shared-context checkpoint operation still takes about 5.8 seconds synchronously, and the immediate coalesced context edit still takes about 0.9 seconds in this fixture. This is a material residual. It must not be described as instant or fully backgrounded. Ordinary unchanged/shared-provenance-only saves avoid this work; repeated automatic context captures obey the existing coalescing policy. Every eligible previous context remains durable.
+
+## Reproduction and ownership
+
+Reproduce ordinary and many-vault measurements:
+  node tools/vault-benchmark-v29.cjs <source-root> <output.json>
+Only the 1,000-vault capacity workload:
+  node tools/vault-benchmark-v29.cjs <source-root> <output.json> many-at-capacity
+PDF and history measurements:
+  node tools/native-snapshot-benchmark-v29.cjs <source-root> <output.json>
+Original PDF baseline only:
+  node tools/native-snapshot-benchmark-v29.cjs <original-1.17-root> <output.json> pdf-only
+
+Final evidence files under /workspace/scratch/506e895f2fdd/axiomatex-review/analysis:
+- native-v29-baseline.json
+- native-v29-final-performance.json
+- native-v29-pdf-baseline.json
+- native-v29-final-snapshots.json
+- native-v29-capacity-performance.json
+- native-v29-final-gates.txt
+- native-v29-final-focused.txt
+- native-v29-final-registry-search.txt
+- native-v29-handoff-manifest.json
+
+Files owned/edited by this agent:
+- desktop/document-limits.cjs
+- desktop/vault-store.cjs
+- desktop/pdf-store.cjs
+- desktop/note-history.cjs
+- desktop/search-index.cjs
+- desktop/search-index-worker.cjs
+- app/src/main/assets/shared-latex-core.mjs
+- tests/native-document-limits-v29.test.cjs
+- tests/native-pdf-recovery-v29.test.cjs
+- tests/native-vault-registry-v29.test.cjs
+- tests/note-history-context-v29.test.cjs
+- tests/native-vault.test.cjs
+- tests/note-history-v26.test.cjs
+- tests/native-pdf-store-v26.test.cjs
+- tools/vault-benchmark-v29.cjs
+- tools/native-snapshot-benchmark-v29.cjs
+
+Parent-owned packaging includes the new native and renderer limit modules in the packaged/unpacked worker dependency set. main.cjs, preload.cjs, package identity and routing were not edited by this owner. The overall renderer, Markdown import, PDF notebook, Render UI, graph/embed and release packaging integration remain with their assigned owners.

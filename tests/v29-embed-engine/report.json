@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "engine": "bundled PDFLaTeX",
+  "network": false,
+  "checks": [
+    {
+      "name": "dashed-gray-editable-heading",
+      "pdfBytes": 112973,
+      "overfullBoxes": 0
+    },
+    {
+      "name": "long-wrapping-headings",
+      "pdfBytes": 123373,
+      "overfullBoxes": 0
+    },
+    {
+      "name": "literal-title-punctuation",
+      "pdfBytes": 51508,
+      "overfullBoxes": 0
+    },
+    {
+      "name": "nested-theorem-conflict",
+      "pdfBytes": 62366,
+      "overfullBoxes": 0
+    },
+    {
+      "name": "nested-identical-theorems",
+      "pdfBytes": 56221,
+      "overfullBoxes": 0
+    },
+    {
+      "name": "custom-document-color-support",
+      "pdfBytes": 12704,
+      "overfullBoxes": 0
+    },
+    {
+      "name": "markdown-common-constructs",
+      "pdfBytes": 199659,
+      "overfullBoxes": 0
+    }
+  ]
+}

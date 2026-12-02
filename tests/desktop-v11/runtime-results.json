@@ -1,0 +1,240 @@
+[
+  {
+    "name": "Offline startup and real PDFLaTeX rendering",
+    "pass": true,
+    "detail": {
+      "math": 4,
+      "graph": 6,
+      "native": "function",
+      "source": 6
+    }
+  },
+  {
+    "name": "Complete PDF view",
+    "pass": true,
+    "detail": {
+      "pages": 1
+    }
+  },
+  {
+    "name": "Closed delimiters and environments render automatically",
+    "pass": true,
+    "detail": {
+      "formulas": 6
+    }
+  },
+  {
+    "name": "Formula click preserves closing syntax",
+    "pass": true,
+    "detail": "Closing \\) remained intact"
+  },
+  {
+    "name": "Incomplete LaTeX is saved without premature compilation",
+    "pass": true,
+    "detail": "Saved incomplete input, then rendered its closing dollar"
+  },
+  {
+    "name": "LaTeX error recovery and source preservation",
+    "pass": true,
+    "detail": "Compiler recovered with source intact"
+  },
+  {
+    "name": "Undo across live and source modes",
+    "pass": true,
+    "detail": "AB"
+  },
+  {
+    "name": "Native persistence reload",
+    "pass": true,
+    "detail": "Reload restored note and link"
+  },
+  {
+    "name": "Packaged assets are local and path-restricted",
+    "pass": true,
+    "detail": {
+      "wasm": 200,
+      "foreignHost": 403,
+      "traversal": 403
+    }
+  },
+  {
+    "name": "Native vault rejects invalid replacement",
+    "pass": true,
+    "detail": "Previous vault unchanged"
+  },
+  {
+    "name": "PDF, TeX and backup exports through the native bridge",
+    "pass": true,
+    "detail": {
+      "pdfBytes": 65365,
+      "files": [
+        "Verification-note.pdf",
+        "Verification-note.tex",
+        "Axiom-notes-backup.json"
+      ],
+      "picker": "Test supplies destination; real IPC completion and file writes"
+    }
+  },
+  {
+    "name": "Native text import merges notes",
+    "pass": true,
+    "detail": {
+      "notes": 8
+    }
+  },
+  {
+    "name": "Custom note preambles survive backup import",
+    "pass": true,
+    "detail": "Custom macro typeset before and after actual native JSON import"
+  },
+  {
+    "name": "Live equation backgrounds are transparent and deliberate colors survive",
+    "pass": true,
+    "detail": [
+      {
+        "width": 248,
+        "height": 70,
+        "transparent": 15881,
+        "ink": 485,
+        "white": 0,
+        "yellow": 0,
+        "paper": "rgb(255, 254, 250)",
+        "css": "rgba(0, 0, 0, 0)",
+        "wrapperCSS": "rgba(0, 0, 0, 0)",
+        "composed": [
+          255,
+          254,
+          250,
+          255
+        ]
+      },
+      {
+        "width": 155,
+        "height": 55,
+        "transparent": 4835,
+        "ink": 1962,
+        "white": 1459,
+        "yellow": 1636,
+        "paper": "rgb(255, 254, 250)",
+        "css": "rgba(0, 0, 0, 0)",
+        "wrapperCSS": "rgba(0, 0, 0, 0)",
+        "composed": [
+          255,
+          254,
+          250,
+          255
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Common mathematics and physics environments render in Live",
+    "pass": true,
+    "detail": {
+      "formulas": 9,
+      "environments": [
+        "aligned",
+        "gather",
+        "multline",
+        "alignat",
+        "cases",
+        "pmatrix",
+        "array"
+      ],
+      "commands": [
+        "bm",
+        "braket",
+        "cancel",
+        "slashed",
+        "tensor",
+        "oiint",
+        "llbracket"
+      ],
+      "packageOptions": [
+        "cancel:thicklines",
+        "amsmath:fleqn"
+      ]
+    }
+  },
+  {
+    "name": "Opt-in physics and SI units packages work through the note preamble UI",
+    "pass": true,
+    "detail": {
+      "formulas": 6,
+      "packages": [
+        "physics",
+        "siunitx"
+      ],
+      "unitsUseSIAlongsidePhysicsQty": true
+    }
+  },
+  {
+    "name": "Live uses source-order macro definitions and custom environments",
+    "pass": true,
+    "detail": {
+      "rendered": 3,
+      "sameFormulaDifferentDefinitions": true,
+      "macroEditInvalidatedImage": true
+    }
+  },
+  {
+    "name": "Full LaTeX documents render body formulas, custom theorems and references in Live",
+    "pass": true,
+    "detail": {
+      "formulas": 4,
+      "resolvedReference": "(1)",
+      "sourceLayoutRetained": true
+    }
+  },
+  {
+    "name": "PDF layout controls change actual exported paper, margins and font size",
+    "pass": true,
+    "detail": {
+      "a4": {
+        "width": 595.276,
+        "height": 841.89,
+        "fontSize": 19.9253,
+        "leftMargin": 64.502
+      },
+      "letter": {
+        "width": 792,
+        "height": 612,
+        "fontSize": 9.9626
+      },
+      "previewUsesExportPageDimensions": true
+    }
+  },
+  {
+    "name": "Full-document PDF overrides affect all four margins and exported text",
+    "pass": true,
+    "detail": {
+      "page": {
+        "width": 841.89,
+        "height": 595.276
+      },
+      "fontSize": 16.9365,
+      "content": {
+        "left": 65.197,
+        "right": 765.3519100000002,
+        "top": 45.84849999999997,
+        "bottom": 59.52799999999996
+      },
+      "resetRestoresSource": true
+    }
+  },
+  {
+    "name": "PDF settings survive note switching, reload and backup import",
+    "pass": true,
+    "detail": {
+      "noteSwitch": true,
+      "reload": true,
+      "backupImport": true,
+      "resetToA5": true
+    }
+  },
+  {
+    "name": "Impossible PDF margins preserve the previous valid layout",
+    "pass": true,
+    "detail": "Invalid margins leave the last valid PDF settings and source intact"
+  }
+]

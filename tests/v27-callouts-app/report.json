@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Three-level app callouts keep children when two parent paragraphs are edited separately",
+      "ok": true
+    },
+    {
+      "name": "Repeated-character Source typing and deletion before a card preserves all IDs and offsets",
+      "ok": true
+    },
+    {
+      "name": "Deleting the first repeated environment cannot remove or transfer the second saved callout",
+      "ok": true
+    },
+    {
+      "name": "Exact nested and repeated source anchors survive persistence and reload",
+      "ok": true
+    },
+    {
+      "name": "Appearance → Callout defaults styles only primary cards and leaves explicit/default children unchanged",
+      "ok": true
+    },
+    {
+      "name": "A rejected global-default save rolls back cache, localStorage, vault settings and rendered cards",
+      "ok": true
+    },
+    {
+      "name": "Saved primary defaults survive reload without changing nested styles or source anchors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "scope": "Real bundled PDFLaTeX, title page and math/block slide for all 12 presets; portable source with numbers off",
+  "networkAttempts": 0,
+  "checks": [
+    {
+      "name": "Madrid",
+      "pages": 2,
+      "status": 0,
+      "bytes": 130144,
+      "sourcePreserved": true
+    },
+    {
+      "name": "CambridgeUS",
+      "pages": 2,
+      "status": 0,
+      "bytes": 130477,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Boadilla",
+      "pages": 2,
+      "status": 0,
+      "bytes": 128349,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Berkeley",
+      "pages": 2,
+      "status": 0,
+      "bytes": 125855,
+      "sourcePreserved": true
+    },
+    {
+      "name": "AnnArbor",
+      "pages": 2,
+      "status": 0,
+      "bytes": 130514,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Singapore",
+      "pages": 2,
+      "status": 0,
+      "bytes": 129983,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Warsaw",
+      "pages": 2,
+      "status": 0,
+      "bytes": 131223,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Berlin",
+      "pages": 2,
+      "status": 0,
+      "bytes": 125997,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Copenhagen",
+      "pages": 2,
+      "status": 0,
+      "bytes": 126819,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Darmstadt",
+      "pages": 2,
+      "status": 0,
+      "bytes": 131253,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Frankfurt",
+      "pages": 2,
+      "status": 0,
+      "bytes": 130840,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Montpellier",
+      "pages": 2,
+      "status": 0,
+      "bytes": 134481,
+      "sourcePreserved": true
+    },
+    {
+      "name": "standalone-source-with-slide-numbers-off",
+      "status": 0
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "evidence_version": 1,
+  "recorded_at_utc": "2026-10-04T07:24:17.323271+00:00",
+  "review_type": "Read-only production filename, selected text-content, feature-module identity, and product-term inventory; no functional test execution",
+  "baseline": {
+    "release": "1.19.0",
+    "path": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0"
+  },
+  "current": {
+    "release": "1.20.0",
+    "path": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0"
+  },
+  "production_file_inventory": {
+    "roots": [
+      "app",
+      "desktop"
+    ],
+    "exclusions": [
+      "Any node_modules path component"
+    ],
+    "baseline_file_count": 1314,
+    "current_file_count": 1316,
+    "removed_paths": [],
+    "added_paths": [
+      "app/src/main/assets/live-dom-offset.mjs",
+      "desktop/vault-save-gate.cjs"
+    ]
+  },
+  "production_text_comparison": {
+    "compared_extensions": [
+      ".cjs",
+      ".css",
+      ".gradle",
+      ".html",
+      ".java",
+      ".js",
+      ".json",
+      ".kt",
+      ".mjs",
+      ".pro",
+      ".txt",
+      ".webmanifest",
+      ".xml"
+    ],
+    "common_files_compared": 256,
+    "changed_paths": [
+      "app/src/main/assets/app.mjs",
+      "app/src/main/assets/beamer-model.mjs",
+      "app/src/main/assets/beamer-preview.mjs",
+      "app/src/main/assets/beamer-typesetter.mjs",
+      "app/src/main/assets/beamer-workspace.mjs",
+      "app/src/main/assets/core.mjs",
+      "app/src/main/assets/custom-commands.mjs",
+      "app/src/main/assets/editor-tools.mjs",
+      "app/src/main/assets/editor.mjs",
+      "app/src/main/assets/layout.mjs",
+      "app/src/main/assets/live-source.mjs",
+      "app/src/main/assets/shared-latex-core.mjs",
+      "app/src/main/assets/shared-latex.mjs",
+      "app/src/main/assets/shortcut-manager.mjs",
+      "app/src/main/assets/snippets.mjs",
+      "app/src/main/assets/vault-store.mjs",
+      "app/src/main/assets/workspace.mjs",
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/tex-packages.cjs",
+      "desktop/vault-store.cjs"
+    ],
+    "root_configuration_files_changed": [
+      "package.json",
+      "package-lock.json"
+    ],
+    "final_changed_file_sha256": {
+      "app/src/main/assets/app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6",
+      "app/src/main/assets/beamer-model.mjs": "5b3575687a051d7de04bbe1edd83da2face9744cb6e6bd82cf1b1619183200bd",
+      "app/src/main/assets/beamer-preview.mjs": "3391ea23deeae573f0f37b943dfc28e8d0ad20604cccd6831eea59d61b1e740c",
+      "app/src/main/assets/beamer-typesetter.mjs": "7cabe57c89c895e1b5c9b81f02997deac68841b4cdaecf46492d4474186a77a6",
+      "app/src/main/assets/beamer-workspace.mjs": "c849b6c4e114a87743862733cce7dc81fb4cf0a0eb7dff3688ed9811cedc8f64",
+      "app/src/main/assets/core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+      "app/src/main/assets/custom-commands.mjs": "0d0350ad9a7b85fcce5906b87aafe0899300dd7f04347bfe7e7f896cb835b073",
+      "app/src/main/assets/editor-tools.mjs": "ecdca0ba2a330b2b82226b73ab21a9b5a73665bdc41a8a0f539b702149b7e65c",
+      "app/src/main/assets/editor.mjs": "767b892e7659704d165113a65bf6a859e4a9548d0e3fff9359c4dbf8c4693814",
+      "app/src/main/assets/layout.mjs": "fbf6d779a03b6900cb0a5f4de11219d04e6f40451e1eb19851de867b320712da",
+      "app/src/main/assets/live-source.mjs": "b63819cd67c7a42f64a0a014d4b8f7683a61cc3cd4064c19ba0e77451f626ae8",
+      "app/src/main/assets/shared-latex-core.mjs": "d446ef8a7d0f3d41e70a7c96058beae7ad48103c833d535d5077911428aa0e38",
+      "app/src/main/assets/shared-latex.mjs": "28ab58d19752ab30db8693f704279e32cad4d19c50c5d3718ffb9995dacaa76b",
+      "app/src/main/assets/shortcut-manager.mjs": "8595714e09b53b5e86ea05e073c8bf1460e7719053d9d46847c86369879b2733",
+      "app/src/main/assets/snippets.mjs": "d8c5e437031dd2d9ab0539d15a11473a6461b13616989a9e8d9878dd0f9cd815",
+      "app/src/main/assets/vault-store.mjs": "1c8821358bf875097e202ff9dcafec08a0a0a4432edb52acd36f040f4a4592e2",
+      "app/src/main/assets/workspace.mjs": "bca317e3bf3b6b7878be0035c3712f564c63368f39dd09ffdbbbd644c13ca48a",
+      "desktop/main.cjs": "6c4e5e21cb5860b21867bf2881e6c4cd0398d05c7f40216d82ebd1961225ce4f",
+      "desktop/preload.cjs": "c26b5e02ff4adf49bb54d232dbe48ef68e4ed8873fdca5dd4fbf4ea0fc44ba63",
+      "desktop/tex-packages.cjs": "cf7dbc7674b57cfdb790180b95dd2a357b62b12c395be9507965fba88c2d8ef7",
+      "desktop/vault-store.cjs": "64e85271be442ef12906ac1ea6f94d2bf84a1559abe01b84d5480ec2a1bd55ea"
+    }
+  },
+  "protected_drawing_and_rehearsal_modules": {
+    "drawing_file_count": 11,
+    "rehearsal_file_count": 3,
+    "all_byte_identical": true,
+    "hash_algorithm": "SHA-256",
+    "files": [
+      {
+        "path": "app/src/main/assets/beamer-rehearsal-model.mjs",
+        "baseline_sha256": "8aa34ad5b8e54fe3b76466a138efbbe11d6ae25dff3c88ca2139d3e9df1c5ad9",
+        "current_sha256": "8aa34ad5b8e54fe3b76466a138efbbe11d6ae25dff3c88ca2139d3e9df1c5ad9",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/beamer-rehearsal-view.mjs",
+        "baseline_sha256": "a8694bb48abcc04a9616749a357c95a5367044e957856102067ea69654b0c3eb",
+        "current_sha256": "a8694bb48abcc04a9616749a357c95a5367044e957856102067ea69654b0c3eb",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/beamer-rehearsal.mjs",
+        "baseline_sha256": "6b4eecb4b9d7f1d256a790e267cc0ae5b5ff701c28998eadfd616c402fe46ed5",
+        "current_sha256": "6b4eecb4b9d7f1d256a790e267cc0ae5b5ff701c28998eadfd616c402fe46ed5",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-export.mjs",
+        "baseline_sha256": "306909910fa3039476693cdd70c3975919bc3e3a90b49781c0d3ba05a2257098",
+        "current_sha256": "306909910fa3039476693cdd70c3975919bc3e3a90b49781c0d3ba05a2257098",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-label-links.mjs",
+        "baseline_sha256": "22c4dd41fcb8442f3ec2a66f6073a4ec6ae32f4662bccaf686e6a11bdfe6821f",
+        "current_sha256": "22c4dd41fcb8442f3ec2a66f6073a4ec6ae32f4662bccaf686e6a11bdfe6821f",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-layers.mjs",
+        "baseline_sha256": "58bbadd876343b3a01f944b48753f0655688d5c400ffca98debf78fb64e3dd57",
+        "current_sha256": "58bbadd876343b3a01f944b48753f0655688d5c400ffca98debf78fb64e3dd57",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-math-model.mjs",
+        "baseline_sha256": "fe9caf6e152e16f58f53bfd4ff94422a95a376fa917bc4d19deda249901c7c42",
+        "current_sha256": "fe9caf6e152e16f58f53bfd4ff94422a95a376fa917bc4d19deda249901c7c42",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-math-renderer.mjs",
+        "baseline_sha256": "c17e5316358b28b46750db64f5bface245082a9425f5cc222bb18df00fd666c1",
+        "current_sha256": "c17e5316358b28b46750db64f5bface245082a9425f5cc222bb18df00fd666c1",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-model.mjs",
+        "baseline_sha256": "8b1c7f1e0e17316fe57272114280ad62b937768fff362821787db74f4fa33099",
+        "current_sha256": "8b1c7f1e0e17316fe57272114280ad62b937768fff362821787db74f4fa33099",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-panel.css",
+        "baseline_sha256": "93aa1cb5689663d00b29dd7e7693d172ab6600a5a45833b0735be6838e4a7dfd",
+        "current_sha256": "93aa1cb5689663d00b29dd7e7693d172ab6600a5a45833b0735be6838e4a7dfd",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-panel.mjs",
+        "baseline_sha256": "91add4d312e6cf0f5b76d9ce3adba355f97e6cdf552b90afe1a78564298cb4cd",
+        "current_sha256": "91add4d312e6cf0f5b76d9ce3adba355f97e6cdf552b90afe1a78564298cb4cd",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-snapping.mjs",
+        "baseline_sha256": "d35e98f6c782ea56993ad70de76fab37a1ac54c22b6a25efb6726ad26126f9fb",
+        "current_sha256": "d35e98f6c782ea56993ad70de76fab37a1ac54c22b6a25efb6726ad26126f9fb",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-vector-math.mjs",
+        "baseline_sha256": "ca23bee9ddea356c1466402b2d39a1e84ef24533a1dade74d9b70c7093bd45fa",
+        "current_sha256": "ca23bee9ddea356c1466402b2d39a1e84ef24533a1dade74d9b70c7093bd45fa",
+        "byte_identical": true
+      },
+      {
+        "path": "app/src/main/assets/drawing-workspace.mjs",
+        "baseline_sha256": "7af4790f0d08579d02e69073ab7222e83a427833a6c56ae39f79abf5583a0a8f",
+        "current_sha256": "7af4790f0d08579d02e69073ab7222e83a427833a6c56ae39f79abf5583a0a8f",
+        "byte_identical": true
+      }
+    ]
+  },
+  "product_term_scan": {
+    "case_sensitive": false,
+    "tool": "ripgrep",
+    "arguments": [
+      "-i",
+      "-n"
+    ],
+    "scopes": [
+      "app",
+      "docs",
+      "README.md",
+      "READING-PRESETS.md",
+      "VALIDATION.md",
+      "WINDOWS-BUILD.md"
+    ],
+    "license_exclusions": [],
+    "return_code": 1,
+    "matches": [],
+    "result": "no matches",
+    "term_sha256": "4e2295dd929e424aa1afde7049924cb231f451c9884d7915ae33690b73b227ec",
+    "term_description": "User-specified external product name, intentionally not reproduced in the report"
+  },
+  "integration_review": {
+    "method": "Read unified baseline-to-current diffs, with four context lines, for hunks containing drawing or rehearsal references.",
+    "paths": [
+      "app/src/main/assets/workspace.mjs",
+      "app/src/main/assets/app.mjs",
+      "app/src/main/assets/beamer-workspace.mjs",
+      "desktop/main.cjs",
+      "desktop/preload.cjs"
+    ],
+    "finding": "Reviewed integration references remain present. Nearby changes concern editor visibility, Live context refresh, and source synchronization. No drawing or rehearsal feature removal was observed within this review scope."
+  },
+  "limitations": [
+    "This is a preservation inventory and narrow source review, not a functional guarantee or substitute for runtime regression tests.",
+    "Filename sets cover app/ and desktop/ only; tests, tools, docs, third-party, and root files are outside those production file counts.",
+    "Content comparisons cover common files with the listed text extensions and all listed protected feature files. Other binary content is included in filename inventory but was not compared byte-for-byte.",
+    "The term scan covers the listed current app/documentation scopes using normal ripgrep text-search behavior; it does not inspect binary payloads, compressed archives, PDFs, rendered images, third-party root files, or every other project directory.",
+    "Integration review is limited to the listed diff paths and selected reference-containing hunks, not an exhaustive architecture audit.",
+    "Results describe the source trees at the recorded timestamp. No browser, build, benchmark, or test was run as part of producing this evidence."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.18.0",
+  "history": [
+    {
+      "notes": 500,
+      "noteCharacters": 1600,
+      "perNoteQuotaScan": true,
+      "milliseconds": 6963.56,
+      "captured": 500,
+      "historyQuotaScans": 500,
+      "immediateCoalescedEdit": {
+        "milliseconds": 47.67,
+        "captured": 0,
+        "historyQuotaScans": 0
+      }
+    },
+    {
+      "notes": 500,
+      "noteCharacters": 1600,
+      "perNoteQuotaScan": false,
+      "milliseconds": 581.9,
+      "captured": 500,
+      "historyQuotaScans": 1,
+      "immediateCoalescedEdit": {
+        "milliseconds": 58.07,
+        "captured": 0,
+        "historyQuotaScans": 0
+      }
+    },
+    {
+      "notes": 1000,
+      "noteCharacters": 1600,
+      "perNoteQuotaScan": false,
+      "milliseconds": 887.27,
+      "captured": 1000,
+      "historyQuotaScans": 1,
+      "immediateCoalescedEdit": {
+        "milliseconds": 88.95,
+        "captured": 0,
+        "historyQuotaScans": 0
+      }
+    },
+    {
+      "notes": 5000,
+      "noteCharacters": 1600,
+      "perNoteQuotaScan": false,
+      "milliseconds": 3158.31,
+      "captured": 5000,
+      "historyQuotaScans": 1,
+      "immediateCoalescedEdit": {
+        "milliseconds": 395.73,
+        "captured": 0,
+        "historyQuotaScans": 0
+      }
+    },
+    {
+      "notes": 10000,
+      "noteCharacters": 1600,
+      "perNoteQuotaScan": false,
+      "milliseconds": 5760.81,
+      "captured": 10000,
+      "historyQuotaScans": 1,
+      "immediateCoalescedEdit": {
+        "milliseconds": 893.83,
+        "captured": 0,
+        "historyQuotaScans": 0
+      }
+    }
+  ],
+  "pdfBatch": {
+    "pdfDocuments": 500,
+    "totalNotes": 10000,
+    "noteCharacters": 1600,
+    "samplesMs": [
+      253.35,
+      209.23,
+      194.5
+    ],
+    "medianMs": 209.23,
+    "ownedIndexReadsPerSave": 2,
+    "resourceChecksPerSave": 500,
+    "queuedDocuments": 500
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "browser": "154.0.8037.92",
+  "checks": [
+    "Small strokes crop to actual alpha plus 12 pixels and preserve every rendered pixel and editable coordinate",
+    "White background is applied after ink bounds; white ink remains content on transparent output",
+    "Eraser compositing removes crop extents and fully erased or cleared projects retain a valid full canvas",
+    "Thick strokes, ellipse and rectangle outlines, text and canvas edge clipping retain exact rendered pixels",
+    "Flood-filled backgrounds retain the full canvas while fills inside closed shapes remain cropped",
+    "The full canvas option affects export and insertion without changing saved project data",
+    "Default export and insertion share cropped PNG bytes and actual dimensions with a detached full editable project",
+    "Clear is undoable and a failed save rolls back editable state and the resulting cropped export",
+    "Crop controls remain usable in a narrow pane without horizontal document overflow"
+  ],
+  "errors": [],
+  "externalRequests": []
+}

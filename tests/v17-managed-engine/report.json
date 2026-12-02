@@ -1,0 +1,75 @@
+[
+  {
+    "name": "content-without-any-wrappers",
+    "status": 0,
+    "pages": 1,
+    "pageFrames": [
+      "frame-72c3fa31f3df4915-0"
+    ],
+    "bytes": 79136,
+    "ms": 5171
+  },
+  {
+    "name": "old-deck-no-endings",
+    "status": 0,
+    "pages": 2,
+    "pageFrames": [
+      "frame-b84d4973392f0627-0",
+      "frame-b11b2ebf259b161b-1"
+    ],
+    "bytes": 79971,
+    "ms": 3056
+  },
+  {
+    "name": "preamble-and-frames-without-document",
+    "status": 0,
+    "pages": 2,
+    "pageFrames": [
+      "frame-04ba1102c336c5fe-0",
+      "frame-f8a10196c716ac9c-1"
+    ],
+    "bytes": 56526,
+    "ms": 2397
+  },
+  {
+    "name": "automatic-fragile",
+    "status": 0,
+    "pages": 2,
+    "pageFrames": [
+      "frame-d80b754a3114956e-0",
+      "frame-86c53cab3781d1b3-1"
+    ],
+    "bytes": 70115,
+    "ms": 2497
+  },
+  {
+    "name": "user-preamble-no-class",
+    "status": 0,
+    "pages": 1,
+    "pageFrames": [
+      "frame-b11b2ebf259b161b-0"
+    ],
+    "bytes": 55069,
+    "ms": 2233
+  },
+  {
+    "name": "error-identifies-frame",
+    "ok": true,
+    "errorFrameId": "frame-b11b2ebf259b161b-0"
+  },
+  {
+    "name": "worker-recovers-after-error",
+    "status": 0,
+    "pages": 1,
+    "pageFrames": [
+      "frame-b11b2ebf259b161b-0"
+    ],
+    "bytes": 45969,
+    "ms": 2253
+  },
+  {
+    "name": "no-network-compiler",
+    "networkAttempts": 0,
+    "ok": true
+  }
+]

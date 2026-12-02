@@ -1,0 +1,590 @@
+{
+  "diagnostic": true,
+  "yieldMode": "immediate",
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "electronBootstrap": "Pinned playwright-core official Electron loader, explicitly preloaded with -r for the custom executable path.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "count": 10000,
+      "characters": 1600,
+      "sourceCharacters": 15998454,
+      "typingMs": 4697.39,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 103.77,
+        "p95Ms": 27.37,
+        "over50": 3,
+        "over100": 1
+      },
+      "inputIntervals": {
+        "maxMs": 246,
+        "p95Ms": 182.89
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "startEpoch": 1791096942885.96,
+          "endEpoch": 1791096942969.3298,
+          "capturedChars": 31,
+          "prepareMs": 83.38
+        },
+        {
+          "method": "autosave",
+          "startEpoch": 1791096945096.345,
+          "endEpoch": 1791096945164.2349,
+          "capturedChars": 60,
+          "prepareMs": 67.89
+        },
+        {
+          "method": "autosave",
+          "startEpoch": 1791096945911.615,
+          "endEpoch": 1791096946012.26,
+          "capturedChars": 62,
+          "prepareMs": 100.65
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "async",
+          "startEpoch": 1791096942993.397,
+          "endEpoch": 1791096943222.597,
+          "wallMs": 229.21,
+          "bytes": 16606689
+        },
+        {
+          "kind": "async",
+          "startEpoch": 1791096945185.9238,
+          "endEpoch": 1791096945437.633,
+          "wallMs": 251.72,
+          "bytes": 16606718
+        },
+        {
+          "kind": "async",
+          "startEpoch": 1791096946029.4492,
+          "endEpoch": 1791096946211.9985,
+          "wallMs": 182.55,
+          "bytes": 16606720
+        }
+      ],
+      "nativeSlices": [
+        {
+          "phase": 0,
+          "startEpoch": 1791096942993.7158,
+          "endEpoch": 1791096943020.697,
+          "ms": 26.99
+        },
+        {
+          "phase": 1,
+          "startEpoch": 1791096943024.242,
+          "endEpoch": 1791096943094.7278,
+          "ms": 70.49
+        },
+        {
+          "phase": 2,
+          "startEpoch": 1791096943107.6929,
+          "endEpoch": 1791096943222.5708,
+          "ms": 114.88
+        },
+        {
+          "phase": 0,
+          "startEpoch": 1791096945185.9504,
+          "endEpoch": 1791096945214.5056,
+          "ms": 28.56
+        },
+        {
+          "phase": 1,
+          "startEpoch": 1791096945217.4922,
+          "endEpoch": 1791096945276.8333,
+          "ms": 59.34
+        },
+        {
+          "phase": 2,
+          "startEpoch": 1791096945277.3481,
+          "endEpoch": 1791096945437.6191,
+          "ms": 160.27
+        },
+        {
+          "phase": 0,
+          "startEpoch": 1791096946029.4927,
+          "endEpoch": 1791096946047.5588,
+          "ms": 18.07
+        },
+        {
+          "phase": 1,
+          "startEpoch": 1791096946055.1938,
+          "endEpoch": 1791096946111.992,
+          "ms": 56.8
+        },
+        {
+          "phase": 2,
+          "startEpoch": 1791096946112.6804,
+          "endEpoch": 1791096946211.983,
+          "ms": 99.3
+        }
+      ],
+      "maxNativeSliceMs": 160.27,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+        "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+      },
+      "timeline": {
+        "renderer": [
+          {
+            "kind": "input",
+            "epoch": 1791096940897.5898,
+            "characters": 1
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096940964.81,
+            "characters": 2
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941029.905,
+            "characters": 3
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941095.15,
+            "characters": 4
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941159.685,
+            "characters": 5
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941224.5798,
+            "characters": 6
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941288.9,
+            "characters": 7
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941353.04,
+            "characters": 8
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941416.9949,
+            "characters": 9
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941481.7349,
+            "characters": 10
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941555.6099,
+            "characters": 11
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941620.165,
+            "characters": 12
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941686.51,
+            "characters": 13
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941750.14,
+            "characters": 14
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941813.385,
+            "characters": 15
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941877.56,
+            "characters": 16
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096941941.29,
+            "characters": 17
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942005.195,
+            "characters": 18
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942068.605,
+            "characters": 19
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942132.38,
+            "characters": 20
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942197.185,
+            "characters": 21
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942260.8,
+            "characters": 22
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942329.8298,
+            "characters": 23
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942403.51,
+            "characters": 24
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942472.035,
+            "characters": 25
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942536.65,
+            "characters": 26
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942601.16,
+            "characters": 27
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942665.105,
+            "characters": 28
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942729.65,
+            "characters": 29
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942794.46,
+            "characters": 30
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096942858.615,
+            "characters": 31
+          },
+          {
+            "kind": "store-start",
+            "epoch": 1791096942885.96,
+            "capturedChars": 31
+          },
+          {
+            "kind": "worker-update",
+            "epoch": 1791096943051.695,
+            "upserts": 1
+          },
+          {
+            "kind": "worker-backlinks",
+            "epoch": 1791096943054.765
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943104.625,
+            "characters": 32
+          },
+          {
+            "kind": "store-ack",
+            "epoch": 1791096943229.8398,
+            "ok": true,
+            "current": false,
+            "capturedChars": 31
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943287.51,
+            "characters": 33
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943351.0999,
+            "characters": 34
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943415.285,
+            "characters": 35
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943477.97,
+            "characters": 36
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943541.6099,
+            "characters": 37
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943606.3,
+            "characters": 38
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943670.035,
+            "characters": 39
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943733.92,
+            "characters": 40
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943802.565,
+            "characters": 41
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943868.045,
+            "characters": 42
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943932.895,
+            "characters": 43
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096943997.42,
+            "characters": 44
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944060.74,
+            "characters": 45
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944125.55,
+            "characters": 46
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944196.03,
+            "characters": 47
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944261.545,
+            "characters": 48
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944326,
+            "characters": 49
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944390.755,
+            "characters": 50
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944456.71,
+            "characters": 51
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944521.2249,
+            "characters": 52
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944608.2,
+            "characters": 53
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944672.57,
+            "characters": 54
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944741.9849,
+            "characters": 55
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944806.93,
+            "characters": 56
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944872.095,
+            "characters": 57
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096944943.155,
+            "characters": 58
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096945007.27,
+            "characters": 59
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096945069.385,
+            "characters": 60
+          },
+          {
+            "kind": "store-start",
+            "epoch": 1791096945096.345,
+            "capturedChars": 60
+          },
+          {
+            "kind": "worker-update",
+            "epoch": 1791096945256.96,
+            "upserts": 1
+          },
+          {
+            "kind": "worker-backlinks",
+            "epoch": 1791096945260.48
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096945283.28,
+            "characters": 61
+          },
+          {
+            "kind": "store-ack",
+            "epoch": 1791096945445.81,
+            "ok": true,
+            "current": false,
+            "capturedChars": 60
+          },
+          {
+            "kind": "input",
+            "epoch": 1791096945511.7,
+            "characters": 62
+          },
+          {
+            "kind": "worker-update",
+            "epoch": 1791096945693.52,
+            "upserts": 1
+          },
+          {
+            "kind": "worker-backlinks",
+            "epoch": 1791096945696.29
+          },
+          {
+            "kind": "store-start",
+            "epoch": 1791096945911.615,
+            "capturedChars": 62
+          },
+          {
+            "kind": "store-ack",
+            "epoch": 1791096946222.99,
+            "ok": true,
+            "current": true,
+            "capturedChars": 62
+          }
+        ],
+        "native": [
+          {
+            "kind": "yield-start",
+            "index": 0,
+            "epoch": 1791096943020.8052
+          },
+          {
+            "kind": "yield-end",
+            "index": 0,
+            "epoch": 1791096943024.0754
+          },
+          {
+            "kind": "yield-start",
+            "index": 1,
+            "epoch": 1791096943094.7385
+          },
+          {
+            "kind": "yield-end",
+            "index": 1,
+            "epoch": 1791096943107.6118
+          },
+          {
+            "kind": "yield-start",
+            "index": 0,
+            "epoch": 1791096945214.5198
+          },
+          {
+            "kind": "yield-end",
+            "index": 0,
+            "epoch": 1791096945217.4146
+          },
+          {
+            "kind": "yield-start",
+            "index": 1,
+            "epoch": 1791096945276.8467
+          },
+          {
+            "kind": "yield-end",
+            "index": 1,
+            "epoch": 1791096945277.28
+          },
+          {
+            "kind": "yield-start",
+            "index": 0,
+            "epoch": 1791096946047.576
+          },
+          {
+            "kind": "yield-end",
+            "index": 0,
+            "epoch": 1791096946055.0654
+          },
+          {
+            "kind": "yield-start",
+            "index": 1,
+            "epoch": 1791096946112.011
+          },
+          {
+            "kind": "yield-end",
+            "index": 1,
+            "epoch": 1791096946112.6147
+          }
+        ]
+      },
+      "errors": [],
+      "firstToLastInputMs": 4614.11
+    }
+  ],
+  "scope": "Actual production Linux Electron main/preload and real atomic filesystem commits; typing uses native keyboard input. No Windows execution. Main-process native save timing excludes IPC encoding; renderer preparation timing includes synchronous invoke encoding.",
+  "instrumentation": {
+    "sharedEpochTimeline": true,
+    "rendererCPUProfiler": false,
+    "mainBeforeInputHookObservedEvents": 0,
+    "limitations": "Keyboard events are Playwright CDP-dispatched events in real Electron, not physical OS keyboard measurements. The main before-input-event hook observed no events for this injection path. The timeline establishes renderer event arrival against native phase timing, not exact Chromium pump internals. CPU-profiled diagnostic durations are not directly comparable to the unprofiled final-series timings."
+  }
+}

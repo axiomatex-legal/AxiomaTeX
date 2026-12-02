@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "name": "source: syntax preserves exact source, selection, and native IME composition",
+      "ok": true
+    },
+    {
+      "name": "source: Ctrl+H replaces all plain matches as one source edit",
+      "ok": true
+    },
+    {
+      "name": "source: regex captures, next/previous and invalid regex are safe",
+      "ok": true
+    },
+    {
+      "name": "source: replacing the current match advances and stale source cannot be replaced",
+      "ok": true
+    },
+    {
+      "name": "source: prose and local command completion uses keyboard and preserves argument pairing",
+      "ok": true
+    },
+    {
+      "name": "source: environment completion cooperates with Enter and nested delimiters",
+      "ok": true
+    },
+    {
+      "name": "source: completion stays out of comments, verbatim, and selection edits",
+      "ok": true
+    },
+    {
+      "name": "source: typed complete commands update local frequency without accepting suggestions",
+      "ok": true
+    },
+    {
+      "name": "live: syntax preserves exact source, selection, and native IME composition",
+      "ok": true
+    },
+    {
+      "name": "live: Ctrl+H replaces all plain matches as one source edit",
+      "ok": true
+    },
+    {
+      "name": "live: regex captures, next/previous and invalid regex are safe",
+      "ok": true
+    },
+    {
+      "name": "live: replacing the current match advances and stale source cannot be replaced",
+      "ok": true
+    },
+    {
+      "name": "live: prose and local command completion uses keyboard and preserves argument pairing",
+      "ok": true
+    },
+    {
+      "name": "live: environment completion cooperates with Enter and nested delimiters",
+      "ok": true
+    },
+    {
+      "name": "live: completion stays out of comments, verbatim, and selection edits",
+      "ok": true
+    },
+    {
+      "name": "live: typed complete commands update local frequency without accepting suggestions",
+      "ok": true
+    },
+    {
+      "name": "Source hidden overlay and large-source painting stay bounded",
+      "ok": true
+    },
+    {
+      "name": "Find navigation includes all matches beyond its in-memory page",
+      "ok": true
+    },
+    {
+      "name": "A pathological regular expression can be stopped without blocking editing",
+      "ok": true
+    },
+    {
+      "name": "Dark theme uses readable syntax colors and keeps the source exact",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+PASS a PDF proxy resolving after cancellation is destroyed exactly once
+PASS repeated cancellation does not destroy the same proxy twice
+PASS a superseded open never replaces the current document or its page context
+PASS the current proxy is released when its view closes
+PASS cancelling a pending raster task leaves no page callback or installed canvas
+PASS closing during text-layer rendering cancels it without a stale installation
+PASS an unchanged PDF and width reuse the installed page and open proxy
+PASS an accepted visual snapshot can paint an unseen page after source invalidation
+PASS visiting distant pages releases old page resources and bounds the ordinary cache
+PASS a no-longer-visible document cannot service a new page request
+PASS snapshot disposal cancels remaining work without surfacing errors

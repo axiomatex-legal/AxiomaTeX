@@ -1,0 +1,27 @@
+✔ the descriptive geological entry preserves the real definition and loads its new alphabetic shard (45.660282ms)
+✔ the descriptive phrase consists of accepted English words in both spelling locales (322.517909ms)
+✔ the local modification retains its synset and discloses narrow dictionary and spelling changes (39.860595ms)
+✔ prose extraction keeps exact Unicode/CRLF offsets through nested proof and formatting (6.898304ms)
+✔ all common math delimiters, unclosed math and mathematical environments are skipped (0.912702ms)
+✔ comments, definitions, package names, preamble and postlude never enter spelling (1.319374ms)
+✔ code, identifiers, image paths, URLs and email are excluded; href display remains prose (2.29662ms)
+✔ note link targets are ignored while aliases are checked (0.488193ms)
+✔ Beamer prose, text colors and box content remain checkable without setup values (0.822408ms)
+✔ single variables, acronyms, Unicode word fragments and digits are not English errors (0.470507ms)
+✔ scan limits report truncation without invalid offsets (1.011598ms)
+✔ WordNet inflections resolve irregular plurals and doubled consonants (0.987713ms)
+✔ correction context cannot cross vaults, notes, frames or source edits (0.385941ms)
+✔ actual bundled definitions retain noun, adjective and adverb senses (168.115169ms)
+✔ dictionary unknown words return no fabricated definition and bound query syntax (2.294768ms)
+✔ genuine US and UK spelling dictionaries differ predictably (245.665487ms)
+✔ actual spelling suggestions prioritize common transpositions and preserve title case (29.678394ms)
+✔ personal scientific names affect checking without changing shared Hunspell data (0.500682ms)
+✔ every redistributed English asset matches provenance and includes original licenses (89.062039ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 654.582664

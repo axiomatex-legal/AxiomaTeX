@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "name": "Real worker indexes notes and backlinks, keeping exact Unicode offsets",
+      "ok": true
+    },
+    {
+      "name": "Named searches save names, phrase queries and scope, then persist on reload",
+      "ok": true
+    },
+    {
+      "name": "Saved searches re-run against fresh edits rather than storing stale results",
+      "ok": true
+    },
+    {
+      "name": "Saved searches rename, reorder, delete and undo without touching note content",
+      "ok": true
+    },
+    {
+      "name": "Failed saved-search persistence rolls back and keeps the editor available",
+      "ok": true
+    },
+    {
+      "name": "Worker responsiveness metrics",
+      "ok": true,
+      "ticks": 71,
+      "firstMs": 353.40000000037253,
+      "total": 2000,
+      "changed": 1,
+      "updates": [
+        2000,
+        1
+      ],
+      "bytes": 4560000
+    },
+    {
+      "name": "Worker updates stay responsive with a 4.4 MB vault; only edited notes are re-indexed",
+      "ok": true
+    },
+    {
+      "name": "Vault changes clear old saved queries and stale search work",
+      "ok": true
+    },
+    {
+      "name": "Search and saved-search controls fit a narrow viewport without horizontal overflow",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "engine": "Chromium with real module Web Workers; no native Windows execution"
+}

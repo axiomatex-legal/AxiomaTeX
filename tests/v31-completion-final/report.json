@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "Ordinary prose skips completion indexes regardless of document length",
+      "ok": true,
+      "characters": 376005
+    },
+    {
+      "name": "Selection edits and escaped command prefixes skip completion indexes",
+      "ok": true
+    },
+    {
+      "name": "Eligible local command and environment completion stays available",
+      "ok": true
+    },
+    {
+      "name": "Comment and verbatim candidates remain suppressed by lexical context",
+      "ok": true
+    },
+    {
+      "name": "Long Source completion latency and caret profile",
+      "ok": true,
+      "characters": 376000,
+      "samples": [
+        {
+          "elapsedMs": 274.13786400000026,
+          "lexicalCharacters": 752041
+        },
+        {
+          "elapsedMs": 356.77266800000007,
+          "lexicalCharacters": 752043
+        },
+        {
+          "elapsedMs": 415.78413,
+          "lexicalCharacters": 752045
+        }
+      ]
+    },
+    {
+      "name": "Shared completion index does not build an unused second frequency index",
+      "ok": true,
+      "characters": 376004,
+      "lexicalCharacters": 752043
+    },
+    {
+      "name": "Composition never opens a completion or builds an index",
+      "ok": true
+    },
+    {
+      "name": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

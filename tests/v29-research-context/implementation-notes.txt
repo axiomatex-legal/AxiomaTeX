@@ -1,0 +1,45 @@
+Research context and notation changes for 1.18.0
+
+Production scope
+- notation-checks.mjs: separate effective analysis contexts from editable local output; resolve referenced theorem counter dependencies; rename literal counter operations and generated the/theH aliases through explicit counter mappings. Unnumbered environments do not claim counter aliases. Dynamic names, custom alias declarations, ambiguous aliases and destination alias collisions retain the manual-review error path.
+- notation-workflow.mjs: use shared research input preparation, capture incoming effective-context/mode state, invalidate preview on incoming or target embed dependency changes, validate preview context at apply, and retain exact navigation offsets for Render insertion.
+- research-context.mjs: pure notation input preparation; source-owned Render declaration insertion before the real document body; body-offset adjustment; kind freshness; common source/line limits; original in-place commit and rollback.
+- research-preview.mjs: resolve candidate shared context explicitly from its vault, expand candidate-isolated embeds, collect expanded attachments/PDFs, use the normal appearance/layout or raw Render builder, normalize Beamer before preparing embeds, provide bundled class resources for raw Beamer-class Render documents, and expose preview-context freshness. Candidate source is never saved by preview.
+- derivation-workflow.mjs: narrow effective destination-preamble analysis/freshness changes, common source limits, preview-context validation, and opening derivations from Render/Annotation Notes through the existing workflow.
+
+Validation
+- 68 targeted Node tests passed, including 20 new tests in research-context-v29.test.mjs. The combined output is recorded in unit-tests.txt.
+- All 12 existing test-notation-workflow-v22.mjs browser checks passed.
+- All 6 existing test-derivation-ui-v22.mjs browser checks passed.
+- All 7 new test-research-ui-v29.mjs browser checks passed. Two use real browser PDF previews; transaction-only checks explicitly stub successful compilation.
+- All 7 test-research-context-v29.mjs production-preview compilations passed with actual bundled PDFLaTeX; only DOM/page display is stubbed. No network requests were attempted. report.json records extracted PDF text and byte counts; each fixture retains TeX, log and PDF.
+
+Observed compiler results
+- Shared conflict after an explicit rename: Existing content: ORIGINAL. Incoming content: CHANGED.
+- Inherited-only preview: Inherited content: AVAILABLE. Appended prose.
+- Counter rename: Local Proposition 1, Incoming Proposition 1, Incoming Proposition 3, Local Proposition 2. The incoming explicit increment is intentionally retained.
+- Note and Beamer previews contain the included note text and inherited macro expansion.
+- Source-owned Render preview compiles the same source that is committed, without inherited/default side preambles. A raw documentclass{beamer} fixture also compiles offline with its complete source unchanged and without managed-deck metadata.
+
+Compatibility boundaries
+- No global replacement or TeX interpretation was introduced. Source offsets remain UTF-16 and end-exclusive.
+- Choices, mandatory preview, vault/project/context freshness, source/frame mutation, synchronous save and in-place rollback remain separate stages.
+- Counter renames add counter:<name> entries to the existing token-edit map, alongside command:/environment: entries. Workflow-generated replay text consumes this same map.
+- Unsupported constructs continue to require explicit Source review; compile success is not treated as a mathematical equivalence check.
+- The standard PDF inclusion choices and placeholder diagnostics for embeds are preserved.
+
+Annotation workflow recommendations
+The existing annotation records already separate immutable PDF provenance, source quote, unrotated page coordinates, and editable LaTeX reasoning. A notebook should reuse existing navigation callbacks, allow several notes per selected passage, and preserve the original quote when reasoning or highlight appearance changes. Calculation templates can offer Source passage, My calculation, Assumptions, and Result / next check. Question templates can offer Question, Why it matters, and What would answer it. Idea templates can offer Observation, Possible extension, and Next step. Highlight color should remain a visual choice rather than an inferred scientific judgment.
+
+Ten future proposals, not implemented by this research-context change
+1. Question/review status with filtered notebook views.
+2. A cited evidence table comparing selected passages across papers.
+3. User-authored relationship types such as supports, contradicts, and uses an assumption.
+4. Equation capture preserving the original PDF crop beside reviewed LaTeX.
+5. Paper-version comparison with explicit relinking for ambiguous source anchors.
+6. A bibliography catalogue backed by existing .bib project resources.
+7. Selected Annotation Note exports with source page links and declared resources.
+8. PDF page ink annotations using drawing geometry in PDF coordinates.
+9. Before/after equation and PDF comparisons for reviewed notation changes.
+10. A paper-specific reproducibility manifest with sources, resource hashes, compiler version, and logs.
+Each addition should extend current note metadata, strict import/backup validation, and factory callbacks, preserving the existing editor and routing setup.

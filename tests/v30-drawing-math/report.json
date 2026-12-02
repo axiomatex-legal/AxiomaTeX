@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "browser": "151.0.7922.34",
+  "compiler": "Bundled actual offline PDFLaTeX",
+  "checks": [
+    {
+      "name": "Bundled offline PDFLaTeX renders an origin macro into a real PNG and retained vector PDF with baseline metrics",
+      "ms": 1360.7000000001863,
+      "width": 91.54199999999997,
+      "height": 59.75658333333332,
+      "baseline": 20.10846,
+      "pdfBytes": 34381,
+      "pageIndex": 0,
+      "pageWidthPt": 28.671,
+      "pageHeightPt": 18.431,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 28.8,
+        "height": 18.8
+      },
+      "previewFormat": "svg",
+      "compiles": 1
+    },
+    {
+      "name": "Moving, uniformly sizing and relinking a mathematical label reuse its verified TeX artifact without recompilation"
+    },
+    {
+      "name": "Changing the origin macro invalidates the preview and updates measured width while preserving its baseline anchor"
+    },
+    {
+      "name": "Invalid canonical LaTeX remains editable, preserves an explicitly stale preview and blocks strict export"
+    },
+    {
+      "name": "A corrected fractional expression recovers on the same drawing-owned engine and supplies fresh vector data"
+    },
+    {
+      "name": "Strict current renderer artifacts export as cropped vector SVG and vector PDF; duplicate labels contain real glyph outlines without raster images",
+      "compiles": 4,
+      "before": 4,
+      "svgBytes": 32995,
+      "pdfBytes": 34222,
+      "svgMode": "vector",
+      "pdfMode": "vector",
+      "bounds": {
+        "x": 111,
+        "y": 81,
+        "width": 377,
+        "height": 97
+      },
+      "paths": 22,
+      "rasterImages": 0,
+      "parseErrors": 0
+    },
+    {
+      "name": "The note picker stores stable IDs; a rename while it is open follows that ID and preserves the independent rendering context"
+    },
+    {
+      "name": "A deleted destination is unresolved and cannot silently retarget to a newly created note with the same title"
+    },
+    {
+      "name": "Keyboard note selection follows existing dialog behavior and a vault switch rejects the pending link operation"
+    },
+    {
+      "name": "Missing origin contexts are explicit; restoring the same origin identity restores the unchanged canonical formula"
+    },
+    {
+      "name": "Twenty-four different formulas and two ink colors share one TeX compilation and one retained PDF; vector parsing uses the bounded session",
+      "ms": 1083.7000000001863,
+      "labels": 24,
+      "compiles": 1,
+      "sharedPDFs": 1,
+      "vectorPreviews": 24
+    },
+    {
+      "name": "Actual drawing controls create one editable math object with chosen size, alignment and baseline in a single undo transaction"
+    },
+    {
+      "name": "Link selection waits for Apply, follows Beamer note IDs through host routing, and undo/redo restores exact link state without recompiling math"
+    },
+    {
+      "name": "An invalid inspector draft preserves the saved object; correction and the separate default-context control retain its note destination"
+    },
+    {
+      "name": "Font-size edits uniformly scale actual formula geometry and sharp vector previews without a new TeX compile"
+    },
+    {
+      "name": "Drawing toolbar exports the actual math through SVG/PDF and preserves the existing static PNG insertion flow"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": []
+}

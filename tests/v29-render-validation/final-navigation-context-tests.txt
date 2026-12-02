@@ -1,0 +1,26 @@
+✔ Original deck line survives stripped identity, added preamble, map macros and package options (31.295138ms)
+✔ Extra preamble errors use its original lines instead of generated compiler offsets (25.873539ms)
+✔ A genuine input line within a frame maps to the body line, with wrappers excluded (12.835904ms)
+✔ Buffered end-of-frame, generated code, and external input never pretend to be an exact body line (8.471693ms)
+✔ Incomplete math preflight selects its actual body line without running the engine (7.350721ms)
+✔ Live previews strip exact watermark blocks but preserve edited and custom preambles (2.254794ms)
+✔ All document navigation paths reject a numeric catcode argument but preserve longer commands (44.200307ms)
+✔ Shared and embed preambles cannot bypass navigation syntax safety in any document mode (13.07819ms)
+✔ Render owns the complete document without class, layout, fonts, shared or identity overrides (5.23305ms)
+✔ Deliberate wiki projection is the only change to otherwise exact raw source (1.066651ms)
+✔ Empty, bare and unfinished source are never wrapped or repaired into another document (6.839052ms)
+✔ False document openings inside comments and macro replacements do not authorize dependency insertion or navigation (0.381706ms)
+✔ Explicit embed-only dependencies are inserted at the real preamble boundary without replacing authored context (0.333655ms)
+✔ Navigation retains its plain document authority and exact UTF-16 source entries (5.45505ms)
+✔ Unsafe or unavailable navigation keeps an identical valid plain path without instrumentation (3.931491ms)
+✔ Navigation opaque ranges and explicit dependencies do not create entries in generated or excluded content (1.248141ms)
+✔ Diagnostics map LF and CRLF compiler lines back to unchanged source after dependency insertion (2.427951ms)
+✔ Traditional Beamer Render navigation keeps full-source offsets without rewriting author frames (4.953836ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.870517

@@ -1,0 +1,34 @@
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:9 OPEN_MAX:16384
+
+Scanning the drive for archives:
+1 file, 151169524 bytes (145 MiB)
+
+Listing archive: /tmp/axiom-windows-isolated-sbhulr06/source/dist/AxiomaTeX-Setup-1.21.0-x64.exe
+
+--
+Path = /tmp/axiom-windows-isolated-sbhulr06/source/dist/AxiomaTeX-Setup-1.21.0-x64.exe
+Type = Nsis
+Physical Size = 151169524
+Method = Deflate
+Solid = -
+Headers Size = 211174
+Embedded Stub Size = 74752
+SubType = NSIS-3 Unicode BadCmd=13
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+                    .....                      7092  $PLUGINSDIR/System.dll
+                    .....                      8018  $PLUGINSDIR/UAC.dll
+                    .....                     45608  $PLUGINSDIR/StdUtils.dll
+                    .....                      4684  $PLUGINSDIR/nsDialogs.dll
+2016-12-03 07:06:46 .....                      1899  $PLUGINSDIR/modern-wizard.bmp
+                    .....                      3675  $PLUGINSDIR/nsExec.dll
+2026-10-04 01:19:16 .....                     27405  uninstallerIcon.ico
+2026-10-04 02:00:56 .....    150539643    150539643  $PLUGINSDIR/app-64.7z
+                    .....                    242382  $PLUGINSDIR/nsis7z.dll
+2026-10-04 02:00:58 .....                    165353  $R0/Uninstall AxiomaTeX.exe
+                    .....                      1080  $PLUGINSDIR/WinShell.dll
+------------------- ----- ------------ ------------  ------------------------
+2026-10-04 02:00:58          150539643    151046839  11 files

@@ -1,0 +1,207 @@
+{
+  "browser": "149.0.7827.0",
+  "platform": "linux",
+  "execution": "Full app in Chromium with actual offline PDFLaTeX and PDF.js text layer. Real mouse click, double-click, drag, and keyboard editing. Native vault/export bridge is a filesystem-backed local fixture. One real compiler result deliberately held to test stale generations; detached DOM events probe cancelled callbacks. No Windows/Electron or OCR service execution.",
+  "viewport": {
+    "width": 1500,
+    "height": 1050
+  },
+  "checks": [
+    {
+      "name": "PDF has real selectable text and single click or drag preserves PDF mode",
+      "ok": true,
+      "ms": 226,
+      "nativeMouseSelection": "repeated",
+      "paneCount": 3,
+      "singleClickDidNotNavigate": true
+    },
+    {
+      "name": "double-click the second repeated word selects the exact second source occurrence",
+      "ok": true,
+      "ms": 94,
+      "exactRange": {
+        "start": 50,
+        "end": 58,
+        "text": "repeated"
+      },
+      "otherPanesPreserved": true
+    },
+    {
+      "name": "typing after PDF jump replaces only that source range and Undo restores it",
+      "ok": true,
+      "ms": 1652,
+      "onlySelectedRangeEdited": true,
+      "undoExact": true
+    },
+    {
+      "name": "PDF alias double-click selects wiki syntax in the same pane",
+      "ok": true,
+      "ms": 677,
+      "selectedWholeLink": true,
+      "noTargetPaneSpawned": true
+    },
+    {
+      "name": "heading and proof prose map to exact text inside their LaTeX syntax",
+      "ok": true,
+      "ms": 1366,
+      "headingTextExact": true,
+      "proofBodyTextExact": true
+    },
+    {
+      "name": "inline formula output selects its corresponding LaTeX expression",
+      "ok": true,
+      "ms": 717,
+      "selected": "$E=mc^2$"
+    },
+    {
+      "name": "macro expansion selects its invocation instead of its definition",
+      "ok": true,
+      "ms": 752,
+      "selected": "\\stateword{}",
+      "definitionPreserved": true
+    },
+    {
+      "name": "dragging a phrase then double-clicking a word redirects to the clicked word",
+      "ok": true,
+      "ms": 984,
+      "phraseSelection": "Second repeated word appears",
+      "clickedWordSourceSelected": true
+    },
+    {
+      "name": "PDF zoom 100 to 150 percent and reset preserve selection and source mapping",
+      "ok": true,
+      "ms": 4422,
+      "zooms": [
+        100,
+        150,
+        100
+      ],
+      "pageWidths": [
+        545,
+        817.5,
+        545
+      ]
+    },
+    {
+      "name": "horizontal pane resize realigns selectable PDF text and navigation",
+      "ok": true,
+      "ms": 1696,
+      "pageWidths": [
+        545,
+        634
+      ],
+      "mappingAfterResize": true
+    },
+    {
+      "name": "generated document title and blank paper never jump to unrelated note text",
+      "ok": true,
+      "ms": 689,
+      "generatedTitleRejected": true,
+      "blankPaperIgnored": true
+    },
+    {
+      "name": "a pending stale PDF rejects edits and cannot replace a newer compilation",
+      "ok": true,
+      "ms": 5674,
+      "staleClickRejected": true,
+      "obsoleteCompileDiscarded": true,
+      "newestPDFDisplayed": true
+    },
+    {
+      "name": "an edit in another pane makes the old PDF unsafe to navigate",
+      "ok": true,
+      "ms": 6100,
+      "sameNoteOtherPaneEditPreserved": true,
+      "oldPDFClickRejected": true
+    },
+    {
+      "name": "switching notes cancels callbacks from the detached previous PDF",
+      "ok": true,
+      "ms": 3066,
+      "oldDetachedEventIgnored": true,
+      "newNoteUnchanged": true
+    },
+    {
+      "name": "switching vaults cannot send old PDF navigation into the new vault",
+      "ok": true,
+      "ms": 4617,
+      "oldVaultCallbackIgnored": true,
+      "newVaultNotesUnchanged": true,
+      "personalNotesPreserved": true
+    },
+    {
+      "name": "PDF export remains the real selectable PDF after navigation editing",
+      "ok": true,
+      "ms": 290,
+      "exportedPDFBytes": 95094,
+      "textExtractedByPoppler": true
+    },
+    {
+      "name": "PDF navigation finishes without runtime errors missing assets or network calls",
+      "ok": true,
+      "ms": 54,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "externalRequests": 0,
+      "ocrCalls": 0
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "requests": [],
+  "servedAssetSHA256": {
+    "/index.html": "f0666aa469cb5a53fa77cf451937f2bcdb1f110ea820f9f56c7000d1082c2cdb",
+    "/packages.css": "9a358671d08d472ae5697683a0765b0e3911a03c90e53aac04993ed0e7e4bd2f",
+    "/style.css": "bcd43bf33b7131a8126044be8631551eca4c381e4483876d67fa225beb0edb64",
+    "/workspace.css": "74964c0e927fc90d5d608f8ec101aaec93902b6109b13b2e2bd77bad076832aa",
+    "/equation-preview.css": "d73728d9c5660f8d7258ebd43730affc55859a08520198e84917591ba69dce5e",
+    "/image-workflow.css": "b2f339820ccea5aa21e3ef21455c11700345cd9a0b2ac5b48c9d86a0244ca8c8",
+    "/wiki-links.css": "96492e68b7a845d72342030b1747be02a059a30cac829ba83f969ec2db23c0b0",
+    "/link-workflow.css": "2d0704c59a5fefde0ef907d4c9502d7f0ca277a79c359e7a513eb0443662ba59",
+    "/pdf-navigation.css": "19f4592fcc045880020d8b083e86e52066bb5b4fb14f2d542a79de4f80ed476b",
+    "/workspace.mjs": "ab81c5426680583e2e52139328e3aaf6932a273d04a28977199d0c367f5218eb",
+    "/app.mjs": "3a902d37e44c9f5d48a535e5a0acd95e4ed739be1d72584bce4e93b5815ebbbe",
+    "/vault-store.mjs": "50992157308f4e0281092bb93defe9b190d84f4c572f62c0923371100affb2d4",
+    "/graph.mjs": "25e938c3cd11560ce58ccaef1a9d14d388f62255a509209a72107280458bb61d",
+    "/core.mjs": "c11271e0c464fe280c49e6dfb0f2dfb24dafec6d63ff64a96d4acb08c7b5d18b",
+    "/local-pdf-viewer.mjs": "e31688ab599930e210c74b94041502347ebe6126f20c5b1a0610560d4ea1b2be",
+    "/workspace-model.mjs": "be9dec194dd640db10a2475c7bb0ffad1a1bdb1c6ed66f79c49ebf67572223b0",
+    "/appearance.mjs": "993aef446abf0da87fcfc69a68496c11c4aac70ae7b2a596d03c91e0dd7c792f",
+    "/editor.mjs": "d18d986c8c49aa8d7201267b5fce13d94752c35153e7bc7e00449677c5891d19",
+    "/typesetter.mjs": "f2dd5212fa3749a72f5e2ece3f0b76ac37e373c16341e71cd52f98ee6c824e9d",
+    "/live-source.mjs": "e695d4c5ddfc597576230c8e3d6d9bc7f3b18301c484104622d8220c18d70b30",
+    "/layout.mjs": "91526ace7f8b61ccfa7129955dfc48dfe4820fbcff4e87ee6c9ad8d36601ccc1",
+    "/package-preamble.mjs": "afda854fc3fffca9294cc8aa6cb9bb834e62d7eb6ca2c1020228b928c392b7cd",
+    "/font-catalog.mjs": "8a3ab8fae13bf3e7bdd609c4412b885ed364d1e9c453a8992447abfcd506d855",
+    "/note-resources.mjs": "a807abf12b182feafeac1399595a99a883f54be0b280b684f4a8ec5513216eaf",
+    "/equation-preview.mjs": "e6870fb9e6baa9f6dff7cf54dbf7323de3bd2a5f0a4127669e9a837842e6e65c",
+    "/image-workflow.mjs": "5b0d9e8d44c9815bfba2fd33b400a77abf5006ee6cf137dda596c119cfb9754b",
+    "/link-workflow.mjs": "af62e1f69d729ca0add822c7072c1c727943e447661121af911329ba03a18232",
+    "/snippets.mjs": "80f3219bb3d27f5cd0bedbb1c6fe11e807f91d400e50a05fa500eebce9d44c23",
+    "/sample-notes.mjs": "cca4d3ea5b5014b3f2a7a6c6b95908db58b46a4f680f1a21079a7313bf917ce0",
+    "/appearance-colors.mjs": "cb8b60e898dc9566605c97ca22dccae25d68876d15780d04ec0d2902800bd9cf",
+    "/font-manager.mjs": "35bbf8410360cbf5baa0b561d4ae37e967b19642f5d09817276680f8a9594f71",
+    "/tex/engine.mjs": "1d2bb301158b1c5d7567496726126824ea98fa042428e5fd35f6d2b6cdbaebb6",
+    "/pdf-navigation.mjs": "0e144e4ec9f3e38c338996fa597269a937cc4df337d155cd661810da14206d89",
+    "/fragment-links.mjs": "3ffb05b2773ed76ae2417c0130d3204d95a269e517a4f208876a52ee295f0c55",
+    "/tex/attachments.mjs": "76bedce6f4863810c1db8f0ae422bc6c813503b607eec7544b16ff9e08637537",
+    "/tex/resources.mjs": "c5cfe7c91376b2ff15ef8a165dba5c3d0228864ff74331e6b34891f17a1f2e1c",
+    "/local-pdf-viewer.css": "fae5aa78ba4cc6e3467258df85754f646a7d74e12ddd3f7449dedb7a13faabdd",
+    "/appearance.css": "88717e33518ba22fdbe339c86a13c94f3fffac0397782e3cbed2eb65e76b5ccd",
+    "/font-manager.css": "e67fa296af95d8620ee86400b7cc600945c2370d45a4aad9ce146d1d2201e1e0",
+    "/fonts/catalog.css": "2eb505e5ed2d131db5a9c8c966ab6c40a9aa667f0d328e6a66db08e78475fce8",
+    "/tex/swiftlatexpdftex.js": "801f378cc021b29471d37acaeb4bd7ce34e0acdcd785168ae02fb4e5f21703c4",
+    "/vendor/pdf.mjs": "d4b840a3238bf6fbebe3dec7a7665757dad60fe014d657351a3f1f067a3df924",
+    "/vendor/pdf.worker.mjs": "499da1f7f1c6c24be898b556638d2ffec999b2ad234c796508e3d7c7025c28cb"
+  },
+  "exports": [
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v14/Axiom-Notes-Source-1.3.0/tests/v14-legacy-pdf-editing/exports/PDF-editing-study.pdf",
+      "filename": "PDF-editing-study.pdf",
+      "mime": "application/pdf",
+      "bytes": 95094
+    }
+  ],
+  "ocrCalls": [],
+  "rejectedWrites": []
+}

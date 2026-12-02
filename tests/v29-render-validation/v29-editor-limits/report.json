@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "source: the shared default accepts a replacement above the retired 250k cap",
+      "ok": true
+    },
+    {
+      "name": "source: current replacement rejects a 10,001st logical line before mutation",
+      "ok": true
+    },
+    {
+      "name": "source: all replacement rejects a 10,001st logical line before mutation",
+      "ok": true
+    },
+    {
+      "name": "source: adapter save rejection keeps the replacement unapplied",
+      "ok": true
+    },
+    {
+      "name": "live: the shared default accepts a replacement above the retired 250k cap",
+      "ok": true
+    },
+    {
+      "name": "live: current replacement rejects a 10,001st logical line before mutation",
+      "ok": true
+    },
+    {
+      "name": "live: all replacement rejects a 10,001st logical line before mutation",
+      "ok": true
+    },
+    {
+      "name": "live: adapter save rejection keeps the replacement unapplied",
+      "ok": true
+    },
+    {
+      "name": "Source: exactly 2m UTF-16 characters remain replaceable and a growth is refused",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

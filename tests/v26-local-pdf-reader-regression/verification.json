@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "name": "standard-font PDF renders selectable text without a TeX engine",
+      "ok": true
+    },
+    {
+      "name": "mouse selection follows actual PDF font text",
+      "ok": true
+    },
+    {
+      "name": "zoom and narrow resize keep the left page edge reachable",
+      "ok": true
+    },
+    {
+      "name": "page navigation renders lazily and bounds retained canvases",
+      "ok": true
+    },
+    {
+      "name": "dark viewing can restore original colors independently",
+      "ok": true
+    },
+    {
+      "name": "a protected PDF unlocks within its pane",
+      "ok": true
+    },
+    {
+      "name": "close during replacement opening prevents stale rendering",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "/",
+    "/style.css",
+    "/pdf-navigation.css",
+    "/local-pdf-viewer.css",
+    "/local-pdf-viewer.mjs",
+    "/pdf-highlights.mjs",
+    "/local-pdf-selection.mjs",
+    "/fixture/external-standard-font.pdf",
+    "/vendor/pdf.mjs",
+    "/vendor/pdf.worker.mjs",
+    "/vendor/standard_fonts/LiberationSans-Regular.ttf",
+    "/vendor/standard_fonts/FoxitSerif.pfb",
+    "/fixture/password-protected.pdf",
+    "/vendor/pdf.worker.mjs",
+    "/vendor/standard_fonts/LiberationSans-Regular.ttf",
+    "/fixture/external-standard-font.pdf"
+  ]
+}

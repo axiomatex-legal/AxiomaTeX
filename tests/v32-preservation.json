@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "date": "2026-10-04T09:02:47.270945+00:00",
+  "baseline": "Delivered AxiomaTeX1.20.0 source, read-only extracted copy",
+  "baselineArchiveSha256": "93e2aadbdb2c952268e054b2cf41446d636d007d10dd7ff9fb11919c65e3fe4f",
+  "sourceDirectories": [
+    "app",
+    "desktop"
+  ],
+  "baselineFiles": 1316,
+  "releaseFiles": 1316,
+  "unchangedFiles": 1309,
+  "changed": {
+    "app/src/main/assets/editor-gutters.css": {
+      "before": "19e1656cec4a1961dccd5b4159778b5295c7ae6da71f540624a58373d449384a",
+      "after": "4de06b03d72bc26d0d0cbbed43f803a01720fceb65d065b087bd66af76d9f635"
+    },
+    "app/src/main/assets/editor-gutters.mjs": {
+      "before": "c459883a509019172d4eb7987dcd9b8f29c8aa4af22d010b2b42e28298c52275",
+      "after": "3826f906e064674e1a2b6af67c5adf6eb9631fe502bae9565671cdf1dad29b03"
+    },
+    "app/src/main/assets/typesetter.mjs": {
+      "before": "5816c5efdf23eb8b1a32cc16cdda539f58cf9ee760ccf0451e5021670c7d3281",
+      "after": "81c63d488f126421914209ef9d15058d191a1be34f5409262cd3a0d702dd50ac"
+    },
+    "app/src/main/assets/embed-live.mjs": {
+      "before": "e186b945b867ffc295a7cb9cb5caeaa10365c54c38044caf1f8e42c771979f9c",
+      "after": "2272dcde1017996e8e64d5dd6c92802bb1edaa66791dad7b435ee1dec43b1bc1"
+    },
+    "app/src/main/assets/style.css": {
+      "before": "7871fc348551187a1af1c8d20be09ec362a65c84c1a47cc9573932436bff932b",
+      "after": "9f18aefe05358b25e16b2f650812b64540f08d904fd5f44cb59c5b36952c1c6e"
+    },
+    "app/src/main/assets/editor.mjs": {
+      "before": "767b892e7659704d165113a65bf6a859e4a9548d0e3fff9359c4dbf8c4693814",
+      "after": "7462393aee8fed6e6e45b9074bd07d224c65858d518aea31609d0bc012e376be"
+    },
+    "app/src/main/assets/fragment-cursor.mjs": {
+      "before": "4c1fc156f5f84559487fd560441dde88b995379e416e9728a5a1971fb99f3975",
+      "after": "28513e2e84780e7e1a57f69cff812756ef2f3a4e0ef6893c4c2649725ac3d30a"
+    }
+  },
+  "added": [],
+  "removed": [],
+  "packageMetadataUnchangedExceptVersion": true,
+  "lockfileUnchangedExceptTwoVersionFields": true,
+  "lockVersions": {
+    "before": {
+      "version": "1.20.0",
+      "rootVersion": "1.20.0"
+    },
+    "after": {
+      "version": "1.21.0",
+      "rootVersion": "1.21.0"
+    }
+  },
+  "pinnedDependencyRecords": 285,
+  "preservedCategoryCounts": {
+    "drawingNamedFiles": 11,
+    "rehearsalNamedFiles": 3
+  },
+  "keyUnchangedFiles": {
+    "app/src/main/assets/app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6",
+    "app/src/main/assets/workspace.mjs": "bca317e3bf3b6b7878be0035c3712f564c63368f39dd09ffdbbbd644c13ca48a",
+    "app/src/main/assets/core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+    "app/src/main/assets/embed-model.mjs": "20aac3a72998f0504d88378e7cee874b1881878fa0f881c34e6088d66f4c66fc",
+    "desktop/main.cjs": "6c4e5e21cb5860b21867bf2881e6c4cd0398d05c7f40216d82ebd1961225ce4f",
+    "desktop/preload.cjs": "c26b5e02ff4adf49bb54d232dbe48ef68e4ed8873fdca5dd4fbf4ea0fc44ba63"
+  }
+}

@@ -1,0 +1,8 @@
+PASS Real worker indexes notes and backlinks, keeping exact Unicode offsets
+PASS Named searches save names, phrase queries and scope, then persist on reload
+PASS Saved searches re-run against fresh edits rather than storing stale results
+PASS Saved searches rename, reorder, delete and undo without touching note content
+PASS Failed saved-search persistence rolls back and keeps the editor available
+PASS Worker updates stay responsive with a 4.4 MB vault; only edited notes are re-indexed
+PASS Vault changes clear old saved queries and stale search work
+PASS Search and saved-search controls fit a narrow viewport without horizontal overflow

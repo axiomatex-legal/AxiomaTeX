@@ -1,0 +1,1432 @@
+{
+  "assets": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0/app/src/main/assets",
+  "checks": [
+    {
+      "name": "deck-sibling",
+      "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{observation}[lemma]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\end{frame}\n\n\\end{document}\n",
+      "tex": "\\PassOptionsToPackage{T1}{fontenc}\n\\PassOptionsToPackage{utf8}{inputenc}\n\\documentclass[aspectratio=169,11pt]{beamer}\n\\makeatletter\n\\theoremstyle{plain}\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\theoremstyle{plain}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{c@lemma}{\\@ifundefined{c@theorem}{}{\\expandafter\\let\\csname c@lemma\\endcsname\\c@theorem\\expandafter\\def\\csname cl@lemma\\endcsname{\\cl@theorem}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{observation}[lemma]{Observation}\n\n\\IfFileExists{sansmathaccent.map}{\\pdfmapfile{+sansmathaccent.map}}{}\n\n% AXIOMATEX DOCUMENT IDENTITY BEGIN\n% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Theorem%20context%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D\n\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]\n\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]\n% AXIOMATEX DOCUMENT IDENTITY END\n\n% Internal page/frame map, only in the compilation copy.\n\\newcount\\AxiomaTeXSlidePage\n\\AxiomaTeXSlidePage=0\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomaTeXSlidePage by1\\typeout{AXIOMATEX-SLIDE:\\the\\AxiomaTeXSlidePage:\\AxiomaTeXCurrentFrame}}\n\n\\begin{document}\n\n\n\\gdef\\AxiomaTeXCurrentFrame{frame-b11b2ebf259b161b-0}\n\\typeout{AXIOMATEX-FRAME:frame-b11b2ebf259b161b-0}\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\end{frame}\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\n\n\\end{document}\n",
+      "diagnostics": {
+        "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{observation}[lemma]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\end{frame}\n\n\\end{document}\n",
+        "preamble": "",
+        "parsed": {
+          "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{observation}[lemma]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\end{frame}\n\n\\end{document}\n",
+          "preamble": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{observation}[lemma]{Observation}\n",
+          "bodyOffset": 1762,
+          "bodyEnd": 1997,
+          "frames": [
+            {
+              "index": 0,
+              "start": 1764,
+              "end": 1995,
+              "bodyStart": 1864,
+              "bodyEnd": 1919,
+              "guardId": "frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b",
+              "source": "\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-19b5c433-4147-43d4-8eb1-215dc18d9f3b\n\\end{frame}",
+              "body": "\\begin{observation}A current theorem.\\end{observation}\n",
+              "title": "First slide",
+              "titleSource": "First slide",
+              "titleSpan": {
+                "start": 1778,
+                "end": 1789
+              },
+              "titleInsertion": 1790,
+              "options": "",
+              "fontSize": null,
+              "isTitlePage": false,
+              "closed": true,
+              "fragile": false,
+              "editable": true,
+              "fingerprint": "149c6d4978e0ffeb",
+              "id": "frame-b11b2ebf259b161b-0"
+            }
+          ],
+          "settings": {
+            "aspectRatio": "169",
+            "fontSize": 11,
+            "theme": "default",
+            "themeStyle": "custom",
+            "fontFamily": "lm-sans",
+            "accentColor": "#386657",
+            "paperColor": "#ffffff",
+            "textColorMode": "auto",
+            "textColor": "#000000",
+            "margin": 8,
+            "showPageNumbers": true,
+            "followAppearance": false
+          },
+          "diagnostics": [],
+          "editable": true,
+          "isBeamer": true,
+          "beamer": {
+            "version": 1,
+            "settings": {
+              "aspectRatio": "169",
+              "fontSize": 11,
+              "theme": "default",
+              "themeStyle": "custom",
+              "fontFamily": "lm-sans",
+              "accentColor": "#386657",
+              "paperColor": "#ffffff",
+              "textColorMode": "auto",
+              "textColor": "#000000",
+              "margin": 8,
+              "showPageNumbers": true,
+              "followAppearance": false
+            },
+            "sourceFingerprint": "82ec52afb24aa71f",
+            "frames": [
+              {
+                "id": "frame-b11b2ebf259b161b-0",
+                "fingerprint": "149c6d4978e0ffeb"
+              }
+            ]
+          }
+        },
+        "lines": [
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 2
+          },
+          {
+            "kind": "deck",
+            "line": 3
+          },
+          {
+            "kind": "deck",
+            "line": 4
+          },
+          {
+            "kind": "deck",
+            "line": 5
+          },
+          {
+            "kind": "deck",
+            "line": 6
+          },
+          {
+            "kind": "deck",
+            "line": 7
+          },
+          {
+            "kind": "deck",
+            "line": 8
+          },
+          {
+            "kind": "deck",
+            "line": 9
+          },
+          {
+            "kind": "deck",
+            "line": 10
+          },
+          {
+            "kind": "deck",
+            "line": 11
+          },
+          {
+            "kind": "deck",
+            "line": 12
+          },
+          {
+            "kind": "deck",
+            "line": 13
+          },
+          {
+            "kind": "deck",
+            "line": 14
+          },
+          {
+            "kind": "deck",
+            "line": 15
+          },
+          {
+            "kind": "deck",
+            "line": 16
+          },
+          {
+            "kind": "deck",
+            "line": 17
+          },
+          {
+            "kind": "deck",
+            "line": 18
+          },
+          {
+            "kind": "deck",
+            "line": 19
+          },
+          {
+            "kind": "deck",
+            "line": 20
+          },
+          {
+            "kind": "deck",
+            "line": 21
+          },
+          {
+            "kind": "deck",
+            "line": 22
+          },
+          {
+            "kind": "deck",
+            "line": 23
+          },
+          {
+            "kind": "deck",
+            "line": 24
+          },
+          {
+            "kind": "deck",
+            "line": 25
+          },
+          {
+            "kind": "deck",
+            "line": 26
+          },
+          {
+            "kind": "deck",
+            "line": 27
+          },
+          {
+            "kind": "deck",
+            "line": 28
+          },
+          {
+            "kind": "deck",
+            "line": 29
+          },
+          {
+            "kind": "deck",
+            "line": 30
+          },
+          {
+            "kind": "deck",
+            "line": 31
+          },
+          {
+            "kind": "deck",
+            "line": 32
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 33
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 35
+          },
+          {
+            "kind": "deck",
+            "line": 36
+          },
+          {
+            "kind": "deck",
+            "line": 37
+          },
+          {
+            "kind": "deck",
+            "line": 38
+          },
+          {
+            "kind": "deck",
+            "line": 39
+          },
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 41
+          },
+          null
+        ]
+      },
+      "pdf": {
+        "status": 0,
+        "bytes": 49665
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      }
+    },
+    {
+      "name": "extra-sibling",
+      "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\end{frame}\n\n\\end{document}\n",
+      "tex": "\\PassOptionsToPackage{T1}{fontenc}\n\\PassOptionsToPackage{utf8}{inputenc}\n\\documentclass[aspectratio=169,11pt]{beamer}\n\\makeatletter\n\\theoremstyle{plain}\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\theoremstyle{plain}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{c@lemma}{\\@ifundefined{c@theorem}{}{\\expandafter\\let\\csname c@lemma\\endcsname\\c@theorem\\expandafter\\def\\csname cl@lemma\\endcsname{\\cl@theorem}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\n\n\\IfFileExists{sansmathaccent.map}{\\pdfmapfile{+sansmathaccent.map}}{}\n\\newtheorem{observation}[lemma]{Observation}\n% AXIOMATEX DOCUMENT IDENTITY BEGIN\n% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Theorem%20context%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D\n\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]\n\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]\n% AXIOMATEX DOCUMENT IDENTITY END\n\n% Internal page/frame map, only in the compilation copy.\n\\newcount\\AxiomaTeXSlidePage\n\\AxiomaTeXSlidePage=0\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomaTeXSlidePage by1\\typeout{AXIOMATEX-SLIDE:\\the\\AxiomaTeXSlidePage:\\AxiomaTeXCurrentFrame}}\n\n\\begin{document}\n\n\n\\gdef\\AxiomaTeXCurrentFrame{frame-b11b2ebf259b161b-0}\n\\typeout{AXIOMATEX-FRAME:frame-b11b2ebf259b161b-0}\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\end{frame}\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\n\n\\end{document}\n",
+      "diagnostics": {
+        "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\end{frame}\n\n\\end{document}\n",
+        "preamble": "\\newtheorem{observation}[lemma]{Observation}",
+        "parsed": {
+          "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\end{frame}\n\n\\end{document}\n",
+          "preamble": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\n",
+          "bodyOffset": 1718,
+          "bodyEnd": 1953,
+          "frames": [
+            {
+              "index": 0,
+              "start": 1720,
+              "end": 1951,
+              "bodyStart": 1820,
+              "bodyEnd": 1875,
+              "guardId": "frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4",
+              "source": "\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe1d4a46-dbdf-46d9-aebc-5918c1e251d4\n\\end{frame}",
+              "body": "\\begin{observation}A current theorem.\\end{observation}\n",
+              "title": "First slide",
+              "titleSource": "First slide",
+              "titleSpan": {
+                "start": 1734,
+                "end": 1745
+              },
+              "titleInsertion": 1746,
+              "options": "",
+              "fontSize": null,
+              "isTitlePage": false,
+              "closed": true,
+              "fragile": false,
+              "editable": true,
+              "fingerprint": "942bf0ad2cc00feb",
+              "id": "frame-b11b2ebf259b161b-0"
+            }
+          ],
+          "settings": {
+            "aspectRatio": "169",
+            "fontSize": 11,
+            "theme": "default",
+            "themeStyle": "custom",
+            "fontFamily": "lm-sans",
+            "accentColor": "#386657",
+            "paperColor": "#ffffff",
+            "textColorMode": "auto",
+            "textColor": "#000000",
+            "margin": 8,
+            "showPageNumbers": true,
+            "followAppearance": false
+          },
+          "diagnostics": [],
+          "editable": true,
+          "isBeamer": true,
+          "beamer": {
+            "version": 1,
+            "settings": {
+              "aspectRatio": "169",
+              "fontSize": 11,
+              "theme": "default",
+              "themeStyle": "custom",
+              "fontFamily": "lm-sans",
+              "accentColor": "#386657",
+              "paperColor": "#ffffff",
+              "textColorMode": "auto",
+              "textColor": "#000000",
+              "margin": 8,
+              "showPageNumbers": true,
+              "followAppearance": false
+            },
+            "sourceFingerprint": "a2c6da47e40f9051",
+            "frames": [
+              {
+                "id": "frame-b11b2ebf259b161b-0",
+                "fingerprint": "942bf0ad2cc00feb"
+              }
+            ]
+          }
+        },
+        "lines": [
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 2
+          },
+          {
+            "kind": "deck",
+            "line": 3
+          },
+          {
+            "kind": "deck",
+            "line": 4
+          },
+          {
+            "kind": "deck",
+            "line": 5
+          },
+          {
+            "kind": "deck",
+            "line": 6
+          },
+          {
+            "kind": "deck",
+            "line": 7
+          },
+          {
+            "kind": "deck",
+            "line": 8
+          },
+          {
+            "kind": "deck",
+            "line": 9
+          },
+          {
+            "kind": "deck",
+            "line": 10
+          },
+          {
+            "kind": "deck",
+            "line": 11
+          },
+          {
+            "kind": "deck",
+            "line": 12
+          },
+          {
+            "kind": "deck",
+            "line": 13
+          },
+          {
+            "kind": "deck",
+            "line": 14
+          },
+          {
+            "kind": "deck",
+            "line": 15
+          },
+          {
+            "kind": "deck",
+            "line": 16
+          },
+          {
+            "kind": "deck",
+            "line": 17
+          },
+          {
+            "kind": "deck",
+            "line": 18
+          },
+          {
+            "kind": "deck",
+            "line": 19
+          },
+          {
+            "kind": "deck",
+            "line": 20
+          },
+          {
+            "kind": "deck",
+            "line": 21
+          },
+          {
+            "kind": "deck",
+            "line": 22
+          },
+          {
+            "kind": "deck",
+            "line": 23
+          },
+          {
+            "kind": "deck",
+            "line": 24
+          },
+          {
+            "kind": "deck",
+            "line": 25
+          },
+          {
+            "kind": "deck",
+            "line": 26
+          },
+          {
+            "kind": "deck",
+            "line": 27
+          },
+          {
+            "kind": "deck",
+            "line": 28
+          },
+          {
+            "kind": "deck",
+            "line": 29
+          },
+          {
+            "kind": "deck",
+            "line": 30
+          },
+          {
+            "kind": "deck",
+            "line": 31
+          },
+          null,
+          null,
+          null,
+          {
+            "kind": "preamble",
+            "line": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 33
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 35
+          },
+          {
+            "kind": "deck",
+            "line": 36
+          },
+          {
+            "kind": "deck",
+            "line": 37
+          },
+          {
+            "kind": "deck",
+            "line": 38
+          },
+          {
+            "kind": "deck",
+            "line": 39
+          },
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 41
+          },
+          null
+        ]
+      },
+      "pdf": {
+        "status": 0,
+        "bytes": 49665
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      }
+    },
+    {
+      "name": "own-counter",
+      "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{custombase}{Custom base}\n\\newtheorem{observation}[custombase]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\end{frame}\n\n\\end{document}\n",
+      "tex": "\\PassOptionsToPackage{T1}{fontenc}\n\\PassOptionsToPackage{utf8}{inputenc}\n\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{custombase}{Custom base}\n\\newtheorem{observation}[custombase]{Observation}\n\n\\IfFileExists{sansmathaccent.map}{\\pdfmapfile{+sansmathaccent.map}}{}\n\n% AXIOMATEX DOCUMENT IDENTITY BEGIN\n% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Theorem%20context%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D\n\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]\n\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]\n% AXIOMATEX DOCUMENT IDENTITY END\n\n% Internal page/frame map, only in the compilation copy.\n\\newcount\\AxiomaTeXSlidePage\n\\AxiomaTeXSlidePage=0\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomaTeXSlidePage by1\\typeout{AXIOMATEX-SLIDE:\\the\\AxiomaTeXSlidePage:\\AxiomaTeXCurrentFrame}}\n\n\\begin{document}\n\n\n\\gdef\\AxiomaTeXCurrentFrame{frame-b11b2ebf259b161b-0}\n\\typeout{AXIOMATEX-FRAME:frame-b11b2ebf259b161b-0}\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\end{frame}\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\n\n\\end{document}\n",
+      "diagnostics": {
+        "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{custombase}{Custom base}\n\\newtheorem{observation}[custombase]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\end{frame}\n\n\\end{document}\n",
+        "preamble": "",
+        "parsed": {
+          "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{custombase}{Custom base}\n\\newtheorem{observation}[custombase]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\end{frame}\n\n\\end{document}\n",
+          "preamble": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{custombase}{Custom base}\n\\newtheorem{observation}[custombase]{Observation}\n",
+          "bodyOffset": 1804,
+          "bodyEnd": 2039,
+          "frames": [
+            {
+              "index": 0,
+              "start": 1806,
+              "end": 2037,
+              "bodyStart": 1906,
+              "bodyEnd": 1961,
+              "guardId": "frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d",
+              "source": "\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-fe9b5b5c-6b96-42e4-b3e4-15164c0e3d1d\n\\end{frame}",
+              "body": "\\begin{observation}A current theorem.\\end{observation}\n",
+              "title": "First slide",
+              "titleSource": "First slide",
+              "titleSpan": {
+                "start": 1820,
+                "end": 1831
+              },
+              "titleInsertion": 1832,
+              "options": "",
+              "fontSize": null,
+              "isTitlePage": false,
+              "closed": true,
+              "fragile": false,
+              "editable": true,
+              "fingerprint": "70b16d5de4598783",
+              "id": "frame-b11b2ebf259b161b-0"
+            }
+          ],
+          "settings": {
+            "aspectRatio": "169",
+            "fontSize": 11,
+            "theme": "default",
+            "themeStyle": "custom",
+            "fontFamily": "lm-sans",
+            "accentColor": "#386657",
+            "paperColor": "#ffffff",
+            "textColorMode": "auto",
+            "textColor": "#000000",
+            "margin": 8,
+            "showPageNumbers": true,
+            "followAppearance": false
+          },
+          "diagnostics": [],
+          "editable": true,
+          "isBeamer": true,
+          "beamer": {
+            "version": 1,
+            "settings": {
+              "aspectRatio": "169",
+              "fontSize": 11,
+              "theme": "default",
+              "themeStyle": "custom",
+              "fontFamily": "lm-sans",
+              "accentColor": "#386657",
+              "paperColor": "#ffffff",
+              "textColorMode": "auto",
+              "textColor": "#000000",
+              "margin": 8,
+              "showPageNumbers": true,
+              "followAppearance": false
+            },
+            "sourceFingerprint": "f2b4d7ff0ac6667f",
+            "frames": [
+              {
+                "id": "frame-b11b2ebf259b161b-0",
+                "fingerprint": "70b16d5de4598783"
+              }
+            ]
+          }
+        },
+        "lines": [
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 1
+          },
+          {
+            "kind": "deck",
+            "line": 2
+          },
+          {
+            "kind": "deck",
+            "line": 3
+          },
+          {
+            "kind": "deck",
+            "line": 4
+          },
+          {
+            "kind": "deck",
+            "line": 5
+          },
+          {
+            "kind": "deck",
+            "line": 6
+          },
+          {
+            "kind": "deck",
+            "line": 7
+          },
+          {
+            "kind": "deck",
+            "line": 8
+          },
+          {
+            "kind": "deck",
+            "line": 9
+          },
+          {
+            "kind": "deck",
+            "line": 10
+          },
+          {
+            "kind": "deck",
+            "line": 11
+          },
+          {
+            "kind": "deck",
+            "line": 12
+          },
+          {
+            "kind": "deck",
+            "line": 13
+          },
+          {
+            "kind": "deck",
+            "line": 14
+          },
+          {
+            "kind": "deck",
+            "line": 15
+          },
+          {
+            "kind": "deck",
+            "line": 16
+          },
+          {
+            "kind": "deck",
+            "line": 17
+          },
+          {
+            "kind": "deck",
+            "line": 18
+          },
+          {
+            "kind": "deck",
+            "line": 19
+          },
+          {
+            "kind": "deck",
+            "line": 20
+          },
+          {
+            "kind": "deck",
+            "line": 21
+          },
+          {
+            "kind": "deck",
+            "line": 22
+          },
+          {
+            "kind": "deck",
+            "line": 23
+          },
+          {
+            "kind": "deck",
+            "line": 24
+          },
+          {
+            "kind": "deck",
+            "line": 25
+          },
+          {
+            "kind": "deck",
+            "line": 26
+          },
+          {
+            "kind": "deck",
+            "line": 27
+          },
+          {
+            "kind": "deck",
+            "line": 28
+          },
+          {
+            "kind": "deck",
+            "line": 29
+          },
+          {
+            "kind": "deck",
+            "line": 30
+          },
+          {
+            "kind": "deck",
+            "line": 31
+          },
+          {
+            "kind": "deck",
+            "line": 32
+          },
+          {
+            "kind": "deck",
+            "line": 33
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 34
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 36
+          },
+          {
+            "kind": "deck",
+            "line": 37
+          },
+          {
+            "kind": "deck",
+            "line": 38
+          },
+          {
+            "kind": "deck",
+            "line": 39
+          },
+          {
+            "kind": "deck",
+            "line": 40
+          },
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 42
+          },
+          null
+        ]
+      },
+      "pdf": {
+        "status": 0,
+        "bytes": 49665
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      }
+    },
+    {
+      "name": "author-state",
+      "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\makeatletter\n\\newcommand{\\PrivateLabel@name}{Private observation}\n\\theoremstyle{definition}\n\\newtheorem{observation}[lemma]{\\PrivateLabel@name}\n\\makeatother\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\end{frame}\n\n\\end{document}\n",
+      "tex": "\\PassOptionsToPackage{T1}{fontenc}\n\\PassOptionsToPackage{utf8}{inputenc}\n\\documentclass[aspectratio=169,11pt]{beamer}\n\\makeatletter\n\\theoremstyle{plain}\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\theoremstyle{plain}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{c@lemma}{\\@ifundefined{c@theorem}{}{\\expandafter\\let\\csname c@lemma\\endcsname\\c@theorem\\expandafter\\def\\csname cl@lemma\\endcsname{\\cl@theorem}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\makeatletter\n\\newcommand{\\PrivateLabel@name}{Private observation}\n\\theoremstyle{definition}\n\\newtheorem{observation}[lemma]{\\PrivateLabel@name}\n\\makeatother\n\n\\IfFileExists{sansmathaccent.map}{\\pdfmapfile{+sansmathaccent.map}}{}\n\n% AXIOMATEX DOCUMENT IDENTITY BEGIN\n% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Theorem%20context%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D\n\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]\n\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]\n% AXIOMATEX DOCUMENT IDENTITY END\n\n% Internal page/frame map, only in the compilation copy.\n\\newcount\\AxiomaTeXSlidePage\n\\AxiomaTeXSlidePage=0\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomaTeXSlidePage by1\\typeout{AXIOMATEX-SLIDE:\\the\\AxiomaTeXSlidePage:\\AxiomaTeXCurrentFrame}}\n\n\\begin{document}\n\n\n\\gdef\\AxiomaTeXCurrentFrame{frame-b11b2ebf259b161b-0}\n\\typeout{AXIOMATEX-FRAME:frame-b11b2ebf259b161b-0}\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\end{frame}\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\n\n\\end{document}\n",
+      "diagnostics": {
+        "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\makeatletter\n\\newcommand{\\PrivateLabel@name}{Private observation}\n\\theoremstyle{definition}\n\\newtheorem{observation}[lemma]{\\PrivateLabel@name}\n\\makeatother\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\end{frame}\n\n\\end{document}\n",
+        "preamble": "",
+        "parsed": {
+          "source": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\makeatletter\n\\newcommand{\\PrivateLabel@name}{Private observation}\n\\theoremstyle{definition}\n\\newtheorem{observation}[lemma]{\\PrivateLabel@name}\n\\makeatother\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\end{frame}\n\n\\end{document}\n",
+          "preamble": "\\documentclass[aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\makeatletter\n\\newcommand{\\PrivateLabel@name}{Private observation}\n\\theoremstyle{definition}\n\\newtheorem{observation}[lemma]{\\PrivateLabel@name}\n\\makeatother\n",
+          "bodyOffset": 1875,
+          "bodyEnd": 2110,
+          "frames": [
+            {
+              "index": 0,
+              "start": 1877,
+              "end": 2108,
+              "bodyStart": 1977,
+              "bodyEnd": 2032,
+              "guardId": "frame-80f9c039-916b-479e-b7be-90e3c722b2f0",
+              "source": "\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-80f9c039-916b-479e-b7be-90e3c722b2f0\n\\end{frame}",
+              "body": "\\begin{observation}A current theorem.\\end{observation}\n",
+              "title": "First slide",
+              "titleSource": "First slide",
+              "titleSpan": {
+                "start": 1891,
+                "end": 1902
+              },
+              "titleInsertion": 1903,
+              "options": "",
+              "fontSize": null,
+              "isTitlePage": false,
+              "closed": true,
+              "fragile": false,
+              "editable": true,
+              "fingerprint": "2a802c1522d69223",
+              "id": "frame-b11b2ebf259b161b-0"
+            }
+          ],
+          "settings": {
+            "aspectRatio": "169",
+            "fontSize": 11,
+            "theme": "default",
+            "themeStyle": "custom",
+            "fontFamily": "lm-sans",
+            "accentColor": "#386657",
+            "paperColor": "#ffffff",
+            "textColorMode": "auto",
+            "textColor": "#000000",
+            "margin": 8,
+            "showPageNumbers": true,
+            "followAppearance": false
+          },
+          "diagnostics": [],
+          "editable": true,
+          "isBeamer": true,
+          "beamer": {
+            "version": 1,
+            "settings": {
+              "aspectRatio": "169",
+              "fontSize": 11,
+              "theme": "default",
+              "themeStyle": "custom",
+              "fontFamily": "lm-sans",
+              "accentColor": "#386657",
+              "paperColor": "#ffffff",
+              "textColorMode": "auto",
+              "textColor": "#000000",
+              "margin": 8,
+              "showPageNumbers": true,
+              "followAppearance": false
+            },
+            "sourceFingerprint": "403b5483193b13ab",
+            "frames": [
+              {
+                "id": "frame-b11b2ebf259b161b-0",
+                "fingerprint": "2a802c1522d69223"
+              }
+            ]
+          }
+        },
+        "lines": [
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 2
+          },
+          {
+            "kind": "deck",
+            "line": 3
+          },
+          {
+            "kind": "deck",
+            "line": 4
+          },
+          {
+            "kind": "deck",
+            "line": 5
+          },
+          {
+            "kind": "deck",
+            "line": 6
+          },
+          {
+            "kind": "deck",
+            "line": 7
+          },
+          {
+            "kind": "deck",
+            "line": 8
+          },
+          {
+            "kind": "deck",
+            "line": 9
+          },
+          {
+            "kind": "deck",
+            "line": 10
+          },
+          {
+            "kind": "deck",
+            "line": 11
+          },
+          {
+            "kind": "deck",
+            "line": 12
+          },
+          {
+            "kind": "deck",
+            "line": 13
+          },
+          {
+            "kind": "deck",
+            "line": 14
+          },
+          {
+            "kind": "deck",
+            "line": 15
+          },
+          {
+            "kind": "deck",
+            "line": 16
+          },
+          {
+            "kind": "deck",
+            "line": 17
+          },
+          {
+            "kind": "deck",
+            "line": 18
+          },
+          {
+            "kind": "deck",
+            "line": 19
+          },
+          {
+            "kind": "deck",
+            "line": 20
+          },
+          {
+            "kind": "deck",
+            "line": 21
+          },
+          {
+            "kind": "deck",
+            "line": 22
+          },
+          {
+            "kind": "deck",
+            "line": 23
+          },
+          {
+            "kind": "deck",
+            "line": 24
+          },
+          {
+            "kind": "deck",
+            "line": 25
+          },
+          {
+            "kind": "deck",
+            "line": 26
+          },
+          {
+            "kind": "deck",
+            "line": 27
+          },
+          {
+            "kind": "deck",
+            "line": 28
+          },
+          {
+            "kind": "deck",
+            "line": 29
+          },
+          {
+            "kind": "deck",
+            "line": 30
+          },
+          {
+            "kind": "deck",
+            "line": 31
+          },
+          {
+            "kind": "deck",
+            "line": 32
+          },
+          {
+            "kind": "deck",
+            "line": 33
+          },
+          {
+            "kind": "deck",
+            "line": 34
+          },
+          {
+            "kind": "deck",
+            "line": 35
+          },
+          {
+            "kind": "deck",
+            "line": 36
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 37
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 39
+          },
+          {
+            "kind": "deck",
+            "line": 40
+          },
+          {
+            "kind": "deck",
+            "line": 41
+          },
+          {
+            "kind": "deck",
+            "line": 42
+          },
+          {
+            "kind": "deck",
+            "line": 43
+          },
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 45
+          },
+          null
+        ]
+      },
+      "pdf": {
+        "status": 0,
+        "bytes": 45917
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      }
+    },
+    {
+      "name": "author-notheorems",
+      "source": "\\documentclass[notheorems,aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{lemma}{Chosen lemma}\n\\newtheorem{observation}[lemma]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\end{frame}\n\n\\end{document}\n",
+      "tex": "\\PassOptionsToPackage{T1}{fontenc}\n\\PassOptionsToPackage{utf8}{inputenc}\n\\documentclass[notheorems,aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{lemma}{Chosen lemma}\n\\newtheorem{observation}[lemma]{Observation}\n\n\\IfFileExists{sansmathaccent.map}{\\pdfmapfile{+sansmathaccent.map}}{}\n\n% AXIOMATEX DOCUMENT IDENTITY BEGIN\n% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Theorem%20context%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D\n\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]\n\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]\n% AXIOMATEX DOCUMENT IDENTITY END\n\n% Internal page/frame map, only in the compilation copy.\n\\newcount\\AxiomaTeXSlidePage\n\\AxiomaTeXSlidePage=0\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomaTeXSlidePage by1\\typeout{AXIOMATEX-SLIDE:\\the\\AxiomaTeXSlidePage:\\AxiomaTeXCurrentFrame}}\n\n\\begin{document}\n\n\n\\gdef\\AxiomaTeXCurrentFrame{frame-b11b2ebf259b161b-0}\n\\typeout{AXIOMATEX-FRAME:frame-b11b2ebf259b161b-0}\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\end{frame}\n\\gdef\\AxiomaTeXCurrentFrame{none}\n\n\n\\end{document}\n",
+      "diagnostics": {
+        "source": "\\documentclass[notheorems,aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{lemma}{Chosen lemma}\n\\newtheorem{observation}[lemma]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\end{frame}\n\n\\end{document}\n",
+        "preamble": "",
+        "parsed": {
+          "source": "\\documentclass[notheorems,aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{lemma}{Chosen lemma}\n\\newtheorem{observation}[lemma]{Observation}\n\\begin{document}\n\n\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\end{frame}\n\n\\end{document}\n",
+          "preamble": "\\documentclass[notheorems,aspectratio=169,11pt]{beamer}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath,amssymb,mathtools,bm,graphicx}\n\\title{Theorem context}\n\\author{}\n\\date{}\n% AXIOMATEX BEAMER SETTINGS BEGIN\n% settings: {\"aspectRatio\":\"169\",\"fontSize\":11,\"theme\":\"default\",\"themeStyle\":\"custom\",\"fontFamily\":\"lm-sans\",\"accentColor\":\"#386657\",\"paperColor\":\"#ffffff\",\"textColorMode\":\"auto\",\"textColor\":\"#000000\",\"margin\":8,\"showPageNumbers\":true,\"followAppearance\":false}\n\\usetheme{default}\n\\usefonttheme{professionalfonts}\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\sfdefault}\n\\definecolor{AxiomaTeXAccent}{HTML}{386657}\n\\definecolor{AxiomaTeXPaper}{HTML}{ffffff}\n\\definecolor{AxiomaTeXInk}{HTML}{000000}\n\\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}\n\\setbeamercolor{structure}{fg=AxiomaTeXAccent}\n\\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamercolor{title}{fg=AxiomaTeXInk}\n\\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}\n\\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}\n\\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}\n\\setbeamertemplate{footline}{\\begin{beamercolorbox}[wd=\\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\\hfill\\usebeamerfont{page number in head/foot}\\insertframenumber/\\inserttotalframenumber\\end{beamercolorbox}}\n\\setbeamersize{text margin left=8mm,text margin right=8mm}\n\\setbeamertemplate{navigation symbols}{}\n% AXIOMATEX BEAMER SETTINGS END\n\\newtheorem{lemma}{Chosen lemma}\n\\newtheorem{observation}[lemma]{Observation}\n",
+          "bodyOffset": 1806,
+          "bodyEnd": 2041,
+          "frames": [
+            {
+              "index": 0,
+              "start": 1808,
+              "end": 2039,
+              "bodyStart": 1908,
+              "bodyEnd": 1963,
+              "guardId": "frame-8f438ec2-d647-4328-a699-06e426fe2e9a",
+              "source": "\\begin{frame}{First slide}\n\\relax % AXIOMATEX FRAME BODY frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\begin{observation}A current theorem.\\end{observation}\n% AXIOMATEX FRAME END frame-8f438ec2-d647-4328-a699-06e426fe2e9a\n\\end{frame}",
+              "body": "\\begin{observation}A current theorem.\\end{observation}\n",
+              "title": "First slide",
+              "titleSource": "First slide",
+              "titleSpan": {
+                "start": 1822,
+                "end": 1833
+              },
+              "titleInsertion": 1834,
+              "options": "",
+              "fontSize": null,
+              "isTitlePage": false,
+              "closed": true,
+              "fragile": false,
+              "editable": true,
+              "fingerprint": "72d375e1e47cbb9b",
+              "id": "frame-b11b2ebf259b161b-0"
+            }
+          ],
+          "settings": {
+            "aspectRatio": "169",
+            "fontSize": 11,
+            "theme": "default",
+            "themeStyle": "custom",
+            "fontFamily": "lm-sans",
+            "accentColor": "#386657",
+            "paperColor": "#ffffff",
+            "textColorMode": "auto",
+            "textColor": "#000000",
+            "margin": 8,
+            "showPageNumbers": true,
+            "followAppearance": false
+          },
+          "diagnostics": [],
+          "editable": true,
+          "isBeamer": true,
+          "beamer": {
+            "version": 1,
+            "settings": {
+              "aspectRatio": "169",
+              "fontSize": 11,
+              "theme": "default",
+              "themeStyle": "custom",
+              "fontFamily": "lm-sans",
+              "accentColor": "#386657",
+              "paperColor": "#ffffff",
+              "textColorMode": "auto",
+              "textColor": "#000000",
+              "margin": 8,
+              "showPageNumbers": true,
+              "followAppearance": false
+            },
+            "sourceFingerprint": "bb2db42db65beba3",
+            "frames": [
+              {
+                "id": "frame-b11b2ebf259b161b-0",
+                "fingerprint": "72d375e1e47cbb9b"
+              }
+            ]
+          }
+        },
+        "lines": [
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 1
+          },
+          {
+            "kind": "deck",
+            "line": 2
+          },
+          {
+            "kind": "deck",
+            "line": 3
+          },
+          {
+            "kind": "deck",
+            "line": 4
+          },
+          {
+            "kind": "deck",
+            "line": 5
+          },
+          {
+            "kind": "deck",
+            "line": 6
+          },
+          {
+            "kind": "deck",
+            "line": 7
+          },
+          {
+            "kind": "deck",
+            "line": 8
+          },
+          {
+            "kind": "deck",
+            "line": 9
+          },
+          {
+            "kind": "deck",
+            "line": 10
+          },
+          {
+            "kind": "deck",
+            "line": 11
+          },
+          {
+            "kind": "deck",
+            "line": 12
+          },
+          {
+            "kind": "deck",
+            "line": 13
+          },
+          {
+            "kind": "deck",
+            "line": 14
+          },
+          {
+            "kind": "deck",
+            "line": 15
+          },
+          {
+            "kind": "deck",
+            "line": 16
+          },
+          {
+            "kind": "deck",
+            "line": 17
+          },
+          {
+            "kind": "deck",
+            "line": 18
+          },
+          {
+            "kind": "deck",
+            "line": 19
+          },
+          {
+            "kind": "deck",
+            "line": 20
+          },
+          {
+            "kind": "deck",
+            "line": 21
+          },
+          {
+            "kind": "deck",
+            "line": 22
+          },
+          {
+            "kind": "deck",
+            "line": 23
+          },
+          {
+            "kind": "deck",
+            "line": 24
+          },
+          {
+            "kind": "deck",
+            "line": 25
+          },
+          {
+            "kind": "deck",
+            "line": 26
+          },
+          {
+            "kind": "deck",
+            "line": 27
+          },
+          {
+            "kind": "deck",
+            "line": 28
+          },
+          {
+            "kind": "deck",
+            "line": 29
+          },
+          {
+            "kind": "deck",
+            "line": 30
+          },
+          {
+            "kind": "deck",
+            "line": 31
+          },
+          {
+            "kind": "deck",
+            "line": 32
+          },
+          {
+            "kind": "deck",
+            "line": 33
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 34
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 36
+          },
+          {
+            "kind": "deck",
+            "line": 37
+          },
+          {
+            "kind": "deck",
+            "line": 38
+          },
+          {
+            "kind": "deck",
+            "line": 39
+          },
+          {
+            "kind": "deck",
+            "line": 40
+          },
+          null,
+          null,
+          null,
+          {
+            "kind": "deck",
+            "line": 42
+          },
+          null
+        ]
+      },
+      "pdf": {
+        "status": 0,
+        "bytes": 49665
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      }
+    }
+  ],
+  "errors": []
+}

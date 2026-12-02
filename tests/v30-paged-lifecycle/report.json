@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "scope": "Production paged controller with delayed PDF/TextLayer adapters; DOM, lifecycle and resource tests, not actual PDFLaTeX rendering.",
+  "checks": [
+    {
+      "name": "a PDF proxy resolving after cancellation is destroyed exactly once",
+      "ok": true,
+      "destroyed": 1
+    },
+    {
+      "name": "repeated cancellation does not destroy the same proxy twice",
+      "ok": true
+    },
+    {
+      "name": "a superseded open never replaces the current document or its page context",
+      "ok": true,
+      "documents": [
+        {
+          "name": "fresh"
+        }
+      ]
+    },
+    {
+      "name": "the current proxy is released when its view closes",
+      "ok": true
+    },
+    {
+      "name": "cancelling a pending raster task leaves no page callback or installed canvas",
+      "ok": true
+    },
+    {
+      "name": "closing during text-layer rendering cancels it without a stale installation",
+      "ok": true
+    },
+    {
+      "name": "an endpoint request remains pending while either physical neighbor is painting",
+      "ok": true
+    },
+    {
+      "name": "a completed endpoint request registers its direct preceding and following pages",
+      "ok": true
+    },
+    {
+      "name": "cancelling neighbor preparation settles the request without late page callbacks",
+      "ok": true
+    },
+    {
+      "name": "an unchanged PDF and width reuse the installed page and open proxy",
+      "ok": true
+    },
+    {
+      "name": "an accepted visual snapshot can paint an unseen page after source invalidation",
+      "ok": true
+    },
+    {
+      "name": "visiting distant pages releases old page resources and bounds the ordinary cache",
+      "ok": true,
+      "cached": 8,
+      "released": 21
+    },
+    {
+      "name": "a no-longer-visible document cannot service a new page request",
+      "ok": true
+    },
+    {
+      "name": "snapshot disposal cancels remaining work without surfacing errors",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "note": "Course/Physics",
+      "pdfBytes": 193289,
+      "pages": "2",
+      "callouts": 1
+    },
+    {
+      "note": "Other",
+      "pdfBytes": 58666,
+      "pages": "1",
+      "callouts": 0
+    }
+  ],
+  "warnings": []
+}

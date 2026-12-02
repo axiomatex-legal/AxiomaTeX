@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Render restores duplicate Source/PDF panes and compiles the full author document offline",
+      "ok": true
+    },
+    {
+      "name": "PDF duplicate words navigate to exact Source offsets without changing pane roles",
+      "ok": true
+    },
+    {
+      "name": "Render Source selection locates the corresponding duplicate word in its PDF",
+      "ok": true
+    },
+    {
+      "name": "The same Render document has editable Live view and exact duplicate PDF navigation",
+      "ok": true
+    },
+    {
+      "name": "TeX export keeps the complete authored preamble, body and postlude byte for byte",
+      "ok": true
+    },
+    {
+      "name": "Render declarations remain local and shared defaults never enter its export or document",
+      "ok": true
+    },
+    {
+      "name": "Editing Render preamble declarations updates its PDF while leaving shared defaults untouched",
+      "ok": true
+    },
+    {
+      "name": "Render Find and Replace All include authored preamble and body in a single undoable edit",
+      "ok": true
+    },
+    {
+      "name": "Browser .tex import in Render keeps CRLF, preamble and local document identity",
+      "ok": true
+    },
+    {
+      "name": "A traditional Beamer-class .tex import remains a complete Render document",
+      "ok": true
+    },
+    {
+      "name": "Render rejects over-limit native paste without changing either duplicate document or saved source",
+      "ok": true
+    },
+    {
+      "name": "Render panes and exact source survive a saved reload",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

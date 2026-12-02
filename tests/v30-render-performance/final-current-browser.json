@@ -1,0 +1,1307 @@
+{
+  "label": "final-current-browser",
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "rows": [
+    {
+      "name": "cold",
+      "status": 0,
+      "totalMs": 7274,
+      "mapMs": 511.89999999990687,
+      "readyMs": 3941.899999999907,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 3,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": false,
+        "converged": true,
+        "compileMs": 3420.6999999997206,
+        "navigation": {
+          "passes": 2,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 2293.899999999907
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 4.300000000279397
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 529
+        },
+        {
+          "phase": "compile",
+          "pass": 2,
+          "maximumPasses": 6,
+          "at": 2015
+        },
+        {
+          "phase": "compile",
+          "pass": 3,
+          "maximumPasses": 6,
+          "at": 2957.399999999907
+        },
+        {
+          "phase": "navigation",
+          "at": 3941.899999999907
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 4086.5
+        },
+        {
+          "phase": "navigation",
+          "pass": 2,
+          "maximumPasses": 6,
+          "at": 5225
+        },
+        {
+          "phase": "verify",
+          "at": 6356.300000000279
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6650
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6714.700000000186
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6756.600000000093
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6790.200000000186
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6820.5
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6846
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6879.600000000093
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6909.800000000279
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6935.700000000186
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6961.800000000279
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 6998.700000000186
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7024.300000000279
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7049.800000000279
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7074.5
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7112.899999999907
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7139.300000000279
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7164.899999999907
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7190.300000000279
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7212.399999999907
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7235.5
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7262.700000000186
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 7272.5
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    },
+    {
+      "name": "warm-1",
+      "status": 0,
+      "totalMs": 3123.899999999907,
+      "mapMs": 375,
+      "readyMs": 904.3999999999069,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 1,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": true,
+        "converged": true,
+        "compileMs": 898.6000000000931,
+        "navigation": {
+          "passes": 1,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 1192.2999999998137
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 3.7999999998137355
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 16
+        },
+        {
+          "phase": "navigation",
+          "at": 904.3999999999069
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 1013.8999999999069
+        },
+        {
+          "phase": "verify",
+          "at": 2193.2000000001863
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2416.399999999907
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2483.7999999998137
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2533.2000000001863
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2569
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2607.899999999907
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2638.7999999998137
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2672.399999999907
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2704.5
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2736.7000000001863
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2765.100000000093
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2802.2000000001863
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2831.600000000093
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2861.100000000093
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2893.899999999907
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2930.899999999907
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2961.2999999998137
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2994.100000000093
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3021.5
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3049.600000000093
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3080.899999999907
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3111.600000000093
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3123
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    },
+    {
+      "name": "warm-2",
+      "status": 0,
+      "totalMs": 3847.2999999998137,
+      "mapMs": 342.90000000037253,
+      "readyMs": 955.8999999999069,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 1,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": true,
+        "converged": true,
+        "compileMs": 949.1000000000931,
+        "navigation": {
+          "passes": 1,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 1585.6000000000931
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 4.099999999627471
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 8.599999999627471
+        },
+        {
+          "phase": "navigation",
+          "at": 955.8999999999069
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 1077.5999999996275
+        },
+        {
+          "phase": "verify",
+          "at": 2643.2999999998137
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2928.5999999996275
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3070.6999999997206
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3135.6999999997206
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3183.2999999998137
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3225.0999999996275
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3259.1999999997206
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3292.5
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3327.5999999996275
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3373.1999999997206
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3405.6999999997206
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3446.7999999998137
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3481.399999999907
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3515.5
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3553
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3607.7999999998137
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3648.2999999998137
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3681
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3715
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3756.0999999996275
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3789.0999999996275
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3829.7999999998137
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3845.7999999998137
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    },
+    {
+      "name": "warm-3",
+      "status": 0,
+      "totalMs": 3613.5,
+      "mapMs": 368.20000000018626,
+      "readyMs": 1019.0999999996275,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 1,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": true,
+        "converged": true,
+        "compileMs": 1011.2000000001863,
+        "navigation": {
+          "passes": 1,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 1298.1000000000931
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 4.399999999906868
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 22.59999999962747
+        },
+        {
+          "phase": "navigation",
+          "at": 1019.0999999996275
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 1154.6999999997206
+        },
+        {
+          "phase": "verify",
+          "at": 2436.899999999907
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2688.7999999998137
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2765.7999999998137
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2822.5999999996275
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2873.1999999997206
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2923.5
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2967.1999999997206
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3012.1999999997206
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3055
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3098.6999999997206
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3147.5999999996275
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3197.1999999997206
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3237.1999999997206
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3284.5999999996275
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3333.6999999997206
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3394.5999999996275
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3428.1999999997206
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3461.399999999907
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3498.7999999998137
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3532.1999999997206
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3567.6999999997206
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3599.0999999996275
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3612.399999999907
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    },
+    {
+      "name": "edited-1",
+      "status": 0,
+      "totalMs": 3350.2999999998137,
+      "mapMs": 315.60000000009313,
+      "readyMs": 908.5,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 1,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": true,
+        "converged": true,
+        "compileMs": 901.3000000002794,
+        "navigation": {
+          "passes": 1,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 1181.6000000000931
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 4.899999999906868
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 12.399999999906868
+        },
+        {
+          "phase": "navigation",
+          "at": 908.5
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 1010.0999999996275
+        },
+        {
+          "phase": "verify",
+          "at": 2175.399999999907
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2395
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2457.899999999907
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2506.899999999907
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2546.5999999996275
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2588
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2621.7999999998137
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2656
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2700.5999999996275
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2746.5999999996275
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2790
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2849.2999999998137
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2892.7999999998137
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2937.399999999907
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2986.399999999907
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3040.5
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3087.899999999907
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3130.7999999998137
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3175.5999999996275
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3225.899999999907
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3274.5
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3316.5999999996275
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3334.2999999998137
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    },
+    {
+      "name": "edited-2",
+      "status": 0,
+      "totalMs": 3247,
+      "mapMs": 327.39999999990687,
+      "readyMs": 928.1999999997206,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 1,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": true,
+        "converged": true,
+        "compileMs": 922.7999999998137,
+        "navigation": {
+          "passes": 1,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 1186.5999999996275
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 3.8999999999068677
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 16.799999999813735
+        },
+        {
+          "phase": "navigation",
+          "at": 928.1999999997206
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 1090.6000000000931
+        },
+        {
+          "phase": "verify",
+          "at": 2248.600000000093
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2488.1999999997206
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2595.899999999907
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2655
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2700.7999999998137
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2739.2999999998137
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2767.1999999997206
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2799.399999999907
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2836.600000000093
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2866.899999999907
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2891.7999999998137
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2934.600000000093
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2963.100000000093
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 2994.399999999907
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3018.6999999997206
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3058.6999999997206
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3101
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3127.6999999997206
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3154.2999999998137
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3182.399999999907
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3211.5
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3235.6999999997206
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3246.1999999997206
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    },
+    {
+      "name": "edited-3",
+      "status": 0,
+      "totalMs": 4300,
+      "mapMs": 343,
+      "readyMs": 1166.8000000002794,
+      "pages": 168,
+      "navigation": true,
+      "navigationError": "",
+      "metrics": {
+        "passes": 1,
+        "bibliographyRuns": 0,
+        "reusedAuxiliary": true,
+        "converged": true,
+        "compileMs": 1160.3999999999069,
+        "navigation": {
+          "passes": 1,
+          "bibliographyRuns": 0,
+          "reusedAuxiliary": true,
+          "converged": true,
+          "compileMs": 1710
+        }
+      },
+      "phases": [
+        {
+          "phase": "compile",
+          "at": 5
+        },
+        {
+          "phase": "compile",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 13.300000000279397
+        },
+        {
+          "phase": "navigation",
+          "at": 1166.8000000002794
+        },
+        {
+          "phase": "navigation",
+          "pass": 1,
+          "maximumPasses": 6,
+          "at": 1297.8999999999069
+        },
+        {
+          "phase": "verify",
+          "at": 2980.600000000093
+        },
+        {
+          "page": 4,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3273.3000000002794
+        },
+        {
+          "page": 12,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3362
+        },
+        {
+          "page": 20,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3426.2000000001863
+        },
+        {
+          "page": 28,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3493.399999999907
+        },
+        {
+          "page": 36,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3545.399999999907
+        },
+        {
+          "page": 44,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3594.8000000002794
+        },
+        {
+          "page": 52,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3637.899999999907
+        },
+        {
+          "page": 60,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3683
+        },
+        {
+          "page": 68,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3730
+        },
+        {
+          "page": 76,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3771.8000000002794
+        },
+        {
+          "page": 84,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3824
+        },
+        {
+          "page": 92,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3868.899999999907
+        },
+        {
+          "page": 100,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3916.899999999907
+        },
+        {
+          "page": 108,
+          "pages": 168,
+          "phase": "verify",
+          "at": 3961.600000000093
+        },
+        {
+          "page": 116,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4015
+        },
+        {
+          "page": 124,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4064.8000000002794
+        },
+        {
+          "page": 132,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4107.300000000279
+        },
+        {
+          "page": 140,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4149.5
+        },
+        {
+          "page": 148,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4191.399999999907
+        },
+        {
+          "page": 156,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4240.5
+        },
+        {
+          "page": 164,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4282.5
+        },
+        {
+          "page": 168,
+          "pages": 168,
+          "phase": "verify",
+          "at": 4299
+        }
+      ],
+      "firstText": "Long research manuscript  Research author  Contents  1   Study 1   8 2   Study 2   9 3   Study 3   10 4   Study 4   11 5   Study 5   12 6   Study 6   13 7   Study 7   14 8   Study 8   15 9   Study 9   16 10 Study 10   17 11 Study 11   18 12 Study 12   19 13 Study 13   20 14 Study 14   21 15 Study 15   22 16 Study 16   23 17 Study 17   24 18 Study 18   25  1"
+    }
+  ],
+  "errors": [],
+  "network": []
+}

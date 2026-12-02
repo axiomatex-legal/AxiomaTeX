@@ -1,0 +1,137 @@
+{
+  "fragments": [
+    {
+      "index": 0,
+      "type": "inline",
+      "source": "$\\frac{1+\\alpha}{2+\\beta}$",
+      "rendered": {
+        "width": 57,
+        "height": 50,
+        "transparent": 2374,
+        "solid": 72,
+        "white": 72,
+        "black": 0,
+        "red": 0,
+        "bounds": {
+          "x0": 7,
+          "y0": 4,
+          "x1": 48,
+          "y1": 44
+        }
+      },
+      "hover": {
+        "width": 57,
+        "height": 50,
+        "transparent": 2374,
+        "solid": 62,
+        "white": 0,
+        "black": 62,
+        "red": 0,
+        "bounds": {
+          "x0": 7,
+          "y0": 4,
+          "x1": 48,
+          "y1": 44
+        }
+      },
+      "sameInkMask": true
+    },
+    {
+      "index": 1,
+      "type": "environment",
+      "source": "\\begin{theorem}For $x\\in\\mathbb R$, the fraction $\\frac{x^2}{1+x^2}$ is bounded.\\end{theorem}",
+      "rendered": {
+        "width": 673,
+        "height": 51,
+        "transparent": 30042,
+        "solid": 1567,
+        "white": 1567,
+        "black": 0,
+        "red": 0,
+        "bounds": {
+          "x0": 5,
+          "y0": 5,
+          "x1": 667,
+          "y1": 45
+        }
+      },
+      "hover": {
+        "width": 673,
+        "height": 51,
+        "transparent": 30042,
+        "solid": 1367,
+        "white": 0,
+        "black": 1367,
+        "red": 0,
+        "bounds": {
+          "x0": 5,
+          "y0": 5,
+          "x1": 667,
+          "y1": 45
+        }
+      },
+      "sameInkMask": true
+    },
+    {
+      "index": 2,
+      "type": "display",
+      "source": "\\[\\colorbox{red}{\\(\\frac{a}{b}\\)}\\]",
+      "rendered": {
+        "width": 43,
+        "height": 56,
+        "transparent": 890,
+        "solid": 1440,
+        "white": 20,
+        "black": 0,
+        "red": 1294,
+        "bounds": {
+          "x0": 5,
+          "y0": 5,
+          "x1": 37,
+          "y1": 50
+        }
+      },
+      "hover": {
+        "width": 43,
+        "height": 56,
+        "transparent": 890,
+        "solid": 1440,
+        "white": 0,
+        "black": 17,
+        "red": 1295,
+        "bounds": {
+          "x0": 5,
+          "y0": 5,
+          "x1": 37,
+          "y1": 50
+        }
+      },
+      "sameInkMask": true
+    }
+  ],
+  "panel": {
+    "background": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "usesBlackURL": true,
+    "box": {
+      "x": 32,
+      "y": 276.234375,
+      "width": 116,
+      "height": 74.109375,
+      "top": 276.234375,
+      "right": 148,
+      "bottom": 350.34375,
+      "left": 32
+    },
+    "anchor": {
+      "x": 32,
+      "y": 359.34375,
+      "width": 500,
+      "height": 80,
+      "top": 359.34375,
+      "right": 532,
+      "bottom": 439.34375,
+      "left": 32
+    }
+  }
+}

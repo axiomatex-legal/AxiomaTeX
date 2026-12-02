@@ -1,0 +1,22 @@
+               Embed integration host
+
+Host before.
+
+
+      Embedded: Native source / Native heading
+
+
+
+     Native heading
+     NATIVESECTIONALPHA.
+
+
+
+
+NavigationAfterEmbed remains original host prose.
+
+
+
+
+                                  1
+

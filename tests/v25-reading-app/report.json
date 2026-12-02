@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "scope": "Complete application with real bundled PDFLaTeX, all reading presets, rendered inline/display/bold/italic/theorem, PDF fonts, storage/restart and Default reset",
+  "checks": [
+    {
+      "name": "study-serif updates real Live fragments and PDF without changing source",
+      "ok": true
+    },
+    {
+      "name": "study-sans updates real Live fragments and PDF without changing source",
+      "ok": true
+    },
+    {
+      "name": "study-large updates real Live fragments and PDF without changing source",
+      "ok": true
+    },
+    {
+      "name": "study-evening updates real Live fragments and PDF without changing source",
+      "ok": true
+    },
+    {
+      "name": "A named reading theme survives app restart with unchanged source",
+      "ok": true
+    },
+    {
+      "name": "Returning to Default removes the Live font override without altering content",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

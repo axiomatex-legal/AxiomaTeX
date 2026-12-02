@@ -1,0 +1,129 @@
+import {PDF_FONTS, pdfFontResources} from './font-catalog.mjs';
+import {bundledHyperrefResources} from './bundled-tex-resources.mjs';
+import {normalizeCompiler, SAFE_BUNDLED_BRIDGE_FILES} from './compiler-config.mjs';
+
+let packageCache=new Map(),fontCache=new Map();
+let engineBuiltinsPromise=null;
+const invalidationListeners=new Set();
+export function onNoteResourcesInvalidated(listener){invalidationListeners.add(listener);return()=>invalidationListeners.delete(listener);}
+export function invalidateNoteResources(){packageCache.clear();fontCache.clear();for(const listener of invalidationListeners)try{listener();}catch{}}
+
+async function loadEngineBuiltins(){
+  if(!engineBuiltinsPromise){
+    engineBuiltinsPromise=(async()=>{
+      const url=new URL('./tex/engine-builtins.json',import.meta.url);
+      try{
+        if(typeof fetch==='function'&&url.protocol!=='file:'){
+          const response=await fetch(url);
+          if(response.ok)return await response.json();
+        }
+      }catch{}
+      try{
+        const fs=await import('node:fs/promises');
+        return JSON.parse(await fs.readFile(url,'utf8'));
+      }catch{
+        return {texyon:[],busytex:[]};
+      }
+    })();
+  }
+  return engineBuiltinsPromise;
+}
+
+async function engineBuiltinSet(compiler){
+  const engine=normalizeCompiler(compiler);
+  if(engine==='pdflatex')return null;
+  const data=await loadEngineBuiltins();
+  const list=engine==='texyon'?(data?.texyon||[]):(data?.busytex||[]);
+  const set=new Set(list);
+  for(const bridged of Object.keys(SAFE_BUNDLED_BRIDGE_FILES))set.add(bridged);
+  return set;
+}
+
+export function sameResourceContent(a,b){
+  if(a===b)return true;
+  if(!a||!b)return false;
+  if(typeof a.sha256==='string'&&typeof b.sha256==='string')return a.sha256===b.sha256;
+  if(a.bytes instanceof Uint8Array&&b.bytes instanceof Uint8Array){
+    if(a.bytes.length!==b.bytes.length)return false;
+    for(let i=0;i<a.bytes.length;i++)if(a.bytes[i]!==b.bytes[i])return false;
+    return true;
+  }
+  if(typeof a.base64==='string'&&typeof b.base64==='string')return a.base64===b.base64;
+  return false;
+}
+
+function mergeResources(groups){
+  const result=new Map();
+  for(const group of groups)for(const file of group||[]){
+    if(result.has(file.path)&&!sameResourceContent(result.get(file.path),file))throw new Error('Conflicting TeX resource: '+file.path);
+    result.set(file.path,file);
+  }
+  return [...result.values()];
+}
+
+export async function prepareNoteResources(names,fontFamily='lmodern',{retry=false,native=globalThis.Native,providedResources=[],compiler='pdflatex'}={}){
+  const engine=normalizeCompiler(compiler);
+  const requested=[...new Set(names)];
+  // The installed presentation resources already include hyperref and its
+  // dependencies for PDFLaTeX. BusyTeX (TL 2026) and TeXyoN bundle their own
+  // native hyperref matching their kernels, so never shadow them with TL 2020.
+  const providedBasenames=new Set(providedResources.map(file=>file.path.split('/').at(-1)));
+  if(engine==='pdflatex'&&requested.includes('hyperref')&&!providedBasenames.has('hyperref.sty')){
+    const bundled=await bundledHyperrefResources();
+    providedResources=[...bundled.filter(file=>!providedBasenames.has(file.path.split('/').at(-1))),...providedResources];
+  }
+  const providedNames=new Set(providedResources.map(file=>file.path.split('/').at(-1)).filter(name=>/\.(?:sty|cls|bst)$/i.test(name)).map(name=>name.slice(0,-4)));
+  const fontNames=engine==='pdflatex'?new Set(PDF_FONTS.filter(font=>requested.includes(font.id)).map(font=>font.id)):new Set();
+  const engineBuiltins=engine==='pdflatex'?null:await engineBuiltinSet(engine);
+  const engineBundledNames=engineBuiltins?new Set(requested.filter(name=>!providedNames.has(name)&&engineBuiltins.has(name))):new Set();
+  const packages=requested.filter(name=>!fontNames.has(name)&&!providedNames.has(name)&&!engineBundledNames.has(name));
+  const sortedKey=packages.slice().sort().join(',');
+  const key=engine==='pdflatex'?sortedKey:`${engine}:${sortedKey}`;
+  if(retry)packageCache.delete(key);
+  let entry=packageCache.get(key);
+  if(entry&&entry.native!==native){packageCache.delete(key);entry=null;}
+  if(entry&&entry.failedAt&&Date.now()-entry.failedAt>30000){packageCache.delete(key);entry=null;}
+  if(!entry){
+    entry={native,failedAt:0};
+    entry.promise=(async()=>{
+      if(engine!=='pdflatex'&&!packages.length)return {ok:true,requested:[],texResources:[],errors:[]};
+      let result;
+      try{
+        if(native?.ensurePackages){
+          result=engine==='pdflatex'?await native.ensurePackages(packages):await native.ensurePackages(packages,{compiler:engine});
+        }else{
+          result={ok:true,requested:packages.map(name=>({name,status:'checked by compiler'})),texResources:[],errors:[],message:'Install missing packages using the Windows app.'};
+        }
+        if(!result?.ok)entry.failedAt=Date.now();
+        return result||{ok:false,requested:[],texResources:[],errors:['Package installation did not return a result.']};
+      }catch(error){entry.failedAt=Date.now();return {ok:false,requested:[],texResources:[],errors:[error.message||String(error)]};}
+    })();
+    packageCache.set(key,entry);
+  }
+  const installed=await entry.promise;
+  const bundledExtras=requested.filter(name=>providedNames.has(name)||engineBundledNames.has(name)).map(name=>({name,status:'bundled'}));
+  const packageResult={...installed,requested:[...(installed.requested||[]),...bundledExtras]};
+  const fontGroups=[];
+  if(engine==='pdflatex'){
+    const ids=[...new Set([fontFamily,...fontNames])];
+    for(const id of ids){
+      let cached=fontCache.get(id);
+      if(cached?.native!==native)cached=null;
+      if(!cached){
+        cached={native,promise:pdfFontResources(id,native)};
+        fontCache.set(id,cached);
+        cached.promise.catch(()=>{if(fontCache.get(id)===cached)fontCache.delete(id);});
+      }
+      const payload=await cached.promise;
+      if(payload?.ok===false){fontCache.delete(id);throw new Error(payload.error||'Could not load the selected PDF font.');}
+      fontGroups.push(Array.isArray(payload)?payload:payload?.resources||payload?.texResources||[]);
+    }
+  }
+  const texResources=mergeResources([packageResult.texResources,...fontGroups,providedResources]);
+  return {packageResult,texResources};
+}
+
+export function inferMissingPackage(log){
+  const name=String(log).match(/! LaTeX Error: File [`'"]([^`'"\r\n]+)\.(?:sty|cls)['`"] not found\./)?.[1];
+  return name&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(name)&&!name.includes('..')?name:null;
+}

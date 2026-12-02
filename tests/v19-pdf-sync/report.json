@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "Note compiles with verified physical positions",
+      "ok": true
+    },
+    {
+      "name": "PDF selection survives clicking the boundary action and chooses the second occurrence",
+      "ok": true
+    },
+    {
+      "name": "Forward source navigation paints the actual second word only",
+      "ok": true
+    },
+    {
+      "name": "Generated title is not mapped to a similarly named source range",
+      "ok": true
+    },
+    {
+      "name": "Source changes invalidate both directions",
+      "ok": true
+    },
+    {
+      "name": "Inline equation has a preview-only physical highlight",
+      "ok": true
+    },
+    {
+      "name": "Beamer bodies, overlays and exports compile with unchanged geometry",
+      "ok": true
+    },
+    {
+      "name": "PDF selection in another slide returns its frame-local range",
+      "ok": true
+    },
+    {
+      "name": "Forward slide selection highlights every rendered overlay occurrence with the right frame ID",
+      "ok": true
+    },
+    {
+      "name": "Single-page Beamer preview requests the overlay that contains hidden text",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

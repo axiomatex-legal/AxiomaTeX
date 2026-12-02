@@ -1,0 +1,189 @@
+{
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "electronBootstrap": "Pinned playwright-core official Electron loader, explicitly preloaded with -r for the custom executable path.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "count": 10000,
+      "characters": 1600,
+      "sourceCharacters": 15998454,
+      "typingMs": 4695.2,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 96.24,
+        "p95Ms": 27.04,
+        "over50": 3,
+        "over100": 0
+      },
+      "inputIntervals": {
+        "maxMs": 318.17,
+        "p95Ms": 85.01
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "prepareMs": 64.21
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 72.29
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 65.96
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "async",
+          "wallMs": 205.41,
+          "bytes": 16606689
+        },
+        {
+          "kind": "async",
+          "wallMs": 330.32,
+          "bytes": 16606719
+        },
+        {
+          "kind": "async",
+          "wallMs": 194.29,
+          "bytes": 16606720
+        }
+      ],
+      "nativeSlices": [
+        {
+          "phase": 0,
+          "ms": 17.87
+        },
+        {
+          "phase": 1,
+          "ms": 66.43
+        },
+        {
+          "phase": 2,
+          "ms": 106.48
+        },
+        {
+          "phase": 0,
+          "ms": 74.79
+        },
+        {
+          "phase": 1,
+          "ms": 83.84
+        },
+        {
+          "phase": 2,
+          "ms": 158.52
+        },
+        {
+          "phase": 0,
+          "ms": 16.49
+        },
+        {
+          "phase": 1,
+          "ms": 62.16
+        },
+        {
+          "phase": 2,
+          "ms": 107.83
+        }
+      ],
+      "maxNativeSliceMs": 158.52,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+        "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+      },
+      "errors": []
+    },
+    {
+      "name": "eight-long",
+      "count": 9,
+      "characters": 1000000,
+      "sourceCharacters": 8000054,
+      "typingMs": 3759.09,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 37.19,
+        "p95Ms": 26.16,
+        "over50": 0,
+        "over100": 0
+      },
+      "inputIntervals": {
+        "maxMs": 109.9,
+        "p95Ms": 64.99
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "prepareMs": 32.65
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 28.84
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "async",
+          "wallMs": 48.57,
+          "bytes": 8001007
+        },
+        {
+          "kind": "async",
+          "wallMs": 62.28,
+          "bytes": 8001035
+        }
+      ],
+      "nativeSlices": [
+        {
+          "phase": 0,
+          "ms": 6.99
+        },
+        {
+          "phase": 1,
+          "ms": 15.74
+        },
+        {
+          "phase": 2,
+          "ms": 21.98
+        },
+        {
+          "phase": 0,
+          "ms": 12.13
+        },
+        {
+          "phase": 1,
+          "ms": 17.82
+        },
+        {
+          "phase": 2,
+          "ms": 21
+        }
+      ],
+      "maxNativeSliceMs": 21.98,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+        "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+      },
+      "errors": []
+    }
+  ],
+  "scope": "Actual production Linux Electron main/preload and real atomic filesystem commits; typing uses native keyboard input. No Windows execution. Main-process native save timing excludes IPC encoding; renderer preparation timing includes synchronous invoke encoding.",
+  "implementationStage": "Intermediate cooperative persistence series before the later empty command-index record correction. Retained unchanged measurements; final corrected-source confirmation is separate."
+}

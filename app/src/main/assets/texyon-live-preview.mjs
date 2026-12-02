@@ -1,0 +1,765 @@
+/** Dedicated TeXyoN two-tier live raster preview controller.
+ * Tier 1: Paints TeXyoN's zero-copy ImageBitmaps synchronously onto persistent
+ * `.pdf-page > canvas` elements (< 0.5 ms, zero DOM teardown, zero scroll jump)
+ * with immediate native SyncTeX support and on-demand scroll/zoom rasterization.
+ * Tier 2: Optionally hydrates invisible PDF.js TextLayer + Highlights overlays
+ * onto the exact same pages without flashing or replacing canvases.
+ * Leaves `paged-pdf-preview.mjs` 100% untouched for PDFLaTeX/XeLaTeX/LuaLaTeX. */
+
+import {closeTexyonRasters} from './tex/texyon-engine.mjs';
+
+const MAX_BACKING_PIXELS = 15900000;
+const SCALE_TOLERANCE = 0.04;
+
+function isCancelError(error) {
+  return ['RenderingCancelledException', 'AbortException'].includes(error?.name);
+}
+
+/** Construct a PDF.js PageViewport-compatible geometry adapter from big points.
+ * PDF coordinates use bottom-left origin; viewport coordinates use top-left. */
+export function createPageViewport(widthBp, heightBp, cssScale) {
+  const wBp = Math.max(1, Number(widthBp) || 419.53);
+  const hBp = Math.max(1, Number(heightBp) || 595.28);
+  const scale = Math.max(0.05, Number(cssScale) || 1);
+  return {
+    width: wBp * scale,
+    height: hBp * scale,
+    scale,
+    rotation: 0,
+    viewBox: [0, 0, wBp, hBp],
+    convertToPdfPoint(vx, vy) {
+      return [vx / scale, hBp - (vy / scale)];
+    },
+    convertToViewportPoint(px, py) {
+      return [px * scale, (hBp - py) * scale];
+    },
+  };
+}
+
+/** Compute bounded Retina raster scale (pixels per big point) for a page size. */
+export function computeRasterScale(widthPx, widthBp, heightBp, devicePixelRatio = 1) {
+  const wPx = Math.max(1, Number(widthPx) || 1);
+  const wBp = Math.max(1, Number(widthBp) || 419.53);
+  const hBp = Math.max(1, Number(heightBp) || 595.28);
+  const cssScale = wPx / wBp;
+  const cssH = hBp * cssScale;
+  const maxDpr = Math.sqrt(MAX_BACKING_PIXELS / Math.max(1, wPx * cssH));
+  const dpr = Math.min(Math.max(1, Number(devicePixelRatio) || 1), 2, maxDpr);
+  return Math.min(4, Math.max(0.25, cssScale * dpr));
+}
+
+export function createTexyonLivePreview({
+  typesetter,
+  container,
+  scrollRoot,
+  pageLabelPrefix = 'Typeset note, page ',
+  onDocument = () => {},
+  onHydratedDocument = () => {},
+  onPage = () => {},
+  onPageHydrated = () => {},
+  onPageViewportChange = () => {},
+  onPageRelease = () => {},
+  onEvicted = () => {},
+  onError = () => {},
+} = {}) {
+  if (!typesetter || !container || !scrollRoot) {
+    throw TypeError('A TeXyoN live preview needs its typesetter, container, and scroll root.');
+  }
+  const doc = container.ownerDocument;
+  const win = doc.defaultView || globalThis;
+
+  let destroyed = false;
+  let mounted = false;
+  let sessionRev = 0;
+  let hydrateRev = 0;
+  let tailTimer = null;
+  let rafScroll = 0;
+  let observer = null;
+  let abort = null;
+  let activeSlotKey = '';
+  let activeCompileToken = 0;
+  let activeWidth = 600;
+  let activeContext = null;
+  let hydratedPdf = null;
+  let hydratedBytes = null;
+  const activeLayers = new Set();
+  const visibleSet = new Set();
+  const records = []; // index 0..pageCount-1
+  const pendingRasterPages = new Set();
+  let rasterInFlight = false;
+
+  function dpr() {
+    return Math.min(2, Math.max(1, Number(win.devicePixelRatio) || 1));
+  }
+
+  function clearTextLayer(record) {
+    if (!record) return;
+    if (record.layer) {
+      try { record.layer.cancel(); } catch {}
+      activeLayers.delete(record.layer);
+      record.layer = null;
+    }
+    record.hydrated = false;
+    record.hydratePromise = null;
+    record.textLayer.replaceChildren();
+    record.textLayer.style.removeProperty('width');
+    record.textLayer.style.removeProperty('height');
+    record.textLayer.removeAttribute('data-main-rotation');
+  }
+
+  function disposeHydration() {
+    hydrateRev++;
+    for (const layer of activeLayers) {
+      try { layer.cancel(); } catch {}
+    }
+    activeLayers.clear();
+    for (const record of records) clearTextLayer(record);
+    const pdf = hydratedPdf;
+    hydratedPdf = null;
+    hydratedBytes = null;
+    if (pdf) pdf.destroy().catch(() => {});
+  }
+
+  function currentPage() {
+    if (!records.length) return 1;
+    const bounds = scrollRoot.getBoundingClientRect();
+    let winner = 1;
+    let distance = Infinity;
+    for (const record of records) {
+      const rect = record.wrapper.getBoundingClientRect();
+      const delta = Math.abs(Math.max(rect.top - bounds.bottom, bounds.top - rect.bottom, 0));
+      if (delta < distance) {
+        winner = record.number;
+        distance = delta;
+      }
+      if (delta === 0) break;
+    }
+    return winner;
+  }
+
+  function getVisibleIndices() {
+    if (!records.length) return [0];
+    const valid = [...visibleSet].filter(i => i >= 0 && i < records.length).sort((a, b) => a - b);
+    if (valid.length) return valid;
+    const center = Math.max(0, Math.min(records.length - 1, currentPage() - 1));
+    return center + 1 < records.length ? [center, center + 1] : [center];
+  }
+
+  function getViewportRange() {
+    if (!records.length) return [0, 1];
+    const vis = getVisibleIndices();
+    const first = Math.max(0, Math.min(records.length - 1, vis[0]));
+    const last = Math.max(first, Math.min(records.length - 1, vis[vis.length - 1]));
+    return [first, last];
+  }
+
+  function getRasterScale(widthPx = activeWidth, fallbackWidthBp = 419.53, fallbackHeightBp = 595.28) {
+    const wPx = Math.max(1, Number(widthPx) || activeWidth || 600);
+    let maxW = fallbackWidthBp;
+    let maxH = fallbackHeightBp;
+    if (records.length) {
+      let maxArea = -1;
+      for (const r of records) {
+        const area = r.sizeBp[0] * r.sizeBp[1];
+        if (area >= maxArea) {
+          maxArea = area;
+          maxW = r.sizeBp[0];
+          maxH = r.sizeBp[1];
+        }
+      }
+    }
+    return computeRasterScale(wPx, maxW, maxH, dpr());
+  }
+
+  function applyRecordGeometry(record, widthBp, heightBp, widthPx) {
+    const wBp = Math.max(1, Number(widthBp) || 419.53);
+    const hBp = Math.max(1, Number(heightBp) || 595.28);
+    const cssScale = Math.max(1, Number(widthPx) || 1) / wBp;
+    const viewport = createPageViewport(wBp, hBp, cssScale);
+    const targetScale = computeRasterScale(widthPx, wBp, hBp, dpr());
+    record.sizeBp = [wBp, hBp];
+    record.cssScale = cssScale;
+    record.viewport = viewport;
+    record.targetRasterScale = targetScale;
+    const wStr = viewport.width + 'px';
+    const hStr = viewport.height + 'px';
+    const sStr = String(cssScale);
+    if (record.wrapper.style.width !== wStr) record.wrapper.style.width = wStr;
+    if (record.wrapper.style.height !== hStr) record.wrapper.style.height = hStr;
+    if (record.wrapper.style.getPropertyValue('--total-scale-factor') !== sStr) {
+      record.wrapper.style.setProperty('--total-scale-factor', sStr);
+      record.wrapper.style.setProperty('--scale-factor', sStr);
+    }
+    if (record.canvas.style.width !== wStr) record.canvas.style.width = wStr;
+    if (record.canvas.style.height !== hStr) record.canvas.style.height = hStr;
+    record.view.viewport = viewport;
+    return viewport;
+  }
+
+  function createRecord(index, sizeBp, widthPx, context) {
+    const number = index + 1;
+    const wrapper = doc.createElement('div');
+    wrapper.className = 'pdf-page';
+    wrapper.dataset.page = String(number);
+    wrapper.dataset.rendered = 'false';
+    wrapper.setAttribute('role', 'document');
+    wrapper.setAttribute('aria-label', pageLabelPrefix + number);
+    wrapper.setAttribute('aria-busy', 'true');
+
+    const canvas = doc.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.background = 'transparent';
+
+    const textLayer = doc.createElement('div');
+    textLayer.className = 'textLayer pdf-text-layer';
+    textLayer.setAttribute('aria-label', 'Selectable PDF text. Double-click a word to edit its source.');
+
+    wrapper.append(canvas, textLayer);
+
+    const record = {
+      index,
+      number,
+      wrapper,
+      canvas,
+      textLayer,
+      sizeBp: [419.53, 595.28],
+      cssScale: 1,
+      viewport: null,
+      targetRasterScale: 1,
+      paintedScale: 0,
+      painted: false,
+      needsRaster: true,
+      hydrated: false,
+      layer: null,
+      hydratePromise: null,
+      documentContext: context,
+      view: null,
+    };
+    record.view = {
+      wrapper,
+      canvas,
+      textLayer,
+      textDivs: [],
+      content: null,
+      viewport: null,
+      pageNumber: number,
+      documentContext: context,
+    };
+    applyRecordGeometry(record, sizeBp?.[0], sizeBp?.[1], widthPx);
+    return record;
+  }
+
+  function paintBitmap(record, bitmap, scale) {
+    if (!record || !bitmap || !(bitmap.width > 0) || !(bitmap.height > 0)) return false;
+    const canvas = record.canvas;
+    if (canvas.width !== bitmap.width) canvas.width = bitmap.width;
+    if (canvas.height !== bitmap.height) canvas.height = bitmap.height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0);
+    record.painted = true;
+    record.paintedScale = Number(scale) || record.targetRasterScale;
+    record.needsRaster = false;
+    record.wrapper.dataset.rendered = 'true';
+    record.wrapper.setAttribute('aria-busy', 'false');
+    return true;
+  }
+
+  function ensureObservers() {
+    if (abort) return;
+    abort = new AbortController();
+    if (win.IntersectionObserver) {
+      observer = new win.IntersectionObserver(entries => {
+        if (destroyed || !mounted) return;
+        for (const entry of entries) {
+          const idx = Number(entry.target.dataset.page) - 1;
+          if (!Number.isInteger(idx) || idx < 0) continue;
+          if (entry.isIntersecting) visibleSet.add(idx);
+          else visibleSet.delete(idx);
+        }
+        queueVisibleRasters();
+        queueVisibleHydration();
+      }, { root: scrollRoot, rootMargin: '50% 0px' });
+      for (const r of records) observer.observe(r.wrapper);
+    }
+    scrollRoot.addEventListener('scroll', () => {
+      if (rafScroll || destroyed || !mounted) return;
+      rafScroll = win.requestAnimationFrame(() => {
+        rafScroll = 0;
+        if (destroyed || !mounted) return;
+        if (!observer) {
+          const c = Math.max(0, Math.min(records.length - 1, currentPage() - 1));
+          visibleSet.clear();
+          visibleSet.add(c);
+        }
+        queueVisibleRasters();
+        queueVisibleHydration();
+      });
+    }, { passive: true, signal: abort.signal });
+  }
+
+  function queueVisibleRasters(extraIndices = []) {
+    if (destroyed || !mounted || !activeSlotKey || !records.length) return;
+    const vis = getVisibleIndices();
+    const candidates = new Set(vis);
+    if (vis.length) {
+      if (vis[0] > 0) candidates.add(vis[0] - 1);
+      if (vis[vis.length - 1] + 1 < records.length) candidates.add(vis[vis.length - 1] + 1);
+    }
+    for (const idx of extraIndices) {
+      if (Number.isInteger(idx) && idx >= 0 && idx < records.length) candidates.add(idx);
+    }
+    for (const idx of candidates) {
+      const rec = records[idx];
+      if (!rec) continue;
+      if (rec.needsRaster || !rec.painted || Math.abs(rec.paintedScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
+        pendingRasterPages.add(idx);
+      }
+    }
+    if (pendingRasterPages.size && !rasterInFlight) {
+      void pumpRasters();
+    }
+  }
+
+  async function pumpRasters() {
+    if (rasterInFlight || destroyed || !mounted || !activeSlotKey) return;
+    rasterInFlight = true;
+    const rev = sessionRev;
+    const slotKey = activeSlotKey;
+    try {
+      while (!destroyed && mounted && rev === sessionRev && pendingRasterPages.size) {
+        const batch = [...pendingRasterPages].filter(i => i >= 0 && i < records.length);
+        pendingRasterPages.clear();
+        if (!batch.length) break;
+        // Group pages by rounded targetRasterScale so mixed-width pages raster at exact DPI.
+        const byScale = new Map();
+        for (const idx of batch) {
+          const rec = records[idx];
+          if (!rec) continue;
+          const key = rec.targetRasterScale.toFixed(3);
+          if (!byScale.has(key)) byScale.set(key, { scale: rec.targetRasterScale, indices: [] });
+          byScale.get(key).indices.push(idx);
+        }
+        for (const { scale, indices } of byScale.values()) {
+          if (destroyed || !mounted || rev !== sessionRev) break;
+          const res = await typesetter.rasterTeXyoNPages(slotKey, indices, scale, {
+            isCurrent: () => !destroyed && mounted && rev === sessionRev,
+          });
+          if (destroyed || !mounted || rev !== sessionRev) {
+            closeTexyonRasters(res?.rasters);
+            return;
+          }
+          if (res?.evicted) {
+            closeTexyonRasters(res?.rasters);
+            onEvicted(slotKey);
+            return;
+          }
+          if (Array.isArray(res?.rasters)) {
+            for (const item of res.rasters) {
+              const rec = records[item?.index];
+              if (rec && item?.bitmap) paintBitmap(rec, item.bitmap, item.scale || scale);
+              try { item?.bitmap?.close?.(); } catch {}
+            }
+          }
+        }
+      }
+    } catch (error) {
+      if (!destroyed && mounted && rev === sessionRev) onError(error);
+    } finally {
+      rasterInFlight = false;
+      if (!destroyed && mounted && rev === sessionRev && pendingRasterPages.size) {
+        void pumpRasters();
+      }
+    }
+  }
+
+  function scheduleContinueTail() {
+    clearTimeout(tailTimer);
+    tailTimer = null;
+    if (destroyed || !mounted || !activeSlotKey) return;
+    const rev = sessionRev;
+    const slotKey = activeSlotKey;
+    tailTimer = setTimeout(async () => {
+      tailTimer = null;
+      if (destroyed || !mounted || rev !== sessionRev || activeSlotKey !== slotKey) return;
+      try {
+        const res = await typesetter.continueTeXyoNTail(slotKey, {
+          isCurrent: () => !destroyed && mounted && rev === sessionRev,
+        });
+        if (destroyed || !mounted || rev !== sessionRev) {
+          closeTexyonRasters(res?.result?.rasters);
+          return;
+        }
+        const tail = res?.result;
+        if (!tail) return;
+        const tailCount = Number(tail.pageCount) || 0;
+        const tailSizes = Array.isArray(tail.pageSizes) ? tail.pageSizes : [];
+        const fallbackSize = tailSizes[0] || records[0]?.sizeBp || [419.53, 595.28];
+        if (tailCount > 0) {
+          while (records.length > tailCount) {
+            const removed = records.pop();
+            clearTextLayer(removed);
+            observer?.unobserve(removed.wrapper);
+            visibleSet.delete(removed.index);
+            onPageRelease(removed.number);
+            removed.canvas.width = removed.canvas.height = 0;
+            removed.wrapper.remove();
+          }
+          const newlyAdded = [];
+          for (let i = 0; i < tailCount; i++) {
+            const sizeBp = tailSizes[i] || fallbackSize;
+            if (i < records.length) {
+              const rec = records[i];
+              const prevW = rec.sizeBp[0], prevH = rec.sizeBp[1], prevScale = rec.targetRasterScale;
+              applyRecordGeometry(rec, sizeBp[0], sizeBp[1], activeWidth);
+              if (Math.abs(prevW - rec.sizeBp[0]) > 0.1 || Math.abs(prevH - rec.sizeBp[1]) > 0.1 || Math.abs(prevScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
+                rec.needsRaster = true;
+                onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
+              }
+            } else {
+              const rec = createRecord(i, sizeBp, activeWidth, activeContext);
+              records.push(rec);
+              container.append(rec.wrapper);
+              observer?.observe(rec.wrapper);
+              newlyAdded.push(rec);
+            }
+          }
+          for (const rec of newlyAdded) onPage(rec.view);
+        }
+        const paintedTail = new Set();
+        if (Array.isArray(tail.rasters)) {
+          for (const item of tail.rasters) {
+            const rec = records[item?.index];
+            const itemScale = Number(item?.scale) || 0;
+            if (rec && item?.bitmap && (itemScale === 0 || Math.abs(itemScale - rec.targetRasterScale) <= SCALE_TOLERANCE)) {
+              if (paintBitmap(rec, item.bitmap, itemScale || rec.targetRasterScale)) paintedTail.add(rec.index);
+            }
+            try { item?.bitmap?.close?.(); } catch {}
+          }
+        }
+        if (Array.isArray(tail.changed)) {
+          for (const idx of tail.changed) {
+            const rec = records[idx];
+            if (rec && !paintedTail.has(idx)) rec.needsRaster = true;
+          }
+        }
+        queueVisibleRasters();
+        if (tail.tailPending) scheduleContinueTail();
+      } catch {}
+    }, 80);
+  }
+
+  async function hydrateRecordPage(record, pdf, rev) {
+    if (!record || !pdf || record.hydrated || record.hydratePromise) return record?.hydratePromise || null;
+    record.hydratePromise = (async () => {
+      if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
+      const page = await pdf.getPage(record.number);
+      if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) {
+        try { page.cleanup(); } catch {}
+        return null;
+      }
+      try {
+        const natural = page.getViewport({ scale: 1 });
+        const cssScale = activeWidth / Math.max(1, natural.width);
+        const cssViewport = page.getViewport({ scale: cssScale });
+        // Populate embedded PDF fonts via getOperatorList before building TextLayer
+        // so selectable spans align precisely with TeXyoN's rasterized ink.
+        const [content] = await Promise.all([page.getTextContent(), page.getOperatorList()]);
+        if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
+        for (const [name, style] of Object.entries(content.styles)) {
+          try {
+            const font = page.commonObjs.get(name);
+            if (font?.loadedName && !font.isType3Font) style.fontFamily = '"' + font.loadedName + '"';
+          } catch {}
+        }
+        if (doc.fonts && doc.fonts.status !== 'loaded') await doc.fonts.ready;
+        if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
+        clearTextLayer(record);
+        const layer = new typesetter.pdfjs.TextLayer({
+          textContentSource: content,
+          container: record.textLayer,
+          viewport: cssViewport,
+        });
+        activeLayers.add(layer);
+        record.layer = layer;
+        try {
+          await layer.render();
+        } finally {
+          activeLayers.delete(layer);
+        }
+        if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) {
+          clearTextLayer(record);
+          return null;
+        }
+        record.hydrated = true;
+        record.viewport = cssViewport;
+        record.cssScale = cssScale;
+        record.view.viewport = cssViewport;
+        record.view.content = content;
+        record.view.textDivs = layer.textDivs;
+        record.view.documentContext = activeContext;
+        onPageHydrated(record.view);
+        return record.view;
+      } catch (error) {
+        if (!isCancelError(error) && !destroyed && mounted && rev === hydrateRev) {
+          clearTextLayer(record);
+        }
+        return null;
+      } finally {
+        try { page.cleanup(); } catch {}
+        record.hydratePromise = null;
+      }
+    })();
+    return record.hydratePromise;
+  }
+
+  function queueVisibleHydration(extraIndices = []) {
+    if (destroyed || !mounted || !hydratedPdf || !records.length) return;
+    const pdf = hydratedPdf;
+    const rev = hydrateRev;
+    const vis = getVisibleIndices();
+    const targets = new Set(vis);
+    if (vis.length) {
+      if (vis[0] > 0) targets.add(vis[0] - 1);
+      if (vis[vis.length - 1] + 1 < records.length) targets.add(vis[vis.length - 1] + 1);
+    }
+    for (const idx of extraIndices) {
+      if (Number.isInteger(idx) && idx >= 0 && idx < records.length) targets.add(idx);
+    }
+    for (const idx of targets) {
+      const rec = records[idx];
+      if (rec && !rec.hydrated && !rec.hydratePromise && rec.number <= pdf.numPages) {
+        void hydrateRecordPage(rec, pdf, rev);
+      }
+    }
+  }
+
+  /** Synchronously apply a TeXyoN raster preview frame (NO await before drawImage!).
+   * Caller retains ownership of shared `preview.rasters` bitmaps and closes them
+   * after all synchronous pane listeners return. */
+  function applyPreview(preview, widthPx, context) {
+    if (destroyed || !preview) return false;
+    const width = Math.max(1, Number(widthPx) || activeWidth || 600);
+    const pageCount = Math.max(0, Number(preview.pageCount) || 0);
+    if (!pageCount) return false;
+
+    clearTimeout(tailTimer);
+    tailTimer = null;
+    disposeHydration();
+
+    const wasMounted = mounted && records.length > 0;
+    const prevSlotKey = activeSlotKey;
+    activeSlotKey = String(preview.slotKey || '');
+    activeCompileToken = Number(preview.compileToken) || 0;
+    const slotChanged = wasMounted && prevSlotKey !== activeSlotKey;
+    activeWidth = width;
+    activeContext = context;
+    pendingRasterPages.clear();
+
+    if (!wasMounted) {
+      container.replaceChildren();
+      visibleSet.clear();
+      mounted = true;
+    }
+
+    const sizes = Array.isArray(preview.pageSizes) ? preview.pageSizes : [];
+    const fallbackSize = sizes[0] || records[0]?.sizeBp || [419.53, 595.28];
+
+    // Shrink trailing pages cleanly, releasing hooks & observers.
+    while (records.length > pageCount) {
+      const removed = records.pop();
+      clearTextLayer(removed);
+      observer?.unobserve(removed.wrapper);
+      visibleSet.delete(removed.index);
+      onPageRelease(removed.number);
+      removed.canvas.width = removed.canvas.height = 0;
+      removed.wrapper.remove();
+    }
+
+    // Notify navigation/document listeners BEFORE registering new pages so
+    // pdfSync preserves existing persistent pages and drops stale highlights.
+    onDocument(context, { preservePages: wasMounted });
+
+    // Update existing pages in place and append any newly added trailing pages.
+    const newlyAdded = [];
+    for (let i = 0; i < pageCount; i++) {
+      const sizeBp = sizes[i] || fallbackSize;
+      if (i < records.length) {
+        const rec = records[i];
+        const prevW = rec.sizeBp[0];
+        const prevH = rec.sizeBp[1];
+        const prevScale = rec.targetRasterScale;
+        rec.documentContext = context;
+        rec.view.documentContext = context;
+        rec.view.content = null;
+        rec.view.textDivs = [];
+        applyRecordGeometry(rec, sizeBp[0], sizeBp[1], width);
+        if (slotChanged || Math.abs(prevW - rec.sizeBp[0]) > 0.1 || Math.abs(prevH - rec.sizeBp[1]) > 0.1 || Math.abs(prevScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
+          rec.needsRaster = true;
+          onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
+        }
+      } else {
+        const rec = createRecord(i, sizeBp, width, context);
+        records.push(rec);
+        container.append(rec.wrapper);
+        observer?.observe(rec.wrapper);
+        newlyAdded.push(rec);
+      }
+    }
+
+    ensureObservers();
+    for (const rec of newlyAdded) onPage(rec.view);
+
+    // Synchronously draw every matching live ImageBitmap before yielding.
+    const paintedThisFrame = new Set();
+    if (Array.isArray(preview.rasters)) {
+      for (const item of preview.rasters) {
+        const rec = records[item?.index];
+        if (!rec || !item?.bitmap || !(item.bitmap.width > 0)) continue;
+        const itemScale = Number(item.scale) || preview.scale || 0;
+        if (itemScale > 0 && Math.abs(itemScale - rec.targetRasterScale) > SCALE_TOLERANCE) continue;
+        if (paintBitmap(rec, item.bitmap, itemScale || rec.targetRasterScale)) {
+          paintedThisFrame.add(rec.index);
+        }
+      }
+    }
+
+    // Mark changed pages that were not painted at target scale so on-demand raster refreshes them.
+    if (Array.isArray(preview.changed)) {
+      for (const idx of preview.changed) {
+        const rec = records[idx];
+        if (rec && !paintedThisFrame.has(idx)) rec.needsRaster = true;
+      }
+    }
+
+    // Clamp stale visible indices after shrink and immediately raster any visible gaps.
+    for (const idx of [...visibleSet]) {
+      if (idx >= pageCount) visibleSet.delete(idx);
+    }
+    queueVisibleRasters();
+    if (preview.tailPending) scheduleContinueTail();
+    return true;
+  }
+
+  function rescale(widthPx) {
+    if (destroyed || !mounted || !records.length) return false;
+    const width = Math.max(1, Number(widthPx) || activeWidth || 600);
+    if (Math.abs(width - activeWidth) < 0.5) return true;
+    activeWidth = width;
+    for (const rec of records) {
+      applyRecordGeometry(rec, rec.sizeBp[0], rec.sizeBp[1], width);
+      if (rec.layer && typeof rec.layer.update === 'function') {
+        try { rec.layer.update({ viewport: rec.viewport }); } catch {}
+      }
+      onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
+    }
+    queueVisibleRasters();
+    return true;
+  }
+
+  async function hydratePDFBytes(pdfBytes, context) {
+    if (destroyed || !mounted || !records.length || !pdfBytes) return false;
+    if (hydratedBytes === pdfBytes && hydratedPdf) return true;
+    disposeHydration();
+    const rev = hydrateRev;
+    const sRev = sessionRev;
+    let pdf = null;
+    try {
+      pdf = await typesetter.openPDF(pdfBytes);
+      if (destroyed || !mounted || rev !== hydrateRev || sRev !== sessionRev) {
+        await pdf.destroy().catch(() => {});
+        return false;
+      }
+      hydratedPdf = pdf;
+      hydratedBytes = pdfBytes;
+      activeContext = context;
+      for (const rec of records) {
+        rec.documentContext = context;
+        rec.view.documentContext = context;
+      }
+      // Run highlighter.setDocument ONCE BEFORE registering hydrated pages so
+      // setDocument()'s synchronous clearPages() does not wipe new highlight overlays.
+      await Promise.resolve(onHydratedDocument(context));
+      if (destroyed || !mounted || rev !== hydrateRev || sRev !== sessionRev) return false;
+      const vis = getVisibleIndices();
+      const initial = new Set(vis);
+      if (vis.length) {
+        if (vis[0] > 0) initial.add(vis[0] - 1);
+        if (vis[vis.length - 1] + 1 < records.length) initial.add(vis[vis.length - 1] + 1);
+      }
+      await Promise.all([...initial].map(idx => {
+        const rec = records[idx];
+        return rec && rec.number <= pdf.numPages ? hydrateRecordPage(rec, pdf, rev) : null;
+      }));
+      return !destroyed && mounted && rev === hydrateRev && sRev === sessionRev;
+    } catch (error) {
+      if (pdf && hydratedPdf !== pdf) await pdf.destroy().catch(() => {});
+      if (!isCancelError(error) && !destroyed && mounted && rev === hydrateRev) {
+        disposeHydration();
+      }
+      return false;
+    }
+  }
+
+  async function requestPage(pageNumber) {
+    if (destroyed || !mounted || !records.length) return false;
+    const idx = Math.floor(Number(pageNumber)) - 1;
+    const rec = records[idx];
+    if (!rec) return false;
+    const rev = sessionRev;
+    rec.wrapper.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'auto' });
+    visibleSet.add(idx);
+    queueVisibleRasters([idx]);
+    if (hydratedPdf && !rec.hydrated && rec.number <= hydratedPdf.numPages) {
+      await hydrateRecordPage(rec, hydratedPdf, hydrateRev);
+    }
+    return !destroyed && mounted && rev === sessionRev;
+  }
+
+  function cancel() {
+    sessionRev++;
+    clearTimeout(tailTimer);
+    tailTimer = null;
+    if (rafScroll) {
+      win.cancelAnimationFrame(rafScroll);
+      rafScroll = 0;
+    }
+    observer?.disconnect();
+    observer = null;
+    abort?.abort();
+    abort = null;
+    disposeHydration();
+    pendingRasterPages.clear();
+    visibleSet.clear();
+    for (const rec of records) {
+      onPageRelease(rec.number);
+      rec.canvas.width = rec.canvas.height = 0;
+      rec.wrapper.remove();
+    }
+    records.length = 0;
+    mounted = false;
+    activeSlotKey = '';
+    activeCompileToken = 0;
+    activeContext = null;
+  }
+
+  return {
+    applyPreview,
+    rescale,
+    hydratePDFBytes,
+    requestPage,
+    getCurrentPage: () => currentPage(),
+    getViewportRange,
+    getRasterScale,
+    isMounted: () => mounted && records.length > 0,
+    getSlotKey: () => activeSlotKey,
+    getCompileToken: () => activeCompileToken,
+    getPages: () => records.map(r => r.view),
+    cancel,
+    destroy() {
+      destroyed = true;
+      cancel();
+    },
+  };
+}

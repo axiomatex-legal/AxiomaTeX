@@ -1,0 +1,408 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "scenarios": [
+    {
+      "name": "small-after-long-render",
+      "workspace": "render",
+      "mode": "source",
+      "long": true,
+      "cache": true,
+      "characters": 493967,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 4,
+          "tokenizeLatex": 4,
+          "syntax.draw": 17,
+          "publishPaint": 17,
+          "gutters.draw": 10
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 988066,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2334.7000000011176,
+            "end": 19024.200000001118
+          },
+          {
+            "name": "document",
+            "start": 19654,
+            "end": 21241.700000001118
+          },
+          {
+            "name": "fragmentImages",
+            "start": 21241.900000000373,
+            "size": 1,
+            "end": 21653.700000001118
+          }
+        ],
+        "tasks": [
+          {
+            "start": 341.1000000014901,
+            "duration": 287
+          },
+          {
+            "start": 628.2000000011176,
+            "duration": 260
+          },
+          {
+            "start": 921.2000000011176,
+            "duration": 266
+          },
+          {
+            "start": 1230.5,
+            "duration": 221
+          },
+          {
+            "start": 1564.4000000003725,
+            "duration": 169
+          },
+          {
+            "start": 1755.300000000745,
+            "duration": 587
+          },
+          {
+            "start": 12543.60000000149,
+            "duration": 115
+          },
+          {
+            "start": 19034.300000000745,
+            "duration": 105
+          },
+          {
+            "start": 19293.900000000373,
+            "duration": 78
+          },
+          {
+            "start": 19453.60000000149,
+            "duration": 176
+          },
+          {
+            "start": 21596.900000000373,
+            "duration": 51
+          },
+          {
+            "start": 21668.300000000745,
+            "duration": 56
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 626.1000000014901
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 748
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 748
+          },
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 19137.900000000373
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 19143.10000000149
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 19143.10000000149
+          },
+          {
+            "name": "class",
+            "value": "source-editor",
+            "time": 19155.700000001118
+          }
+        ],
+        "clones": 0
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 4,
+          "tokenizeLatex": 4,
+          "syntax.draw": 17,
+          "publishPaint": 17,
+          "gutters.draw": 10
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 988066,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2334.7000000011176,
+            "end": 19024.200000001118
+          },
+          {
+            "name": "document",
+            "start": 19654,
+            "end": 21241.700000001118
+          },
+          {
+            "name": "fragmentImages",
+            "start": 21241.900000000373,
+            "size": 1,
+            "end": 21653.700000001118
+          }
+        ],
+        "tasks": [
+          {
+            "start": 341.1000000014901,
+            "duration": 287
+          },
+          {
+            "start": 628.2000000011176,
+            "duration": 260
+          },
+          {
+            "start": 921.2000000011176,
+            "duration": 266
+          },
+          {
+            "start": 1230.5,
+            "duration": 221
+          },
+          {
+            "start": 1564.4000000003725,
+            "duration": 169
+          },
+          {
+            "start": 1755.300000000745,
+            "duration": 587
+          },
+          {
+            "start": 12543.60000000149,
+            "duration": 115
+          },
+          {
+            "start": 19034.300000000745,
+            "duration": 105
+          },
+          {
+            "start": 19293.900000000373,
+            "duration": 78
+          },
+          {
+            "start": 19453.60000000149,
+            "duration": 176
+          },
+          {
+            "start": 21596.900000000373,
+            "duration": 51
+          },
+          {
+            "start": 21668.300000000745,
+            "duration": 56
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 626.1000000014901
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 748
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 748
+          },
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 19137.900000000373
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 19143.10000000149
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 19143.10000000149
+          },
+          {
+            "name": "class",
+            "value": "source-editor",
+            "time": 19155.700000001118
+          }
+        ],
+        "clones": 0
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 24979.800000000745,
+      "typingMs": 458.69999999925494,
+      "final": {
+        "clock": 26642.900000000373,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 28,
+            "tokenizeLatex": 49,
+            "syntax.draw": 51,
+            "publishPaint": 51,
+            "gutters.draw": 41
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 991123,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 2334.7000000011176,
+              "end": 19024.200000001118
+            },
+            {
+              "name": "document",
+              "start": 19654,
+              "end": 21241.700000001118
+            },
+            {
+              "name": "fragmentImages",
+              "start": 21241.900000000373,
+              "size": 1,
+              "end": 21653.700000001118
+            },
+            {
+              "name": "document",
+              "start": 26067.60000000149
+            }
+          ],
+          "tasks": [
+            {
+              "start": 341.1000000014901,
+              "duration": 287
+            },
+            {
+              "start": 628.2000000011176,
+              "duration": 260
+            },
+            {
+              "start": 921.2000000011176,
+              "duration": 266
+            },
+            {
+              "start": 1230.5,
+              "duration": 221
+            },
+            {
+              "start": 1564.4000000003725,
+              "duration": 169
+            },
+            {
+              "start": 1755.300000000745,
+              "duration": 587
+            },
+            {
+              "start": 12543.60000000149,
+              "duration": 115
+            },
+            {
+              "start": 19034.300000000745,
+              "duration": 105
+            },
+            {
+              "start": 19293.900000000373,
+              "duration": 78
+            },
+            {
+              "start": 19453.60000000149,
+              "duration": 176
+            },
+            {
+              "start": 21596.900000000373,
+              "duration": 51
+            },
+            {
+              "start": 21668.300000000745,
+              "duration": 56
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 626.1000000014901
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 748
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 748
+            },
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 19137.900000000373
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 19143.10000000149
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 19143.10000000149
+            },
+            {
+              "name": "class",
+              "value": "source-editor",
+              "time": 19155.700000001118
+            }
+          ],
+          "clones": 0
+        },
+        "status": [
+          {
+            "state": "ready",
+            "text": "PDFLaTeX · up to date"
+          },
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    }
+  ]
+}

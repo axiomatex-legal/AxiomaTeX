@@ -1,0 +1,128 @@
+{
+  "scope": "Read-only released1.19 renderer behavior in the restored1.20 project, before renderer production corrections. Instrumentation is injected into served copies only.",
+  "scenarios": [
+    {
+      "name": "isolated-source",
+      "characters": 65,
+      "idleCounts": {
+        "syntax.draw": 0,
+        "tokenizeLatex": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 374.09999999962747,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-baseline/report.json"
+    },
+    {
+      "name": "small-notes-live",
+      "characters": 65,
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 481.1000000005588,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-baseline/report.json"
+    },
+    {
+      "name": "small-notes-source",
+      "characters": 65,
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 416.20000000018626,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-baseline/report.json"
+    },
+    {
+      "name": "small-render-source",
+      "characters": 143,
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 421,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-baseline/report.json"
+    },
+    {
+      "name": "small-notes-inactive-long",
+      "characters": 65,
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 417,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-baseline/report.json"
+    },
+    {
+      "name": "isolated-long-source",
+      "characters": 493889,
+      "idleCounts": {
+        "syntax.draw": 0,
+        "tokenizeLatex": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 681,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-long-baseline/report.json"
+    },
+    {
+      "name": "long-render-source",
+      "characters": 493967,
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleSourceMutations": 0,
+      "typingMs": 1433.2000000001863,
+      "typingCharacters": 17,
+      "intentionalDelayPerCharacterMs": 20,
+      "errors": [],
+      "source": "tests/v31-editor-lag-long-baseline/report.json"
+    }
+  ],
+  "findings": [
+    "No settled idle Source syntax/gutter observer loop was reproduced in these cases.",
+    "Eight inactive long notes were lexically indexed at startup but did not increase short-note typing latency in this observed run.",
+    "Long Render Source typing samples attribute325ms self CPU to lexical scanning, including72ms of completion indexing on plain prose; full details are in the long typing CPU profile.",
+    "Single observed runs are diagnostics, not hardware-independent latency promises."
+  ]
+}

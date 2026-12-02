@@ -1,0 +1,81 @@
+{
+  "candidate": true,
+  "checks": [
+    {
+      "name": "Plain prose start retains atoms with identical source, selection and widget metadata",
+      "ok": true,
+      "widgets": 24
+    },
+    {
+      "name": "Plain prose middle retains atoms with identical source, selection and widget metadata",
+      "ok": true,
+      "widgets": 24
+    },
+    {
+      "name": "Plain prose end retains atoms with identical source, selection and widget metadata",
+      "ok": true,
+      "widgets": 24
+    },
+    {
+      "name": "Downstream widget clicks still reveal the correct shifted source",
+      "ok": true
+    },
+    {
+      "name": "Undo and redo match the full renderer after native edits",
+      "ok": true
+    },
+    {
+      "name": "Structural math delimiters follows the full renderer",
+      "ok": true
+    },
+    {
+      "name": "Structural wiki links follows the full renderer",
+      "ok": true
+    },
+    {
+      "name": "Structural command text follows the full renderer",
+      "ok": true
+    },
+    {
+      "name": "Selected replacements and newline retain normal source and undo semantics",
+      "ok": true
+    },
+    {
+      "name": "Protected setup uses the normal renderer and preserves author source",
+      "ok": true
+    },
+    {
+      "name": "Native caret after a trailing newline keeps placeholder behavior",
+      "ok": true
+    },
+    {
+      "name": "Composition keeps normal reconciliation",
+      "ok": true
+    },
+    {
+      "name": "Incomplete parser state retains full rendering and recovery",
+      "ok": true
+    },
+    {
+      "name": "Changed preamble bypasses retention and refreshes the rendered context",
+      "ok": true
+    },
+    {
+      "name": "Changed layout bypasses retention and refreshes the rendered context",
+      "ok": true
+    },
+    {
+      "name": "Changed fragment cache bypasses retention and refreshes the rendered context",
+      "ok": true
+    },
+    {
+      "name": "Later ordinary paints remain full after a retained native edit",
+      "ok": true
+    },
+    {
+      "name": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

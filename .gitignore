@@ -1,0 +1,38 @@
+# Build artifacts & dependencies
+node_modules/
+dist/
+release/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Local Electron test/dev profiles & diagnostic logs
+desktop-data*/
+*.log
+npm-debug.log*
+xvfb*
+FAIL-*
+failure.png
+failure.txt
+
+# Environment variables, certificates & private keys
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+signing/
+
+# Reproducible v31 package-probe scratch outputs
+tests/v31-packages/real-network/cache/
+tests/v31-packages/real-network/resources.json
+tests/v31-packages/app/native-fixture*
+tests/v31-packages/app/failure*
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-10-04T07:01:14.885188+00:00",
+  "scope": "Test-only correction of aggregate HTTP request/cancellation assumptions for concurrent mirror fallback; production code unchanged.",
+  "production_sha256": "cf7dbc7674b57cfdb790180b95dd2a357b62b12c395be9507965fba88c2d8ef7",
+  "test_sha256": "ed5be6d1d5c5d71bff128f3606f24672ec988f1327fbcfe84e1053b1e4445bfd",
+  "initial_full_suite_failure_log": "tests/v31-release-gates/diagnostic/first-node.log",
+  "controlled_traces": [
+    "tests/v31-packages/cancellation-trace.json",
+    "tests/v31-packages/cancellation-phase-trace.json"
+  ],
+  "focused_command": [
+    "node",
+    "--test",
+    "tests/package-network-v31.test.cjs"
+  ],
+  "focused_exit_code": 0,
+  "focused_log": "tests/v31-packages/network-test-correction.log",
+  "assertion_changes": [
+    "Exact catalogue request and cancellation identities are checked separately from archive races.",
+    "A delayed healthy archive deliberately causes hedging, and each archive is restricted to at most the four original pinned mirrors with no duplicate request identity.",
+    "Every started stalled loser must be cancelled exactly once; the verified winner remains authoritative.",
+    "The queued cache caller must issue zero additional HTTP requests after first caller completion, return identical resources and download no packages.",
+    "The paired catalogue-failure fixture now applies its body/hash failure only to catalogue paths.",
+    "The archive-stall fixture checks each dependency archive separately after an explicit successful catalogue acquisition."
+  ],
+  "no_full_suite_or_performance_runs": true
+}

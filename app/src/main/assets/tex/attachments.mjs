@@ -1,0 +1,79 @@
+/* Attachment input shared by the PDFLaTeX adapter and generated offline worker. */
+export const COMPILE_ATTACHMENT_LIMITS = Object.freeze({count:100, fileBytes:15*1024*1024, totalBytes:50*1024*1024,
+  pdfCount:4, pdfFileBytes:64*1024*1024, pdfTotalBytes:128*1024*1024});
+const managedPDFPath=/^attachments\/embed-[A-Za-z0-9_-]{1,100}\.pdf$/;
+const knownAttachmentDigests=new WeakMap();
+const attachmentCopyOrigin=new WeakMap();
+export function registerAttachmentDigest(bytes,sha256){
+  if(bytes instanceof Uint8Array&&typeof sha256==='string'&&/^[a-f0-9]{64}$/.test(sha256)){
+    knownAttachmentDigests.set(bytes,sha256);
+    const origin=attachmentCopyOrigin.get(bytes);
+    if(origin)knownAttachmentDigests.set(origin,sha256);
+  }
+  return bytes;
+}
+export function knownAttachmentDigest(bytes){
+  return bytes instanceof Uint8Array?knownAttachmentDigests.get(bytes)||null:null;
+}
+
+export function validAttachmentPath(path) {
+  if(typeof path!=='string'||path.length>240||!path.startsWith('attachments/'))return false;
+  const pieces=path.split('/');
+  if(pieces.length<2||pieces.length>8)return false;
+  if(pieces.some(piece=>!piece||piece==='.'||piece==='..'||!/[A-Za-z0-9]/.test(piece[0])||!/^[A-Za-z0-9._-]+$/.test(piece)))return false;
+  return /\.(?:png|jpe?g)$/i.test(path)||managedPDFPath.test(path);
+}
+
+function validPDFHeader(bytes){
+  // Managed originals are parsed by the native PDF service before this point.
+  // Match its tolerance for a header in the first 1,024 bytes, then let pdfTeX
+  // parse the full document. No caller-controlled filesystem path is opened.
+  const end=Math.min(1020,bytes.length-8);
+  for(let i=0;i<end;i++)if(bytes[i]===37&&bytes[i+1]===80&&bytes[i+2]===68&&bytes[i+3]===70&&bytes[i+4]===45&&bytes[i+6]===46&&
+    ((bytes[i+5]===49&&bytes[i+7]>=48&&bytes[i+7]<=55)||(bytes[i+5]===50&&bytes[i+7]===48))&&
+    (bytes[i+8]===10||bytes[i+8]===13))return true;
+  return false;
+}
+
+/** Binary raster images and generated managed-PDF names enter an isolated
+ * filesystem. No TeX, fonts, absolute paths, parent components, URLs, or backslashes.
+ * Return fresh bytes so queued compiles cannot observe later caller mutations.
+ */
+export function normalizeCompileFiles(files, copy=true) {
+  if(files===undefined||files===null)return Object.create(null);
+  if(!(files instanceof Map)&&(typeof files!=='object'||Array.isArray(files)||ArrayBuffer.isView(files)||files instanceof ArrayBuffer))throw new Error('Attachments must be a map of relative image or managed PDF paths to binary bytes.');
+  const entries=files instanceof Map?[...files.entries()]:Object.entries(files);
+  if(entries.length>COMPILE_ATTACHMENT_LIMITS.count+COMPILE_ATTACHMENT_LIMITS.pdfCount)throw new Error('A note can compile at most 100 attached images and 4 embedded PDFs at a time.');
+  const normalized=Object.create(null);
+  let total=0,imageCount=0,pdfTotal=0,pdfCount=0;
+  for(const [path,data] of entries) {
+    if(!validAttachmentPath(path))throw new Error('An attachment has an unsafe path. Use a PNG or JPEG inside attachments/, or a generated embedded-PDF path.');
+    const pdf=managedPDFPath.test(path);
+    let bytes;
+    if(data instanceof Uint8Array)bytes=data;
+    else if(data instanceof ArrayBuffer)bytes=new Uint8Array(data);
+    else throw new Error('An attachment must contain PNG, JPEG, or managed PDF binary bytes.');
+    if(pdf){
+      if(++pdfCount>COMPILE_ATTACHMENT_LIMITS.pdfCount)throw new Error('A note can compile at most 4 distinct embedded PDFs at a time.');
+      if(!bytes.length||bytes.length>COMPILE_ATTACHMENT_LIMITS.pdfFileBytes)throw new Error('Each embedded PDF must be no larger than 64 MiB.');
+      pdfTotal+=bytes.length;
+      if(pdfTotal>COMPILE_ATTACHMENT_LIMITS.pdfTotalBytes)throw new Error('The embedded PDFs used by one note must total no more than 128 MiB.');
+      if(!validPDFHeader(bytes))throw new Error('An embedded PDF does not have a valid PDF header. Reimport the PDF.');
+      const outPdf=copy?bytes.slice():bytes;
+      const pdfDigest=knownAttachmentDigests.get(bytes);
+      if(outPdf!==bytes){attachmentCopyOrigin.set(outPdf,bytes);if(pdfDigest)knownAttachmentDigests.set(outPdf,pdfDigest);}
+      normalized[path]=outPdf;continue;
+    }
+    if(++imageCount>COMPILE_ATTACHMENT_LIMITS.count)throw new Error('A note can compile at most 100 attached images at a time.');
+    if(!bytes.length||bytes.length>COMPILE_ATTACHMENT_LIMITS.fileBytes)throw new Error('Each attached image must be no larger than 15 MiB.');
+    total+=bytes.length;if(total>COMPILE_ATTACHMENT_LIMITS.totalBytes)throw new Error('The images used by one note must total no more than 50 MiB.');
+    const png=/\.png$/i.test(path);
+    const valid=png?bytes.length>=24&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71&&bytes[4]===13&&bytes[5]===10&&bytes[6]===26&&bytes[7]===10:bytes.length>=4&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+    if(!valid)throw new Error('An attachment does not match its PNG or JPEG filename. Reimport the image.');
+    const outImg=copy?bytes.slice():bytes;
+    const imgDigest=knownAttachmentDigests.get(bytes);
+    if(outImg!==bytes){attachmentCopyOrigin.set(outImg,bytes);if(imgDigest)knownAttachmentDigests.set(outImg,imgDigest);}
+    normalized[path]=outImg;
+  }
+  return normalized;
+}

@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "Ordinary prose skips completion indexes regardless of document length",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   index: 1,\n+   sources: 1\n-   index: 0,\n-   sources: 0\n  }\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:18:142\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:13:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:18:2"
+    },
+    {
+      "name": "Selection edits and escaped command prefixes skip completion indexes",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   index: 1,\n+   sources: 1\n-   index: 0,\n-   sources: 0\n  }\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:19:211\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:13:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:19:2"
+    },
+    {
+      "name": "Eligible local command and environment completion stays available",
+      "ok": true
+    },
+    {
+      "name": "Comment and verbatim candidates remain suppressed by lexical context",
+      "ok": true
+    },
+    {
+      "name": "Long Source completion latency and caret profile",
+      "ok": true,
+      "characters": 376000,
+      "samples": [
+        {
+          "elapsedMs": 316.50027699999964,
+          "lexicalCharacters": 1128079
+        },
+        {
+          "elapsedMs": 306.8882330000001,
+          "lexicalCharacters": 1128082
+        },
+        {
+          "elapsedMs": 335.1429069999999,
+          "lexicalCharacters": 1128085
+        }
+      ]
+    },
+    {
+      "name": "Shared completion index does not build an unused second frequency index",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Only the shared frequency update and context tokens scan the source: 1128082 characters\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:23:156\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:13:65)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-completion-work-v31.mjs:23:2"
+    },
+    {
+      "name": "Composition never opens a completion or builds an index",
+      "ok": true
+    },
+    {
+      "name": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

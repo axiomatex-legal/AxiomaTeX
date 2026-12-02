@@ -1,0 +1,45 @@
+{
+  "scope": "One observed complete-application run with two Render panes (Source and PDF). Timings include source preparation, host layout, compilation, lazy PDF painting and navigation verification. Browser-process startup is excluded.",
+  "sampleCount": 1,
+  "fixture": {
+    "generator": "tools/render-performance-fixture-v30.mjs",
+    "sourceLines": 8977,
+    "sourceCharacters": 498431,
+    "packages": 15,
+    "pages": 168
+  },
+  "results": [
+    {
+      "scenario": "cold-open",
+      "firstSelectablePDFMs": 7059.399999999441,
+      "bothPanesReadyMs": 10609.399999999441,
+      "activeCanvases": 3,
+      "hiddenLiveFragmentCalls": 0,
+      "pagePlaceholders": 168
+    },
+    {
+      "scenario": "body-edit",
+      "firstSelectablePDFMs": 10020.099999999627,
+      "bothPanesReadyMs": 13479.200000000186,
+      "activeCanvases": 3,
+      "hiddenLiveFragmentCalls": 0,
+      "pagePlaceholders": 168
+    }
+  ],
+  "fullReplacementDispatchIncludingHostLayoutMs": 8724.599999999627,
+  "errors": [],
+  "externalNetworkRequests": [],
+  "artifacts": {
+    "rawReport": "report.json",
+    "sourceSHA256": "source-hashes.json",
+    "coldPDF": "long-document.pdf",
+    "coldScreenshot": "render-long.png",
+    "baselineTimeoutDiagnostic": "baseline-timeout-diagnostic.json"
+  },
+  "interpretation": [
+    "This single app observation is separate from the controlled three-sample compiler medians in ../v30-render-performance/summary.json.",
+    "Replacing an entire 498 KB source remains a substantial host/layout operation; these results do not promise instantaneous pasting, uniform timings on other computers, or bounds for all TeX packages.",
+    "The author PDF is shown before source-navigation verification finishes. A ready state requires complete compilation and verified navigation.",
+    "Baseline 1.18.0 full-app diagnostic reached a 240-second timeout with no PDF pages and 20 hidden fragment calls; that timeout is retained in baseline-timeout-diagnostic.json and is not treated as a measured completed-render time."
+  ]
+}

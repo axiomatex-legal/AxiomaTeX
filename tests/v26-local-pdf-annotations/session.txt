@@ -1,0 +1,14 @@
+PASS real mouse selection saves original-space highlight without losing selection on toolbar click
+PASS Annotation Note uses the same anchor, opens full editor callback and stays accessible independently
+PASS recolor and remove highlight retain Annotation Note and anchor
+PASS selection across pages survives virtualization and stores both pages
+PASS cropped, rotated pages keep true PDF coordinates through zoom and resize
+PASS arbitrarily rotated text produces rotated quadrilaterals rather than axis-aligned rectangles
+PASS 180 and 270 degree page rotations preserve visible text alignment
+PASS reopening persisted PDF restores notes, ink and annotation navigation
+PASS compact controls never overlap or exceed narrow pane width
+PASS export defaults to typeset notes and offers source comments fallback
+PASS cancelled native export is not reported as a successful download
+PASS failed save keeps selection and data unchanged for retry
+PASS obsolete async annotation cannot open a note or change replacement PDF view
+PASS destroy during async request leaves no stale UI or unhandled errors

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Actual Native async save acknowledges a complete filesystem commit",
+      "ok": true,
+      "productionIPC": true,
+      "realDisk": true
+    },
+    {
+      "name": "A later synchronous flush rejects an older invoke delivered afterward",
+      "ok": true,
+      "lateRejected": true
+    },
+    {
+      "name": "A failed renderer-validation barrier also revokes an older native request",
+      "ok": true,
+      "validationPreserved": true
+    },
+    {
+      "name": "A real synchronous barrier cancels native work already suspended inside read-only preparation",
+      "ok": true,
+      "nativeResumeRejected": true,
+      "realSyncBarrier": true
+    },
+    {
+      "name": "Real native backup failure returns an error acknowledgement and the unchanged candidate retries",
+      "ok": true,
+      "error": "Simulated native backup write failure",
+      "retried": true
+    },
+    {
+      "name": "Real vault reload releases the old renderer wait and rejects its stale native token",
+      "ok": true,
+      "freshSaveDidNotWaitForOld": true
+    },
+    {
+      "name": "A real renderer reload establishes a new save session that invalidates old invoke delivery",
+      "ok": true,
+      "newSession": true
+    },
+    {
+      "name": "The production async handler refuses another Electron webContents sender",
+      "ok": true,
+      "authorizedSenderCheck": true
+    }
+  ],
+  "errors": [],
+  "scope": "Production Linux Electron main/preload and real disk; controlled delivery delay and injected backup rename failure; Windows dialogs not exercised."
+}

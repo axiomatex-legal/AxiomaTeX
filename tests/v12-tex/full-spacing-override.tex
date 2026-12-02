@@ -1,0 +1,13 @@
+\RequirePackage{fix-cm}
+\documentclass{article}\linespread{1.6}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.5}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=148mm\pdfpageheight=210mm\linespread{1.5}\normalsize}
+\begin{document}\typeout{AXIOM-BASELINE:\the\baselineskip}
+First line of measured text.\\
+Second line of measured text.\\
+Third line of measured text.\end{document}

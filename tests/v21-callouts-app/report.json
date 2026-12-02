@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "New callouts require an explicit choice and preserve exact source",
+      "ok": true
+    },
+    {
+      "name": "A saved callout source remains editable and shared with the duplicate pane",
+      "ok": true
+    },
+    {
+      "name": "Undo and redo restore both source and callout metadata",
+      "ok": true
+    },
+    {
+      "name": "Source edits before a callout keep its range and exact bytes aligned",
+      "ok": true
+    },
+    {
+      "name": "Only the saved local environment suppresses math hover",
+      "ok": true
+    },
+    {
+      "name": "Callouts survive reload and follow theme colors without changing glyph size",
+      "ok": true
+    },
+    {
+      "name": "Long callout prose reflows inside its padding without shrinking glyphs",
+      "ok": true
+    },
+    {
+      "name": "Removing a callout leaves its LaTeX untouched",
+      "ok": true
+    },
+    {
+      "name": "Beamer callouts persist across frames and duplicate with a slide",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

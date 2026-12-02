@@ -1,0 +1,7 @@
+PASS standard-font PDF renders selectable text without a TeX engine
+PASS mouse selection follows actual PDF font text
+PASS zoom and narrow resize keep the left page edge reachable
+PASS page navigation renders lazily and bounds retained canvases
+PASS dark viewing can restore original colors independently
+PASS a protected PDF unlocks within its pane
+PASS close during replacement opening prevents stale rendering

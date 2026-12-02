@@ -1,0 +1,289 @@
+{
+  "baselineProject": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "currentProject": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "baselinePassed": true,
+  "currentPassed": true,
+  "scope": "One uncontested before/after production-browser scenario run per version; timings include simulated typing and a fixed 1.2-second settling buffer, not isolated compiler latency. Note fixture has 30 distinct formulas and 7 PDF pages; Beamer fixture has 10 frames including overlays and a reference.",
+  "tradeoffs": [
+    "Hidden changed panes defer required document compilation until visible; last successful PDF remains readable.",
+    "Beamer edits now reconcile deck reference auxiliaries even when bytes did not change; this corrects previously stale cross-frame Live references and can add a fragment batch.",
+    "No idle compiler loop occurred in either version; all four idle phases had zero work."
+  ],
+  "rows": [
+    {
+      "phase": "notes-cold",
+      "baseline": {
+        "scenarioMs": 5542,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 8,
+        "fragmentBatches": 4,
+        "fragmentTokens": 60,
+        "pdfPaints": 67,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 5636,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 6,
+        "fragmentBatches": 2,
+        "fragmentTokens": 30,
+        "pdfPaints": 37,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "notes-idle",
+      "baseline": {
+        "scenarioMs": 2402,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 2404,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "notes-typing",
+      "baseline": {
+        "scenarioMs": 7969,
+        "documents": 4,
+        "verifiedDocuments": 4,
+        "engineJobs": 10,
+        "fragmentBatches": 2,
+        "fragmentTokens": 30,
+        "pdfPaints": 37,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 5572,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 4,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 7,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "notes-idle-after",
+      "baseline": {
+        "scenarioMs": 2404,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 2402,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "beamer-cold",
+      "baseline": {
+        "scenarioMs": 15882,
+        "documents": 3,
+        "verifiedDocuments": 3,
+        "engineJobs": 8,
+        "fragmentBatches": 2,
+        "fragmentTokens": 6,
+        "pdfPaints": 15,
+        "slidePaints": 2,
+        "forcedPaneCompiles": 1
+      },
+      "current": {
+        "scenarioMs": 11778,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 6,
+        "fragmentBatches": 2,
+        "fragmentTokens": 6,
+        "pdfPaints": 7,
+        "slidePaints": 1,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "beamer-idle",
+      "baseline": {
+        "scenarioMs": 2406,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 2405,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "beamer-typing",
+      "baseline": {
+        "scenarioMs": 11172,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 5,
+        "fragmentBatches": 1,
+        "fragmentTokens": 3,
+        "pdfPaints": 4,
+        "slidePaints": 1,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 11840,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 6,
+        "fragmentBatches": 2,
+        "fragmentTokens": 6,
+        "pdfPaints": 7,
+        "slidePaints": 1,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "beamer-idle-after",
+      "baseline": {
+        "scenarioMs": 2403,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 2404,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "inactive-note-update",
+      "baseline": {
+        "scenarioMs": 4236,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 8,
+        "fragmentBatches": 4,
+        "fragmentTokens": 60,
+        "pdfPaints": 67,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 4236,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 0,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    },
+    {
+      "phase": "notes-return",
+      "baseline": {
+        "scenarioMs": 1314,
+        "documents": 0,
+        "verifiedDocuments": 0,
+        "engineJobs": 0,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 8,
+        "slidePaints": 1,
+        "forcedPaneCompiles": 0
+      },
+      "current": {
+        "scenarioMs": 4889,
+        "documents": 2,
+        "verifiedDocuments": 2,
+        "engineJobs": 4,
+        "fragmentBatches": 0,
+        "fragmentTokens": 0,
+        "pdfPaints": 7,
+        "slidePaints": 0,
+        "forcedPaneCompiles": 0
+      }
+    }
+  ],
+  "sourceHashes": {
+    "baseline": {
+      "typesetter.mjs": "5816c5efdf23eb8b1a32cc16cdda539f58cf9ee760ccf0451e5021670c7d3281",
+      "editor.mjs": "c611a15c77c215778ffff5ed969df508d8277d8c1db970e1206d6fcd6ecb144c",
+      "beamer-workspace.mjs": "3ca535389b6aa736e0217b89d63ceb036721b20fdc3df157164d2949f5a28f2d",
+      "editor-tools.mjs": "230e4614781df7fe8442cc98dbf2342f50660840626aa1470cb0befd71f6f2b7",
+      "beamer-preview.mjs": "bd3d1bdc15f4ae3cc3f6a331208976f9665e2d3375d5cf0fe9113ff98f5f3ec0",
+      "workspace.mjs": "8634474082c697f10101281d6e80f9c1de33a832a4be74a8b515be5f602c0762",
+      "app.mjs": "54d40fd571fa071ebcfc2b3f487d433d4cd32c4ace15effd5113b19b3e7d6773",
+      "editor-gutters.mjs": "c459883a509019172d4eb7987dcd9b8f29c8aa4af22d010b2b42e28298c52275"
+    },
+    "current": {
+      "typesetter.mjs": "5816c5efdf23eb8b1a32cc16cdda539f58cf9ee760ccf0451e5021670c7d3281",
+      "editor.mjs": "767b892e7659704d165113a65bf6a859e4a9548d0e3fff9359c4dbf8c4693814",
+      "beamer-workspace.mjs": "c849b6c4e114a87743862733cce7dc81fb4cf0a0eb7dff3688ed9811cedc8f64",
+      "core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+      "live-source.mjs": "b63819cd67c7a42f64a0a014d4b8f7683a61cc3cd4064c19ba0e77451f626ae8",
+      "editor-tools.mjs": "ecdca0ba2a330b2b82226b73ab21a9b5a73665bdc41a8a0f539b702149b7e65c",
+      "live-dom-offset.mjs": "6d465c4e679be82d41f414b174e3ea9164a3930ffcbae5f162d27000dc70c74f",
+      "beamer-preview.mjs": "3391ea23deeae573f0f37b943dfc28e8d0ad20604cccd6831eea59d61b1e740c",
+      "workspace.mjs": "6c70734f68dccc663579b387fc4b62090c04a8cc2e2cb1c0cdef71a8e15d4b43",
+      "app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6",
+      "editor-gutters.mjs": "c459883a509019172d4eb7987dcd9b8f29c8aa4af22d010b2b42e28298c52275"
+    }
+  }
+}

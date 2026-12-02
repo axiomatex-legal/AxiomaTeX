@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "browser": "154.0.8037.92",
+  "nativeBridge": "mocked",
+  "externalOCRRequests": 0,
+  "checks": [
+    "Opaque choice dialog; no implicit save or network; centered figure with literal caption; complete caret context retained.",
+    "Cancel before insertion creates no attachment and sends no image.",
+    "Saving credentials does not send an image; sending needs explicit consent; recognized LaTeX stays editable and is not saved or inserted until review is confirmed.",
+    "An OCR result cannot enter a different note after an asynchronous note switch.",
+    "Source edits in another pane invalidate the captured caret before attachment writing.",
+    "A completed attachment write is reported to its original vault, while a vault switch prevents insertion into another vault.",
+    "Cancel during recognition discards a late result without attachment creation or insertion.",
+    "A service failure leaves a clear path to keeping the image locally.",
+    "Image paste is intercepted before the editor text handler; ordinary text paste is unchanged.",
+    "A WebP upload is decoded and converted to real PNG before the native attachment call.",
+    "Large recognition images are re-encoded below the Mathpix payload limit while the original is retained for later attachment saving.",
+    "Unsupported image content is rejected locally before native storage or network calls."
+  ],
+  "pageErrors": []
+}

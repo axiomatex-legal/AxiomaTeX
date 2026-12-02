@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "actualBrowserChecks": 57,
+  "actualPhysicalClicks": 55,
+  "uniqueProseProbes": 36,
+  "pageErrors": [],
+  "realFragmentCompilationBatches": 3,
+  "fixtureHashes": {
+    "outer": {
+      "length": 7653,
+      "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+    },
+    "embedded": {
+      "length": 200,
+      "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+    }
+  },
+  "compilationInputsUnchanged": true,
+  "selectedUnitTests": {
+    "total": 61,
+    "passed": 61,
+    "provenance": 46,
+    "navigation": 6,
+    "existingCallouts": 9
+  },
+  "files": {
+    "app/src/main/assets/fragment-cursor.mjs": "28513e2e84780e7e1a57f69cff812756ef2f3a4e0ef6893c4c2649725ac3d30a",
+    "app/src/main/assets/embed-live.mjs": "2272dcde1017996e8e64d5dd6c92802bb1edaa66791dad7b435ee1dec43b1bc1",
+    "app/src/main/assets/typesetter.mjs": "81c63d488f126421914209ef9d15058d191a1be34f5409262cd3a0d702dd50ac",
+    "app/src/main/assets/editor.mjs": "7462393aee8fed6e6e45b9074bd07d224c65858d518aea31609d0bc012e376be",
+    "app/src/main/assets/live-layout.css": "03bef864275c7821beeaa8404d928cb546124c6e985743778a76383fa803e31a",
+    "tests/live-navigation-v32.test.mjs": "ac2dd47d91abe517903c35b84b74f5f9b4ef81bf3c17f3d590a33cd1d7938930",
+    "tests/live-cursor-provenance-v32.test.mjs": "9674489373299718e8110f42af26edbc467513543e76e93eb402e3be3794dde9",
+    "tools/test-live-navigation-v32.mjs": "d748cef9a4787ac5a7eb9fb2fba9233909d7e93d0aeb6f7abdbcb7c3e1310f7f"
+  }
+}

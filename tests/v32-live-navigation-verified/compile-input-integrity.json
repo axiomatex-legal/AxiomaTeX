@@ -1,0 +1,17 @@
+{
+  "userFragmentCompilationInputsUnchanged": true,
+  "rows": [
+    {
+      "baseline": "fragment-0.tex",
+      "verified": "fragment-1.tex",
+      "identical": true,
+      "sha256": "994ec35fd5c26c64d78a66aa6cdbdb5c35b8805e8790eb434d7e01559f045cd9"
+    },
+    {
+      "baseline": "fragment-1.tex",
+      "verified": "fragment-2.tex",
+      "identical": true,
+      "sha256": "836cd10e2935649c5582defd9431cc3dbdc6bd2b9434db3d378fe0a2db0e2f3e"
+    }
+  ]
+}

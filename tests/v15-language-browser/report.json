@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "A mouse-selected Live word opens a genuine offline dictionary entry",
+      "ok": true
+    },
+    {
+      "name": "Wide drawer reserves space beside the editor without overlapping content",
+      "ok": true
+    },
+    {
+      "name": "Live correction uses original source offsets and retains hidden document setup",
+      "ok": true
+    },
+    {
+      "name": "Source corrections target the highlighted word and preserve surrounding LaTeX",
+      "ok": true
+    },
+    {
+      "name": "US and UK variant changes recheck current prose and persist the preference",
+      "ok": true
+    },
+    {
+      "name": "Remembered technical terms stop warnings and can be removed again",
+      "ok": true
+    },
+    {
+      "name": "A stale correction cannot overwrite newer edits or a different Beamer frame",
+      "ok": true
+    },
+    {
+      "name": "Right-clicking a selected word opens its dictionary and narrow layout stacks below text",
+      "ok": true
+    },
+    {
+      "name": "Typing is checked automatically while the English drawer is closed",
+      "ok": true
+    },
+    {
+      "name": "Dictionary follows dark colors and custom interface text size",
+      "ok": true
+    },
+    {
+      "name": "PDF mode closes the drawer and removes the English button immediately",
+      "ok": true
+    },
+    {
+      "name": "Definitions and checking use only bundled resources with no note transmission",
+      "ok": true
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.92"
+}

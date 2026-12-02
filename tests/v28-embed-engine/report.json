@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "managed-original",
+      "pdfBytes": 47530
+    },
+    {
+      "name": "dynamic-embeds",
+      "pdfBytes": 189268
+    },
+    {
+      "name": "updated-fragment",
+      "pdfBytes": 65611
+    },
+    {
+      "name": "live-preview-opt-out",
+      "pdfBytes": 43501
+    },
+    {
+      "name": "declaration-conflict",
+      "pdfBytes": 72743
+    },
+    {
+      "name": "scoped-figures-and-tables",
+      "pdfBytes": 91413
+    },
+    {
+      "name": "long-note-page-breaks",
+      "pdfBytes": 95617
+    }
+  ],
+  "exactEditableSource": true,
+  "pendingBodyExcluded": true,
+  "image": true,
+  "managedPDFPage": 2
+}

@@ -1,0 +1,61 @@
+{
+  "scope": "Typesetter.document only: complete unmodified TeX compilation, marked source-navigation compilation, and geometry validation across all 168 pages. Source-map construction is separately measured. Vault preparation, Live fragment rendering and PDF canvas/text display are not included.",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.19.0",
+    "chromium": "151.0.7922.34",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+  },
+  "fixture": {
+    "sourceLines": 8977,
+    "sourceChars": 498431,
+    "packages": 15,
+    "pages": 168,
+    "description": "160 research sections, inline/display mathematics, cross-references, and a contents list; 3 identical warm renders and 3 ending-prose edits."
+  },
+  "cold": {
+    "baselineMs": 6333.700000000186,
+    "currentMs": 7274,
+    "authoritativePDFMs": 3941.899999999907,
+    "baselinePasses": "2 plain + 2 marked",
+    "currentPasses": "3 plain + 2 marked",
+    "reason": "The original fixed two-pass policy placed incorrect page numbers in the contents. The new cold compile adds a required pass until all tracked auxiliaries settle; it makes the authoritative PDF available before source navigation finishes."
+  },
+  "warm": {
+    "samples": 3,
+    "baselineMs": 5173.799999999814,
+    "currentMs": 3613.5,
+    "reductionPercent": 30.157717731645405,
+    "authoritativePDFMs": 955.8999999999069,
+    "baselineSourceMapMs": 378,
+    "currentSourceMapMs": 368.20000000018626
+  },
+  "edited": {
+    "samples": 3,
+    "baselineMs": 5266.299999999814,
+    "currentMs": 3350.2999999998137,
+    "reductionPercent": 36.382279778973235,
+    "authoritativePDFMs": 928.1999999997206,
+    "baselineSourceMapMs": 323.70000000018626,
+    "currentSourceMapMs": 327.39999999990687
+  },
+  "accuracy": {
+    "cases": 14,
+    "allPages": true,
+    "allVerifiedNavigation": true,
+    "errors": [],
+    "network": [],
+    "separateActualWorkerChecks": "../v30-render-convergence/report.json"
+  },
+  "limitations": [
+    "The cold complete navigation result is slower for this contents-list fixture because an additional correctness pass is required.",
+    "Warm results apply to edits that leave auxiliary dependencies stable. Label, page, citation or contents-marker changes trigger additional passes.",
+    "No claim is made for all documents or all PCs; heavy TikZ, imported images, uncommon package programs, or different CPUs can dominate compilation.",
+    "The first-PDF callback time is a compiler availability measure, not a browser first-paint measurement."
+  ],
+  "sources": [
+    "final-baseline-browser.json",
+    "final-current-browser.json"
+  ]
+}

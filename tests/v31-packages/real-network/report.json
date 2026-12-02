@@ -1,0 +1,128 @@
+{
+  "at": "2026-10-04T05:16:06.992Z",
+  "scope": "Actual remote requests using the existing four pinned HTTPS repositories; 12-second diagnostic request timeout; no proxy or mirror override.",
+  "elapsedMs": 20964,
+  "ok": true,
+  "requested": [
+    {
+      "name": "amsmath",
+      "status": "bundled"
+    },
+    {
+      "name": "relsize",
+      "status": "installed",
+      "package": "relsize"
+    }
+  ],
+  "downloaded": [
+    "relsize",
+    "type1cm"
+  ],
+  "texResources": [
+    {
+      "path": "texmf/tex/latex/relsize/relsize.sty",
+      "bytes": 15542
+    },
+    {
+      "path": "texmf/tex/latex/type1cm/type1cm.sty",
+      "bytes": 7035
+    }
+  ],
+  "repository": "https://texlive.texjp.org/2023/tlnet/",
+  "folder": "/tmp/axiom-v31-verified-cache-0cE4Xs/packages",
+  "errors": [],
+  "requests": [
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "startMs": 7,
+      "status": 200,
+      "finalURL": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "headersMs": 8959
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "startMs": 19,
+      "status": 200,
+      "finalURL": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "headersMs": 8888
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.xz",
+      "startMs": 1508,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 11885
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.sha512",
+      "startMs": 1512,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 11885
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "startMs": 3009,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 11885
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "startMs": 3011,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 11885
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "startMs": 4509,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 11885
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "startMs": 4511,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 11885
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/relsize.tar.xz",
+      "startMs": 11980,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 20765
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/archive/relsize.tar.xz",
+      "startMs": 13481,
+      "status": 200,
+      "finalURL": "https://texlive.texjp.org/2023/tlnet/archive/relsize.tar.xz",
+      "headersMs": 20763
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/archive/relsize.tar.xz",
+      "startMs": 14981,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 20765
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/relsize.tar.xz",
+      "startMs": 16482,
+      "error": "This operation was aborted",
+      "name": "AbortError",
+      "headersMs": 20765
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/archive/type1cm.tar.xz",
+      "startMs": 20787,
+      "status": 200,
+      "finalURL": "https://texlive.texjp.org/2023/tlnet/archive/type1cm.tar.xz",
+      "headersMs": 20915
+    }
+  ],
+  "cacheNote": "Work cache outside distributed source; rerun probe-real-packages-v31.cjs to create a fresh cache if unavailable."
+}

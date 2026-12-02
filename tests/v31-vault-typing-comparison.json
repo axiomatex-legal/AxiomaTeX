@@ -1,0 +1,165 @@
+{
+  "scope": "One paired production Linux Electron run per release, two heavy active-vault fixtures, 62 real typed keys at nominal55ms gaps. These are measurements, not statistical confidence intervals; first-time compiler/search initialization completed before typing. Both releases used identical pinned Playwright Electron bootstrap. No Windows execution.",
+  "summary": "The async bridge removes the renderer synchronous native wait, but synchronous VaultStore.save still blocks Electron main/UI dispatch. These runs do not show a reliable real-key latency improvement. Whole-vault renderer preparation/acknowledgement remain measurable.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "sourceCharacters": 15998454,
+      "before": {
+        "typingMs": 4800.73,
+        "heartbeat": {
+          "maxMs": 434.16,
+          "p95Ms": 30.38,
+          "over50": 3,
+          "over100": 3
+        },
+        "inputIntervals": {
+          "maxMs": 434.14,
+          "p95Ms": 75.58
+        },
+        "rendererSaves": [
+          {
+            "method": "save",
+            "prepareMs": 336.36
+          },
+          {
+            "method": "save",
+            "prepareMs": 363.9
+          },
+          {
+            "method": "save",
+            "prepareMs": 431.96
+          }
+        ],
+        "nativeSaves": [
+          {
+            "ms": 240.92,
+            "bytes": 16606689
+          },
+          {
+            "ms": 230.77,
+            "bytes": 16606719
+          },
+          {
+            "ms": 237.99,
+            "bytes": 16606720
+          }
+        ]
+      },
+      "after": {
+        "typingMs": 5064.69,
+        "heartbeat": {
+          "maxMs": 131.64,
+          "p95Ms": 31.23,
+          "over50": 6,
+          "over100": 1
+        },
+        "inputIntervals": {
+          "maxMs": 519.69,
+          "p95Ms": 80.4
+        },
+        "rendererSaves": [
+          {
+            "method": "autosave",
+            "prepareMs": 121.32
+          },
+          {
+            "method": "autosave",
+            "prepareMs": 83.72
+          },
+          {
+            "method": "autosave",
+            "prepareMs": 88.46
+          }
+        ],
+        "nativeSaves": [
+          {
+            "ms": 286.19,
+            "bytes": 16606687
+          },
+          {
+            "ms": 186.7,
+            "bytes": 16606717
+          },
+          {
+            "ms": 190.81,
+            "bytes": 16606720
+          }
+        ]
+      },
+      "exactFinalDiskSource": true
+    },
+    {
+      "name": "eight-long",
+      "sourceCharacters": 8000054,
+      "before": {
+        "typingMs": 4082.54,
+        "heartbeat": {
+          "maxMs": 135.29,
+          "p95Ms": 29.1,
+          "over50": 3,
+          "over100": 2
+        },
+        "inputIntervals": {
+          "maxMs": 116.79,
+          "p95Ms": 77.8
+        },
+        "rendererSaves": [
+          {
+            "method": "save",
+            "prepareMs": 103.01
+          },
+          {
+            "method": "save",
+            "prepareMs": 120.61
+          }
+        ],
+        "nativeSaves": [
+          {
+            "ms": 55.45,
+            "bytes": 8001006
+          },
+          {
+            "ms": 52.56,
+            "bytes": 8001035
+          }
+        ]
+      },
+      "after": {
+        "typingMs": 4132.67,
+        "heartbeat": {
+          "maxMs": 155.55,
+          "p95Ms": 29.43,
+          "over50": 1,
+          "over100": 1
+        },
+        "inputIntervals": {
+          "maxMs": 204.65,
+          "p95Ms": 79.22
+        },
+        "rendererSaves": [
+          {
+            "method": "autosave",
+            "prepareMs": 43.03
+          },
+          {
+            "method": "autosave",
+            "prepareMs": 38.67
+          }
+        ],
+        "nativeSaves": [
+          {
+            "ms": 59.53,
+            "bytes": 8001003
+          },
+          {
+            "ms": 71.38,
+            "bytes": 8001035
+          }
+        ]
+      },
+      "exactFinalDiskSource": true
+    }
+  ],
+  "implementationStage": "Initial async-IPC measurements, before later acknowledgement/source-cache/cooperative-transaction refinements. Retained as diagnostic evidence; final paired measurements will be separate."
+}

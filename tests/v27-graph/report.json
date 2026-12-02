@@ -1,0 +1,140 @@
+{
+  "engine": "Headless Chromium, actual SVG DOM and layout; 3 links per note; no native Windows measurement",
+  "checks": [
+    {
+      "name": "PDF pointer activation opens once and emphasizes annotations plus three- and four-hop concepts",
+      "ok": true
+    },
+    {
+      "name": "Clear button, Escape and background click all restore the full graph; keyboard preserves open action",
+      "ok": true
+    },
+    {
+      "name": "Keyed title/selection updates preserve elements, keyboard focus, positions and the existing layout job",
+      "ok": true
+    },
+    {
+      "name": "Assistive activation, delete mode, and missing-note actions retain their behavior",
+      "ok": true
+    },
+    {
+      "name": "Removed nodes and focused PDF deletion clear stale graph state without resetting retained positions",
+      "ok": true
+    },
+    {
+      "name": "Hidden graphs cancel frame work and resume without spawning workers; destruction releases maps and DOM",
+      "ok": true
+    }
+  ],
+  "metrics": [
+    {
+      "size": 1000,
+      "variant": "current",
+      "sourceBytes": 773703,
+      "edges": 3000,
+      "buildMs": 28.899999998509884,
+      "initialSetDataMs": 40.5,
+      "editBuildMs": 2.5,
+      "editPaintMs": 0,
+      "parsedSources": 1,
+      "preservedNode": true,
+      "preservedEdge": true,
+      "layoutWallMs": 870.2999999970198,
+      "heartbeatTicks": 79,
+      "heartbeatP95Ms": 32,
+      "heartbeatMaxMs": 71.80000000447035,
+      "layout": {
+        "steps": 88,
+        "frames": 49,
+        "maxFrameMs": 6.5,
+        "computeMs": 293.1000000089407,
+        "interactions": 4351178,
+        "layoutPending": false,
+        "frameScheduled": false
+      },
+      "nodes": 1000,
+      "lines": 3000,
+      "finite": true,
+      "typingLatencyMs": 91,
+      "typingCorrect": true
+    },
+    {
+      "size": 1000,
+      "variant": "baseline",
+      "sourceBytes": 773703,
+      "edges": 3000,
+      "buildMs": 21.600000001490116,
+      "initialSetDataMs": 83.60000000149012,
+      "editBuildMs": 8.799999997019768,
+      "editPaintMs": 50.100000001490116,
+      "parsedSources": 1000,
+      "preservedNode": false,
+      "preservedEdge": false,
+      "layoutWallMs": 745.7000000029802,
+      "heartbeatTicks": 10,
+      "heartbeatP95Ms": 145.5,
+      "heartbeatMaxMs": 145.5,
+      "layout": null,
+      "nodes": 1000,
+      "lines": 3000,
+      "finite": true,
+      "typingLatencyMs": 379,
+      "typingCorrect": true
+    },
+    {
+      "size": 3000,
+      "variant": "current",
+      "sourceBytes": 2327703,
+      "edges": 9000,
+      "buildMs": 43.399999998509884,
+      "initialSetDataMs": 96.09999999403954,
+      "editBuildMs": 7.300000004470348,
+      "editPaintMs": 0.09999999403953552,
+      "parsedSources": 1,
+      "preservedNode": true,
+      "preservedEdge": true,
+      "layoutWallMs": 4008.3000000044703,
+      "heartbeatTicks": 235,
+      "heartbeatP95Ms": 68.79999999701977,
+      "heartbeatMaxMs": 162.20000000298023,
+      "layout": {
+        "steps": 88,
+        "frames": 155,
+        "maxFrameMs": 8.700000002980232,
+        "computeMs": 943.2999999597669,
+        "interactions": 15630678,
+        "layoutPending": false,
+        "frameScheduled": false
+      },
+      "nodes": 3000,
+      "lines": 9000,
+      "finite": true,
+      "typingLatencyMs": 224,
+      "typingCorrect": true
+    },
+    {
+      "size": 3000,
+      "variant": "baseline",
+      "sourceBytes": 2327703,
+      "edges": 9000,
+      "buildMs": 42.600000001490116,
+      "initialSetDataMs": 490.29999999701977,
+      "editBuildMs": 24.600000001490116,
+      "editPaintMs": 149.29999999701977,
+      "parsedSources": 3000,
+      "preservedNode": false,
+      "preservedEdge": false,
+      "layoutWallMs": 4272.19999999553,
+      "heartbeatTicks": 10,
+      "heartbeatP95Ms": 700.7000000029802,
+      "heartbeatMaxMs": 700.7000000029802,
+      "layout": null,
+      "nodes": 3000,
+      "lines": 9000,
+      "finite": true,
+      "typingLatencyMs": 2122,
+      "typingCorrect": true
+    }
+  ],
+  "errors": []
+}

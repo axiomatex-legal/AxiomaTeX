@@ -1,0 +1,4 @@
+.source-editor,.live-editor{tab-size:2}
+.editor-position{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;min-width:0}
+.editor-position:empty{display:none}
+.editor-position[title]{cursor:help}

@@ -1,0 +1,132 @@
+[
+  {
+    "name": "baseline-titles-and-macros",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-b11b2ebf259b161b-0",
+      "frame-2a46523e-94d9-4660-9058-aa0618b1df01",
+      "frame-8e426544-9a79-4cbc-8678-de1f969b6d18"
+    ],
+    "bytes": 85958,
+    "ms": 2971
+  },
+  {
+    "name": "middle-slide-17pt",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-b11b2ebf259b161b-0",
+      "frame-2a46523e-94d9-4660-9058-aa0618b1df01",
+      "frame-8e426544-9a79-4cbc-8678-de1f969b6d18"
+    ],
+    "bytes": 126212,
+    "ms": 2186
+  },
+  {
+    "name": "font-measurements-neighbors-unchanged",
+    "ok": true,
+    "baseline": [
+      {
+        "ProbeTitle": 12.739426000000002,
+        "ProbeBody": 9.687280000000001,
+        "ProbeBlock": 10.616218000000003,
+        "ProbeInside": 9.687280000000001,
+        "ProbeItem": 9.687279999999987
+      },
+      {
+        "ProbeTitle": 12.739426000000002,
+        "ProbeBody": 9.687280000000001,
+        "ProbeBlock": 10.616218000000003,
+        "ProbeInside": 9.687280000000001,
+        "ProbeItem": 9.687279999999987
+      },
+      {
+        "ProbeTitle": 12.739426000000002,
+        "ProbeBody": 9.687280000000001,
+        "ProbeBlock": 10.616218000000003,
+        "ProbeInside": 9.687280000000001,
+        "ProbeItem": 9.687279999999987
+      }
+    ],
+    "override": [
+      {
+        "ProbeTitle": 12.739426000000002,
+        "ProbeBody": 9.687280000000001,
+        "ProbeBlock": 10.616218000000003,
+        "ProbeInside": 9.687280000000001,
+        "ProbeItem": 9.687279999999987
+      },
+      {
+        "ProbeTitle": 21.94965,
+        "ProbeBody": 15.242850000000004,
+        "ProbeBlock": 18.291420000000002,
+        "ProbeInside": 15.242850000000004,
+        "ProbeItem": 15.242850000000004
+      },
+      {
+        "ProbeTitle": 12.739426000000002,
+        "ProbeBody": 9.687280000000001,
+        "ProbeBlock": 10.616218000000003,
+        "ProbeInside": 9.687280000000001,
+        "ProbeItem": 9.687279999999987
+      }
+    ]
+  },
+  {
+    "name": "live-custom-proposition",
+    "ok": true
+  },
+  {
+    "name": "duplicated-reordered-font",
+    "status": 0,
+    "pages": 4,
+    "pageFrames": [
+      "frame-dfebac0b-d146-4a01-bec1-6b28a9eb2c5a",
+      "frame-b11b2ebf259b161b-0",
+      "frame-8e426544-9a79-4cbc-8678-de1f969b6d18",
+      "frame-2a46523e-94d9-4660-9058-aa0618b1df01"
+    ],
+    "bytes": 128118,
+    "ms": 2354
+  },
+  {
+    "name": "portable-tex-export",
+    "ok": true
+  },
+  {
+    "name": "reimported-export-live",
+    "ok": true
+  },
+  {
+    "name": "default-reset-and-theme-change",
+    "status": 0,
+    "pages": 4,
+    "pageFrames": [
+      "frame-dfebac0b-d146-4a01-bec1-6b28a9eb2c5a",
+      "frame-b11b2ebf259b161b-0",
+      "frame-8e426544-9a79-4cbc-8678-de1f969b6d18",
+      "frame-2a46523e-94d9-4660-9058-aa0618b1df01"
+    ],
+    "bytes": 101176,
+    "ms": 2129
+  },
+  {
+    "name": "overlay-and-fragile-font",
+    "status": 0,
+    "pages": 4,
+    "pageFrames": [
+      "frame-9c37d4f00a209298-0",
+      "frame-9c37d4f00a209298-0",
+      "frame-87931bfc6f0fc8a6-1",
+      "frame-292fabd38939f16d-2"
+    ],
+    "bytes": 83736,
+    "ms": 1914
+  },
+  {
+    "name": "offline",
+    "ok": true,
+    "networkAttempts": 0
+  }
+]

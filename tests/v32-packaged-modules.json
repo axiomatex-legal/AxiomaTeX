@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "electron": "44.2.0",
+  "node": "24.20.0",
+  "imported": [
+    "active-resources.mjs",
+    "document-limits.mjs",
+    "research-backup.mjs",
+    "beamer-rehearsal-model.mjs",
+    "pdf-annotation-export.mjs",
+    "vendor/pdf-lib.mjs",
+    "fragment-cursor.mjs",
+    "embed-live.mjs"
+  ],
+  "required": [
+    "desktop/vault-save-gate.cjs"
+  ],
+  "vaultSaveGateExportChecked": true,
+  "noteLimitsChecked": true,
+  "activeAttachmentChecked": true,
+  "rehearsalFormattingChecked": true,
+  "sourceCursorAliasChecked": true,
+  "liveEmbedMappingExportChecked": true,
+  "pdfLibraryBytes": 574,
+  "archive": "/tmp/axiom-windows-isolated-sbhulr06/payload-extracted/resources/app.asar",
+  "scope": "Host Electron imports and checks actual extracted Windows ASAR modules; no Windows execution.",
+  "windowsExecutionPerformed": false,
+  "hostPlatform": "linux",
+  "cliNoSandboxForBuildEnvironment": true,
+  "packagedFilesUnchanged": 28,
+  "archiveSha256": "802a377a57e0d1080afd9d3f832d4ddf842825c154d7a00188075e07b51c471f"
+}

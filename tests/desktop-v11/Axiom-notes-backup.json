@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "savedAt": "2026-09-05T17:33:07.659Z",
+  "activeId": "2e25d9e9-d056-4130-81c6-9685d3024630",
+  "settings": {
+    "fontSize": 21,
+    "preamble": ""
+  },
+  "notes": [
+    {
+      "id": "action",
+      "title": "The principle of least action",
+      "source": "How does nature choose a path?\n\nIn classical mechanics, we describe motion through the action $S[q]$. The physical path makes the action stationary:\n\n$$S[q]=\\int_{t_0}^{t_1}L(q,\\dot q,t)\\,dt,\\qquad \\delta S=0.$$\n\nHere, $L=T-V$ is the Lagrangian: kinetic energy minus potential energy. Stationary does not necessarily mean a minimum.\n\n\\begin{align}\n\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\n-\\frac{\\partial L}{\\partial q}&=0.\n\\end{align}\n\nThis is the Euler--Lagrange equation. It turns a statement about a whole path into a local equation of motion.\n\nFollow the idea into [[Euler-Lagrange equation]], [[Harmonic oscillator]], and [[Noether's theorem]].\n\nTry adding a formula of your own. Close its delimiters, pause, and watch it typeset. Tap any equation to edit its source.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "euler",
+      "title": "Euler-Lagrange equation",
+      "source": "Start with [[The principle of least action]]. For a smooth variation $q_\\varepsilon=q+\\varepsilon\\eta$ with fixed endpoints, integration by parts gives\n\n\\begin{align*}\n\\delta S&=\\int_{t_0}^{t_1}\\left(\\frac{\\partial L}{\\partial q}\\eta+\\frac{\\partial L}{\\partial\\dot q}\\dot\\eta\\right)dt\\\\\n&=\\int_{t_0}^{t_1}\\left(\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\eta\\,dt.\n\\end{align*}\n\nBecause this holds for every admissible variation, the term multiplying the variation must vanish. See [[Harmonic oscillator]] for an example.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "oscillator",
+      "title": "Harmonic oscillator",
+      "source": "A mass on a spring is a useful first example of [[Euler-Lagrange equation]]. Its Lagrangian is\n\n$$L=\\frac12 m\\dot q^2-\\frac12 kq^2.$$\n\nThe equation of motion and its angular frequency are\n\n\\begin{align*}\nm\\ddot q+kq&=0, & \\omega&=\\sqrt{k/m}.\n\\end{align*}\n\nThe total [[Energy]] is constant when the system is isolated.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "noether",
+      "title": "Noether's theorem",
+      "source": "A continuous symmetry of the action leads to a conserved quantity, under the hypotheses of Noether's theorem.\n\nTime-translation symmetry gives conservation of [[Energy]]. Spatial translation symmetry gives conservation of momentum.\n\nFor a time-independent Lagrangian,\n\n$$E=\\sum_i\\dot q_i\\frac{\\partial L}{\\partial\\dot q_i}-L.$$\n\nThis connects [[Symmetry]] with [[The principle of least action]].",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "energy",
+      "title": "Energy",
+      "source": "For the [[Harmonic oscillator]],\n\n$$E=\\frac12 m\\dot q^2+\\frac12 kq^2.$$\n\nDifferentiating along a solution gives\n\n$$\\frac{dE}{dt}=\\dot q\\,(m\\ddot q+kq)=0.$$\n\nThe broader reason comes from [[Noether's theorem]] and time-translation [[Symmetry]].",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "symmetry",
+      "title": "Symmetry",
+      "source": "A symmetry is a transformation that preserves the relevant structure of a system.\n\nFor an isolated mechanical system, shifting the origin of time leaves the laws unchanged. [[Noether's theorem]] connects that invariance to a conserved quantity.\n\nThe language of [[The principle of least action]] makes these connections especially clear.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "2e25d9e9-d056-4130-81c6-9685d3024630",
+      "title": "Verification note",
+      "source": "Persisted [[Energy]] and $p=mv$.",
+      "updatedAt": "2026-09-05T17:32:55.206Z"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/* Reading layout only: font families, point sizes, and all theme colors remain
+   controlled by the user's Appearance settings. TeX pixels use the same em. */
+.pane-body .live-editor,.live-editor{line-height:1.65;text-rendering:optimizeLegibility}
+.editor-scroll:has(>.live-editor:not([hidden])){overflow-anchor:none}
+.live-editor .math-widget{max-width:100%;scrollbar-width:thin}
+.live-editor .math-widget img{max-width:none;object-fit:initial}
+.live-editor .inline-math{margin-inline:0;line-height:1;overflow-x:auto;overflow-y:hidden}
+.live-editor .inline-math img{display:block}
+.live-editor .display-math{margin:.4em 0;line-height:1;overflow-x:auto;overflow-y:hidden;text-align:left;padding-block:2px}
+.live-editor .display-math>img{display:block;max-width:none;height:auto!important;margin-inline:auto}
+.live-editor .formatted-text.display-math>img,.live-editor .live-heading>img{margin-inline:0}
+.live-editor .live-heading{margin-block:.55em .25em}
+.live-editor .wiki-fragment-content{max-width:none;line-height:0}
+.live-editor .display-math>.wiki-fragment-content{display:block;margin-inline:auto}
+.live-editor .formatted-text.display-math>.wiki-fragment-content,.live-editor .live-heading>.wiki-fragment-content{margin-inline:0}
+.live-editor .math-widget .wiki-fragment-content img{max-width:none}
+.live-editor .live-indent-line{display:inline-block;vertical-align:top;max-width:100%;box-sizing:border-box;padding-left:var(--line-indent,0px);text-indent:calc(-1 * var(--line-indent,0px))}

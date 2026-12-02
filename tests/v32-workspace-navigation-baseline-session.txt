@@ -1,0 +1,71 @@
+PHASE Initial production compilation
+PHASE Definition after the first equation reveals its clicked glyph
+PASS Definition after the first equation reveals its clicked glyph
+PHASE Nested second proof remains editable at the clicked glyph
+FAIL Nested second proof remains editable at the clicked glyph: The revealed native caret is inside the actual visible viewport
+
+false !== true
+
+PHASE Host prose immediately before the embedded theorem
+FAIL Host prose immediately before the embedded theorem: The clicked printed glyph reveals its exact source character
++ actual - expected
+
+  {
++   end: 5169,
++   start: 5169
+-   end: 5650,
+-   start: 5650
+  }
+
+PHASE Host prose immediately after the embedded theorem
+FAIL Host prose immediately after the embedded theorem: The clicked printed glyph reveals its exact source character
++ actual - expected
+
+  {
++   end: 5704,
++   start: 5704
+-   end: 5790,
+-   start: 5790
+  }
+
+PHASE Last nested proof sentence reveals its exact source
+FAIL Last nested proof sentence reveals its exact source: The clicked printed glyph reveals its exact source character
++ actual - expected
+
+  {
++   end: 7556,
++   start: 7556
+-   end: 7448,
+-   start: 7448
+  }
+
+PHASE Scrolled Live to Source has one scroll owner without a reset
+FAIL Scrolled Live to Source has one scroll owner without a reset: Source has no surviving outer scroll offset
+PHASE Ordinary Source wheel scrolls textarea and leaves the PDF peer untouched
+FAIL Ordinary Source wheel scrolls textarea and leaves the PDF peer untouched: Source has no surviving outer scroll offset
+PHASE Find and Commands can shrink a scrolled Source editor without double bars
+FAIL Find and Commands can shrink a scrolled Source editor without double bars: Source has no surviving outer scroll offset
+PHASE Narrow window and pane zoom keep Source in its bounded viewport
+FAIL Narrow window and pane zoom keep Source in its bounded viewport: Source has no surviving outer scroll offset
+PHASE Source to Live after constrained layout has no blank scroll tail
+PASS Source to Live after constrained layout has no blank scroll tail
+PHASE Rendered click stays exact with Find and Commands open at narrow zoom
+FAIL Rendered click stays exact with Find and Commands open at narrow zoom: The clicked printed glyph reveals its exact source character
++ actual - expected
+
+  {
++   end: 7653,
++   start: 7653
+-   end: 7175,
+-   start: 7175
+  }
+
+PHASE Minimize and restore preserve the active selection and peer PDF reading position
+PASS Minimize and restore preserve the active selection and peer PDF reading position
+PHASE Switching to a short note releases the old extent without manual scrolling
+PASS Switching to a short note releases the old extent without manual scrolling
+PHASE Ordinary Live wheel moves current content without changing the PDF peer
+PASS Ordinary Live wheel moves current content without changing the PDF peer
+PHASE Final compiled PDF remains available and exact source survives all navigation
+PASS Final compiled PDF remains available and exact source survives all navigation
+{"ok":false,"checks":15,"failed":["Nested second proof remains editable at the clicked glyph","Host prose immediately before the embedded theorem","Host prose immediately after the embedded theorem","Last nested proof sentence reveals its exact source","Scrolled Live to Source has one scroll owner without a reset","Ordinary Source wheel scrolls textarea and leaves the PDF peer untouched","Find and Commands can shrink a scrolled Source editor without double bars","Narrow window and pane zoom keep Source in its bounded viewport","Rendered click stays exact with Find and Commands open at narrow zoom"],"errors":0,"geometryOnly":false,"output":"/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-workspace-navigation-baseline"}

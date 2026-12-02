@@ -1,0 +1,154 @@
+{
+  "name": "axiomatex",
+  "version": "1.21.0",
+  "private": true,
+  "description": "Offline LaTeX studio for connected notes, Beamer presentations, and multi-file Render documents with local PDFLaTeX, XeLaTeX, LuaLaTeX, and experimental TeXyoN",
+  "author": "Juan Samuel A. Ordonio",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axiomatex-legal/AxiomaTeX.git"
+  },
+  "homepage": "https://github.com/axiomatex-legal/AxiomaTeX#readme",
+  "bugs": {
+    "url": "https://github.com/axiomatex-legal/AxiomaTeX/issues"
+  },
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node tools/build-windows.cjs",
+    "build:msstore": "node tools/build-windows.cjs --target=appx",
+    "test:node": "node --test tests/*.test.mjs tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.2.0",
+    "electron-builder": "26.15.3",
+    "playwright-core": "1.62.1"
+  },
+  "build": {
+    "appId": "org.axiomnotes.app",
+    "productName": "AxiomaTeX",
+    "electronVersion": "44.2.0",
+    "asar": true,
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/app-identity.cjs",
+      "desktop/permissions.cjs",
+      "desktop/vault-store.cjs",
+      "desktop/vault-save-gate.cjs",
+      "desktop/markdown-import.cjs",
+      "desktop/pdf-store-worker.cjs",
+      "desktop/pdf-store.cjs",
+      "desktop/note-history.cjs",
+      "desktop/search-index-worker.cjs",
+      "desktop/search-index.cjs",
+      "desktop/project-files.cjs",
+      "desktop/image-data.cjs",
+      "desktop/mathpix.cjs",
+      "desktop/fonts.cjs",
+      "desktop/tex-packages.cjs",
+      "desktop/tex-engines.cjs",
+      "desktop/tex-archive.cjs",
+      "desktop/vendor/xz-decompress.cjs",
+      "desktop/vendor/XZ-LICENSE.txt",
+      "desktop/vendor/xz-decompress-provenance.json",
+      "desktop/vendor/TEX-PACKAGES-NOTICE.txt",
+      "desktop/icon.png",
+      "app/src/main/assets/**/*",
+      "LICENSE",
+      "TRADEMARKS.md",
+      "BRANDING-LICENSE.txt",
+      "package.json",
+      "desktop/document-limits.cjs"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false,
+      "icon": "desktop/icon.ico",
+      "artifactName": "AxiomaTeX-Setup-${version}-x64.${ext}"
+    },
+    "nsis": {
+      "installerIcon": "desktop/icon.ico",
+      "uninstallerIcon": "desktop/icon.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AxiomaTeX",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "guid": "79b3cda7-901e-5580-9e51-a30b0a0bf17c"
+    },
+    "appx": {
+      "applicationId": "AxiomaTeX",
+      "backgroundColor": "#f3f1f3",
+      "displayName": "AxiomaTeX",
+      "identityName": "SertackerTex.AxiomaTeX",
+      "publisher": "CN=BDBBBD65-3662-4546-80F4-EADFE878B50B",
+      "publisherDisplayName": "SertackerTex",
+      "artifactName": "AxiomaTeX-${version}-x64.${ext}",
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0",
+      "languages": [
+        "en-US"
+      ],
+      "showNameOnTiles": true
+    },
+    "publish": null,
+    "asarUnpack": [
+      "desktop/pdf-store-worker.cjs",
+      "desktop/search-index-worker.cjs",
+      "desktop/vault-store.cjs",
+      "desktop/image-data.cjs",
+      "desktop/note-history.cjs",
+      "app/src/main/assets/pdf-annotation-export.mjs",
+      "app/src/main/assets/pdf-annotations.mjs",
+      "app/src/main/assets/vendor/pdf-lib.mjs",
+      "app/src/main/assets/note-discovery.mjs",
+      "app/src/main/assets/core.mjs",
+      "app/src/main/assets/beamer-model.mjs",
+      "app/src/main/assets/appearance-colors.mjs",
+      "app/src/main/assets/font-catalog.mjs",
+      "app/src/main/assets/assumption-tracking.mjs",
+      "app/src/main/assets/callout-transforms.mjs",
+      "app/src/main/assets/callouts.mjs",
+      "app/src/main/assets/derivation-replay.mjs",
+      "app/src/main/assets/editor-assist.mjs",
+      "app/src/main/assets/live-source.mjs",
+      "app/src/main/assets/research-backup.mjs",
+      "app/src/main/assets/research-context.mjs",
+      "app/src/main/assets/package-preamble.mjs",
+      "desktop/document-limits.cjs",
+      "app/src/main/assets/document-limits.mjs",
+      "app/src/main/assets/active-resources.mjs",
+      "app/src/main/assets/beamer-rehearsal-model.mjs",
+      "desktop/search-index.cjs",
+      "app/src/main/assets/latex-suite.mjs",
+      "app/src/main/assets/embed-model.mjs",
+      "app/src/main/assets/document-identity.mjs",
+      "app/src/main/assets/layout.mjs",
+      "app/src/main/assets/compiler-config.mjs",
+      "app/src/main/assets/pdf-navigation.mjs",
+      "app/src/main/assets/tex/resources.mjs"
+    ]
+  }
+}

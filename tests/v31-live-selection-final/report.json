@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "name": "Empty editor with a zero-length caret",
+      "ok": true,
+      "comparisons": 6
+    },
+    {
+      "name": "Plain UTF-16, nested native blocks and element boundaries",
+      "ok": true,
+      "comparisons": 174
+    },
+    {
+      "name": "Empty editor and browser trailing BR placeholders",
+      "ok": true,
+      "comparisons": 18
+    },
+    {
+      "name": "Explicit Live placeholder contributes no source",
+      "ok": true,
+      "comparisons": 42
+    },
+    {
+      "name": "Math, wiki links, embeds and partial rendered labels",
+      "ok": true,
+      "comparisons": 234
+    },
+    {
+      "name": "Anchored formulas, wiki links and embeds",
+      "ok": true,
+      "comparisons": 132
+    },
+    {
+      "name": "Protected author setup and postlude retain source and visible offsets",
+      "ok": true,
+      "comparisons": 90
+    },
+    {
+      "name": "Callout wrappers, read-only controls and native empty nested blocks",
+      "ok": true,
+      "comparisons": 162
+    },
+    {
+      "name": "Protected preamble has explicit source and visible caret coordinates",
+      "ok": true
+    },
+    {
+      "name": "Backward and full selections preserve normalized offsets",
+      "ok": true
+    },
+    {
+      "name": "Unfocused/outside selections and supplied target ranges remain independent",
+      "ok": true
+    },
+    {
+      "name": "Repeated caret reads after1100rendered atoms never clone DOM",
+      "ok": true,
+      "clones": 0,
+      "elapsedMs": 27.90000000037253,
+      "expected": {
+        "start": 15398,
+        "end": 15398
+      },
+      "result": {
+        "start": 15398,
+        "end": 15398
+      }
+    },
+    {
+      "name": "No browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

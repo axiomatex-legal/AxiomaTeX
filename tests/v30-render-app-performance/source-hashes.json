@@ -1,0 +1,15 @@
+{
+  "app/src/main/assets/typesetter.mjs": "5816c5efdf23eb8b1a32cc16cdda539f58cf9ee760ccf0451e5021670c7d3281",
+  "app/src/main/assets/tex/engine.mjs": "f1e8f3053caed47417eac89c9f38de754600ab1f6902de9ae135b0abbd2e0b0f",
+  "app/src/main/assets/tex/compile-state.mjs": "9962cfd7dbcd7587ff8046e9798ccce40a03afde18dce2831d1c258a4eb50917",
+  "app/src/main/assets/tex/swiftlatexpdftex.js": "f5e2f8585733484304b78f1930f1629a8d23ca936b8bb7e86bfec5119c3c6ad7",
+  "app/src/main/assets/app.mjs": "54d40fd571fa071ebcfc2b3f487d433d4cd32c4ace15effd5113b19b3e7d6773",
+  "app/src/main/assets/editor.mjs": "c611a15c77c215778ffff5ed969df508d8277d8c1db970e1206d6fcd6ecb144c",
+  "app/src/main/assets/pdf-highlights.mjs": "262628fe7cd0ea7435da8d4db23876225371d2758c9945bdcf9d6951209dd122",
+  "app/src/main/assets/editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70",
+  "app/src/main/assets/editor-tools.mjs": "230e4614781df7fe8442cc98dbf2342f50660840626aa1470cb0befd71f6f2b7",
+  "app/src/main/assets/editor-gutters.mjs": "c459883a509019172d4eb7987dcd9b8f29c8aa4af22d010b2b42e28298c52275",
+  "app/src/main/assets/source-mirror.mjs": "50592e8267355fb2e92865164bdf1ad83f6e348802932eb0a611acd4f1a11cc2",
+  "app/src/main/assets/paged-pdf-preview.mjs": "181852972af1d2e66b5b05dc158c18a8098d6a70ff1736cdc7dce64a9e385454",
+  "app/src/main/assets/pdf-sync.mjs": "8531e0e72be6ce0d7752e70e10c26f92ca0e0bb15c0822db2775565ef3a838e8"
+}

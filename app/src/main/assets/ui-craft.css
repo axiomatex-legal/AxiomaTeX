@@ -1,0 +1,2103 @@
+/* ==========================================================================
+   AxiomaTeX UI Craft & Presentation Polish Layer (v1.21.0)
+   Strictly presentation-layer only: derives every hairline, hover/press wash,
+   focus ring, and scrollbar thumb dynamically from existing theme CSS tokens
+   without altering any base theme palette, syntax highlight color, or feature.
+   ========================================================================== */
+
+:root {
+  /* Concentric Radius Scale */
+  --craft-r-xs: 4px;
+  --craft-r-sm: 5px;
+  --craft-r-md: 6px;
+  --craft-r-lg: 10px;
+  --craft-r-xl: 12px;
+  --craft-r-2xl: 14px;
+
+  /* Theme-Derived Translucent Hairline Borders */
+  --craft-hairline-faint: color-mix(in srgb, var(--ink) 4.5%, transparent);
+  --craft-hairline-subtle: color-mix(in srgb, var(--ink) 6%, transparent);
+  --craft-hairline: color-mix(in srgb, var(--ink) 9%, transparent);
+  --craft-toolbar-divider: color-mix(in srgb, var(--ink) 9%, transparent);
+  --craft-pane-border: color-mix(in srgb, var(--ink) 11%, transparent);
+  --craft-border: color-mix(in srgb, var(--ink) 14%, transparent);
+  --craft-border-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+  --craft-border-hover: color-mix(in srgb, var(--teal) 40%, var(--craft-border));
+  --craft-border-active: color-mix(in srgb, var(--teal) 34%, var(--craft-pane-border));
+
+  /* Theme-Derived Tonal Surface Steps & Ghost Ink */
+  --craft-surface-recessed: color-mix(in srgb, var(--ink) 5%, transparent);
+  --craft-surface-bar: color-mix(in srgb, var(--ink) 2.2%, var(--paper));
+  --craft-ghost-ink: color-mix(in srgb, var(--ink) 80%, var(--muted));
+  --craft-accent-ink: var(--appearance-accent-ink, var(--paper));
+  --craft-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='rgba(0,0,0,0.48)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Theme-Derived Interactive Hover & Tactile Press Washes */
+  --craft-hover-wash: color-mix(in srgb, var(--ink) 5.5%, transparent);
+  --craft-hover-accent: color-mix(in srgb, var(--teal) 9%, transparent);
+  --craft-active-wash: color-mix(in srgb, var(--ink) 9.5%, transparent);
+  --craft-active-accent: color-mix(in srgb, var(--teal) 15%, transparent);
+  --craft-primary-hover: color-mix(in srgb, var(--teal) 88%, var(--ink));
+  --craft-primary-active: color-mix(in srgb, var(--teal) 78%, var(--ink));
+
+  /* 2-Layer Elevation Shadows (Tight Contact + Wide Soft Ambient) */
+  --craft-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.03);
+  --craft-shadow-paper: 0 1px 3px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.08);
+  --craft-shadow-float: 0 1px 3px rgba(0, 0, 0, 0.07), 0 10px 26px rgba(0, 0, 0, 0.11);
+  --craft-shadow-float-up: 0 -1px 3px rgba(0, 0, 0, 0.06), 0 -10px 26px rgba(0, 0, 0, 0.11);
+  --craft-shadow-modal: 0 2px 6px rgba(0, 0, 0, 0.08), 0 18px 42px rgba(0, 0, 0, 0.18);
+  --craft-backdrop: color-mix(in srgb, var(--ink) 32%, transparent);
+
+  /* Crisp Focus Ring & Quiet Scrollbar Thumb */
+  --craft-focus-ring: color-mix(in srgb, var(--teal) 84%, transparent);
+  --craft-scroll-thumb: color-mix(in srgb, var(--ink) 17%, transparent);
+  --craft-scroll-thumb-hover: color-mix(in srgb, var(--ink) 32%, transparent);
+  --craft-scroll-thumb-active: color-mix(in srgb, var(--ink) 44%, transparent);
+
+  /* Targeted Fast Tactile Motion (Never transition: all) */
+  --craft-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --craft-fast: 130ms;
+  --craft-mid: 170ms;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-color-scheme="dark"] {
+  --craft-hairline-faint: color-mix(in srgb, var(--ink) 5.5%, transparent);
+  --craft-hairline-subtle: color-mix(in srgb, var(--ink) 7%, transparent);
+  --craft-hairline: color-mix(in srgb, var(--ink) 10%, transparent);
+  --craft-toolbar-divider: color-mix(in srgb, var(--ink) 10%, transparent);
+  --craft-pane-border: color-mix(in srgb, var(--ink) 12%, transparent);
+  --craft-border: color-mix(in srgb, var(--ink) 15%, transparent);
+  --craft-border-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+  --craft-border-active: color-mix(in srgb, var(--teal) 36%, var(--craft-pane-border));
+  --craft-surface-recessed: color-mix(in srgb, var(--ink) 7.5%, transparent);
+  --craft-surface-bar: color-mix(in srgb, var(--ink) 3.5%, var(--paper));
+  --craft-ghost-ink: color-mix(in srgb, var(--ink) 84%, var(--muted));
+  --craft-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='rgba(255,255,255,0.58)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --craft-hover-wash: color-mix(in srgb, var(--ink) 8%, transparent);
+  --craft-hover-accent: color-mix(in srgb, var(--teal) 13%, transparent);
+  --craft-active-wash: color-mix(in srgb, var(--ink) 13%, transparent);
+  --craft-active-accent: color-mix(in srgb, var(--teal) 20%, transparent);
+  --craft-primary-hover: color-mix(in srgb, var(--teal) 88%, var(--paper));
+  --craft-primary-active: color-mix(in srgb, var(--teal) 78%, var(--paper));
+  --craft-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+  --craft-shadow-paper: 0 1px 3px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.34);
+  --craft-shadow-float: 0 1px 3px rgba(0, 0, 0, 0.34), 0 12px 30px rgba(0, 0, 0, 0.42);
+  --craft-shadow-float-up: 0 -1px 3px rgba(0, 0, 0, 0.30), 0 -12px 30px rgba(0, 0, 0, 0.40);
+  --craft-shadow-modal: 0 2px 8px rgba(0, 0, 0, 0.40), 0 20px 48px rgba(0, 0, 0, 0.55);
+  --craft-backdrop: rgba(0, 0, 0, 0.48);
+  --craft-scroll-thumb: color-mix(in srgb, var(--ink) 20%, transparent);
+  --craft-scroll-thumb-hover: color-mix(in srgb, var(--ink) 36%, transparent);
+  --craft-scroll-thumb-active: color-mix(in srgb, var(--ink) 48%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   1. Typography Refinement & Universal Numeric Stability (tabular-nums)
+   -------------------------------------------------------------------------- */
+:is(
+  .topbar .brand strong,
+  .note-heading input,
+  .graph-header h2,
+  .modal-heading h2,
+  .ap-heading h2,
+  .image-workflow-dialog h2,
+  .discovery-heading h2,
+  .shortcut-manager-dialog h2,
+  .shortcut-footnote-dialog h2,
+  .workspace-new-note-heading h2,
+  .dp-plotter-header h3
+) {
+  letter-spacing: -0.018em;
+  text-rendering: optimizeLegibility;
+}
+
+:is(
+  .note-footer,
+  .compile-status,
+  .note-backlinks-inline,
+  .editor-position,
+  [data-id="word-count"],
+  .backlink-count,
+  .zoom-reset,
+  .graph-footer,
+  .connection-title > span:last-child,
+  .setting-label span,
+  .iw-image-detail,
+  .iw-figure-width output,
+  .beamer-preview-toolbar,
+  .beamer-preview-toolbar input,
+  .beamer-preview-footer,
+  .beamer-all-slides,
+  .beamer-slide-list button > span:first-child,
+  .local-pdf-toolbar,
+  .local-pdf-toolbar input,
+  .local-pdf-status,
+  .pdf-notebook-count,
+  .local-image-status,
+  .dp-bottom,
+  .dp-bottom [data-dp="dimensions"],
+  .dp-layers summary,
+  .dp-selection-badge,
+  .dp-options input[type="number"],
+  .dp-hud,
+  .ap-contrast,
+  .ap-saved-preview,
+  .ap-size-controls input[type="number"],
+  .nh-meta,
+  .nh-stats,
+  .editor-find-count,
+  .note-list-status,
+  .vault-list-status
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. Slim, Quiet, Theme-Matched Pill Scrollbars (Electron 44 / Chromium)
+   Reset scrollbar-width/color on scroll containers using :is() specificity
+   so ::-webkit-scrollbar renders cleanly everywhere (including .editor-scroll),
+   while preserving scrollbar-width: none on .shortcut-primary.
+   -------------------------------------------------------------------------- */
+:is(
+  .modular-workspace,
+  .editor-scroll,
+  .source-editor,
+  .pdf-preview,
+  .note-list,
+  .modal,
+  dialog,
+  .ap-panels,
+  .axiom-popover-card,
+  .backlink-results-popover,
+  .local-pdf-scroll,
+  .local-pdf-annotations,
+  .local-pdf-note-picker,
+  .local-image-scroll,
+  .beamer-slide-stage,
+  .beamer-frame-tabs,
+  .beamer-preview-extras,
+  .beamer-slide-list,
+  .beamer-rehearsal-controls,
+  .beamer-rehearsal-aside,
+  .beamer-rehearsal-dialog-body,
+  .dp-viewport,
+  .dp-tool-rail,
+  .dp-flyout-card,
+  .dp-popover-menu,
+  .dp-layers-popover,
+  .dp-layer-list,
+  .dp-floating-card,
+  .oft-tree-container,
+  .discovery-results,
+  .discovery-saved-list,
+  .editor-clipboard-list,
+  .editor-command-popup,
+  .shortcut-menu,
+  .shortcut-library [data-shortcut-list],
+  .compile-error,
+  .compile-error > pre,
+  .commands-list,
+  .minimized-panes
+) {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--craft-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--craft-scroll-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--craft-scroll-thumb-active);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Preserve intentionally hidden scrollbar on horizontal primary shortcut strip */
+.shortcut-primary {
+  scrollbar-width: none !important;
+}
+.shortcut-primary::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tactile Micro-Interactions, Hover/Press Feedback & Crisp Focus Rings
+   -------------------------------------------------------------------------- */
+button:hover {
+  filter: none;
+}
+
+:where(
+  button,
+  select,
+  summary,
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  textarea
+) {
+  transition:
+    background-color var(--craft-fast) var(--craft-ease),
+    border-color var(--craft-fast) var(--craft-ease),
+    color var(--craft-fast) var(--craft-ease),
+    box-shadow var(--craft-fast) var(--craft-ease),
+    opacity var(--craft-fast) var(--craft-ease),
+    transform var(--craft-fast) var(--craft-ease);
+}
+
+/* Graceful theme-derived hover/press fallback for dialogs, viewers & panels (low specificity via :where) */
+:where(
+  .modal,
+  dialog,
+  .local-pdf-viewer,
+  .beamer-frame-undo,
+  .beamer-frame-warning,
+  .beamer-title-card,
+  .beamer-preview:not(.presenting) .beamer-slide-settings,
+  .ag-focus-bar,
+  .packages-panel,
+  .commands-panel,
+  .workspace-undo,
+  .pdf-highlights-controls
+) button:hover:not(:where(
+  :disabled,
+  .primary-button,
+  .apply-layout,
+  .iw-primary,
+  .dp-primary,
+  .shortcut-save,
+  .vault-create-primary,
+  .document-identity-apply,
+  .command-save-button,
+  .dp-swatch,
+  .ap-done,
+  .primary,
+  .callout-save,
+  .nh-primary,
+  .danger-button,
+  .ap-close,
+  .iw-close,
+  .lw-close,
+  [data-close],
+  [data-vault-close],
+  [data-replay="apply"],
+  [data-notation="apply"],
+  [data-project="save"],
+  [type="submit"],
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .ap-tabs button,
+  .ap-presets > button,
+  .ap-reading-card,
+  .ap-palette button,
+  .embed-picker-bar button,
+  .font-download-form > button
+)) {
+  background-color: var(--craft-hover-accent);
+  border-color: var(--craft-border-hover);
+}
+
+:where(
+  .modal,
+  dialog,
+  .local-pdf-viewer,
+  .beamer-frame-undo,
+  .beamer-frame-warning,
+  .beamer-title-card,
+  .beamer-preview:not(.presenting) .beamer-slide-settings,
+  .ag-focus-bar,
+  .packages-panel,
+  .commands-panel,
+  .workspace-undo,
+  .pdf-highlights-controls
+) button:active:not(:where(
+  :disabled,
+  .primary-button,
+  .apply-layout,
+  .iw-primary,
+  .dp-primary,
+  .shortcut-save,
+  .vault-create-primary,
+  .document-identity-apply,
+  .command-save-button,
+  .dp-swatch,
+  .ap-done,
+  .primary,
+  .callout-save,
+  .nh-primary,
+  .danger-button,
+  .ap-close,
+  .iw-close,
+  .lw-close,
+  [data-close],
+  [data-vault-close],
+  [data-replay="apply"],
+  [data-notation="apply"],
+  [data-project="save"],
+  [type="submit"],
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .ap-tabs button,
+  .ap-presets > button,
+  .ap-reading-card,
+  .ap-palette button,
+  .embed-picker-bar button,
+  .font-download-form > button
+)) {
+  background-color: var(--craft-active-accent);
+}
+
+/* Secondary modal/dialog action buttons stay responsive above custom-theme toolbar fills */
+html:root body :where(.modal, dialog, .packages-panel) :is(.button, .iw-button):hover:not(:where(
+  :disabled,
+  .primary-button,
+  .apply-layout,
+  .iw-primary,
+  .vault-create-primary,
+  .ap-done,
+  .primary,
+  .danger-button,
+  [data-close],
+  [data-vault-close]
+)) {
+  background-color: var(--craft-hover-accent);
+  border-color: var(--craft-border-hover);
+}
+
+html:root body :where(.modal, dialog, .packages-panel) :is(.button, .iw-button):active:not(:where(
+  :disabled,
+  .primary-button,
+  .apply-layout,
+  .iw-primary,
+  .vault-create-primary,
+  .ap-done,
+  .primary,
+  .danger-button,
+  [data-close],
+  [data-vault-close]
+)) {
+  background-color: var(--craft-active-accent);
+}
+
+/* Primary accent CTA buttons: theme-harmonized hover & press (never filter brightness) */
+html:root body :where(
+  .primary-button,
+  .apply-layout,
+  .iw-primary,
+  .shortcut-save,
+  .vault-create-primary,
+  .document-identity-apply,
+  .command-save-button,
+  .ap-name-dialog button[type="submit"],
+  [data-id="download-name-modal"] .button.primary,
+  .callout-save,
+  [data-replay="apply"],
+  .embed-picker-bar button,
+  .font-download-form > button,
+  [data-notation="apply"],
+  .nh-primary,
+  [data-project="save"]
+):hover:not(:disabled) {
+  background-color: var(--craft-primary-hover);
+  border-color: var(--craft-primary-hover);
+  filter: none;
+}
+
+html:root body :where(
+  .primary-button,
+  .apply-layout,
+  .iw-primary,
+  .shortcut-save,
+  .vault-create-primary,
+  .document-identity-apply,
+  .command-save-button,
+  .ap-name-dialog button[type="submit"],
+  [data-id="download-name-modal"] .button.primary,
+  .callout-save,
+  [data-replay="apply"],
+  .embed-picker-bar button,
+  .font-download-form > button,
+  [data-notation="apply"],
+  .nh-primary,
+  [data-project="save"]
+):active:not(:disabled) {
+  background-color: var(--craft-primary-active);
+  border-color: var(--craft-primary-active);
+  transform: translateY(0.5px);
+}
+
+/* Destructive modal CTA hover & press (derived from --error-ink) */
+html:root body .modal .button.danger-button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--error-ink, currentColor) 11%, var(--paper));
+  border-color: color-mix(in srgb, var(--error-ink, currentColor) 62%, var(--craft-border));
+  color: var(--error-ink, currentColor);
+}
+
+html:root body .modal .button.danger-button:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--error-ink, currentColor) 18%, var(--paper));
+}
+
+/* Tactile micro-press strictly on standalone & icon buttons (zero blur/jitter on tabs or menus) */
+:is(
+  .topbar .top-actions .button,
+  .workspace-pane-toolbar .pane-minimize,
+  .workspace-pane-toolbar .pane-close,
+  .workspace-pane-toolbar .pane-new-deck-button,
+  .round-button,
+  .pane-sync-controls button,
+  .local-image-empty-button,
+  .modal .button,
+  .workspace-new-note-dialog button,
+  .image-workflow-dialog .iw-button,
+  .ap-presets > button,
+  .ap-footer button,
+  .ap-save-theme,
+  .ap-saved-actions button,
+  .beamer-add-frame,
+  .beamer-all-slides,
+  .beamer-preview-toolbar button,
+  .local-pdf-toolbar button,
+  .local-image-toolbar button,
+  .dp-toolbar button:not(.dp-menu-trigger),
+  .dp-rail-btn
+):active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+/* Crisp theme-derived :focus-visible ring everywhere (never on mouse click) */
+:is(button, input, textarea, select, [contenteditable], summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--craft-focus-ring);
+  outline-offset: 2px;
+}
+
+:is(
+  .workspace-pane-toolbar,
+  .formula-tools,
+  .pane-header-menus,
+  .segmented,
+  .note-footer,
+  .dp-toolbar,
+  .dp-options,
+  .dp-tool-rail,
+  .dp-bottom,
+  .editor-find-panel,
+  .editor-clipboard-panel,
+  .oft-toolbar
+) :is(button, input, select, summary):focus-visible {
+  outline-offset: 1px;
+}
+
+.ap-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Shell Chrome, Ghost Secondary Controls, Visual Hierarchy & Quiet Chrome
+   -------------------------------------------------------------------------- */
+html:root body header.topbar {
+  background: color-mix(in srgb, var(--paper) 42%, var(--bg));
+  border-bottom: 1px solid var(--craft-hairline-subtle);
+  box-shadow: none;
+  min-height: 36px;
+  padding: 3px 10px;
+  gap: 8px;
+}
+
+html:root body header.topbar .brand strong {
+  font-size: 18px;
+  line-height: 20px;
+}
+
+html:root body header.topbar .brand-mark {
+  width: 21px;
+  height: 21px;
+}
+
+html:root body header.topbar .workspace-mode-switch {
+  background: var(--craft-surface-recessed);
+  border: 1px solid var(--craft-hairline);
+  border-radius: var(--craft-r-lg);
+  padding: 2px;
+  gap: 2px;
+}
+
+html:root body header.topbar .workspace-mode-switch button {
+  border: 1px solid transparent;
+  border-radius: calc(var(--craft-r-lg) - 2px);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 3px 9px;
+  font-size: calc(11px * var(--ui-scale, 1));
+}
+
+html:root body header.topbar .workspace-mode-switch button:hover:not([aria-pressed="true"]):not(:disabled) {
+  color: var(--ink);
+  background-color: var(--craft-hover-wash);
+}
+
+html:root body header.topbar .workspace-mode-switch button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--craft-hairline);
+  box-shadow: var(--craft-shadow-xs);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Secondary topbar actions: borderless ghost pills at rest, crisp wash on hover */
+html:root body header.topbar .top-actions {
+  gap: 3px;
+}
+
+html:root body header.topbar .top-actions .button {
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--craft-r-md);
+  color: var(--craft-ghost-ink);
+  font-weight: 500;
+  min-height: 26px;
+  padding: 3px 8px;
+  font-size: calc(11px * var(--ui-scale, 1));
+}
+
+html:root body header.topbar .top-actions .workspace-search-icon {
+  width: 27px;
+  min-height: 26px;
+  padding: 3px;
+}
+
+html:root body header.topbar .top-actions .button:hover:not(:disabled) {
+  background-color: var(--craft-hover-wash);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+html:root body header.topbar .top-actions .button:active:not(:disabled) {
+  background-color: var(--craft-active-wash);
+}
+
+html:root body header.topbar .top-actions .button[aria-expanded="true"] {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+/* Primary topbar CTA (+ New note / + New presentation): unmistakable theme-accent pill */
+html:root body header.topbar .top-actions #new-note {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--craft-accent-ink);
+  font-weight: 600;
+  padding-inline: 10px;
+  margin-inline: 2px;
+  box-shadow: var(--craft-shadow-xs);
+}
+
+html:root body header.topbar .top-actions #new-note:hover:not(:disabled) {
+  background-color: var(--craft-primary-hover);
+  border-color: var(--craft-primary-hover);
+  color: var(--craft-accent-ink);
+}
+
+html:root body header.topbar .top-actions #new-note:active:not(:disabled) {
+  background-color: var(--craft-primary-active);
+  border-color: var(--craft-primary-active);
+}
+
+/* Tightened outer workspace frame & crisp single-hairline docked panes */
+html:root body .modular-workspace {
+  padding: 4px 5px 5px;
+}
+
+html:root body .modular-workspace .workspace-pane {
+  border: 1px solid var(--craft-hairline);
+  border-radius: var(--craft-r-lg);
+  box-shadow: none;
+}
+
+html:root body .modular-workspace .workspace-pane.active-pane {
+  border-color: var(--craft-border-active);
+  box-shadow: none;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar {
+  background: var(--craft-surface-bar);
+  border-bottom: 1px solid var(--craft-hairline-faint);
+  border-radius: calc(var(--craft-r-lg) - 1px) calc(var(--craft-r-lg) - 1px) 0 0;
+  min-height: 28px;
+  padding: 2px 6px;
+  gap: 3px;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar :is(button:not(.pane-drag-handle), select, .pane-options > summary) {
+  height: 24px;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom > button {
+  height: 20px;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-drag-handle {
+  opacity: 0.34;
+  border-radius: var(--craft-r-xs);
+  height: 24px;
+  padding: 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-drag-handle:hover,
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-drag-handle:focus-visible {
+  opacity: 0.9;
+  background-color: var(--craft-hover-wash);
+}
+
+/* Quiet borderless ghost controls & sleek custom selects in pane titlebar */
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar :is(button:not(.pane-drag-handle), select, .pane-options > summary) {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: var(--craft-r-sm);
+  color: var(--craft-ghost-ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar select {
+  appearance: none;
+  background-image: var(--craft-chevron);
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 11px 11px;
+  padding: 0 20px 0 7px;
+  color: var(--ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar select.pane-type-select {
+  width: auto;
+  min-width: 68px;
+  max-width: 96px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar :where(button:not(.pane-drag-handle):not([aria-expanded="true"]), select, .pane-options > summary):hover:not(:disabled) {
+  background-color: var(--craft-hover-wash);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar :where(button:not(.pane-drag-handle):not([aria-expanded="true"]), .pane-options > summary):active:not(:disabled) {
+  background-color: var(--craft-active-wash);
+}
+
+/* Concentric Recessed Pane Zoom Pill (6px outer, 1px pad -> 5px inner) */
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom {
+  background: var(--craft-surface-recessed);
+  border: 1px solid transparent;
+  border-radius: var(--craft-r-md);
+  padding: 1px;
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom:hover {
+  border-color: var(--craft-hairline);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom > button {
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--craft-r-md) - 1px);
+  color: var(--craft-ghost-ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom > button:hover:not(:disabled) {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom .zoom-reset {
+  border-radius: 0;
+  border-inline: 1px solid var(--craft-hairline-subtle);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-zoom > button:active:not(:disabled) {
+  background-color: var(--craft-active-accent);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-minimize {
+  margin-left: 2px;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-minimize:hover:not(:disabled) {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-close:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--error-ink, var(--ink)) 10%, transparent);
+  color: var(--error-ink, var(--ink));
+}
+
+/* Quiet Ghost Menu Triggers in De-Sliced Unified Note / PDF / Render Header */
+html:root body .modular-workspace .workspace-pane .pane-body .note-header-row {
+  background: var(--paper);
+  min-height: 28px;
+  height: auto;
+  padding: 2px 10px 1px;
+  border-bottom: 1px solid transparent;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body[data-editor-mode="pdf"] .note-header-row {
+  border-bottom-color: var(--craft-hairline-subtle);
+  padding-bottom: 3px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--craft-ghost-ink);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger:hover:not(:disabled),
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger[aria-expanded="true"] {
+  background: var(--craft-hover-accent);
+  border-color: transparent;
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger:active:not(:disabled) {
+  background: var(--craft-active-accent);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger.axiom-pdf-export-trigger {
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+  border-color: color-mix(in srgb, var(--teal) 24%, transparent);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger.axiom-pdf-export-trigger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
+  border-color: color-mix(in srgb, var(--teal) 36%, transparent);
+}
+
+/* Concentric Segmented Mode Control (7px outer, 2px pad -> 5px inner) */
+html:root body .modular-workspace .workspace-pane .pane-body .note-header-row .segmented,
+html:root body .modular-workspace .workspace-pane .pane-body .segmented {
+  background: var(--craft-surface-recessed);
+  border: 1px solid var(--craft-hairline);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 1px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-header-row .segmented button,
+html:root body .modular-workspace .workspace-pane .pane-body .segmented button {
+  border-radius: 5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .segmented button:not([aria-selected="true"]):hover:not(:disabled) {
+  color: var(--ink);
+  background-color: var(--craft-hover-wash);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .segmented button[aria-selected="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--craft-shadow-xs);
+}
+
+/* Unified Paper Formatting Toolbar with Scannable Clusters (100% Visible Controls) */
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools {
+  background: var(--paper);
+  border-bottom: 1px solid var(--craft-hairline-subtle);
+  padding: 2px 8px 4px;
+  gap: 2px;
+  row-gap: 3px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools.custom-shortcut-toolbar {
+  padding: 2px 8px 4px;
+  gap: 2px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools.custom-shortcut-toolbar > .shortcut-toolbar-group {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 2px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .shortcut-primary {
+  flex: 0 1 auto;
+  gap: 2px;
+  padding-right: 0;
+  border-right: 0;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .shortcut-more {
+  margin-left: 2px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools :is(button, .latex-extra-tools > summary) {
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--craft-r-sm);
+  color: var(--craft-ghost-ink);
+  height: 23px;
+  min-height: 23px;
+  padding: 0 5px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools :is(
+  [data-id="insert-image"],
+  .formula-action-button,
+  .callout-offer,
+  .shortcut-more,
+  [data-language-open],
+  .editor-tool-buttons > button
+) {
+  padding: 0 5.5px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools :is([data-id="undo-button"], [data-id="redo-button"]) {
+  min-width: 21px;
+  padding: 0 4px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools [data-id="redo-button"] {
+  margin-left: -1px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .callout-offer:not([hidden]) {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+  font-weight: 500;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools :is(button, .latex-extra-tools > summary):hover:not(:disabled):not(:where([aria-expanded="true"], [aria-pressed="true"])) {
+  background-color: var(--craft-hover-accent);
+  border-color: transparent;
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools :is(button, .latex-extra-tools > summary):active:not(:disabled),
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools button[aria-expanded="true"],
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools button[aria-pressed="true"] {
+  background-color: var(--craft-active-accent);
+  border-color: color-mix(in srgb, var(--teal) 26%, transparent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .editor-tool-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* Uniform 13px vertical cluster hairlines (Math | Text | Insert | History | Language | Tools) */
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .shortcut-primary > :is(
+  [data-shortcut-id="inline"],
+  [data-shortcut-id="display"],
+  [data-shortcut-id="frac"],
+  [data-shortcut-id="align"]
+) + :is([data-shortcut-id="textbf"], [data-shortcut-id="textit"]),
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools > :is(
+  [data-id="insert-image"],
+  [data-id="undo-button"],
+  [data-language-open],
+  .editor-tool-buttons
+) {
+  position: relative;
+  margin-left: 7px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .shortcut-primary > :is(
+  [data-shortcut-id="inline"],
+  [data-shortcut-id="display"],
+  [data-shortcut-id="frac"],
+  [data-shortcut-id="align"]
+) + :is([data-shortcut-id="textbf"], [data-shortcut-id="textit"])::before,
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools > :is(
+  [data-id="insert-image"],
+  [data-id="undo-button"],
+  [data-language-open],
+  .editor-tool-buttons
+)::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 1px;
+  height: 13px;
+  transform: translateY(-50%);
+  background: var(--craft-toolbar-divider);
+  pointer-events: none;
+}
+
+@container (max-width: 680px) {
+  html:root body .modular-workspace .workspace-pane .pane-body .formula-tools.custom-shortcut-toolbar {
+    flex-wrap: wrap;
+  }
+
+  html:root body .modular-workspace .workspace-pane .pane-body .formula-tools.custom-shortcut-toolbar > .shortcut-toolbar-group {
+    flex: 1 0 100%;
+  }
+
+  html:root body .modular-workspace .workspace-pane .pane-body .formula-tools > [data-id="insert-image"] {
+    margin-left: 0;
+  }
+
+  html:root body .modular-workspace .workspace-pane .pane-body .formula-tools > [data-id="insert-image"]::before {
+    display: none;
+  }
+}
+
+/* Clean Editorial Editor Gutter & Accent Active-Line Indicator */
+html:root body .editor-gutter-overlay .editor-gutter-rail {
+  background: transparent;
+  border-right: 1px solid var(--craft-hairline-subtle);
+}
+
+html:root body .editor-gutter-overlay .editor-gutter-number {
+  color: color-mix(in srgb, var(--muted) 68%, transparent);
+}
+
+html:root body .editor-gutter-overlay .editor-gutter-number.is-current {
+  color: var(--teal);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--teal) 7%, transparent);
+  box-shadow: inset 2px 0 0 var(--teal);
+  border-radius: 0;
+}
+
+/* Unified Slim Precision Footer Instrumentation & Quiet Backlinks Pill */
+html:root body .modular-workspace .workspace-pane .pane-body .note-footer {
+  background: var(--paper);
+  border-top: 1px solid var(--craft-hairline-faint);
+  min-height: 22px;
+  padding: 2px 10px;
+  gap: 10px;
+  font-size: calc(10px * var(--ui-scale, 1));
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-backlinks-inline > summary {
+  background: var(--craft-surface-recessed);
+  border-color: transparent;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-backlinks-inline > summary:hover,
+html:root body .modular-workspace .workspace-pane .pane-body .note-backlinks-inline[open] > summary {
+  background: var(--craft-hover-accent);
+  border-color: color-mix(in srgb, var(--teal) 26%, transparent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-footer [data-id="word-count"] {
+  font-size: inherit;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-footer .editor-position {
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-footer .compile-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: inherit;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-footer .compile-status[data-state="error"] {
+  color: var(--error-ink);
+}
+
+html:root body .modular-workspace .workspace-pane .pane-body .note-footer .compile-status:hover:not(:disabled) {
+  color: var(--teal);
+}
+
+/* Harmonized Chrome & Quiet Footers Across Beamer, Local PDF, Local Image, Graph & Drawing Panes */
+html:root body .modular-workspace .workspace-pane .beamer-frame-strip {
+  padding: 3px 8px 2px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--craft-hairline-faint);
+}
+
+html:root body .modular-workspace .workspace-pane .beamer-frame-heading {
+  padding: 2px 10px 1px;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+}
+
+html:root body .modular-workspace .workspace-pane .beamer-preview:not(.presenting) .beamer-preview-toolbar {
+  padding: 4px 10px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--craft-hairline-subtle);
+}
+
+html:root body .modular-workspace .workspace-pane :is(.local-pdf-toolbar, .local-image-toolbar) {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--craft-hairline-subtle);
+}
+
+html:root body .modular-workspace .workspace-pane .drawing-panel .dp-toolbar {
+  min-height: 30px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--craft-hairline-faint);
+}
+
+html:root body .modular-workspace .workspace-pane .drawing-panel .dp-options {
+  min-height: 28px;
+  padding: 2px 6px;
+  border-bottom: 1px solid var(--craft-hairline-subtle);
+}
+
+html:root body .modular-workspace .workspace-pane :is(
+  .graph-footer,
+  .beamer-preview:not(.presenting) .beamer-preview-footer,
+  .local-pdf-status,
+  .local-image-status
+) {
+  min-height: 22px;
+  padding: 3px 10px;
+  border-top: 1px solid var(--craft-hairline-faint);
+  font-size: calc(10px * var(--ui-scale, 1));
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .drawing-panel .dp-bottom {
+  border-top-color: var(--craft-hairline-faint);
+}
+
+/* Custom Sleek Chevrons on Form & Dialog <select> Controls */
+html:root body :is(
+  .axiom-popover-card .pdf-layout-toolbar select,
+  .pane-body .pdf-layout-toolbar select,
+  .appearance-dialog .ap-field select,
+  .appearance-dialog .ap-saved-themes > select,
+  .modal-backdrop .modal select,
+  .workspace-new-note-dialog select,
+  .image-workflow-dialog select,
+  .link-workflow-dialog select,
+  .beamer-slide-settings select,
+  .beamer-rehearsal-dialog select,
+  .beamer-slide-list-dialog select,
+  .oft-inline-panel select,
+  dialog select
+) {
+  background-image: var(--craft-chevron);
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 11px 11px;
+  padding-right: 26px;
+}
+
+html:root body .workspace-pane .drawing-panel :is(
+  .dp-prop select,
+  .dp-prop-group select,
+  .dp-export-row select,
+  .dp-zoom select,
+  .dp-plotter-dialog select
+) {
+  background-image: var(--craft-chevron);
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 10px 10px;
+  padding-right: 17px;
+}
+
+@supports not (appearance: base-select) {
+  html:root body select {
+    appearance: none;
+  }
+}
+
+/* Tier 2: Height-Safe Theme-Native Popups for All Remaining Native <select> Menus */
+@supports (appearance: base-select) {
+  html:root body select,
+  html:root body select::picker(select) {
+    appearance: base-select;
+  }
+
+  html:root body select {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 0;
+    line-height: 1.2;
+  }
+
+  html:root body select::picker-icon {
+    display: none;
+  }
+
+  html:root body select::picker(select) {
+    box-sizing: border-box;
+    padding: 4px;
+    margin-block: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--craft-border);
+    border-radius: var(--craft-r-lg);
+    box-shadow: var(--craft-shadow-float);
+    font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+    font-size: calc(12px * var(--ui-scale, 1));
+    min-inline-size: max(anchor-size(width), 132px);
+    max-block-size: min(320px, 60dvh);
+    overflow-y: auto;
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  html:root body select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: calc(var(--craft-r-lg) - 4px);
+    background: transparent;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition:
+      background-color var(--craft-fast) var(--craft-ease),
+      color var(--craft-fast) var(--craft-ease);
+  }
+
+  html:root body select option:hover,
+  html:root body select option:focus-visible {
+    background-color: var(--craft-hover-wash);
+    color: var(--ink);
+  }
+
+  html:root body select option:checked {
+    background-color: var(--craft-hover-accent);
+    color: var(--teal);
+  }
+
+  html:root body select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--teal);
+    font-size: 11px;
+  }
+
+  /* Strictly preserve compact Figure Studio heights under base-select */
+  html:root body .workspace-pane .drawing-panel :is(.dp-prop select, .dp-prop-group select, .dp-zoom select) {
+    height: 22px;
+    min-height: 22px;
+    padding-block: 0;
+  }
+}
+
+/* Primary Done CTA in Appearance Dialog */
+html:root body dialog.appearance-dialog .ap-footer .ap-done {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--craft-accent-ink);
+  font-weight: 600;
+  padding: 8px 16px;
+  box-shadow: var(--craft-shadow-xs);
+}
+
+html:root body dialog.appearance-dialog .ap-footer .ap-done:hover:not(:disabled) {
+  background: var(--craft-primary-hover);
+  border-color: var(--craft-primary-hover);
+  color: var(--craft-accent-ink);
+}
+
+html:root body dialog.appearance-dialog .ap-footer .ap-done:active:not(:disabled) {
+  background: var(--craft-primary-active);
+  border-color: var(--craft-primary-active);
+}
+
+/* Beamer Host Ghost Controls */
+html:root body .modular-workspace .workspace-pane .beamer-note-host .note-access button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--craft-ghost-ink);
+}
+
+html:root body .modular-workspace .workspace-pane .beamer-note-host .note-access button:hover:not(:disabled) {
+  background: var(--craft-hover-accent);
+  border-color: transparent;
+  color: var(--teal);
+}
+
+/* --------------------------------------------------------------------------
+   5. Machined Split-Pane Dividers, Anchored Sync Pill, Graph Pane & States
+   -------------------------------------------------------------------------- */
+html:root body .modular-workspace .pane-divider {
+  width: 8px;
+  border-radius: var(--craft-r-xs);
+  transition: background-color var(--craft-fast) var(--craft-ease);
+}
+
+html:root body .modular-workspace.stacked .pane-divider {
+  width: auto;
+  height: 8px;
+}
+
+html:root body .modular-workspace .pane-divider::before,
+html:root body .modular-workspace .pane-divider.has-pdf-sync::before {
+  left: 50%;
+  right: auto;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  height: auto;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--craft-hairline);
+  opacity: 0.82;
+  transition:
+    background-color var(--craft-fast) var(--craft-ease),
+    opacity var(--craft-fast) var(--craft-ease),
+    width var(--craft-fast) var(--craft-ease),
+    height var(--craft-fast) var(--craft-ease);
+}
+
+html:root body .modular-workspace.stacked .pane-divider::before,
+html:root body .modular-workspace.stacked .pane-divider.has-pdf-sync::before {
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  bottom: auto;
+  width: auto;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+html:root body .modular-workspace .pane-divider:hover,
+html:root body .modular-workspace .pane-divider:focus-visible {
+  background-color: color-mix(in srgb, var(--teal) 5%, transparent);
+}
+
+html:root body .modular-workspace .pane-divider:hover::before,
+html:root body .modular-workspace .pane-divider:focus-visible::before,
+html:root body .modular-workspace.resizing .pane-divider::before {
+  width: 2px;
+  background: var(--teal);
+  opacity: 0.92;
+}
+
+html:root body .modular-workspace.stacked .pane-divider:hover::before,
+html:root body .modular-workspace.stacked .pane-divider:focus-visible::before,
+html:root body .modular-workspace.stacked.resizing .pane-divider::before {
+  width: auto;
+  height: 2px;
+  background: var(--teal);
+  opacity: 0.92;
+}
+
+html:root body .modular-workspace .pane-divider.has-pdf-sync {
+  width: 24px;
+  overflow: visible;
+  z-index: 6;
+}
+
+html:root body .modular-workspace.stacked .pane-divider.has-pdf-sync {
+  width: auto;
+  height: 24px;
+}
+
+/* Concentric Anchored Floating Sync Pill (8px outer - 2px pad = 6px inner) */
+html:root body .modular-workspace .pane-divider .pane-sync-controls {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2px;
+  gap: 1px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--craft-border);
+  box-shadow: var(--craft-shadow-float);
+}
+
+html:root body .modular-workspace.stacked .pane-divider .pane-sync-controls {
+  flex-direction: row;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+html:root body .modular-workspace .pane-divider .pane-sync-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--craft-ghost-ink);
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: none;
+}
+
+html:root body .modular-workspace .pane-divider .pane-sync-controls button:hover:not(:disabled) {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .pane-divider .pane-sync-controls button:active:not(:disabled) {
+  background-color: var(--craft-active-accent);
+}
+
+/* Graph Pane: elevated "+", recessed Browse/Delete segmented control, unified zoom pill & pill badge */
+html:root body .modular-workspace .workspace-pane .graph-pane .round-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--craft-border);
+  box-shadow: var(--craft-shadow-xs);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .round-button:hover:not(:disabled) {
+  border-color: var(--craft-border-hover);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-action-mode {
+  display: inline-flex;
+  width: fit-content;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--craft-surface-recessed);
+  border: 1px solid var(--craft-hairline);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-action-mode button {
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-action-mode button:hover:not([aria-pressed="true"]):not(:disabled) {
+  color: var(--ink);
+  background: var(--craft-hover-wash);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-action-mode button[aria-pressed="true"] {
+  font-weight: 500;
+  background: var(--paper);
+  border-color: var(--craft-hairline);
+  color: var(--ink);
+  box-shadow: var(--craft-shadow-xs);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-header {
+  padding: 12px 16px 6px;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-header h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-help {
+  padding: 0 16px 8px;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-mode-hint {
+  min-height: 16px;
+  margin-bottom: 4px;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 1px solid var(--craft-hairline);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-stage > .graph-container {
+  flex: 1 1 auto;
+  min-height: 160px;
+  width: 100%;
+  height: 100%;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-stage > .graph-controls {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-stage > .graph-controls > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 1px solid var(--craft-hairline);
+  box-shadow: var(--craft-shadow-xs);
+  color: var(--muted);
+  font-size: 10px;
+  pointer-events: auto;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-controls > div {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--craft-r-lg);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border: 1px solid var(--craft-border);
+  box-shadow: var(--craft-shadow-float);
+  pointer-events: auto;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-controls button {
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--craft-r-lg) - 3px);
+  height: 24px;
+  min-width: 24px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--craft-ghost-ink);
+  font-weight: 500;
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-controls button:hover:not(:disabled) {
+  background: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .graph-pane .graph-controls .graph-rebalance-btn {
+  border-left: 1px solid var(--craft-hairline);
+  margin-left: 2px;
+  padding-left: 8px;
+  font-size: 12.5px;
+}
+
+/* Concept Maps non-intrusive Top HUD: Quick Filter + Local Depth Pill */
+.graph-hud-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 130px;
+  min-width: 100px;
+  max-width: 210px;
+  padding: 2px 8px;
+  height: 28px;
+  border-radius: var(--craft-r-lg);
+  border: 1px solid var(--craft-border);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  box-shadow: var(--craft-shadow-xs);
+}
+
+.graph-hud-filter:focus-within {
+  border-color: var(--craft-border-active);
+  box-shadow: var(--craft-shadow-float);
+}
+
+.graph-filter-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 0;
+  outline: none;
+}
+
+.graph-filter-input::placeholder {
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+.graph-filter-count {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--craft-hover-accent);
+}
+
+.graph-depth-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  height: 28px;
+  border-radius: var(--craft-r-lg);
+  border: 1px solid var(--craft-border);
+  background: color-mix(in srgb, var(--craft-surface-recessed) 85%, var(--paper));
+  box-shadow: var(--craft-shadow-xs);
+}
+
+.graph-depth-segmented button {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--craft-r-lg) - 3px);
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.graph-depth-segmented button:hover:not([aria-pressed="true"]):not(:disabled) {
+  color: var(--ink);
+  background: var(--craft-hover-wash);
+}
+
+.graph-depth-segmented button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--craft-hairline);
+  color: var(--ink);
+  box-shadow: var(--craft-shadow-xs);
+}
+
+.connection-title > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--craft-surface-recessed);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.connections,
+.graph-footer,
+.connections button {
+  border-color: var(--craft-hairline);
+}
+
+.connections button {
+  border-radius: var(--craft-r-md);
+  padding: 8px;
+  margin-inline: -8px;
+  width: calc(100% + 16px);
+}
+
+.connections button:hover {
+  background-color: var(--craft-hover-wash);
+  color: var(--ink);
+}
+
+.language-tabs button {
+  font-weight: 500;
+}
+
+.language-tabs button[aria-selected="true"] {
+  font-weight: 500;
+  background-color: var(--craft-hover-accent);
+}
+
+/* PDF Preview Paper Elevation & Empty States */
+.pdf-preview canvas {
+  box-shadow: var(--craft-shadow-paper);
+  border-radius: 2px;
+}
+
+.empty-preview,
+.beamer-empty-preview,
+.workspace-all-minimized {
+  color: var(--muted);
+  opacity: 0.88;
+}
+
+.pane-body .compile-error {
+  border-top-color: color-mix(in srgb, var(--error-ink) 26%, var(--craft-hairline));
+}
+
+html:root body .minimized-panes {
+  padding: 3px 8px;
+  gap: 5px;
+  min-height: 26px;
+  background: color-mix(in srgb, var(--paper) 34%, var(--bg));
+  border-top: 1px solid var(--craft-hairline-subtle);
+  font-size: calc(10.5px * var(--ui-scale, 1));
+}
+
+html:root body .minimized-panes .minimized-label {
+  font-size: calc(9.5px * var(--ui-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-right: 2px;
+}
+
+html:root body .minimized-panes button {
+  min-height: 22px;
+  height: auto;
+  padding: 2px 8px;
+  border-radius: var(--craft-r-xs);
+  border: 1px solid var(--craft-hairline);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  color: var(--craft-ghost-ink);
+  font-size: calc(10.5px * var(--ui-scale, 1));
+  font-weight: 500;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+html:root body .minimized-panes button:hover:not(:disabled) {
+  background: var(--paper);
+  border-color: var(--craft-border-hover);
+  color: var(--teal);
+}
+
+html:root body .minimized-panes button:active:not(:disabled) {
+  background: var(--craft-active-accent);
+}
+
+.workspace-undo {
+  border-top-color: var(--craft-hairline);
+}
+
+.workspace-undo button {
+  border-color: var(--craft-border);
+}
+
+/* --------------------------------------------------------------------------
+   6. Concentric Floating Menus, Modals, Static Dialogs & Overlays
+   -------------------------------------------------------------------------- */
+.pane-options > div {
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid var(--craft-border);
+  border-radius: var(--craft-r-lg);
+  box-shadow: var(--craft-shadow-float);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-options > div button {
+  height: auto;
+  min-height: 28px;
+  justify-content: flex-start;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: calc(var(--craft-r-lg) - 4px);
+  padding: 6px 9px;
+  background-color: transparent;
+  color: var(--ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-options > div button:hover:not(:disabled) {
+  background-color: var(--craft-hover-accent);
+  border-color: var(--craft-border-hover);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-options > div button:active:not(:disabled) {
+  background-color: var(--craft-active-accent);
+}
+
+.workspace-menu {
+  top: 42px;
+  right: 12px;
+  padding: 10px;
+  gap: 6px;
+  border: 1px solid var(--craft-border);
+  border-radius: var(--craft-r-lg);
+  box-shadow: var(--craft-shadow-float);
+}
+
+.workspace-menu button {
+  border-color: var(--craft-border);
+  border-radius: var(--craft-r-md);
+  padding: 7px 10px;
+}
+
+.workspace-menu button:hover:not(:disabled) {
+  background-color: var(--craft-hover-accent);
+  border-color: var(--craft-border-hover);
+}
+
+.workspace-menu button:active:not(:disabled) {
+  background-color: var(--craft-active-accent);
+}
+
+.vault-context-menu {
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid var(--craft-border);
+  border-radius: var(--craft-r-lg);
+  box-shadow: var(--craft-shadow-float);
+}
+
+.vault-context-menu .vault-context-item {
+  border-radius: calc(var(--craft-r-lg) - 4px);
+}
+
+/* Modals & Static Workflow Dialogs: 2-Layer Elevation + Theme-Derived Backdrop */
+.modal-backdrop {
+  background: var(--craft-backdrop);
+}
+
+.modal,
+.workspace-new-note-dialog,
+.image-workflow-dialog,
+.link-workflow-dialog {
+  border: 1px solid var(--craft-border);
+  border-radius: var(--craft-r-2xl);
+  box-shadow: var(--craft-shadow-modal);
+}
+
+:is(.workspace-new-note-dialog, .image-workflow-dialog, .link-workflow-dialog)::backdrop {
+  background: var(--craft-backdrop);
+}
+
+.modal input[type="search"],
+.modal input:not([type]),
+.modal textarea,
+.modal select,
+.workspace-new-note-dialog input,
+.workspace-new-note-dialog select,
+.image-workflow-dialog .iw-field input,
+.image-workflow-dialog .iw-field textarea,
+.image-workflow-dialog .iw-field select,
+.link-workflow-dialog .lw-form input,
+.link-workflow-dialog .lw-form select,
+.vault-create-form input {
+  border-color: var(--craft-border);
+  border-radius: var(--craft-r-md);
+}
+
+.vault-create-form {
+  border-color: var(--craft-border);
+  border-radius: var(--craft-r-lg);
+}
+
+.image-workflow-dialog .iw-preview-wrap,
+.image-workflow-dialog .iw-empty,
+.image-workflow-dialog .iw-consent {
+  border-color: var(--craft-border);
+  border-radius: var(--craft-r-lg);
+}
+
+.image-workflow-dialog .iw-preview-wrap > img {
+  border-radius: var(--craft-r-md);
+}
+
+.image-workflow-dialog .iw-dialog-footer,
+.settings-divider,
+.note-list .note-row,
+.vault-row {
+  border-color: var(--craft-hairline);
+}
+
+/* Optical centering on all modal/dialog close ("×") buttons */
+:is(
+  .modal-heading button:not(.beamer-source-tool-button),
+  .workspace-new-note-heading button,
+  .iw-close,
+  .lw-close,
+  .ap-close,
+  .discovery-heading > button,
+  .shortcut-manager-dialog header button,
+  .shortcut-footnote-dialog header button
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--craft-r-md);
+  line-height: 1;
+}
+
+html:root body :is(
+  .modal-heading button:not(.beamer-source-tool-button),
+  .workspace-new-note-heading button,
+  .iw-close,
+  .lw-close,
+  .ap-close,
+  .discovery-heading > button,
+  .shortcut-manager-dialog header button,
+  .shortcut-footnote-dialog header button,
+  [data-close],
+  [data-vault-close]
+):hover {
+  background-color: var(--craft-hover-wash);
+}
+
+html:root body :is(
+  .modal-heading button:not(.beamer-source-tool-button),
+  .workspace-new-note-heading button,
+  .iw-close,
+  .lw-close,
+  .ap-close,
+  .discovery-heading > button,
+  .shortcut-manager-dialog header button,
+  .shortcut-footnote-dialog header button,
+  [data-close],
+  [data-vault-close]
+):active {
+  background-color: var(--craft-active-wash);
+  transform: translateY(0.5px);
+}
+
+/* Floating Equation Preview & Toast */
+.equation-edit-preview {
+  border-color: var(--craft-border);
+  border-radius: var(--craft-r-lg);
+  box-shadow: var(--craft-shadow-float);
+}
+
+.toast {
+  border-radius: var(--craft-r-lg);
+  box-shadow: var(--craft-shadow-float);
+}
+
+/* --------------------------------------------------------------------------
+   6b. Multi-Pane Active/Inactive Chrome Hierarchy & Responsive Scale Guards
+   -------------------------------------------------------------------------- */
+html:root body .modular-workspace .workspace-pane :is(
+  .workspace-pane-toolbar,
+  .note-header-row,
+  .formula-tools,
+  .beamer-frame-strip,
+  .beamer-frame-heading,
+  .beamer-preview:not(.presenting) .beamer-preview-toolbar,
+  .local-pdf-toolbar,
+  .local-image-toolbar,
+  .dp-toolbar,
+  .dp-options,
+  .graph-header,
+  .note-footer,
+  .graph-footer,
+  .beamer-preview:not(.presenting) .beamer-preview-footer,
+  .local-pdf-status,
+  .local-image-status,
+  .dp-bottom
+) {
+  transition: opacity 150ms var(--craft-ease);
+}
+
+html:root body .modular-workspace:has(> .workspace-pane:not([hidden]) ~ .workspace-pane:not([hidden]))
+  > .workspace-pane:not(.active-pane):not(:hover):not(:focus-within):not(:has(details[open], [aria-expanded="true"])) :is(
+  .workspace-pane-toolbar,
+  .note-header-row,
+  .formula-tools,
+  .beamer-frame-strip,
+  .beamer-frame-heading,
+  .beamer-preview:not(.presenting) .beamer-preview-toolbar,
+  .local-pdf-toolbar,
+  .local-image-toolbar,
+  .dp-toolbar,
+  .dp-options,
+  .graph-header,
+  .note-footer,
+  .graph-footer,
+  .beamer-preview:not(.presenting) .beamer-preview-footer,
+  .local-pdf-status,
+  .local-image-status,
+  .dp-bottom
+) {
+  opacity: 0.72;
+}
+
+@media (max-height: 860px) {
+  html:root body header.topbar {
+    min-height: 34px;
+    padding: 2px 10px;
+  }
+
+  html:root body .modular-workspace {
+    padding: 3px 4px 4px;
+  }
+
+  html:root body .workspace-menu {
+    top: 40px;
+  }
+}
+
+html:root body[data-focus-mode="true"] .modular-workspace {
+  padding: 3px 4px 4px;
+}
+
+/* Custom UI scale anti-clipping guards (preserves full legibility at 14px-20px) */
+:root[data-ui-size="custom"] body header.topbar {
+  height: auto;
+  min-height: 36px;
+}
+
+:root[data-ui-size="custom"] body .modular-workspace .workspace-pane .workspace-pane-toolbar :is(
+  button:not(.pane-drag-handle),
+  .cs-trigger,
+  select,
+  .pane-options > summary
+) {
+  height: auto;
+  min-height: calc(24px * var(--ui-scale, 1));
+}
+
+:root[data-ui-size="custom"] body .modular-workspace .workspace-pane .pane-body .formula-tools :is(
+  button,
+  .latex-extra-tools > summary
+) {
+  height: auto;
+  min-height: calc(23px * var(--ui-scale, 1));
+}
+
+:root[data-ui-size="custom"] body .minimized-panes button {
+  height: auto;
+  min-height: calc(22px * var(--ui-scale, 1));
+}
+
+/* --------------------------------------------------------------------------
+   6c. Native Windows Title Bar Overlay Integration (Batch B — Win32 Only)
+   Strictly scoped under :root[data-native-titlebar="overlay"] so non-Windows,
+   browser, and test environments keep zero right-side caption inset.
+   -------------------------------------------------------------------------- */
+html:root[data-native-titlebar="overlay"] body header.topbar {
+  -webkit-app-region: drag;
+  app-region: drag;
+  min-height: max(36px, env(titlebar-area-height, 36px));
+  padding-right: clamp(144px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 138px)) + 8px), 204px);
+}
+
+html:root[data-native-titlebar="overlay"] body header.topbar :is(
+  .workspace-mode-switch,
+  .top-actions,
+  button,
+  a,
+  input,
+  select,
+  [role="button"],
+  [tabindex]
+) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+html:root[data-native-titlebar="overlay"] body .workspace-menu {
+  top: calc(max(36px, env(titlebar-area-height, 36px)) + 6px);
+  right: clamp(148px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 138px)) + 10px), 210px);
+}
+
+/* Focus Mode safety: keep top-edge hover reveal strictly no-drag and clear of OS caption controls */
+html:root[data-native-titlebar="overlay"] body[data-focus-mode="true"]::before {
+  content: "";
+  position: fixed;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: calc(max(36px, env(titlebar-area-height, 36px)) - 7px);
+  background: color-mix(in srgb, var(--paper) 42%, var(--bg));
+  border-bottom: 1px solid var(--craft-hairline-faint);
+  z-index: 45;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+html:root[data-native-titlebar="overlay"] body[data-focus-mode="true"] .focus-edge-trigger {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  background: color-mix(in srgb, var(--paper) 42%, var(--bg));
+  right: clamp(144px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 138px)) + 8px), 204px);
+}
+
+html:root[data-native-titlebar="overlay"] body[data-focus-mode="true"] .modular-workspace {
+  padding-top: calc(max(36px, env(titlebar-area-height, 36px)) + 3px);
+}
+
+/* Beamer in-window presentation toolbar clears OS caption controls (OS :fullscreen hides overlay natively) */
+html:root[data-native-titlebar="overlay"] body .beamer-preview.presentation-window .beamer-preview-toolbar {
+  -webkit-app-region: drag;
+  app-region: drag;
+  min-height: max(36px, env(titlebar-area-height, 36px));
+  padding-right: clamp(144px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 138px)) + 8px), 204px);
+}
+
+html:root[data-native-titlebar="overlay"] body .beamer-preview.presentation-window .beamer-preview-toolbar :is(button, input, label, select) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* --------------------------------------------------------------------------
+   7. Reduced Motion Accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  button:active,
+  summary:active {
+    transform: none !important;
+  }
+}

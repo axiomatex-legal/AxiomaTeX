@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Custom style and BibTeX render in duplicate Notes panes",
+    "Saving a .sty updates both exported PDF and Live fragment cache",
+    "Portable vault backup contains exact named support files",
+    "Complete Note Source loads a vault-local document class",
+    "Custom Beamer class and style compile with editable slide tabs",
+    "Editing a shared style in Beamer recompiles presentation and frame Live"
+  ],
+  "errors": [],
+  "failures": [],
+  "writes": [
+    "researchstyle.sty",
+    "researchstyle.sty"
+  ],
+  "exportBytes": 103163
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "name": "common-packages",
+    "status": 0,
+    "bytes": 95113,
+    "ms": 1130,
+    "ok": true
+  },
+  {
+    "name": "physics-opt-in",
+    "status": 0,
+    "bytes": 83184,
+    "ms": 336,
+    "ok": true
+  },
+  {
+    "name": "siunitx-opt-in",
+    "status": 0,
+    "bytes": 60986,
+    "ms": 513,
+    "ok": true
+  },
+  {
+    "name": "physics-and-units",
+    "status": 0,
+    "bytes": 57907,
+    "ms": 560,
+    "ok": true
+  },
+  {
+    "name": "cancel-package-options",
+    "status": 0,
+    "bytes": 25324,
+    "ms": 270,
+    "ok": true
+  },
+  {
+    "name": "ams-package-options",
+    "status": 0,
+    "bytes": 25175,
+    "ms": 259,
+    "ok": true
+  },
+  {
+    "name": "size-8",
+    "status": 0,
+    "bytes": 54142,
+    "ms": 282,
+    "ok": true
+  },
+  {
+    "name": "size-9",
+    "status": 0,
+    "bytes": 53245,
+    "ms": 297,
+    "ok": true
+  },
+  {
+    "name": "size-10",
+    "status": 0,
+    "bytes": 58277,
+    "ms": 277,
+    "ok": true
+  },
+  {
+    "name": "size-11",
+    "status": 0,
+    "bytes": 61312,
+    "ms": 269,
+    "ok": true
+  },
+  {
+    "name": "size-12",
+    "status": 0,
+    "bytes": 59135,
+    "ms": 263,
+    "ok": true
+  },
+  {
+    "name": "size-14",
+    "status": 0,
+    "bytes": 55353,
+    "ms": 355,
+    "ok": true
+  },
+  {
+    "name": "size-17",
+    "status": 0,
+    "bytes": 53344,
+    "ms": 261,
+    "ok": true
+  },
+  {
+    "name": "size-20",
+    "status": 0,
+    "bytes": 53349,
+    "ms": 264,
+    "ok": true
+  },
+  {
+    "name": "reference-full",
+    "status": 0,
+    "bytes": 53242,
+    "ms": 262,
+    "ok": true
+  },
+  {
+    "name": "reference-fragment",
+    "status": 0,
+    "bytes": 23642,
+    "ms": 118,
+    "ok": true
+  },
+  {
+    "name": "context-fragment",
+    "status": 0,
+    "bytes": 60812,
+    "ms": 270,
+    "ok": true
+  }
+]

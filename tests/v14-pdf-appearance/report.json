@@ -1,0 +1,388 @@
+{
+  "ok": true,
+  "scope": "Real offline PDFLaTeX WASM; original PDF bytes; selectable browser text and pixel analysis; no Electron/native OS execution",
+  "rows": [
+    {
+      "name": "Actual note PDF has dark paper and readable body, title, math and footer",
+      "ok": true,
+      "ms": 3429,
+      "pdfBytes": 97796,
+      "sha256": "4b3e15791ab79e223a08eb9688ded6a98530e007013d4ecf17641d1c57ce7154",
+      "pages": 2,
+      "pixels": [
+        {
+          "width": 1224,
+          "height": 1584,
+          "black": 0,
+          "white": 4284,
+          "paperPixels": 1921161,
+          "opaque": 1938816,
+          "other": 17655,
+          "bounds": {
+            "x0": 118,
+            "y0": 96,
+            "x1": 1115,
+            "y1": 1512
+          },
+          "corners": [
+            [
+              34,
+              40,
+              39,
+              255
+            ],
+            [
+              34,
+              40,
+              39,
+              255
+            ],
+            [
+              34,
+              40,
+              39,
+              255
+            ],
+            [
+              34,
+              40,
+              39,
+              255
+            ]
+          ]
+        },
+        {
+          "width": 1224,
+          "height": 1584,
+          "black": 0,
+          "white": 555,
+          "paperPixels": 1935666,
+          "opaque": 1938816,
+          "other": 3150,
+          "bounds": {
+            "x0": 118,
+            "y0": 103,
+            "x1": 640,
+            "y1": 1512
+          },
+          "corners": [
+            [
+              34,
+              40,
+              39,
+              255
+            ],
+            [
+              34,
+              40,
+              39,
+              255
+            ],
+            [
+              34,
+              40,
+              39,
+              255
+            ],
+            [
+              34,
+              40,
+              39,
+              255
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PDF colors preserve page dimensions, text geometry, margins and line spacing",
+      "ok": true,
+      "ms": 188,
+      "page": {
+        "width": 612,
+        "height": 792
+      },
+      "leftPDFPt": 59.52799999999999,
+      "baselinePDFPt": 22.95399999999995
+    },
+    {
+      "name": "Full documents apply dark paper and ink without replacing source geometry",
+      "ok": true,
+      "ms": 1960,
+      "pdfBytes": 123975,
+      "sha256": "5cdc541ca49948590b342ab0722b88f7986f8ada2b6cb7b60decf1703c7244a2",
+      "pages": 2,
+      "leftPDFPt": 76.53500000000001
+    },
+    {
+      "name": "Manual ink is emitted even when identical to paper and the selected font is embedded",
+      "ok": true,
+      "ms": 4221,
+      "pdfBytes": 186238,
+      "sha256": "5c41545d0135586466de3bca49feb9316347efb9e495691fd1b6e316d3e13826",
+      "selectableTextRetained": true,
+      "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nHJXNZO+TeXGyrePagella-Bold           Type 1            Custom           yes yes yes      4  0\nQQMEHN+TeXGyrePagella-Regular        Type 1            Custom           yes yes yes      5  0\nEUJZZM+TeXGyrePagella-Italic         Type 1            Custom           yes yes yes      6  0\nYUJJGT+LMMathItalic12-Regular        Type 1            Custom           yes yes yes      7  0\nUJBJGD+LMRoman12-Regular             Type 1            Custom           yes yes yes      8  0\nJQBTLK+LMRoman8-Regular              Type 1            Custom           yes yes yes      9  0\n",
+      "pages": [
+        {
+          "width": 1224,
+          "height": 1584,
+          "black": 0,
+          "white": 1938816,
+          "paperPixels": 1938816,
+          "opaque": 1938816,
+          "other": 0,
+          "bounds": {
+            "x0": 1224,
+            "y0": 1584,
+            "x1": -1,
+            "y1": -1
+          },
+          "corners": [
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "width": 1224,
+          "height": 1584,
+          "black": 0,
+          "white": 1938816,
+          "paperPixels": 1938816,
+          "opaque": 1938816,
+          "other": 0,
+          "bounds": {
+            "x0": 1224,
+            "y0": 1584,
+            "x1": -1,
+            "y1": -1
+          },
+          "corners": [
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Actual dark PDF supports mouse text selection and source navigation",
+      "ok": true,
+      "ms": 643,
+      "mouseSelection": true,
+      "sourceRange": {
+        "start": 84,
+        "end": 89,
+        "kind": "text",
+        "exact": true
+      }
+    },
+    {
+      "name": "White Live formulas remain transparent and unclipped with a black opaque-white hover",
+      "ok": true,
+      "ms": 684,
+      "fragments": [
+        {
+          "index": 0,
+          "type": "inline",
+          "source": "$\\frac{1+\\alpha}{2+\\beta}$",
+          "rendered": {
+            "width": 57,
+            "height": 50,
+            "transparent": 2374,
+            "solid": 72,
+            "white": 72,
+            "black": 0,
+            "red": 0,
+            "bounds": {
+              "x0": 7,
+              "y0": 4,
+              "x1": 48,
+              "y1": 44
+            }
+          },
+          "hover": {
+            "width": 57,
+            "height": 50,
+            "transparent": 2374,
+            "solid": 62,
+            "white": 0,
+            "black": 62,
+            "red": 0,
+            "bounds": {
+              "x0": 7,
+              "y0": 4,
+              "x1": 48,
+              "y1": 44
+            }
+          },
+          "sameInkMask": true
+        },
+        {
+          "index": 1,
+          "type": "environment",
+          "source": "\\begin{theorem}For $x\\in\\mathbb R$, the fraction $\\frac{x^2}{1+x^2}$ is bounded.\\end{theorem}",
+          "rendered": {
+            "width": 673,
+            "height": 51,
+            "transparent": 30042,
+            "solid": 1567,
+            "white": 1567,
+            "black": 0,
+            "red": 0,
+            "bounds": {
+              "x0": 5,
+              "y0": 5,
+              "x1": 667,
+              "y1": 45
+            }
+          },
+          "hover": {
+            "width": 673,
+            "height": 51,
+            "transparent": 30042,
+            "solid": 1367,
+            "white": 0,
+            "black": 1367,
+            "red": 0,
+            "bounds": {
+              "x0": 5,
+              "y0": 5,
+              "x1": 667,
+              "y1": 45
+            }
+          },
+          "sameInkMask": true
+        },
+        {
+          "index": 2,
+          "type": "display",
+          "source": "\\[\\colorbox{red}{\\(\\frac{a}{b}\\)}\\]",
+          "rendered": {
+            "width": 43,
+            "height": 56,
+            "transparent": 890,
+            "solid": 1440,
+            "white": 20,
+            "black": 0,
+            "red": 1294,
+            "bounds": {
+              "x0": 5,
+              "y0": 5,
+              "x1": 37,
+              "y1": 50
+            }
+          },
+          "hover": {
+            "width": 43,
+            "height": 56,
+            "transparent": 890,
+            "solid": 1440,
+            "white": 0,
+            "black": 17,
+            "red": 1295,
+            "bounds": {
+              "x0": 5,
+              "y0": 5,
+              "x1": 37,
+              "y1": 50
+            }
+          },
+          "sameInkMask": true
+        }
+      ],
+      "panel": {
+        "background": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "usesBlackURL": true,
+        "box": {
+          "x": 32,
+          "y": 276.234375,
+          "width": 116,
+          "height": 74.109375,
+          "top": 276.234375,
+          "right": 148,
+          "bottom": 350.34375,
+          "left": 32
+        },
+        "anchor": {
+          "x": 32,
+          "y": 359.34375,
+          "width": 500,
+          "height": 80,
+          "top": 359.34375,
+          "right": 532,
+          "bottom": 439.34375,
+          "left": 32
+        }
+      }
+    }
+  ],
+  "pageErrors": [],
+  "missing": [],
+  "served": {
+    "/style.css": "bcd43bf33b7131a8126044be8631551eca4c381e4483876d67fa225beb0edb64",
+    "/pdf-navigation.css": "19f4592fcc045880020d8b083e86e52066bb5b4fb14f2d542a79de4f80ed476b",
+    "/equation-preview.css": "d73728d9c5660f8d7258ebd43730affc55859a08520198e84917591ba69dce5e",
+    "/appearance.css": "88717e33518ba22fdbe339c86a13c94f3fffac0397782e3cbed2eb65e76b5ccd",
+    "/typesetter.mjs": "f2dd5212fa3749a72f5e2ece3f0b76ac37e373c16341e71cd52f98ee6c824e9d",
+    "/layout.mjs": "91526ace7f8b61ccfa7129955dfc48dfe4820fbcff4e87ee6c9ad8d36601ccc1",
+    "/appearance.mjs": "993aef446abf0da87fcfc69a68496c11c4aac70ae7b2a596d03c91e0dd7c792f",
+    "/font-catalog.mjs": "8a3ab8fae13bf3e7bdd609c4412b885ed364d1e9c453a8992447abfcd506d855",
+    "/live-source.mjs": "e695d4c5ddfc597576230c8e3d6d9bc7f3b18301c484104622d8220c18d70b30",
+    "/equation-preview.mjs": "e6870fb9e6baa9f6dff7cf54dbf7323de3bd2a5f0a4127669e9a837842e6e65c",
+    "/tex/engine.mjs": "1d2bb301158b1c5d7567496726126824ea98fa042428e5fd35f6d2b6cdbaebb6",
+    "/core.mjs": "c11271e0c464fe280c49e6dfb0f2dfb24dafec6d63ff64a96d4acb08c7b5d18b",
+    "/pdf-navigation.mjs": "0e144e4ec9f3e38c338996fa597269a937cc4df337d155cd661810da14206d89",
+    "/fragment-links.mjs": "3ffb05b2773ed76ae2417c0130d3204d95a269e517a4f208876a52ee295f0c55",
+    "/appearance-colors.mjs": "cb8b60e898dc9566605c97ca22dccae25d68876d15780d04ec0d2902800bd9cf",
+    "/font-manager.mjs": "35bbf8410360cbf5baa0b561d4ae37e967b19642f5d09817276680f8a9594f71",
+    "/tex/attachments.mjs": "76bedce6f4863810c1db8f0ae422bc6c813503b607eec7544b16ff9e08637537",
+    "/tex/resources.mjs": "c5cfe7c91376b2ff15ef8a165dba5c3d0228864ff74331e6b34891f17a1f2e1c",
+    "/tex/swiftlatexpdftex.js": "801f378cc021b29471d37acaeb4bd7ce34e0acdcd785168ae02fb4e5f21703c4",
+    "/vendor/pdf.mjs": "d4b840a3238bf6fbebe3dec7a7665757dad60fe014d657351a3f1f067a3df924",
+    "/vendor/pdf.worker.mjs": "499da1f7f1c6c24be898b556638d2ffec999b2ad234c796508e3d7c7025c28cb"
+  }
+}

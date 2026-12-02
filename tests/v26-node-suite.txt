@@ -1,0 +1,4126 @@
+TAP version 13
+# Subtest: rebranding preserves the legacy user-data and Chromium profile location before setting the name
+ok 1 - rebranding preserves the legacy user-data and Chromium profile location before setting the name
+  ---
+  duration_ms: 3.002361
+  type: 'test'
+  ...
+# Subtest: only the explicit self-test mode can redirect the profile
+ok 2 - only the explicit self-test mode can redirect the profile
+  ---
+  duration_ms: 0.691492
+  type: 'test'
+  ...
+# Subtest: Default restores original colors, fonts, sizes and PDF while preserving source and layout
+ok 3 - Default restores original colors, fonts, sizes and PDF while preserving source and layout
+  ---
+  duration_ms: 3.230719
+  type: 'test'
+  ...
+# Subtest: Dark removes note color overrides and emits dark exported paper with light ink
+ok 4 - Dark removes note color overrides and emits dark exported paper with light ink
+  ---
+  duration_ms: 7.832027
+  type: 'test'
+  ...
+# Subtest: Linearized sRGB contrast chooses the best black/white ink for 4096 boundary/saturated colors
+ok 5 - Linearized sRGB contrast chooses the best black/white ink for 4096 boundary/saturated colors
+  ---
+  duration_ms: 35.598575
+  type: 'test'
+  ...
+# Subtest: Manual PDF text color may equal paper color including output-routine default ink
+ok 6 - Manual PDF text color may equal paper color including output-routine default ink
+  ---
+  duration_ms: 0.396737
+  type: 'test'
+  ...
+# Subtest: Malformed customization cannot inject CSS or TeX commands
+ok 7 - Malformed customization cannot inject CSS or TeX commands
+  ---
+  duration_ms: 0.429135
+  type: 'test'
+  ...
+# Subtest: Per-note PDF font overrides inherit unspecified vault paper and ink settings
+ok 8 - Per-note PDF font overrides inherit unspecified vault paper and ink settings
+  ---
+  duration_ms: 0.58089
+  type: 'test'
+  ...
+# Subtest: Default preserves full documents and explicit theme changes style without geometry
+ok 9 - Default preserves full documents and explicit theme changes style without geometry
+  ---
+  duration_ms: 1.315607
+  type: 'test'
+  ...
+# Subtest: PDF navigation and original export use the same chosen fonts and colors
+ok 10 - PDF navigation and original export use the same chosen fonts and colors
+  ---
+  duration_ms: 8.170868
+  type: 'test'
+  ...
+# Subtest: PDF font, paper, auto/manual mode and text color invalidate the PDF cache
+ok 11 - PDF font, paper, auto/manual mode and text color invalidate the PDF cache
+  ---
+  duration_ms: 0.428163
+  type: 'test'
+  ...
+# Subtest: Custom appearance and Default apply correct CSS state with a luminance-based scheme
+ok 12 - Custom appearance and Default apply correct CSS state with a luminance-based scheme
+  ---
+  duration_ms: 0.768387
+  type: 'test'
+  ...
+# Subtest: Legacy reading size survives until an explicit appearance size or preset changes it
+ok 13 - Legacy reading size survives until an explicit appearance size or preset changes it
+  ---
+  duration_ms: 0.248408
+  type: 'test'
+  ...
+# Subtest: new visible preset names keep the legacy stored identity and original reading settings
+ok 14 - new visible preset names keep the legacy stored identity and original reading settings
+  ---
+  duration_ms: 4.030603
+  type: 'test'
+  ...
+# Subtest: both new palettes reach document export without changing note content or geometry
+ok 15 - both new palettes reach document export without changing note content or geometry
+  ---
+  duration_ms: 10.416801
+  type: 'test'
+  ...
+# Subtest: named custom presets remain independent of all five built-ins and new reserved labels
+ok 16 - named custom presets remain independent of all five built-ins and new reserved labels
+  ---
+  duration_ms: 2.999348
+  type: 'test'
+  ...
+# Subtest: Editing inside a hypothesis flags dependent content and records before/after
+ok 17 - Editing inside a hypothesis flags dependent content and records before/after
+  ---
+  duration_ms: 5.28535
+  type: 'test'
+  ...
+# Subtest: Prefix edits shift exact anchors without creating false hypothesis changes
+ok 18 - Prefix edits shift exact anchors without creating false hypothesis changes
+  ---
+  duration_ms: 0.559828
+  type: 'test'
+  ...
+# Subtest: Deleted passages stay unresolved across no-op saves and reload; exact Undo restores them
+ok 19 - Deleted passages stay unresolved across no-op saves and reload; exact Undo restores them
+  ---
+  duration_ms: 0.436176
+  type: 'test'
+  ...
+# Subtest: Deleting an exact range preserves metadata and cannot bind a surviving duplicate
+ok 20 - Deleting an exact range preserves metadata and cannot bind a surviving duplicate
+  ---
+  duration_ms: 0.222199
+  type: 'test'
+  ...
+# Subtest: Ambiguous broad edits never recover from a stale numeric offset
+ok 21 - Ambiguous broad edits never recover from a stale numeric offset
+  ---
+  duration_ms: 0.451918
+  type: 'test'
+  ...
+# Subtest: Ambiguous minimal edit alignments cannot silently pick a surviving identical block
+ok 22 - Ambiguous minimal edit alignments cannot silently pick a surviving identical block
+  ---
+  duration_ms: 0.338641
+  type: 'test'
+  ...
+# Subtest: Reload can uniquely re-anchor a previously resolved passage moved by external source edits
+ok 23 - Reload can uniquely re-anchor a previously resolved passage moved by external source edits
+  ---
+  duration_ms: 0.296138
+  type: 'test'
+  ...
+# Subtest: Deleting a note leaves explicit unresolved dependencies; restoration keeps all links
+ok 24 - Deleting a note leaves explicit unresolved dependencies; restoration keeps all links
+  ---
+  duration_ms: 1.611805
+  type: 'test'
+  ...
+# Subtest: Relinking an unresolved hypothesis creates a reviewable revision
+ok 25 - Relinking an unresolved hypothesis creates a reviewable revision
+  ---
+  duration_ms: 0.466961
+  type: 'test'
+  ...
+# Subtest: Whole-slide dependencies store identity and survive source edits and frame reorder
+ok 26 - Whole-slide dependencies store identity and survive source edits and frame reorder
+  ---
+  duration_ms: 26.95021
+  type: 'test'
+  ...
+# Subtest: Backup merge maps note IDs and fresh record IDs without losing reviews
+ok 27 - Backup merge maps note IDs and fresh record IDs without losing reviews
+  ---
+  duration_ms: 2.091044
+  type: 'test'
+  ...
+# Subtest: Limits are explicit failures, with no silent metadata truncation
+ok 28 - Limits are explicit failures, with no silent metadata truncation
+  ---
+  duration_ms: 0.676631
+  type: 'test'
+  ...
+# Subtest: Reconciliation is pure and safe to discard on a failed vault save
+ok 29 - Reconciliation is pure and safe to discard on a failed vault save
+  ---
+  duration_ms: 9.902019
+  type: 'test'
+  ...
+# Subtest: Original deck line survives stripped identity, added preamble, map macros and package options
+ok 30 - Original deck line survives stripped identity, added preamble, map macros and package options
+  ---
+  duration_ms: 36.255947
+  type: 'test'
+  ...
+# Subtest: Extra preamble errors use its original lines instead of generated compiler offsets
+ok 31 - Extra preamble errors use its original lines instead of generated compiler offsets
+  ---
+  duration_ms: 35.467086
+  type: 'test'
+  ...
+# Subtest: A genuine input line within a frame maps to the body line, with wrappers excluded
+ok 32 - A genuine input line within a frame maps to the body line, with wrappers excluded
+  ---
+  duration_ms: 15.294857
+  type: 'test'
+  ...
+# Subtest: Buffered end-of-frame, generated code, and external input never pretend to be an exact body line
+ok 33 - Buffered end-of-frame, generated code, and external input never pretend to be an exact body line
+  ---
+  duration_ms: 18.897748
+  type: 'test'
+  ...
+# Subtest: Incomplete math preflight selects its actual body line without running the engine
+ok 34 - Incomplete math preflight selects its actual body line without running the engine
+  ---
+  duration_ms: 15.20198
+  type: 'test'
+  ...
+# Subtest: Live previews strip exact watermark blocks but preserve edited and custom preambles
+ok 35 - Live previews strip exact watermark blocks but preserve edited and custom preambles
+  ---
+  duration_ms: 2.590242
+  type: 'test'
+  ...
+# Subtest: plain slide content composes a complete document and a single protected frame
+ok 36 - plain slide content composes a complete document and a single protected frame
+  ---
+  duration_ms: 63.438627
+  type: 'test'
+  ...
+# Subtest: legacy envelopes recover automatically without losing slide content or identifiers
+ok 37 - legacy envelopes recover automatically without losing slide content or identifiers
+  ---
+  duration_ms: 40.222546
+  type: 'test'
+  ...
+# Subtest: wrapper-free packages and macros stay in the preamble and body stays visible
+ok 38 - wrapper-free packages and macros stay in the preamble and body stays visible
+  ---
+  duration_ms: 8.203341
+  type: 'test'
+  ...
+# Subtest: a class and macros without begin document are split at the first slide correctly
+ok 39 - a class and macros without begin document are split at the first slide correctly
+  ---
+  duration_ms: 1.841784
+  type: 'test'
+  ...
+# Subtest: frame fragments become individual tabs without requiring a document ending
+ok 40 - frame fragments become individual tabs without requiring a document ending
+  ---
+  duration_ms: 4.141572
+  type: 'test'
+  ...
+# Subtest: a long imported deck preserves every tab and is stable after automatic setup
+ok 41 - a long imported deck preserves every tab and is stable after automatic setup
+  ---
+  duration_ms: 213.125627
+  type: 'test'
+  ...
+# Subtest: an early or repeated document ending cannot hide a later slide
+ok 42 - an early or repeated document ending cannot hide a later slide
+  ---
+  duration_ms: 3.749602
+  type: 'test'
+  ...
+# Subtest: unfinished slide expressions never disable add, reorder or delete
+ok 43 - unfinished slide expressions never disable add, reorder or delete
+  ---
+  duration_ms: 59.08404
+  type: 'test'
+  ...
+# Subtest: opening a protected deck with a missing closing command retains unfinished body exactly
+ok 44 - opening a protected deck with a missing closing command retains unfinished body exactly
+  ---
+  duration_ms: 5.109739
+  type: 'test'
+  ...
+# Subtest: unprotected imported incomplete macros and verbatim cannot swallow later slide tabs
+ok 45 - unprotected imported incomplete macros and verbatim cannot swallow later slide tabs
+  ---
+  duration_ms: 4.539536
+  type: 'test'
+  ...
+# Subtest: Source preamble is editable without any generated wrappers or settings block
+ok 46 - Source preamble is editable without any generated wrappers or settings block
+  ---
+  duration_ms: 5.290687
+  type: 'test'
+  ...
+# Subtest: deleting the final slide keeps an empty deck instead of recreating or corrupting it
+ok 47 - deleting the final slide keeps an empty deck instead of recreating or corrupting it
+  ---
+  duration_ms: 4.714705
+  type: 'test'
+  ...
+# Subtest: wrapper-like examples in comments, macros and verbatim stay literal
+ok 48 - wrapper-like examples in comments, macros and verbatim stay literal
+  ---
+  duration_ms: 0.343638
+  type: 'test'
+  ...
+# Subtest: code examples enable fragile automatically in compiled and exported source only
+ok 49 - code examples enable fragile automatically in compiled and exported source only
+  ---
+  duration_ms: 14.279315
+  type: 'test'
+  ...
+# Subtest: an incomplete slide returns a specific error before starting the TeX worker
+ok 50 - an incomplete slide returns a specific error before starting the TeX worker
+  ---
+  duration_ms: 5.477774
+  type: 'test'
+  ...
+# Subtest: advanced generated frames and article documents are not silently converted into ordinary slides
+ok 51 - advanced generated frames and article documents are not silently converted into ordinary slides
+  ---
+  duration_ms: 4.805359
+  type: 'test'
+  ...
+# Subtest: created deck is complete, wide and persistently identified
+ok 52 - created deck is complete, wide and persistently identified
+  ---
+  duration_ms: 34.468283
+  type: 'test'
+  ...
+# Subtest: comments, macro replacements and verbatim frame examples are not frames
+ok 53 - comments, macro replacements and verbatim frame examples are not frames
+  ---
+  duration_ms: 2.728006
+  type: 'test'
+  ...
+# Subtest: frame body updates preserve full preamble, header arguments, remaining source and ID
+ok 54 - frame body updates preserve full preamble, header arguments, remaining source and ID
+  ---
+  duration_ms: 12.783342
+  type: 'test'
+  ...
+# Subtest: an unfinished environment can be completed in the frame editor without getting locked
+ok 55 - an unfinished environment can be completed in the frame editor without getting locked
+  ---
+  duration_ms: 25.029459
+  type: 'test'
+  ...
+# Subtest: add duplicate delete and reorder preserve IDs, gaps, all content and preamble
+ok 56 - add duplicate delete and reorder preserve IDs, gaps, all content and preamble
+  ---
+  duration_ms: 35.280324
+  type: 'test'
+  ...
+# Subtest: reorder rejects omitted or duplicate IDs atomically
+ok 57 - reorder rejects omitted or duplicate IDs atomically
+  ---
+  duration_ms: 2.734886
+  type: 'test'
+  ...
+# Subtest: source edits reconcile unchanged frames across reordering
+ok 58 - source edits reconcile unchanged frames across reordering
+  ---
+  duration_ms: 8.085612
+  type: 'test'
+  ...
+# Subtest: unsupported generated and grouped frames remain intact and restructuring is blocked
+ok 59 - unsupported generated and grouped frames remain intact and restructuring is blocked
+  ---
+  duration_ms: 2.128609
+  type: 'test'
+  ...
+# Subtest: plain frame title field escapes LaTeX and respects internal frametitle syntax
+ok 60 - plain frame title field escapes LaTeX and respects internal frametitle syntax
+  ---
+  duration_ms: 4.42782
+  type: 'test'
+  ...
+# Subtest: class option mutation preserves unknown options and whitespace around class name
+ok 61 - class option mutation preserves unknown options and whitespace around class name
+  ---
+  duration_ms: 2.418789
+  type: 'test'
+  ...
+# Subtest: settings update replaces only managed settings block and keeps unrelated preamble source
+ok 62 - settings update replaces only managed settings block and keeps unrelated preamble source
+  ---
+  duration_ms: 13.92071
+  type: 'test'
+  ...
+# Subtest: settings validate allowlisted TeX values and automatic ink matches paper contrast
+ok 63 - settings validate allowlisted TeX values and automatic ink matches paper contrast
+  ---
+  duration_ms: 0.347094
+  type: 'test'
+  ...
+# Subtest: preamble changes synchronize real source without moving body or postlude
+ok 64 - preamble changes synchronize real source without moving body or postlude
+  ---
+  duration_ms: 7.33431
+  type: 'test'
+  ...
+# Subtest: compiler mapping is a transient source-only copy and includes overlay pages
+ok 65 - compiler mapping is a transient source-only copy and includes overlay pages
+  ---
+  duration_ms: 20.289477
+  type: 'test'
+  ...
+# Subtest: Live context retains user packages/macros while separating slide-only layout
+ok 66 - Live context retains user packages/macros while separating slide-only layout
+  ---
+  duration_ms: 1.553709
+  type: 'test'
+  ...
+# Subtest: unsaved imported decks have deterministic first frame IDs and explicit appearance follow state
+ok 67 - unsaved imported decks have deterministic first frame IDs and explicit appearance follow state
+  ---
+  duration_ms: 4.301834
+  type: 'test'
+  ...
+# Subtest: comments between frame directives and their arguments retain exact edit boundaries
+ok 68 - comments between frame directives and their arguments retain exact edit boundaries
+  ---
+  duration_ms: 8.18874
+  type: 'test'
+  ...
+# Subtest: Twelve classic presets are bundled themes while previous selections remain available
+ok 69 - Twelve classic presets are bundled themes while previous selections remain available
+  ---
+  duration_ms: 23.797206
+  type: 'test'
+  ...
+# Subtest: Madrid preserves all frames, custom declarations, geometry and slide font overrides
+ok 70 - Madrid preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 34.994221
+  type: 'test'
+  ...
+# Subtest: Cambridge US preserves all frames, custom declarations, geometry and slide font overrides
+ok 71 - Cambridge US preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 26.14549
+  type: 'test'
+  ...
+# Subtest: Boadilla preserves all frames, custom declarations, geometry and slide font overrides
+ok 72 - Boadilla preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 5.109138
+  type: 'test'
+  ...
+# Subtest: Berkeley preserves all frames, custom declarations, geometry and slide font overrides
+ok 73 - Berkeley preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 4.248015
+  type: 'test'
+  ...
+# Subtest: Ann Arbor preserves all frames, custom declarations, geometry and slide font overrides
+ok 74 - Ann Arbor preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 9.882611
+  type: 'test'
+  ...
+# Subtest: Singapore preserves all frames, custom declarations, geometry and slide font overrides
+ok 75 - Singapore preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 5.749495
+  type: 'test'
+  ...
+# Subtest: Warsaw preserves all frames, custom declarations, geometry and slide font overrides
+ok 76 - Warsaw preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 10.05794
+  type: 'test'
+  ...
+# Subtest: Berlin preserves all frames, custom declarations, geometry and slide font overrides
+ok 77 - Berlin preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 8.00982
+  type: 'test'
+  ...
+# Subtest: Copenhagen preserves all frames, custom declarations, geometry and slide font overrides
+ok 78 - Copenhagen preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 7.654504
+  type: 'test'
+  ...
+# Subtest: Darmstadt preserves all frames, custom declarations, geometry and slide font overrides
+ok 79 - Darmstadt preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 4.071844
+  type: 'test'
+  ...
+# Subtest: Frankfurt preserves all frames, custom declarations, geometry and slide font overrides
+ok 80 - Frankfurt preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 3.108669
+  type: 'test'
+  ...
+# Subtest: Montpellier preserves all frames, custom declarations, geometry and slide font overrides
+ok 81 - Montpellier preserves all frames, custom declarations, geometry and slide font overrides
+  ---
+  duration_ms: 3.836286
+  type: 'test'
+  ...
+# Subtest: Existing deck styling retains its original color and footline statements
+ok 82 - Existing deck styling retains its original color and footline statements
+  ---
+  duration_ms: 0.474402
+  type: 'test'
+  ...
+# Subtest: Classic design preserves native footers and can switch slide numbers off
+ok 83 - Classic design preserves native footers and can switch slide numbers off
+  ---
+  duration_ms: 0.495693
+  type: 'test'
+  ...
+# Subtest: new presentations start with an editable, unnumbered title page
+ok 84 - new presentations start with an editable, unnumbered title page
+  ---
+  duration_ms: 19.459169
+  type: 'test'
+  ...
+# Subtest: typing a block character by character cannot eat any frame or document boundary
+ok 85 - typing a block character by character cannot eat any frame or document boundary
+  ---
+  duration_ms: 221.493937
+  type: 'test'
+  ...
+# Subtest: unclosed math, comments, braces and backslashes recover after ordinary editing
+ok 86 - unclosed math, comments, braces and backslashes recover after ordinary editing
+  ---
+  duration_ms: 18.809256
+  type: 'test'
+  ...
+# Subtest: a leading braced group is body text, not a replacement frame subtitle
+ok 87 - a leading braced group is body text, not a replacement frame subtitle
+  ---
+  duration_ms: 2.763749
+  type: 'test'
+  ...
+# Subtest: a corrupted legacy deck can restore missing endings without deleting content
+ok 88 - a corrupted legacy deck can restore missing endings without deleting content
+  ---
+  duration_ms: 3.120737
+  type: 'test'
+  ...
+# Subtest: title details preserve LaTeX and short metadata arguments, without duplicate slides
+ok 89 - title details preserve LaTeX and short metadata arguments, without duplicate slides
+  ---
+  duration_ms: 7.551842
+  type: 'test'
+  ...
+# Subtest: adding a title page to an existing deck preserves frame IDs, content and order
+ok 90 - adding a title page to an existing deck preserves frame IDs, content and order
+  ---
+  duration_ms: 5.831718
+  type: 'test'
+  ...
+# Subtest: commented and verbatim frame examples are not real boundaries
+ok 91 - commented and verbatim frame examples are not real boundaries
+  ---
+  duration_ms: 2.285522
+  type: 'test'
+  ...
+# Subtest: block shortcuts supply the mandatory title argument and wrap selected content
+ok 92 - block shortcuts supply the mandatory title argument and wrap selected content
+  ---
+  duration_ms: 0.172755
+  type: 'test'
+  ...
+# Subtest: unfinished macros and verbatim preserve body boundaries across saved-source reloads
+ok 93 - unfinished macros and verbatim preserve body boundaries across saved-source reloads
+  ---
+  duration_ms: 66.308798
+  type: 'test'
+  ...
+# Subtest: Appearance preserves exact declarations before the legacy settings block
+ok 94 - Appearance preserves exact declarations before the legacy settings block
+  ---
+  duration_ms: 60.020269
+  type: 'test'
+  ...
+# Subtest: Appearance preserves exact declarations inside the legacy settings block
+ok 95 - Appearance preserves exact declarations inside the legacy settings block
+  ---
+  duration_ms: 13.569474
+  type: 'test'
+  ...
+# Subtest: Appearance preserves exact declarations after the legacy settings block
+ok 96 - Appearance preserves exact declarations after the legacy settings block
+  ---
+  duration_ms: 30.59359
+  type: 'test'
+  ...
+# Subtest: Raw title field round-trips math, macros, accents, braces and empty titles
+ok 97 - Raw title field round-trips math, macros, accents, braces and empty titles
+  ---
+  duration_ms: 68.785679
+  type: 'test'
+  ...
+# Subtest: Inner frametitle syntax retains overlay and short title
+ok 98 - Inner frametitle syntax retains overlay and short title
+  ---
+  duration_ms: 10.460715
+  type: 'test'
+  ...
+# Subtest: Slide font override preserves header 
+ok 99 - Slide font override preserves header 
+  ---
+  duration_ms: 42.058011
+  type: 'test'
+  ...
+# Subtest: Slide font override preserves header [plain,label={x,y},shrink=5]
+ok 100 - Slide font override preserves header [plain,label={x,y},shrink=5]
+  ---
+  duration_ms: 26.255648
+  type: 'test'
+  ...
+# Subtest: Slide font override preserves header <1-2>[<+->][t]
+ok 101 - Slide font override preserves header <1-2>[<+->][t]
+  ---
+  duration_ms: 16.199446
+  type: 'test'
+  ...
+# Subtest: Slide font override preserves header [fragile]
+ok 102 - Slide font override preserves header [fragile]
+  ---
+  duration_ms: 25.319418
+  type: 'test'
+  ...
+# Subtest: Live theorem sibling declarations have a default theorem counter first
+ok 103 - Live theorem sibling declarations have a default theorem counter first
+  ---
+  duration_ms: 0.316088
+  type: 'test'
+  ...
+# Subtest: ordinary notes do not load presentation assets
+ok 104 - ordinary notes do not load presentation assets
+  ---
+  duration_ms: 1.965277
+  type: 'test'
+  ...
+# Subtest: vault-local hyperref takes precedence without loading a bundled replacement
+ok 105 - vault-local hyperref takes precedence without loading a bundled replacement
+  ---
+  duration_ms: 0.386622
+  type: 'test'
+  ...
+# Subtest: hyperref and support files come from verified local assets; custom dependency wins
+ok 106 - hyperref and support files come from verified local assets; custom dependency wins
+  ---
+  duration_ms: 772.261059
+  type: 'test'
+  ...
+# Subtest: Old callouts remain byte-compatible when no presentation overrides are chosen
+ok 107 - Old callouts remain byte-compatible when no presentation overrides are chosen
+  ---
+  duration_ms: 2.06159
+  type: 'test'
+  ...
+# Subtest: Folding and appearance survive normalization, JSON backup and source-offset remapping
+ok 108 - Folding and appearance survive normalization, JSON backup and source-offset remapping
+  ---
+  duration_ms: 3.183219
+  type: 'test'
+  ...
+# Subtest: Appearance rejects CSS/TeX injection and bounds numeric values
+ok 109 - Appearance rejects CSS/TeX injection and bounds numeric values
+  ---
+  duration_ms: 0.235889
+  type: 'test'
+  ...
+# Subtest: Custom backgrounds choose readable ink; explicit text colors remain the author’s choice
+ok 110 - Custom backgrounds choose readable ink; explicit text colors remain the author’s choice
+  ---
+  duration_ms: 0.322116
+  type: 'test'
+  ...
+# Subtest: Collapse never changes rendering keys, source or preamble
+ok 111 - Collapse never changes rendering keys, source or preamble
+  ---
+  duration_ms: 0.349558
+  type: 'test'
+  ...
+# Subtest: Per-card font, size, padding and ink affect only that fragment
+ok 112 - Per-card font, size, padding and ink affect only that fragment
+  ---
+  duration_ms: 4.512856
+  type: 'test'
+  ...
+# Subtest: Pane zoom scales custom font and reflows to the actual reading width
+ok 113 - Pane zoom scales custom font and reflows to the actual reading width
+  ---
+  duration_ms: 0.360974
+  type: 'test'
+  ...
+# Subtest: separate image filename replacements retain cards between edits and inside edited environments
+ok 114 - separate image filename replacements retain cards between edits and inside edited environments
+  ---
+  duration_ms: 3.692513
+  type: 'test'
+  ...
+# Subtest: attachment restore updates Beamer frame source anchors separately from full deck offsets
+ok 115 - attachment restore updates Beamer frame source anchors separately from full deck offsets
+  ---
+  duration_ms: 0.706184
+  type: 'test'
+  ...
+# Subtest: frame deletion Undo restores only the deleted frame while preserving newer survivor changes
+ok 116 - frame deletion Undo restores only the deleted frame while preserving newer survivor changes
+  ---
+  duration_ms: 0.455904
+  type: 'test'
+  ...
+# Subtest: known replacements reject overlapping or invalid edits without changing source records
+ok 117 - known replacements reject overlapping or invalid edits without changing source records
+  ---
+  duration_ms: 1.628739
+  type: 'test'
+  ...
+# Subtest: renaming multiple links preserves intervening and containing cards in notes and frame bodies
+ok 118 - renaming multiple links preserves intervening and containing cards in notes and frame bodies
+  ---
+  duration_ms: 3.622189
+  type: 'test'
+  ...
+# Subtest: deletion Undo restores multiple links and keeps intervening peer callout metadata edits
+ok 119 - deletion Undo restores multiple links and keeps intervening peer callout metadata edits
+  ---
+  duration_ms: 2.834794
+  type: 'test'
+  ...
+# Subtest: Callout metadata preserves exact source and rejects stale or overlapping anchors
+ok 120 - Callout metadata preserves exact source and rejects stale or overlapping anchors
+  ---
+  duration_ms: 2.965207
+  type: 'test'
+  ...
+# Subtest: Callout metadata keeps optional icons raster-only, small, and explicitly positioned
+ok 121 - Callout metadata keeps optional icons raster-only, small, and explicitly positioned
+  ---
+  duration_ms: 1.050024
+  type: 'test'
+  ...
+# Subtest: Offset mapping shifts a card after an earlier edit and keeps later edits out of it
+ok 122 - Offset mapping shifts a card after an earlier edit and keeps later edits out of it
+  ---
+  duration_ms: 0.433121
+  type: 'test'
+  ...
+# Subtest: Body edits keep the card, source, title and identity without requiring a complete inner expression
+ok 123 - Body edits keep the card, source, title and identity without requiring a complete inner expression
+  ---
+  duration_ms: 0.414193
+  type: 'test'
+  ...
+# Subtest: Boundary deletion, environment changes and whole-card replacement invalidate implicit anchors
+ok 124 - Boundary deletion, environment changes and whole-card replacement invalidate implicit anchors
+  ---
+  duration_ms: 0.258362
+  type: 'test'
+  ...
+# Subtest: Insertion exactly outside a card does not become its content
+ok 125 - Insertion exactly outside a card does not become its content
+  ---
+  duration_ms: 0.176131
+  type: 'test'
+  ...
+# Subtest: Deleting one of two adjacent identical equations never transfers its callout to the remaining one
+ok 126 - Deleting one of two adjacent identical equations never transfers its callout to the remaining one
+  ---
+  duration_ms: 3.248326
+  type: 'test'
+  ...
+# Subtest: Distinct intervening content disambiguates duplicate equations without global searches
+ok 127 - Distinct intervening content disambiguates duplicate equations without global searches
+  ---
+  duration_ms: 0.557966
+  type: 'test'
+  ...
+# Subtest: Repeated characters safely edited wholly within one body preserve identity
+ok 128 - Repeated characters safely edited wholly within one body preserve identity
+  ---
+  duration_ms: 0.164573
+  type: 'test'
+  ...
+# Subtest: Formatting command interiors retain a callout and its title
+ok 129 - Formatting command interiors retain a callout and its title
+  ---
+  duration_ms: 0.283349
+  type: 'test'
+  ...
+# Subtest: Default titles identify actual environments without adding icons
+ok 130 - Default titles identify actual environments without adding icons
+  ---
+  duration_ms: 0.253355
+  type: 'test'
+  ...
+# Subtest: Icon crop is a square, never leaves the image, and previews the exact stored region
+ok 131 - Icon crop is a square, never leaves the image, and previews the exact stored region
+  ---
+  duration_ms: 0.353242
+  type: 'test'
+  ...
+# Subtest: mixed inline/display delimiter forms preserve every UTF-16 source offset
+ok 132 - mixed inline/display delimiter forms preserve every UTF-16 source offset
+  ---
+  duration_ms: 3.743829
+  type: 'test'
+  ...
+# Subtest: escaped dollars and escaped backslashes follow TeX tokenization
+ok 133 - escaped dollars and escaped backslashes follow TeX tokenization
+  ---
+  duration_ms: 0.305552
+  type: 'test'
+  ...
+# Subtest: adjacent inline formulas do not become one display block
+ok 134 - adjacent inline formulas do not become one display block
+  ---
+  duration_ms: 0.226265
+  type: 'test'
+  ...
+# Subtest: comments never open or close math and commented braces are ignored
+ok 135 - comments never open or close math and commented braces are ignored
+  ---
+  duration_ms: 0.309979
+  type: 'test'
+  ...
+# Subtest: escaped percent is visible TeX and does not begin a comment
+ok 136 - escaped percent is visible TeX and does not begin a comment
+  ---
+  duration_ms: 0.489765
+  type: 'test'
+  ...
+# Subtest: commented end cannot terminate an environment
+ok 137 - commented end cannot terminate an environment
+  ---
+  duration_ms: 3.846641
+  type: 'test'
+  ...
+# Subtest: nested environment stack accepts matching starred and unstarred names
+ok 138 - nested environment stack accepts matching starred and unstarred names
+  ---
+  duration_ms: 0.539609
+  type: 'test'
+  ...
+# Subtest: crossed environment endings remain incomplete
+ok 139 - crossed environment endings remain incomplete
+  ---
+  duration_ms: 0.376607
+  type: 'test'
+  ...
+# Subtest: end without begin and star mismatch are rejected
+ok 140 - end without begin and star mismatch are rejected
+  ---
+  duration_ms: 3.842144
+  type: 'test'
+  ...
+# Subtest: environment directives permit whitespace and comments before their argument
+ok 141 - environment directives permit whitespace and comments before their argument
+  ---
+  duration_ms: 0.398349
+  type: 'test'
+  ...
+# Subtest: all unfinished delimiter types stay raw and stop compilation
+ok 142 - all unfinished delimiter types stay raw and stop compilation
+  ---
+  duration_ms: 0.324631
+  type: 'test'
+  ...
+# Subtest: wrong math endings and a lone dollar inside display math are rejected
+ok 143 - wrong math endings and a lone dollar inside display math are rejected
+  ---
+  duration_ms: 0.294746
+  type: 'test'
+  ...
+# Subtest: math cannot remain open across an environment closure
+ok 144 - math cannot remain open across an environment closure
+  ---
+  duration_ms: 0.177933
+  type: 'test'
+  ...
+# Subtest: math can be nested legally inside a text command in display math
+ok 145 - math can be nested legally inside a text command in display math
+  ---
+  duration_ms: 3.265551
+  type: 'test'
+  ...
+# Subtest: open fraction braces, unmatched braces, and crossing groups block compilation
+ok 146 - open fraction braces, unmatched braces, and crossing groups block compilation
+  ---
+  duration_ms: 0.250641
+  type: 'test'
+  ...
+# Subtest: verb and verb-star are opaque for math, comments, braces, and links
+ok 147 - verb and verb-star are opaque for math, comments, braces, and links
+  ---
+  duration_ms: 0.806443
+  type: 'test'
+  ...
+# Subtest: verb cannot extend past a newline or end without its delimiter
+ok 148 - verb cannot extend past a newline or end without its delimiter
+  ---
+  duration_ms: 0.232023
+  type: 'test'
+  ...
+# Subtest: verbatim content ignores all TeX except its own raw closing delimiter
+ok 149 - verbatim content ignores all TeX except its own raw closing delimiter
+  ---
+  duration_ms: 0.308296
+  type: 'test'
+  ...
+# Subtest: wiki links are extracted in prose and prose environments with aliases
+ok 150 - wiki links are extracted in prose and prose environments with aliases
+  ---
+  duration_ms: 0.223751
+  type: 'test'
+  ...
+# Subtest: wiki links in math, comments and non-prose command arguments are excluded
+ok 151 - wiki links in math, comments and non-prose command arguments are excluded
+  ---
+  duration_ms: 0.362556
+  type: 'test'
+  ...
+# Subtest: environment optional titles do not create prose wiki links
+ok 152 - environment optional titles do not create prose wiki links
+  ---
+  duration_ms: 0.190932
+  type: 'test'
+  ...
+# Subtest: macro optional/multiple arguments and nested braces do not create links
+ok 153 - macro optional/multiple arguments and nested braces do not create links
+  ---
+  duration_ms: 0.529823
+  type: 'test'
+  ...
+# Subtest: wiki links immediately following a prose command remain links
+ok 154 - wiki links immediately following a prose command remain links
+  ---
+  duration_ms: 0.205695
+  type: 'test'
+  ...
+# Subtest: incomplete, empty, multiline, nested, or interrupted wiki links are ignored
+ok 155 - incomplete, empty, multiline, nested, or interrupted wiki links are ignored
+  ---
+  duration_ms: 0.33124
+  type: 'test'
+  ...
+# Subtest: wiki rewriting escapes aliases and preserves non-link source exactly
+ok 156 - wiki rewriting escapes aliases and preserves non-link source exactly
+  ---
+  duration_ms: 0.309368
+  type: 'test'
+  ...
+# Subtest: renaming changes matching prose targets while preserving aliases and spacing
+ok 157 - renaming changes matching prose targets while preserving aliases and spacing
+  ---
+  duration_ms: 0.600038
+  type: 'test'
+  ...
+# Subtest: batch renaming prevents import collisions from cascading
+ok 158 - batch renaming prevents import collisions from cascading
+  ---
+  duration_ms: 0.221969
+  type: 'test'
+  ...
+# Subtest: batch renaming retains aliases and whitespace while excluding non-prose
+ok 159 - batch renaming retains aliases and whitespace while excluding non-prose
+  ---
+  duration_ms: 0.225694
+  type: 'test'
+  ...
+# Subtest: batch renaming normalizes case and Unicode and chooses first duplicate target
+ok 160 - batch renaming normalizes case and Unicode and chooses first duplicate target
+  ---
+  duration_ms: 0.260004
+  type: 'test'
+  ...
+# Subtest: document class detection uses literal command tokens in active source
+ok 161 - document class detection uses literal command tokens in active source
+  ---
+  duration_ms: 0.402325
+  type: 'test'
+  ...
+# Subtest: graph resolves title case, deduplicates directed edges, and creates missing nodes
+ok 162 - graph resolves title case, deduplicates directed edges, and creates missing nodes
+  ---
+  duration_ms: 0.40595
+  type: 'test'
+  ...
+# Subtest: graph uses the first duplicate title deterministically and retains self-links
+ok 163 - graph uses the first duplicate title deterministically and retains self-links
+  ---
+  duration_ms: 1.665524
+  type: 'test'
+  ...
+# Subtest: makeDocument supplies A5 Latin Modern, supported font size, and a safe title
+ok 164 - makeDocument supplies A5 Latin Modern, supported font size, and a safe title
+  ---
+  duration_ms: 0.727587
+  type: 'test'
+  ...
+# Subtest: makeDocument preserves full documents except prose wiki syntax
+ok 165 - makeDocument preserves full documents except prose wiki syntax
+  ---
+  duration_ms: 0.227116
+  type: 'test'
+  ...
+# Subtest: extra preamble is inserted before document start only for fragment documents
+ok 166 - extra preamble is inserted before document start only for fragment documents
+  ---
+  duration_ms: 0.241537
+  type: 'test'
+  ...
+# Subtest: a commented or verbatim documentclass does not disable wrapping
+ok 167 - a commented or verbatim documentclass does not disable wrapping
+  ---
+  duration_ms: 2.488571
+  type: 'test'
+  ...
+# Subtest: empty inputs and malformed begin directives are handled without throwing
+ok 168 - empty inputs and malformed begin directives are handled without throwing
+  ---
+  duration_ms: 0.512528
+  type: 'test'
+  ...
+# Subtest: user macro and shared-theorem declarations expose exact ordered source spans
+ok 169 - user macro and shared-theorem declarations expose exact ordered source spans
+  ---
+  duration_ms: 3.613245
+  type: 'test'
+  ...
+# Subtest: comments, nested replacements, scopes, math and verbatim are not independent editable definitions
+ok 170 - comments, nested replacements, scopes, math and verbatim are not independent editable definitions
+  ---
+  duration_ms: 0.781186
+  type: 'test'
+  ...
+# Subtest: full documents expose preamble definitions while body-local and post-document setup stays in Source
+ok 171 - full documents expose preamble definitions while body-local and post-document setup stays in Source
+  ---
+  duration_ms: 0.498237
+  type: 'test'
+  ...
+# Subtest: preamble-only sources and standalone note-level declarations are discoverable without document wrappers
+ok 172 - preamble-only sources and standalone note-level declarations are discoverable without document wrappers
+  ---
+  duration_ms: 0.825952
+  type: 'test'
+  ...
+# Subtest: supported starred/operators and optional argument defaults remain exact
+ok 173 - supported starred/operators and optional argument defaults remain exact
+  ---
+  duration_ms: 1.779692
+  type: 'test'
+  ...
+# Subtest: validation requires one complete supported declaration, allowing only surrounding comments
+ok 174 - validation requires one complete supported declaration, allowing only surrounding comments
+  ---
+  duration_ms: 0.616712
+  type: 'test'
+  ...
+# Subtest: builders generate correct shared-counter and unnumbered theorem declarations
+ok 175 - builders generate correct shared-counter and unnumbered theorem declarations
+  ---
+  duration_ms: 0.802257
+  type: 'test'
+  ...
+# Subtest: macro builders preserve nested/math syntax and reject invalid argument references
+ok 176 - macro builders preserve nested/math syntax and reject invalid argument references
+  ---
+  duration_ms: 0.54696
+  type: 'test'
+  ...
+# Subtest: generated closing braces are placed after final replacement/title comments
+ok 177 - generated closing braces are placed after final replacement/title comments
+  ---
+  duration_ms: 0.321225
+  type: 'test'
+  ...
+# Subtest: adding a definition preserves every existing character and Windows line endings
+ok 178 - adding a definition preserves every existing character and Windows line endings
+  ---
+  duration_ms: 0.396567
+  type: 'test'
+  ...
+# Subtest: edit/delete touch only the captured declaration including UTF-16 offsets and surrounding comments
+ok 179 - edit/delete touch only the captured declaration including UTF-16 offsets and surrounding comments
+  ---
+  duration_ms: 0.366733
+  type: 'test'
+  ...
+# Subtest: a replacement ending with a comment cannot comment out following source
+ok 180 - a replacement ending with a comment cannot comment out following source
+  ---
+  duration_ms: 0.202389
+  type: 'test'
+  ...
+# Subtest: stale or reclassified spans reject editing instead of deleting newly scoped/commented code
+ok 181 - stale or reclassified spans reject editing instead of deleting newly scoped/commented code
+  ---
+  duration_ms: 1.749638
+  type: 'test'
+  ...
+# Subtest: incomplete declarations are visible for repair but cannot remove an unknown source tail
+ok 182 - incomplete declarations are visible for repair but cannot remove an unknown source tail
+  ---
+  duration_ms: 0.219375
+  type: 'test'
+  ...
+# Subtest: captured command edits reject changed note, frame, vault, source or preamble
+ok 183 - captured command edits reject changed note, frame, vault, source or preamble
+  ---
+  duration_ms: 0.164694
+  type: 'test'
+  ...
+# Subtest: source selection excludes wrappers and refuses a partial environment or command argument
+ok 184 - source selection excludes wrappers and refuses a partial environment or command argument
+  ---
+  duration_ms: 2.998906
+  type: 'test'
+  ...
+# Subtest: blank-line boundaries never split math, environments or braced arguments
+ok 185 - blank-line boundaries never split math, environments or braced arguments
+  ---
+  duration_ms: 0.676911
+  type: 'test'
+  ...
+# Subtest: selected source range resolves changes by unique surrounding text; ambiguity requires relink
+ok 186 - selected source range resolves changes by unique surrounding text; ambiguity requires relink
+  ---
+  duration_ms: 0.338461
+  type: 'test'
+  ...
+# Subtest: whole document source link tracks its current body only
+ok 187 - whole document source link tracks its current body only
+  ---
+  duration_ms: 0.267005
+  type: 'test'
+  ...
+# Subtest: source tracking never chooses nearest identical text
+ok 188 - source tracking never chooses nearest identical text
+  ---
+  duration_ms: 0.529203
+  type: 'test'
+  ...
+# Subtest: frame mode creates one ordinary editable frame per complete step
+ok 189 - frame mode creates one ordinary editable frame per complete step
+  ---
+  duration_ms: 33.356729
+  type: 'test'
+  ...
+# Subtest: progressive mode uses pauses between complete blocks and preserves source
+ok 190 - progressive mode uses pauses between complete blocks and preserves source
+  ---
+  duration_ms: 7.689576
+  type: 'test'
+  ...
+# Subtest: independent edits remap unique boundary context; removed boundaries require review
+ok 191 - independent edits remap unique boundary context; removed boundaries require review
+  ---
+  duration_ms: 8.941258
+  type: 'test'
+  ...
+# Subtest: update preserves explanation, manual text, custom title, font option and theme
+ok 192 - update preserves explanation, manual text, custom title, font option and theme
+  ---
+  duration_ms: 21.806761
+  type: 'test'
+  ...
+# Subtest: manual generated-region changes require explicit reviewed replacement
+ok 193 - manual generated-region changes require explicit reviewed replacement
+  ---
+  duration_ms: 21.495371
+  type: 'test'
+  ...
+# Subtest: reordered frames retain exact links; deleted frames require a copy
+ok 194 - reordered frames retain exact links; deleted frames require a copy
+  ---
+  duration_ms: 23.564973
+  type: 'test'
+  ...
+# Subtest: missing or duplicate generated markers never overwrite a different body
+ok 195 - missing or duplicate generated markers never overwrite a different body
+  ---
+  duration_ms: 18.246304
+  type: 'test'
+  ...
+# Subtest: pin keeps generated source fixed and unpin restores update status
+ok 196 - pin keeps generated source fixed and unpin restores update status
+  ---
+  duration_ms: 12.679037
+  type: 'test'
+  ...
+# Subtest: macro changes also mark linked presentations for review
+ok 197 - macro changes also mark linked presentations for review
+  ---
+  duration_ms: 11.710735
+  type: 'test'
+  ...
+# Subtest: macro renames modify generated content without changing tracked original source
+ok 198 - macro renames modify generated content without changing tracked original source
+  ---
+  duration_ms: 7.591852
+  type: 'test'
+  ...
+# Subtest: backup remapping changes only referenced note IDs
+ok 199 - backup remapping changes only referenced note IDs
+  ---
+  duration_ms: 11.55194
+  type: 'test'
+  ...
+# Subtest: literal code produces a portable fragile Beamer frame
+ok 200 - literal code produces a portable fragile Beamer frame
+  ---
+  duration_ms: 8.581546
+  type: 'test'
+  ...
+# Subtest: new presentation save failure removes only the uncommitted candidate and restores active note
+ok 201 - new presentation save failure removes only the uncommitted candidate and restores active note
+  ---
+  duration_ms: 44.784324
+  type: 'test'
+  ...
+# Subtest: existing presentation rollback preserves the live note object and its exact source/metadata
+ok 202 - existing presentation rollback preserves the live note object and its exact source/metadata
+  ---
+  duration_ms: 17.714107
+  type: 'test'
+  ...
+# Subtest: stale source, preamble, presentation metadata, vault identity and project files all reject an approved preview
+ok 203 - stale source, preamble, presentation metadata, vault identity and project files all reject an approved preview
+  ---
+  duration_ms: 46.628387
+  type: 'test'
+  ...
+# Subtest: successful save retains original source and makes the new ordinary Beamer note active
+ok 204 - successful save retains original source and makes the new ordinary Beamer note active
+  ---
+  duration_ms: 4.795654
+  type: 'test'
+  ...
+# Subtest: Author fields escape plain text and metadata round-trips through exported TeX
+ok 205 - Author fields escape plain text and metadata round-trips through exported TeX
+  ---
+  duration_ms: 13.983328
+  type: 'test'
+  ...
+# Subtest: Disabled author formatting retains the original default title syntax
+ok 206 - Disabled author formatting retains the original default title syntax
+  ---
+  duration_ms: 0.160487
+  type: 'test'
+  ...
+# Subtest: Updating generated settings preserves custom macros even inside an edited generated block
+ok 207 - Updating generated settings preserves custom macros even inside an edited generated block
+  ---
+  duration_ms: 5.091853
+  type: 'test'
+  ...
+# Subtest: Identity comments hidden in a macro definition are never interpreted as settings
+ok 208 - Identity comments hidden in a macro definition are never interpreted as settings
+  ---
+  duration_ms: 0.429966
+  type: 'test'
+  ...
+# Subtest: Theorem siblings have their counter before user preamble without preempting user definitions
+ok 209 - Theorem siblings have their counter before user preamble without preempting user definitions
+  ---
+  duration_ms: 1.96026
+  type: 'test'
+  ...
+# Subtest: Diagnostic map distinguishes preamble, generated wrapper, and source lines
+ok 210 - Diagnostic map distinguishes preamble, generated wrapper, and source lines
+  ---
+  duration_ms: 4.203629
+  type: 'test'
+  ...
+# Subtest: Imported full-document line mapping survives replacing generated metadata
+ok 211 - Imported full-document line mapping survives replacing generated metadata
+  ---
+  duration_ms: 19.801334
+  type: 'test'
+  ...
+# Subtest: Dialog identity guard rejects switched vaults, changed sources, or conflicting settings
+ok 212 - Dialog identity guard rejects switched vaults, changed sources, or conflicting settings
+  ---
+  duration_ms: 0.63534
+  type: 'test'
+  ...
+# Subtest: new text and enumerate shortcuts wrap exact selected LaTeX with no placeholder
+ok 213 - new text and enumerate shortcuts wrap exact selected LaTeX with no placeholder
+  ---
+  duration_ms: 1.052377
+  type: 'test'
+  ...
+# Subtest: inline dollars pair and the second opening dollar promotes to display math
+ok 214 - inline dollars pair and the second opening dollar promotes to display math
+  ---
+  duration_ms: 2.444296
+  type: 'test'
+  ...
+# Subtest: generated closers can be typed without duplication; imported closers are not eaten
+ok 215 - generated closers can be typed without duplication; imported closers are not eaten
+  ---
+  duration_ms: 0.55406
+  type: 'test'
+  ...
+# Subtest: braces nest and typing their generated closers keeps a single closing brace
+ok 216 - braces nest and typing their generated closers keeps a single closing brace
+  ---
+  duration_ms: 0.3446
+  type: 'test'
+  ...
+# Subtest: empty generated pairs delete together and nonempty pairs delete normally
+ok 217 - empty generated pairs delete together and nonempty pairs delete normally
+  ---
+  duration_ms: 0.661108
+  type: 'test'
+  ...
+# Subtest: Enter after literal completed begin names gets an indented empty line and matching end
+ok 218 - Enter after literal completed begin names gets an indented empty line and matching end
+  ---
+  duration_ms: 3.745412
+  type: 'test'
+  ...
+# Subtest: editing a begin before an existing matching end does not duplicate it
+ok 219 - editing a begin before an existing matching end does not duplicate it
+  ---
+  duration_ms: 0.226615
+  type: 'test'
+  ...
+# Subtest: all common left/right delimiters pair without adding newlines
+ok 220 - all common left/right delimiters pair without adding newlines
+  ---
+  duration_ms: 0.705514
+  type: 'test'
+  ...
+# Subtest: a command before a generated backslash closer remains editable until a complete closer is typed
+ok 221 - a command before a generated backslash closer remains editable until a complete closer is typed
+  ---
+  duration_ms: 2.443134
+  type: 'test'
+  ...
+# Subtest: comments, verbatim, escapes and macro bodies do not generate structural math or ends
+ok 222 - comments, verbatim, escapes and macro bodies do not generate structural math or ends
+  ---
+  duration_ms: 0.728207
+  type: 'test'
+  ...
+# Subtest: math closes normally while text arguments inside math allow a nested pair
+ok 223 - math closes normally while text arguments inside math allow a nested pair
+  ---
+  duration_ms: 0.158204
+  type: 'test'
+  ...
+# Subtest: an external edit before or inside a pair rebases it, while editing its delimiter invalidates it
+ok 224 - an external edit before or inside a pair rebases it, while editing its delimiter invalidates it
+  ---
+  duration_ms: 0.668118
+  type: 'test'
+  ...
+# Subtest: Tab indents selected lines and excludes a selection ending at the next line start
+ok 225 - Tab indents selected lines and excludes a selection ending at the next line start
+  ---
+  duration_ms: 0.360563
+  type: 'test'
+  ...
+# Subtest: mixed tab indentation and CRLF are preserved through indent/outdent
+ok 226 - mixed tab indentation and CRLF are preserved through indent/outdent
+  ---
+  duration_ms: 0.182069
+  type: 'test'
+  ...
+# Subtest: Tab advances to a tab stop; Backspace removes one leading indentation level
+ok 227 - Tab advances to a tab stop; Backspace removes one leading indentation level
+  ---
+  duration_ms: 0.21624
+  type: 'test'
+  ...
+# Subtest: Enter maintains indentation and expands an empty brace/display block
+ok 228 - Enter maintains indentation and expands an empty brace/display block
+  ---
+  duration_ms: 0.289068
+  type: 'test'
+  ...
+# Subtest: status reports logical line, visual column, indentation depth and exact selection length
+ok 229 - status reports logical line, visual column, indentation depth and exact selection length
+  ---
+  duration_ms: 0.534781
+  type: 'test'
+  ...
+# Subtest: large block indentation is bounded to the edit and does not alter following content
+ok 230 - large block indentation is bounded to the edit and does not alter following content
+  ---
+  duration_ms: 3.629329
+  type: 'test'
+  ...
+# Subtest: Every combination of nested parentheses, brackets and escaped braces receives its own closer
+ok 231 - Every combination of nested parentheses, brackets and escaped braces receives its own closer
+  ---
+  duration_ms: 10.081274
+  type: 'test'
+  ...
+# Subtest: Imported outer delimiters reserve their closer without generated-marker history
+ok 232 - Imported outer delimiters reserve their closer without generated-marker history
+  ---
+  duration_ms: 0.874614
+  type: 'test'
+  ...
+# Subtest: Three-level nesting and empty-inner Backspace preserve the outer pairs exactly
+ok 233 - Three-level nesting and empty-inner Backspace preserve the outer pairs exactly
+  ---
+  duration_ms: 1.192545
+  type: 'test'
+  ...
+# Subtest: Repairing an imported opening keeps an available existing local closer
+ok 234 - Repairing an imported opening keeps an available existing local closer
+  ---
+  duration_ms: 0.305362
+  type: 'test'
+  ...
+# Subtest: A right delimiter in a later math block, group or environment is not borrowed
+ok 235 - A right delimiter in a later math block, group or environment is not borrowed
+  ---
+  duration_ms: 0.556063
+  type: 'test'
+  ...
+# Subtest: Comments, escaped backslashes, verbatim and macro replacement text cannot supply a closer
+ok 236 - Comments, escaped backslashes, verbatim and macro replacement text cannot supply a closer
+  ---
+  duration_ms: 0.81056
+  type: 'test'
+  ...
+# Subtest: Nested named delimiters and mixed normal brace groups remain paired
+ok 237 - Nested named delimiters and mixed normal brace groups remain paired
+  ---
+  duration_ms: 0.344349
+  type: 'test'
+  ...
+# Subtest: Environment Enter completion still creates exactly one indented empty line
+ok 238 - Environment Enter completion still creates exactly one indented empty line
+  ---
+  duration_ms: 1.31147
+  type: 'test'
+  ...
+# Subtest: source line numbers count logical lines, CRLF, blank lines and a final empty line
+ok 239 - source line numbers count logical lines, CRLF, blank lines and a final empty line
+  ---
+  duration_ms: 1.382065
+  type: 'test'
+  ...
+# Subtest: gutter guides and footer agree about mixed indentation tab stops
+ok 240 - gutter guides and footer agree about mixed indentation tab stops
+  ---
+  duration_ms: 0.518166
+  type: 'test'
+  ...
+# Subtest: a hidden document preamble still contributes to stored-source line numbers
+ok 241 - a hidden document preamble still contributes to stored-source line numbers
+  ---
+  duration_ms: 0.18886
+  type: 'test'
+  ...
+# Subtest: selected-line indentation preserves following lines, CRLF, and exact selected prose
+ok 242 - selected-line indentation preserves following lines, CRLF, and exact selected prose
+  ---
+  duration_ms: 0.429074
+  type: 'test'
+  ...
+# Subtest: equation-star and all default wrappers surround an exact multiline selection
+ok 243 - equation-star and all default wrappers surround an exact multiline selection
+  ---
+  duration_ms: 0.469295
+  type: 'test'
+  ...
+# Subtest: complex templates ignore selected content while Beamer block starts at the title argument
+ok 244 - complex templates ignore selected content while Beamer block starts at the title argument
+  ---
+  duration_ms: 0.363027
+  type: 'test'
+  ...
+# Subtest: custom wrappers/templates survive JSON persistence with exact syntax and cursor positions
+ok 245 - custom wrappers/templates survive JSON persistence with exact syntax and cursor positions
+  ---
+  duration_ms: 0.812012
+  type: 'test'
+  ...
+# Subtest: hidden shortcuts, scope restrictions, and immutable action identity survive normalization
+ok 246 - hidden shortcuts, scope restrictions, and immutable action identity survive normalization
+  ---
+  duration_ms: 0.369006
+  type: 'test'
+  ...
+# Subtest: invalid custom templates are hidden and cannot be executed
+ok 247 - invalid custom templates are hidden and cannot be executed
+  ---
+  duration_ms: 0.829016
+  type: 'test'
+  ...
+# Subtest: footnotes retain selected prose, support math, and close after final TeX comments
+ok 248 - footnotes retain selected prose, support math, and close after final TeX comments
+  ---
+  duration_ms: 0.401985
+  type: 'test'
+  ...
+# Subtest: pending shortcuts reject changed vault/note/frame/source and PDF contexts
+ok 249 - pending shortcuts reject changed vault/note/frame/source and PDF contexts
+  ---
+  duration_ms: 0.285232
+  type: 'test'
+  ...
+# Subtest: Only complete mathematical tokens qualify for the equation hover
+ok 250 - Only complete mathematical tokens qualify for the equation hover
+  ---
+  duration_ms: 7.50345
+  type: 'test'
+  ...
+# Subtest: Prose, headings, theorem/proof, and formatting do not create an environment hover
+ok 251 - Prose, headings, theorem/proof, and formatting do not create an environment hover
+  ---
+  duration_ms: 1.408243
+  type: 'test'
+  ...
+# Subtest: Mathematics nested in a prose environment or formatting is previewed as math only
+ok 252 - Mathematics nested in a prose environment or formatting is previewed as math only
+  ---
+  duration_ms: 0.995082
+  type: 'test'
+  ...
+# Subtest: Nested math retains active declarations and full-document absolute source offsets
+ok 253 - Nested math retains active declarations and full-document absolute source offsets
+  ---
+  duration_ms: 0.980821
+  type: 'test'
+  ...
+# Subtest: Math-looking text in comments, definitions and verbatim stays opaque
+ok 254 - Math-looking text in comments, definitions and verbatim stays opaque
+  ---
+  duration_ms: 0.634208
+  type: 'test'
+  ...
+# Subtest: Callout suppression is range-local, including nested math, and does not suppress identical neighboring math
+ok 255 - Callout suppression is range-local, including nested math, and does not suppress identical neighboring math
+  ---
+  duration_ms: 0.366362
+  type: 'test'
+  ...
+# Subtest: 23 bundled families, safe CSS and exact interface default
+ok 256 - 23 bundled families, safe CSS and exact interface default
+  ---
+  duration_ms: 1.492819
+  type: 'test'
+  ...
+# Subtest: PDF catalog uses actual TeX preambles and rejects arbitrary code insertion
+ok 257 - PDF catalog uses actual TeX preambles and rejects arbitrary code insertion
+  ---
+  duration_ms: 0.33118
+  type: 'test'
+  ...
+# Subtest: real unmodified TrueType and OpenType metadata
+ok 258 - real unmodified TrueType and OpenType metadata
+  ---
+  duration_ms: 1.729208
+  type: 'test'
+  ...
+# Subtest: reject executable, HTML, ZIP and oversized uploads
+ok 259 - reject executable, HTML, ZIP and oversized uploads
+  ---
+  duration_ms: 0.769108
+  type: 'test'
+  ...
+# Subtest: reject malformed and overlapping SFNT tables
+ok 260 - reject malformed and overlapping SFNT tables
+  ---
+  duration_ms: 1.368564
+  type: 'test'
+  ...
+# Subtest: persistent import retains original bytes and deduplicates by content
+ok 261 - persistent import retains original bytes and deduplicates by content
+  ---
+  duration_ms: 40.426583
+  type: 'test'
+  ...
+# Subtest: concurrent imports serialize without duplicate records
+ok 262 - concurrent imports serialize without duplicate records
+  ---
+  duration_ms: 28.410576
+  type: 'test'
+  ...
+# Subtest: corruption never exposes damaged font bytes to browser
+ok 263 - corruption never exposes damaged font bytes to browser
+  ---
+  duration_ms: 5.427414
+  type: 'test'
+  ...
+# Subtest: font folder ignores symlink targets
+ok 264 - font folder ignores symlink targets
+  ---
+  duration_ms: 4.486857
+  type: 'test'
+  ...
+# Subtest: HTTPS validation refuses credentials and private destinations
+ok 265 - HTTPS validation refuses credentials and private destinations
+  ---
+  duration_ms: 3.610692
+  type: 'test'
+  ...
+# Subtest: download reader validates response statuses and size limits
+ok 266 - download reader validates response statuses and size limits
+  ---
+  duration_ms: 2.222949
+  type: 'test'
+  ...
+# Subtest: redirects are revalidated and bounded
+ok 267 - redirects are revalidated and bounded
+  ---
+  duration_ms: 5.173314
+  type: 'test'
+  ...
+# Subtest: offline downloads preserve installed fonts
+ok 268 - offline downloads preserve installed fonts
+  ---
+  duration_ms: 32.478353
+  type: 'test'
+  ...
+# Subtest: vendor HTML login page cannot be installed as a font
+ok 269 - vendor HTML login page cannot be installed as a font
+  ---
+  duration_ms: 6.188986
+  type: 'test'
+  ...
+# Subtest: bundled TeX resources are unique and integrity checked
+ok 270 - bundled TeX resources are unique and integrity checked
+  ---
+  duration_ms: 351.018085
+  type: 'test'
+  ...
+# Subtest: every bundled face has matching provenance and license records
+ok 271 - every bundled face has matching provenance and license records
+  ---
+  duration_ms: 49.707553
+  type: 'test'
+  ...
+# Subtest: figures use portable centered source and captions are literal text
+ok 272 - figures use portable centered source and captions are literal text
+  ---
+  duration_ms: 1.277811
+  type: 'test'
+  ...
+# Subtest: attachment references cannot escape the vault or inject source
+ok 273 - attachment references cannot escape the vault or inject source
+  ---
+  duration_ms: 0.455865
+  type: 'test'
+  ...
+# Subtest: converted source retains original attachment provenance and escaped caption
+ok 274 - converted source retains original attachment provenance and escaped caption
+  ---
+  duration_ms: 0.191293
+  type: 'test'
+  ...
+# Subtest: async import requires same vault, note, preamble, and source snapshot
+ok 275 - async import requires same vault, note, preamble, and source snapshot
+  ---
+  duration_ms: 0.228248
+  type: 'test'
+  ...
+# Subtest: image header validation reads dimensions before decoding and rejects other content
+ok 276 - image header validation reads dimensions before decoding and rejects other content
+  ---
+  duration_ms: 1.682349
+  type: 'test'
+  ...
+# Subtest: compressed image dimension bombs are rejected while ordinary pages fit
+ok 277 - compressed image dimension bombs are rejected while ordinary pages fit
+  ---
+  duration_ms: 0.352972
+  type: 'test'
+  ...
+# Subtest: mixed recognition preserves math and escapes literal prose including percent
+ok 278 - mixed recognition preserves math and escapes literal prose including percent
+  ---
+  duration_ms: 3.585124
+  type: 'test'
+  ...
+# Subtest: mixed recognition handles nested text-mode math and common prose structure
+ok 279 - mixed recognition handles nested text-mode math and common prose structure
+  ---
+  duration_ms: 0.82428
+  type: 'test'
+  ...
+# Subtest: recognition result conversion is explicit and empty or excessive output is rejected
+ok 280 - recognition result conversion is explicit and empty or excessive output is rejected
+  ---
+  duration_ms: 0.515783
+  type: 'test'
+  ...
+# Subtest: prose extraction keeps exact Unicode/CRLF offsets through nested proof and formatting
+ok 281 - prose extraction keeps exact Unicode/CRLF offsets through nested proof and formatting
+  ---
+  duration_ms: 5.417145
+  type: 'test'
+  ...
+# Subtest: all common math delimiters, unclosed math and mathematical environments are skipped
+ok 282 - all common math delimiters, unclosed math and mathematical environments are skipped
+  ---
+  duration_ms: 0.60862
+  type: 'test'
+  ...
+# Subtest: comments, definitions, package names, preamble and postlude never enter spelling
+ok 283 - comments, definitions, package names, preamble and postlude never enter spelling
+  ---
+  duration_ms: 0.97271
+  type: 'test'
+  ...
+# Subtest: code, identifiers, image paths, URLs and email are excluded; href display remains prose
+ok 284 - code, identifiers, image paths, URLs and email are excluded; href display remains prose
+  ---
+  duration_ms: 1.556433
+  type: 'test'
+  ...
+# Subtest: note link targets are ignored while aliases are checked
+ok 285 - note link targets are ignored while aliases are checked
+  ---
+  duration_ms: 0.278221
+  type: 'test'
+  ...
+# Subtest: Beamer prose, text colors and box content remain checkable without setup values
+ok 286 - Beamer prose, text colors and box content remain checkable without setup values
+  ---
+  duration_ms: 0.539488
+  type: 'test'
+  ...
+# Subtest: single variables, acronyms, Unicode word fragments and digits are not English errors
+ok 287 - single variables, acronyms, Unicode word fragments and digits are not English errors
+  ---
+  duration_ms: 0.349337
+  type: 'test'
+  ...
+# Subtest: scan limits report truncation without invalid offsets
+ok 288 - scan limits report truncation without invalid offsets
+  ---
+  duration_ms: 4.202748
+  type: 'test'
+  ...
+# Subtest: WordNet inflections resolve irregular plurals and doubled consonants
+ok 289 - WordNet inflections resolve irregular plurals and doubled consonants
+  ---
+  duration_ms: 1.686495
+  type: 'test'
+  ...
+# Subtest: correction context cannot cross vaults, notes, frames or source edits
+ok 290 - correction context cannot cross vaults, notes, frames or source edits
+  ---
+  duration_ms: 0.336999
+  type: 'test'
+  ...
+# Subtest: actual bundled definitions retain noun, adjective and adverb senses
+ok 291 - actual bundled definitions retain noun, adjective and adverb senses
+  ---
+  duration_ms: 110.187647
+  type: 'test'
+  ...
+# Subtest: dictionary unknown words return no fabricated definition and bound query syntax
+ok 292 - dictionary unknown words return no fabricated definition and bound query syntax
+  ---
+  duration_ms: 1.4123
+  type: 'test'
+  ...
+# Subtest: genuine US and UK spelling dictionaries differ predictably
+ok 293 - genuine US and UK spelling dictionaries differ predictably
+  ---
+  duration_ms: 219.70278
+  type: 'test'
+  ...
+# Subtest: actual spelling suggestions prioritize common transpositions and preserve title case
+ok 294 - actual spelling suggestions prioritize common transpositions and preserve title case
+  ---
+  duration_ms: 23.046526
+  type: 'test'
+  ...
+# Subtest: personal scientific names affect checking without changing shared Hunspell data
+ok 295 - personal scientific names affect checking without changing shared Hunspell data
+  ---
+  duration_ms: 0.360153
+  type: 'test'
+  ...
+# Subtest: every redistributed English asset matches provenance and includes original licenses
+ok 296 - every redistributed English asset matches provenance and includes original licenses
+  ---
+  duration_ms: 80.578593
+  type: 'test'
+  ...
+# Subtest: document extraction retains exact UTF-16 offsets and preamble
+ok 297 - document extraction retains exact UTF-16 offsets and preamble
+  ---
+  duration_ms: 2.114629
+  type: 'test'
+  ...
+# Subtest: ordinary notes and example document text are not full documents
+ok 298 - ordinary notes and example document text are not full documents
+  ---
+  duration_ms: 0.792011
+  type: 'test'
+  ...
+# Subtest: open full documents expose the body already typed
+ok 299 - open full documents expose the body already typed
+  ---
+  duration_ms: 0.289839
+  type: 'test'
+  ...
+# Subtest: newenvironment replacement delimiters remain dormant until expansion
+ok 300 - newenvironment replacement delimiters remain dormant until expansion
+  ---
+  duration_ms: 0.393802
+  type: 'test'
+  ...
+# Subtest: nested declarations in macro replacements are not hoisted
+ok 301 - nested declarations in macro replacements are not hoisted
+  ---
+  duration_ms: 0.473711
+  type: 'test'
+  ...
+# Subtest: preamble class is removed while user packages and macros remain exact
+ok 302 - preamble class is removed while user packages and macros remain exact
+  ---
+  duration_ms: 0.548211
+  type: 'test'
+  ...
+# Subtest: plain-note package declarations are hoisted and can be masked without shifting offsets
+ok 303 - plain-note package declarations are hoisted and can be masked without shifting offsets
+  ---
+  duration_ms: 0.288456
+  type: 'test'
+  ...
+# Subtest: comment and verbatim declarations never affect context
+ok 304 - comment and verbatim declarations never affect context
+  ---
+  duration_ms: 0.262609
+  type: 'test'
+  ...
+# Subtest: macro redefinitions retain source order and do not affect earlier formulas
+ok 305 - macro redefinitions retain source order and do not affect earlier formulas
+  ---
+  duration_ms: 0.219144
+  type: 'test'
+  ...
+# Subtest: local declarations cease to apply after brace and explicit group scopes
+ok 306 - local declarations cease to apply after brace and explicit group scopes
+  ---
+  duration_ms: 1.558666
+  type: 'test'
+  ...
+# Subtest: global primitive definitions survive the end of a group
+ok 307 - global primitive definitions survive the end of a group
+  ---
+  duration_ms: 0.214798
+  type: 'test'
+  ...
+# Subtest: definitions local to a completed environment or math group do not leak
+ok 308 - definitions local to a completed environment or math group do not leak
+  ---
+  duration_ms: 0.410747
+  type: 'test'
+  ...
+# Subtest: xparse commands, environments, operators and delimiter definitions are opaque complete declarations
+ok 309 - xparse commands, environments, operators and delimiter definitions are opaque complete declarations
+  ---
+  duration_ms: 0.165555
+  type: 'test'
+  ...
+# Subtest: let with or without equals and conventional theorem/setup declarations are retained
+ok 310 - let with or without equals and conventional theorem/setup declarations are retained
+  ---
+  duration_ms: 0.225494
+  type: 'test'
+  ...
+# Subtest: unfinished declaration bodies are held raw and never replayed
+ok 311 - unfinished declaration bodies are held raw and never replayed
+  ---
+  duration_ms: 0.308937
+  type: 'test'
+  ...
+# Subtest: document class tokens inside math do not activate full document handling
+ok 312 - document class tokens inside math do not activate full document handling
+  ---
+  duration_ms: 0.224992
+  type: 'test'
+  ...
+# Subtest: user package options are forwarded before built-ins without matching dormant declarations
+ok 313 - user package options are forwarded before built-ins without matching dormant declarations
+  ---
+  duration_ms: 0.410948
+  type: 'test'
+  ...
+# Subtest: package option forwarding retains multiline comments and nested braced option values
+ok 314 - package option forwarding retains multiline comments and nested braced option values
+  ---
+  duration_ms: 0.117674
+  type: 'test'
+  ...
+# Subtest: full-document package options are forwarded while document class options are not
+ok 315 - full-document package options are forwarded while document class options are not
+  ---
+  duration_ms: 0.163091
+  type: 'test'
+  ...
+# Subtest: PassOptionsToPackage is emitted once per package because its argument is singular
+ok 316 - PassOptionsToPackage is emitted once per package because its argument is singular
+  ---
+  duration_ms: 0.132566
+  type: 'test'
+  ...
+# Subtest: color boxes select their content argument and permit nested inline mathematics
+ok 317 - color boxes select their content argument and permit nested inline mathematics
+  ---
+  duration_ms: 0.225824
+  type: 'test'
+  ...
+# Subtest: common text boxes inside display math locate content after width, position and color arguments
+ok 318 - common text boxes inside display math locate content after width, position and color arguments
+  ---
+  duration_ms: 0.356317
+  type: 'test'
+  ...
+# Subtest: Live preserves every character of full documents while previewing body math
+ok 319 - Live preserves every character of full documents while previewing body math
+  ---
+  duration_ms: 5.043651
+  type: 'test'
+  ...
+# Subtest: Identical equations use different cached images after macro redefinition
+ok 320 - Identical equations use different cached images after macro redefinition
+  ---
+  duration_ms: 0.738373
+  type: 'test'
+  ...
+# Subtest: Old note layout stays A5 while full documents retain source settings
+ok 321 - Old note layout stays A5 while full documents retain source settings
+  ---
+  duration_ms: 4.965116
+  type: 'test'
+  ...
+# Subtest: PDF layout override is inserted at actual document boundary, outside comments and macros
+ok 322 - PDF layout override is inserted at actual document boundary, outside comments and macros
+  ---
+  duration_ms: 0.990195
+  type: 'test'
+  ...
+# Subtest: Note package declarations are hoisted without moving body macro redefinitions
+ok 323 - Note package declarations are hoisted without moving body macro redefinitions
+  ---
+  duration_ms: 2.006468
+  type: 'test'
+  ...
+# Subtest: Margin validation prevents an empty text region and rejects non-numeric values
+ok 324 - Margin validation prevents an empty text region and rejects non-numeric values
+  ---
+  duration_ms: 0.292833
+  type: 'test'
+  ...
+# Subtest: A commented custom theorem does not suppress the default theorem
+ok 325 - A commented custom theorem does not suppress the default theorem
+  ---
+  duration_ms: 0.851189
+  type: 'test'
+  ...
+# Subtest: An unfinished full-document header waits without attempting a PDF
+ok 326 - An unfinished full-document header waits without attempting a PDF
+  ---
+  duration_ms: 0.407683
+  type: 'test'
+  ...
+# Subtest: Standalone formatting owns nested math and nested text formatting without changing source
+ok 327 - Standalone formatting owns nested math and nested text formatting without changing source
+  ---
+  duration_ms: 4.915827
+  type: 'test'
+  ...
+# Subtest: Math and environments retain sole ownership of enclosed formatting commands
+ok 328 - Math and environments retain sole ownership of enclosed formatting commands
+  ---
+  duration_ms: 2.917736
+  type: 'test'
+  ...
+# Subtest: Standard headings preserve starred, optional, nested, and Unicode source spans
+ok 329 - Standard headings preserve starred, optional, nested, and Unicode source spans
+  ---
+  duration_ms: 1.125415
+  type: 'test'
+  ...
+# Subtest: Comments, declarations, verbatim, incomplete groups, and invalid section environments stay literal
+ok 330 - Comments, declarations, verbatim, incomplete groups, and invalid section environments stay literal
+  ---
+  duration_ms: 0.514822
+  type: 'test'
+  ...
+# Subtest: Full-document formatting retains absolute positions while only nested math receives a hover
+ok 331 - Full-document formatting retains absolute positions while only nested math receives a hover
+  ---
+  duration_ms: 1.376356
+  type: 'test'
+  ...
+# Subtest: Layout cache keys change for reading width and leading without affecting source or default scan
+ok 332 - Layout cache keys change for reading width and leading without affecting source or default scan
+  ---
+  duration_ms: 0.358731
+  type: 'test'
+  ...
+# Subtest: Fragment layout uses caller width, does not force a minimum 350pt, and preserves requested formatting
+ok 333 - Fragment layout uses caller width, does not force a minimum 350pt, and preserves requested formatting
+  ---
+  duration_ms: 0.678694
+  type: 'test'
+  ...
+# Subtest: Live reference atoms support forward labels, spaces in keys and absolute UTF-16 source positions
+ok 334 - Live reference atoms support forward labels, spaces in keys and absolute UTF-16 source positions
+  ---
+  duration_ms: 7.669216
+  type: 'test'
+  ...
+# Subtest: Reference variants and range commands consume only their literal argument contract
+ok 335 - Reference variants and range commands consume only their literal argument contract
+  ---
+  duration_ms: 1.174217
+  type: 'test'
+  ...
+# Subtest: Citation prenotes, postnotes, stars and adjacent citations form exact independent atoms
+ok 336 - Citation prenotes, postnotes, stars and adjacent citations form exact independent atoms
+  ---
+  duration_ms: 0.455594
+  type: 'test'
+  ...
+# Subtest: Nested references retain their outer formatting/math/environment and never acquire extra math delimiters
+ok 337 - Nested references retain their outer formatting/math/environment and never acquire extra math delimiters
+  ---
+  duration_ms: 1.296448
+  type: 'test'
+  ...
+# Subtest: Definitions, comments, verbatim and non-prose arguments never gain stray reference widgets
+ok 338 - Definitions, comments, verbatim and non-prose arguments never gain stray reference widgets
+  ---
+  duration_ms: 0.633617
+  type: 'test'
+  ...
+# Subtest: Incomplete required or optional arguments remain editable source without partial atoms
+ok 339 - Incomplete required or optional arguments remain editable source without partial atoms
+  ---
+  duration_ms: 0.510175
+  type: 'test'
+  ...
+# Subtest: Braced literal URLs protect percent, dollar and wiki-looking contents without losing following source
+ok 340 - Braced literal URLs protect percent, dollar and wiki-looking contents without losing following source
+  ---
+  duration_ms: 0.704662
+  type: 'test'
+  ...
+# Subtest: Hyperlinks, color commands, super/subscripts and escaped prose symbols use TeX in text mode
+ok 341 - Hyperlinks, color commands, super/subscripts and escaped prose symbols use TeX in text mode
+  ---
+  duration_ms: 0.64203
+  type: 'test'
+  ...
+# Subtest: Full document references keep active macro/package context and exact source round trips
+ok 342 - Full document references keep active macro/package context and exact source round trips
+  ---
+  duration_ms: 1.173467
+  type: 'test'
+  ...
+# Subtest: Rendered prose references and citations do not broaden the math-only hover allowlist
+ok 343 - Rendered prose references and citations do not broaden the math-only hover allowlist
+  ---
+  duration_ms: 1.131204
+  type: 'test'
+  ...
+# Subtest: large PDF runs defer font measurements until selected boundaries
+ok 344 - large PDF runs defer font measurements until selected boundaries
+  ---
+  duration_ms: 6.716196
+  type: 'test'
+  ...
+# Subtest: original PDF coordinates and rotated crop viewport remain independent
+ok 345 - original PDF coordinates and rotated crop viewport remain independent
+  ---
+  duration_ms: 1.938187
+  type: 'test'
+  ...
+# Subtest: folder structure, duplicate basenames, relative links, and aliases remain distinct
+ok 346 - folder structure, duplicate basenames, relative links, and aliases remain distinct
+  ---
+  duration_ms: 7.994568
+  type: 'test'
+  ...
+# Subtest: collision naming remaps only imported notes without overwriting existing notes
+ok 347 - collision naming remaps only imported notes without overwriting existing notes
+  ---
+  duration_ms: 0.415004
+  type: 'test'
+  ...
+# Subtest: ambiguous basename stays unresolved instead of linking an arbitrary folder
+ok 348 - ambiguous basename stays unresolved instead of linking an arbitrary folder
+  ---
+  duration_ms: 2.789898
+  type: 'test'
+  ...
+# Subtest: math, TeX environments, prose commands, code and nested lists retain semantic source
+ok 349 - math, TeX environments, prose commands, code and nested lists retain semantic source
+  ---
+  duration_ms: 1.099096
+  type: 'test'
+  ...
+# Subtest: images become centered figures and exact Markdown is retained
+ok 350 - images become centered figures and exact Markdown is retained
+  ---
+  duration_ms: 0.710681
+  type: 'test'
+  ...
+# Subtest: Markdown callouts become source-backed local callout metadata with no default icon
+ok 351 - Markdown callouts become source-backed local callout metadata with no default icon
+  ---
+  duration_ms: 1.227136
+  type: 'test'
+  ...
+# Subtest: frontmatter and unsupported syntax are kept; footnotes and tables convert
+ok 352 - frontmatter and unsupported syntax are kept; footnotes and tables convert
+  ---
+  duration_ms: 1.847403
+  type: 'test'
+  ...
+# Subtest: invalid and escaping paths are rejected, safely contained parent references accepted
+ok 353 - invalid and escaping paths are rejected, safely contained parent references accepted
+  ---
+  duration_ms: 0.902144
+  type: 'test'
+  ...
+# Subtest: import transaction copies images and preserves existing notes and original Markdown
+ok 354 - import transaction copies images and preserves existing notes and original Markdown
+  ---
+  duration_ms: 1.773023
+  type: 'test'
+  ...
+# Subtest: failed import save restores the previous note list and active note
+ok 355 - failed import save restores the previous note list and active note
+  ---
+  duration_ms: 0.674708
+  type: 'test'
+  ...
+# Subtest: vault switch during attachment import cannot commit notes into another vault
+ok 356 - vault switch during attachment import cannot commit notes into another vault
+  ---
+  duration_ms: 0.43901
+  type: 'test'
+  ...
+# Subtest: new notes or edits created during image copying are kept and collision naming is replanned
+ok 357 - new notes or edits created during image copying are kept and collision naming is replanned
+  ---
+  duration_ms: 0.497335
+  type: 'test'
+  ...
+# Subtest: soft paragraph breaks retain multiline inline math and code byte-for-byte
+ok 358 - soft paragraph breaks retain multiline inline math and code byte-for-byte
+  ---
+  duration_ms: 0.298692
+  type: 'test'
+  ...
+# Subtest: code fences do not lose footnote-like or link-definition-like lines
+ok 359 - code fences do not lose footnote-like or link-definition-like lines
+  ---
+  duration_ms: 0.098636
+  type: 'test'
+  ...
+# Subtest: embedded notes retain their graph relationship and report the embedding limitation
+ok 360 - embedded notes retain their graph relationship and report the embedding limitation
+  ---
+  duration_ms: 0.252323
+  type: 'test'
+  ...
+# Subtest: ordered list start and task checkboxes stay explicit in converted LaTeX
+ok 361 - ordered list start and task checkboxes stay explicit in converted LaTeX
+  ---
+  duration_ms: 0.366803
+  type: 'test'
+  ...
+# Subtest: folder import reads nested Markdown and referenced images without changing source folder
+ok 362 - folder import reads nested Markdown and referenced images without changing source folder
+  ---
+  duration_ms: 21.021039
+  type: 'test'
+  ...
+# Subtest: selected .md files keep a common folder root and adjacent image references
+ok 363 - selected .md files keep a common folder root and adjacent image references
+  ---
+  duration_ms: 1.775336
+  type: 'test'
+  ...
+# Subtest: outside and symbolic-link images are never read
+ok 364 - outside and symbolic-link images are never read
+  ---
+  duration_ms: 1.015353
+  type: 'test'
+  ...
+# Subtest: invalid UTF-8 and oversize notes fail instead of losing text
+ok 365 - invalid UTF-8 and oversize notes fail instead of losing text
+  ---
+  duration_ms: 2.015221
+  type: 'test'
+  ...
+# Subtest: managed imported tex files retain nested folders and never overwrite original Markdown
+ok 366 - managed imported tex files retain nested folders and never overwrite original Markdown
+  ---
+  duration_ms: 8.413366
+  type: 'test'
+  ...
+# Subtest: forged import metadata cannot escape the target vault
+ok 367 - forged import metadata cannot escape the target vault
+  ---
+  duration_ms: 2.091084
+  type: 'test'
+  ...
+# Subtest: importing a selected Markdown file does not traverse an unrelated deep tree
+ok 368 - importing a selected Markdown file does not traverse an unrelated deep tree
+  ---
+  duration_ms: 1.350328
+  type: 'test'
+  ...
+# Subtest: direct selected-file image references work even with unrelated deep folders
+ok 369 - direct selected-file image references work even with unrelated deep folders
+  ---
+  duration_ms: 1.62218
+  type: 'test'
+  ...
+# Subtest: All-vault local search reads saved registered notes without switching, writing or leaking paths
+ok 370 - All-vault local search reads saved registered notes without switching, writing or leaking paths
+  ---
+  duration_ms: 98.091046
+  type: 'test'
+  ...
+# Subtest: Native search rejects old vault tokens, oversized queries, and reports unavailable folders
+ok 371 - Native search rejects old vault tokens, oversized queries, and reports unavailable folders
+  ---
+  duration_ms: 111.806051
+  type: 'test'
+  ...
+# Subtest: Native search does not follow a replaced registered folder symlink or arbitrary payload path
+ok 372 - Native search does not follow a replaced registered folder symlink or arbitrary payload path
+  ---
+  duration_ms: 87.471437
+  type: 'test'
+  ...
+# Subtest: Actual native worker keeps the main loop responsive while searching large registered vaults
+ok 373 - Actual native worker keeps the main loop responsive while searching large registered vaults
+  ---
+  duration_ms: 1279.54264
+  type: 'test'
+  ...
+# Subtest: Native worker notices modified saved notes and preserves source offsets without activation or writes
+ok 374 - Native worker notices modified saved notes and preserves source offsets without activation or writes
+  ---
+  duration_ms: 81.232307
+  type: 'test'
+  ...
+# Subtest: Vault changes during a background job reject its results instead of crossing identities
+ok 375 - Vault changes during a background job reject its results instead of crossing identities
+  ---
+  duration_ms: 99.584832
+  type: 'test'
+  ...
+# Subtest: Cached native results are discarded after containment changes or unreadable state files
+ok 376 - Cached native results are discarded after containment changes or unreadable state files
+  ---
+  duration_ms: 119.502914
+  type: 'test'
+  ...
+# Subtest: no request occurs without credentials, explicit per-image consent and current vault
+ok 377 - no request occurs without credentials, explicit per-image consent and current vault
+  ---
+  duration_ms: 3.828383
+  type: 'test'
+  ...
+# Subtest: recognition sends only the selected image with privacy metadata and returns editable math
+ok 378 - recognition sends only the selected image with privacy metadata and returns editable math
+  ---
+  duration_ms: 2.083562
+  type: 'test'
+  ...
+# Subtest: mixed prose/math is distinguished from a single equation for review
+ok 379 - mixed prose/math is distinguished from a single equation for review
+  ---
+  duration_ms: 0.872902
+  type: 'test'
+  ...
+# Subtest: session-only keys are never written to disk when encryption is unavailable
+ok 380 - session-only keys are never written to disk when encryption is unavailable
+  ---
+  duration_ms: 0.660908
+  type: 'test'
+  ...
+# Subtest: remembered credentials are encrypted and clearing removes the saved credentials
+ok 381 - remembered credentials are encrypted and clearing removes the saved credentials
+  ---
+  duration_ms: 2.287474
+  type: 'test'
+  ...
+# Subtest: Linux basic_text is not accepted as secure credential storage
+ok 382 - Linux basic_text is not accepted as secure credential storage
+  ---
+  duration_ms: 0.733955
+  type: 'test'
+  ...
+# Subtest: a vault switch during recognition rejects the delayed result
+ok 383 - a vault switch during recognition rejects the delayed result
+  ---
+  duration_ms: 0.70287
+  type: 'test'
+  ...
+# Subtest: oversized or mismatched images are rejected before network activity
+ok 384 - oversized or mismatched images are rejected before network activity
+  ---
+  duration_ms: 1.756548
+  type: 'test'
+  ...
+# Subtest: provider errors do not echo request secrets into the UI
+ok 385 - provider errors do not echo request secrets into the UI
+  ---
+  duration_ms: 2.025747
+  type: 'test'
+  ...
+# Subtest: Vault save refuses orphan PDF annotations before changing files or history
+ok 386 - Vault save refuses orphan PDF annotations before changing files or history
+  ---
+  duration_ms: 469.809592
+  type: 'test'
+  ...
+# Subtest: Annotation history restores full source and mandatory PDF link through the normal save transaction
+ok 387 - Annotation history restores full source and mandatory PDF link through the normal save transaction
+  ---
+  duration_ms: 665.206734
+  type: 'test'
+  ...
+# Subtest: Whole-vault deletion recovers exact PDF originals, comments, annotation notes and history together
+ok 388 - Whole-vault deletion recovers exact PDF originals, comments, annotation notes and history together
+  ---
+  duration_ms: 433.486737
+  type: 'test'
+  ...
+# Subtest: Background PDF failure never reports failure of the already committed note save
+ok 389 - Background PDF failure never reports failure of the already committed note save
+  ---
+  duration_ms: 484.029829
+  type: 'test'
+  ...
+# Subtest: An unrelated damaged retired-PDF index does not prevent saving ordinary notes
+ok 390 - An unrelated damaged retired-PDF index does not prevent saving ordinary notes
+  ---
+  duration_ms: 267.668322
+  type: 'test'
+  ...
+# Subtest: Native originals are immutable; actual background PDF contains highlights and exact editable LaTeX
+ok 391 - Native originals are immutable; actual background PDF contains highlights and exact editable LaTeX
+  ---
+  duration_ms: 451.350584
+  type: 'test'
+  ...
+# Subtest: Rapid saves coalesce and an earlier worker cannot replace the newest annotation revision
+ok 392 - Rapid saves coalesce and an earlier worker cannot replace the newest annotation revision
+  ---
+  duration_ms: 523.361606
+  type: 'test'
+  ...
+# Subtest: A vault switch cancels pending import and export without writing into the new or old vault
+ok 393 - A vault switch cancels pending import and export without writing into the new or old vault
+  ---
+  duration_ms: 211.6239
+  type: 'test'
+  ...
+# Subtest: Persisted canonical notes regenerate an absent working copy after restart
+ok 394 - Persisted canonical notes regenerate an absent working copy after restart
+  ---
+  duration_ms: 328.166744
+  type: 'test'
+  ...
+# Subtest: Encrypted/corrupt PDFs, false hashes, unsafe IDs, symlink folders and stale tokens are rejected
+ok 395 - Encrypted/corrupt PDFs, false hashes, unsafe IDs, symlink folders and stale tokens are rejected
+  ---
+  duration_ms: 346.276926
+  type: 'test'
+  ...
+# Subtest: PDF nodes and annotation notes require a persisted original and a real anchor
+ok 396 - PDF nodes and annotation notes require a persisted original and a real anchor
+  ---
+  duration_ms: 117.556665
+  type: 'test'
+  ...
+# Subtest: Failed note creation can discard only an uncommitted, unchanged staging original
+ok 397 - Failed note creation can discard only an uncommitted, unchanged staging original
+  ---
+  duration_ms: 380.429522
+  type: 'test'
+  ...
+# Subtest: Backups preserve original identity, restore exact assets, and reject collisions and broken hashes
+ok 398 - Backups preserve original identity, restore exact assets, and reject collisions and broken hashes
+  ---
+  duration_ms: 689.701112
+  type: 'test'
+  ...
+# Subtest: Reopening an exported PDF extracts its exact original and source without stacked highlights
+ok 399 - Reopening an exported PDF extracts its exact original and source without stacked highlights
+  ---
+  duration_ms: 483.051603
+  type: 'test'
+  ...
+# Subtest: External original or annotated-copy changes never get overwritten by autosave
+ok 400 - External original or annotated-copy changes never get overwritten by autosave
+  ---
+  duration_ms: 381.769034
+  type: 'test'
+  ...
+# Subtest: A partial sidecar/PDF transaction recovers known ownership and rebuilds the current saved revision
+ok 401 - A partial sidecar/PDF transaction recovers known ownership and rebuilds the current saved revision
+  ---
+  duration_ms: 323.908139
+  type: 'test'
+  ...
+# Subtest: Deletion pause cancels worker writes and exposes exact owned files; cancellation resumes
+ok 402 - Deletion pause cancels worker writes and exposes exact owned files; cancellation resumes
+  ---
+  duration_ms: 218.371812
+  type: 'test'
+  ...
+# Subtest: Background copies preserve attached resources and inherited preambles, and refresh after a resource edit
+ok 403 - Background copies preserve attached resources and inherited preambles, and refresh after a resource edit
+  ---
+  duration_ms: 373.003839
+  type: 'test'
+  ...
+# Subtest: Highlight-only PDFs and several annotation notes per selection preserve their independent identities
+ok 404 - Highlight-only PDFs and several annotation notes per selection preserve their independent identities
+  ---
+  duration_ms: 335.89427
+  type: 'test'
+  ...
+# Subtest: An ordinary PDF inspection is read-only and invalid geometry cannot create orphan notes
+ok 405 - An ordinary PDF inspection is read-only and invalid geometry cannot create orphan notes
+  ---
+  duration_ms: 260.110505
+  type: 'test'
+  ...
+# Subtest: Uncommitted imports left by a cancelled note creation are cleaned on reactivation without touching saved PDFs
+ok 406 - Uncommitted imports left by a cancelled note creation are cleaned on reactivation without touching saved PDFs
+  ---
+  duration_ms: 423.916581
+  type: 'test'
+  ...
+# Subtest: Undoing to an in-flight source revision removes an obsolete queued successor
+ok 407 - Undoing to an in-flight source revision removes an obsolete queued successor
+  ---
+  duration_ms: 252.873613
+  type: 'test'
+  ...
+# Subtest: Packaged worker resolution executes from app.asar.unpacked with its complete offline import set
+ok 408 - Packaged worker resolution executes from app.asar.unpacked with its complete offline import set
+  ---
+  duration_ms: 104.560862
+  type: 'test'
+  ...
+# Subtest: confirmed deletion backs up managed files and preserves unrelated files and root
+ok 409 - confirmed deletion backs up managed files and preserves unrelated files and root
+  ---
+  duration_ms: 40.058192
+  type: 'test'
+  ...
+# Subtest: imported original note files remain outside managed deletion scope
+ok 410 - imported original note files remain outside managed deletion scope
+  ---
+  duration_ms: 9.639576
+  type: 'test'
+  ...
+# Subtest: unconfirmed, changed-file, and switched-vault deletion plans fail closed
+ok 411 - unconfirmed, changed-file, and switched-vault deletion plans fail closed
+  ---
+  duration_ms: 13.574883
+  type: 'test'
+  ...
+# Subtest: deletion refuses a symlink replacing an owned file
+ok 412 - deletion refuses a symlink replacing an owned file
+  ---
+  duration_ms: 3.486498
+  type: 'test'
+  ...
+# Subtest: whole-vault deletion includes previously archived managed notes
+ok 413 - whole-vault deletion includes previously archived managed notes
+  ---
+  duration_ms: 13.242782
+  type: 'test'
+  ...
+# Subtest: deleted personal vault stays removed on restart without resurrecting samples
+ok 414 - deleted personal vault stays removed on restart without resurrecting samples
+  ---
+  duration_ms: 11.306657
+  type: 'test'
+  ...
+# Subtest: a locked file midway through deletion restores removed files and keeps UI token
+ok 415 - a locked file midway through deletion restores removed files and keeps UI token
+  ---
+  duration_ms: 8.38789
+  type: 'test'
+  ...
+# Subtest: legacy vault upgrades in place and retains the old JSON backup and editable .tex
+ok 416 - legacy vault upgrades in place and retains the old JSON backup and editable .tex
+  ---
+  duration_ms: 24.698409
+  type: 'test'
+  ...
+# Subtest: opening a folder reads existing tex and md without modifying originals
+ok 417 - opening a folder reads existing tex and md without modifying originals
+  ---
+  duration_ms: 7.4489
+  type: 'test'
+  ...
+# Subtest: new notes get unique safe editable filenames and existing files are preserved
+ok 418 - new notes get unique safe editable filenames and existing files are preserved
+  ---
+  duration_ms: 2.112475
+  type: 'test'
+  ...
+# Subtest: tokens invalidate stale saves even after switching back to the same vault
+ok 419 - tokens invalidate stale saves even after switching back to the same vault
+  ---
+  duration_ms: 3.982372
+  type: 'test'
+  ...
+# Subtest: external edits stop stale saves; reload brings changes in and rotates token
+ok 420 - external edits stop stale saves; reload brings changes in and rotates token
+  ---
+  duration_ms: 8.314311
+  type: 'test'
+  ...
+# Subtest: another profile cannot silently overwrite vault metadata
+ok 421 - another profile cannot silently overwrite vault metadata
+  ---
+  duration_ms: 6.088317
+  type: 'test'
+  ...
+# Subtest: removing a note preserves its disk file and does not reimport it on reload
+ok 422 - removing a note preserves its disk file and does not reimport it on reload
+  ---
+  duration_ms: 5.100656
+  type: 'test'
+  ...
+# Subtest: attachments are created on demand, unique, byte-preserving and vault-bound
+ok 423 - attachments are created on demand, unique, byte-preserving and vault-bound
+  ---
+  duration_ms: 3.753803
+  type: 'test'
+  ...
+# Subtest: attachment reads reject traversal, symbolic links and disguised non-images
+ok 424 - attachment reads reject traversal, symbolic links and disguised non-images
+  ---
+  duration_ms: 2.15696
+  type: 'test'
+  ...
+# Subtest: a linked attachments directory cannot redirect imported files
+ok 425 - a linked attachments directory cannot redirect imported files
+  ---
+  duration_ms: 1.474622
+  type: 'test'
+  ...
+# Subtest: backup recovery keeps the valid backup when the current metadata is corrupt
+ok 426 - backup recovery keeps the valid backup when the current metadata is corrupt
+  ---
+  duration_ms: 7.650379
+  type: 'test'
+  ...
+# Subtest: missing managed files recover under a new name, preserving note text
+ok 427 - missing managed files recover under a new name, preserving note text
+  ---
+  duration_ms: 3.226344
+  type: 'test'
+  ...
+# Subtest: invalid duplicate IDs cannot replace any valid saved note
+ok 428 - invalid duplicate IDs cannot replace any valid saved note
+  ---
+  duration_ms: 2.613947
+  type: 'test'
+  ...
+# Subtest: exported tex copies referenced images and renames collisions without overwriting
+ok 429 - exported tex copies referenced images and renames collisions without overwriting
+  ---
+  duration_ms: 7.438585
+  type: 'test'
+  ...
+# Subtest: export cannot follow a linked attachment destination or modify a prior tex on failure
+ok 430 - export cannot follow a linked attachment destination or modify a prior tex on failure
+  ---
+  duration_ms: 3.641447
+  type: 'test'
+  ...
+# Subtest: an oversized imported source fails with an actionable message before switching vaults
+ok 431 - an oversized imported source fails with an actionable message before switching vaults
+  ---
+  duration_ms: 2.406511
+  type: 'test'
+  ...
+# Subtest: existing attachment names with internal dots remain readable and exportable
+ok 432 - existing attachment names with internal dots remain readable and exportable
+  ---
+  duration_ms: 2.824348
+  type: 'test'
+  ...
+# Subtest: legacy recovery prefers the latest v1.2 snapshot over an older rolling JSON backup
+ok 433 - legacy recovery prefers the latest v1.2 snapshot over an older rolling JSON backup
+  ---
+  duration_ms: 8.48308
+  type: 'test'
+  ...
+# Subtest: conflicting command definitions require an explicit choice with exact locations
+ok 434 - conflicting command definitions require an explicit choice with exact locations
+  ---
+  duration_ms: 4.395774
+  type: 'test'
+  ...
+# Subtest: renaming exact uses leaves comments, verbatim, similar commands and source intact
+ok 435 - renaming exact uses leaves comments, verbatim, similar commands and source intact
+  ---
+  duration_ms: 0.318061
+  type: 'test'
+  ...
+# Subtest: selected definitions import dependency closure only and preserve definition comments
+ok 436 - selected definitions import dependency closure only and preserve definition comments
+  ---
+  duration_ms: 1.028832
+  type: 'test'
+  ...
+# Subtest: optional arguments and argument-count mismatches cannot be silently reused
+ok 437 - optional arguments and argument-count mismatches cannot be silently reused
+  ---
+  duration_ms: 4.568979
+  type: 'test'
+  ...
+# Subtest: theorem renaming carries begin/end and shared counter dependencies
+ok 438 - theorem renaming carries begin/end and shared counter dependencies
+  ---
+  duration_ms: 1.161148
+  type: 'test'
+  ...
+# Subtest: nested/local definitions and expansion-dependent definitions are blocked
+ok 439 - nested/local definitions and expansion-dependent definitions are blocked
+  ---
+  duration_ms: 2.260595
+  type: 'test'
+  ...
+# Subtest: document class and layout stay with each document; package conflicts require choice
+ok 440 - document class and layout stay with each document; package conflicts require choice
+  ---
+  duration_ms: 1.217851
+  type: 'test'
+  ...
+# Subtest: body-level declarations are moved once without changing the source note
+ok 441 - body-level declarations are moved once without changing the source note
+  ---
+  duration_ms: 0.651784
+  type: 'test'
+  ...
+# Subtest: Beamer built-in theorem environments are resolved before compilation
+ok 442 - Beamer built-in theorem environments are resolved before compilation
+  ---
+  duration_ms: 0.766654
+  type: 'test'
+  ...
+# Subtest: apparently equal wrappers are conflicted when their referenced definitions differ
+ok 443 - apparently equal wrappers are conflicted when their referenced definitions differ
+  ---
+  duration_ms: 2.928923
+  type: 'test'
+  ...
+# Subtest: safe operators preserve star behavior and fresh-name imports preserve macro arity
+ok 444 - safe operators preserve star behavior and fresh-name imports preserve macro arity
+  ---
+  duration_ms: 0.339773
+  type: 'test'
+  ...
+# Subtest: names must not collide with incoming or target declarations
+ok 445 - names must not collide with incoming or target declarations
+  ---
+  duration_ms: 0.252693
+  type: 'test'
+  ...
+# Subtest: linked updates reuse an existing renamed definition only when the transformed signature matches
+ok 446 - linked updates reuse an existing renamed definition only when the transformed signature matches
+  ---
+  duration_ms: 1.32471
+  type: 'test'
+  ...
+# Subtest: theorem style inherited from an incoming preamble is carried into imported body definitions, and target style is restored
+ok 447 - theorem style inherited from an incoming preamble is carried into imported body definitions, and target style is restored
+  ---
+  duration_ms: 0.336488
+  type: 'test'
+  ...
+# Subtest: inline listings, saved verbatim, URLs, labels and filenames remain literal while visible link text is renamed
+ok 448 - inline listings, saved verbatim, URLs, labels and filenames remain literal while visible link text is renamed
+  ---
+  duration_ms: 0.300444
+  type: 'test'
+  ...
+# Subtest: environment opening and closing commands share the command namespace and cannot be accidentally overwritten
+ok 449 - environment opening and closing commands share the command namespace and cannot be accidentally overwritten
+  ---
+  duration_ms: 2.01461
+  type: 'test'
+  ...
+# Subtest: Search matches all case-insensitive terms, ranks titles, and supports exact phrases
+ok 450 - Search matches all case-insensitive terms, ranks titles, and supports exact phrases
+  ---
+  duration_ms: 5.938566
+  type: 'test'
+  ...
+# Subtest: Accents, decomposed characters, emoji offsets, and line breaks retain exact source ranges
+ok 451 - Accents, decomposed characters, emoji offsets, and line breaks retain exact source ranges
+  ---
+  duration_ms: 0.884068
+  type: 'test'
+  ...
+# Subtest: A changed or deleted source cannot be navigated using old results
+ok 452 - A changed or deleted source cannot be navigated using old results
+  ---
+  duration_ms: 0.43258
+  type: 'test'
+  ...
+# Subtest: Expanded ligatures and removed combining marks map complete matches to original UTF-16
+ok 453 - Expanded ligatures and removed combining marks map complete matches to original UTF-16
+  ---
+  duration_ms: 1.336537
+  type: 'test'
+  ...
+# Subtest: Live index refreshes renamed titles, edits and removals while preserving other records
+ok 454 - Live index refreshes renamed titles, edits and removals while preserving other records
+  ---
+  duration_ms: 1.463285
+  type: 'test'
+  ...
+# Subtest: Search snippets keep markup literal and results have bounded counts
+ok 455 - Search snippets keep markup literal and results have bounded counts
+  ---
+  duration_ms: 11.441757
+  type: 'test'
+  ...
+# Subtest: Backlinks use true targets and source offsets, skip comments, code, math and aliases as targets
+ok 456 - Backlinks use true targets and source offsets, skip comments, code, math and aliases as targets
+  ---
+  duration_ms: 2.036543
+  type: 'test'
+  ...
+# Subtest: Backlinks respect case-normalized full paths, rename updates and vault boundaries
+ok 457 - Backlinks respect case-normalized full paths, rename updates and vault boundaries
+  ---
+  duration_ms: 0.326453
+  type: 'test'
+  ...
+# Subtest: Imported relative folder links and display aliases resolve into actual backlinks
+ok 458 - Imported relative folder links and display aliases resolve into actual backlinks
+  ---
+  duration_ms: 8.046935
+  type: 'test'
+  ...
+# Subtest: Beamer search and backlinks select the frame body instead of protected deck wrappers
+ok 459 - Beamer search and backlinks select the frame body instead of protected deck wrappers
+  ---
+  duration_ms: 35.378444
+  type: 'test'
+  ...
+# Subtest: Worker deltas retain unchanged note records and preserve precise search and backlink offsets
+ok 460 - Worker deltas retain unchanged note records and preserve precise search and backlink offsets
+  ---
+  duration_ms: 3.906309
+  type: 'test'
+  ...
+# Subtest: Client sends only changed note deltas, detects kinds, and clears deleted records
+ok 461 - Client sends only changed note deltas, detects kinds, and clears deleted records
+  ---
+  duration_ms: 2.897467
+  type: 'test'
+  ...
+# Subtest: Old queries and vault responses cannot be returned after a new revision or vault switch
+ok 462 - Old queries and vault responses cannot be returned after a new revision or vault switch
+  ---
+  duration_ms: 3.179905
+  type: 'test'
+  ...
+# Subtest: Worker errors surface without a main-thread indexing fallback, and retry recovers
+ok 463 - Worker errors surface without a main-thread indexing fallback, and retry recovers
+  ---
+  duration_ms: 0.847533
+  type: 'test'
+  ...
+# Subtest: Search distinguishes PDF documents and annotation notes while retaining title-only results
+ok 464 - Search distinguishes PDF documents and annotation notes while retaining title-only results
+  ---
+  duration_ms: 0.329377
+  type: 'test'
+  ...
+# Subtest: Saved searches retain order, phrase syntax and scope, and reject incomplete input
+ok 465 - Saved searches retain order, phrase syntax and scope, and reject incomplete input
+  ---
+  duration_ms: 1.136962
+  type: 'test'
+  ...
+# Subtest: Saved-search persistence rolls back on false return, exceptions and vault races
+ok 466 - Saved-search persistence rolls back on false return, exceptions and vault races
+  ---
+  duration_ms: 0.544725
+  type: 'test'
+  ...
+# Subtest: Explicit annotation identity stays searchable as a whole note despite Beamer document content
+ok 467 - Explicit annotation identity stays searchable as a whole note despite Beamer document content
+  ---
+  duration_ms: 2.433345
+  type: 'test'
+  ...
+# Subtest: History comparison reports exact inserted and removed LaTeX lines
+ok 468 - History comparison reports exact inserted and removed LaTeX lines
+  ---
+  duration_ms: 1.320133
+  type: 'test'
+  ...
+# Subtest: Large changed blocks are bounded comparisons and preserve every source line
+ok 469 - Large changed blocks are bounded comparisons and preserve every source line
+  ---
+  duration_ms: 2.728757
+  type: 'test'
+  ...
+# Subtest: Metadata diff keeps formatting/provenance but omits source and volatile timestamps
+ok 470 - Metadata diff keeps formatting/provenance but omits source and volatile timestamps
+  ---
+  duration_ms: 0.277751
+  type: 'test'
+  ...
+# Subtest: VaultStore saves old source into history before replacing managed note files
+ok 471 - VaultStore saves old source into history before replacing managed note files
+  ---
+  duration_ms: 30.306526
+  type: 'test'
+  ...
+# Subtest: External edits are not overwritten and the preceding in-app state is kept on reload
+ok 472 - External edits are not overwritten and the preceding in-app state is kept on reload
+  ---
+  duration_ms: 8.552012
+  type: 'test'
+  ...
+# Subtest: Deleting a note is cancelled if its recovery history cannot be written
+ok 473 - Deleting a note is cancelled if its recovery history cannot be written
+  ---
+  duration_ms: 2.593266
+  type: 'test'
+  ...
+# Subtest: History saves the previous complete note and effective preamble across restart
+ok 474 - History saves the previous complete note and effective preamble across restart
+  ---
+  duration_ms: 21.270407
+  type: 'test'
+  ...
+# Subtest: Typing is coalesced, but the first state and a substantial immediately replaced proof survive
+ok 475 - Typing is coalesced, but the first state and a substantial immediately replaced proof survive
+  ---
+  duration_ms: 23.917744
+  type: 'test'
+  ...
+# Subtest: Layout, updatedAt and workspace-only writes do not create automatic checkpoint noise
+ok 476 - Layout, updatedAt and workspace-only writes do not create automatic checkpoint noise
+  ---
+  duration_ms: 4.674991
+  type: 'test'
+  ...
+# Subtest: Named checkpoints deduplicate bytes and survive bounded automatic retention
+ok 477 - Named checkpoints deduplicate bytes and survive bounded automatic retention
+  ---
+  duration_ms: 20.639264
+  type: 'test'
+  ...
+# Subtest: Deleted notes remain recoverable without reusing an ID for a new copy
+ok 478 - Deleted notes remain recoverable without reusing an ID for a new copy
+  ---
+  duration_ms: 3.072686
+  type: 'test'
+  ...
+# Subtest: An in-place restore records current work first and returns a candidate without mutating the vault
+ok 479 - An in-place restore records current work first and returns a candidate without mutating the vault
+  ---
+  duration_ms: 4.766802
+  type: 'test'
+  ...
+# Subtest: Old tokens, stale notes and externally changed files prevent checkpoint or restoration
+ok 480 - Old tokens, stale notes and externally changed files prevent checkpoint or restoration
+  ---
+  duration_ms: 3.212974
+  type: 'test'
+  ...
+# Subtest: Settings are guarded against stale changes and named checkpoints work with automatic history disabled
+ok 481 - Settings are guarded against stale changes and named checkpoints work with automatic history disabled
+  ---
+  duration_ms: 1.889496
+  type: 'test'
+  ...
+# Subtest: Beamer frames, callouts, document formatting and annotation provenance survive a checkpoint
+ok 482 - Beamer frames, callouts, document formatting and annotation provenance survive a checkpoint
+  ---
+  duration_ms: 8.352608
+  type: 'test'
+  ...
+# Subtest: PDF binary nodes are excluded and a PDF annotation cannot silently change its origin
+ok 483 - PDF binary nodes are excluded and a PDF annotation cannot silently change its origin
+  ---
+  duration_ms: 2.967921
+  type: 'test'
+  ...
+# Subtest: Symlinked history directories and checkpoint files are rejected
+ok 484 - Symlinked history directories and checkpoint files are rejected
+  ---
+  duration_ms: 2.368374
+  type: 'test'
+  ...
+# Subtest: Corrupt main index recovers its previous complete backup; corrupt snapshot is not restored
+ok 485 - Corrupt main index recovers its previous complete backup; corrupt snapshot is not restored
+  ---
+  duration_ms: 4.463213
+  type: 'test'
+  ...
+# Subtest: A failed atomic index replacement keeps the old checkpoint readable and does not modify notes
+ok 486 - A failed atomic index replacement keeps the old checkpoint readable and does not modify notes
+  ---
+  duration_ms: 3.478817
+  type: 'test'
+  ...
+# Subtest: A failed recovery checkpoint blocks prepareRestore before changing the note
+ok 487 - A failed recovery checkpoint blocks prepareRestore before changing the note
+  ---
+  duration_ms: 4.70427
+  type: 'test'
+  ...
+# Subtest: History has explicit snapshot and total-vault bounds
+ok 488 - History has explicit snapshot and total-vault bounds
+  ---
+  duration_ms: 1.08851
+  type: 'test'
+  ...
+# Subtest: Owned history paths include immutable snapshots and verified hashes for deletion recovery
+ok 489 - Owned history paths include immutable snapshots and verified hashes for deletion recovery
+  ---
+  duration_ms: 1.617142
+  type: 'test'
+  ...
+# Subtest: Portable history backup preserves versions and supports remapped note IDs and attachments
+ok 490 - Portable history backup preserves versions and supports remapped note IDs and attachments
+  ---
+  duration_ms: 27.244206
+  type: 'test'
+  ...
+# Subtest: Malformed or altered history backups are rejected before any history is changed
+ok 491 - Malformed or altered history backups are rejected before any history is changed
+  ---
+  duration_ms: 6.981809
+  type: 'test'
+  ...
+# Subtest: History import preflight performs validation without creating files and preserves old automatic versions
+ok 492 - History import preflight performs validation without creating files and preserves old automatic versions
+  ---
+  duration_ms: 9.325456
+  type: 'test'
+  ...
+# Subtest: An annotation becomes an ordinary recovered copy only with explicit authorization
+ok 493 - An annotation becomes an ordinary recovered copy only with explicit authorization
+  ---
+  duration_ms: 2.496684
+  type: 'test'
+  ...
+# Subtest: Returning after a typing pause preserves the beginning of a new editing run
+ok 494 - Returning after a typing pause preserves the beginning of a new editing run
+  ---
+  duration_ms: 2.448372
+  type: 'test'
+  ...
+# Subtest: Deletion keeps a recovery version even when automatic editing checkpoints are disabled
+ok 495 - Deletion keeps a recovery version even when automatic editing checkpoints are disabled
+  ---
+  duration_ms: 1.768126
+  type: 'test'
+  ...
+# Subtest: History import title collisions preserve wiki aliases and remap callout ranges through link and image changes
+ok 496 - History import title collisions preserve wiki aliases and remap callout ranges through link and image changes
+  ---
+  duration_ms: 10.080243
+  type: 'test'
+  ...
+# Subtest: simultaneous note compiles share one package operation, and explicit retry invalidates it
+ok 497 - simultaneous note compiles share one package operation, and explicit retry invalidates it
+  ---
+  duration_ms: 12.322541
+  type: 'test'
+  ...
+# Subtest: offline status remains actionable and can be retried without losing source
+ok 498 - offline status remains actionable and can be retried without losing source
+  ---
+  duration_ms: 0.893612
+  type: 'test'
+  ...
+# Subtest: bundled PDF font declarations use font resources and identical paths are deduplicated
+ok 499 - bundled PDF font declarations use font resources and identical paths are deduplicated
+  ---
+  duration_ms: 1.017775
+  type: 'test'
+  ...
+# Subtest: conflicting font/package paths and invalid selected fonts cannot silently fall back
+ok 500 - conflicting font/package paths and invalid selected fonts cannot silently fall back
+  ---
+  duration_ms: 1.00731
+  type: 'test'
+  ...
+# Subtest: missing-package retry accepts only literal safe style-file diagnostics
+ok 501 - missing-package retry accepts only literal safe style-file diagnostics
+  ---
+  duration_ms: 0.440391
+  type: 'test'
+  ...
+# Subtest: Names field accepts names separated by commas, spaces and lines, with stable deduplication
+ok 502 - Names field accepts names separated by commas, spaces and lines, with stable deduplication
+  ---
+  duration_ms: 2.381132
+  type: 'test'
+  ...
+# Subtest: Names field rejects executable commands, options, paths and non-string entries atomically
+ok 503 - Names field rejects executable commands, options, paths and non-string entries atomically
+  ---
+  duration_ms: 1.089281
+  type: 'test'
+  ...
+# Subtest: Literal declarations synchronize across preamble and full Source with options preserved
+ok 504 - Literal declarations synchronize across preamble and full Source with options preserved
+  ---
+  duration_ms: 3.996382
+  type: 'test'
+  ...
+# Subtest: Declarations in comments, macros, verbatim, local groups, math and nested environments are ignored
+ok 505 - Declarations in comments, macros, verbatim, local groups, math and nested environments are ignored
+  ---
+  duration_ms: 4.930274
+  type: 'test'
+  ...
+# Subtest: Declarations after the end of a full document do not become package requests
+ok 506 - Declarations after the end of a full document do not become package requests
+  ---
+  duration_ms: 0.83098
+  type: 'test'
+  ...
+# Subtest: Removing a listed name removes every load in source and extra preamble without touching other notes
+ok 507 - Removing a listed name removes every load in source and extra preamble without touching other notes
+  ---
+  duration_ms: 0.652786
+  type: 'test'
+  ...
+# Subtest: Removing part of a package list preserves options, comments, spacing and version requirements
+ok 508 - Removing part of a package list preserves options, comments, spacing and version requirements
+  ---
+  duration_ms: 0.355506
+  type: 'test'
+  ...
+# Subtest: Removing entire declarations retains internal and trailing comments safely
+ok 509 - Removing entire declarations retains internal and trailing comments safely
+  ---
+  duration_ms: 2.16316
+  type: 'test'
+  ...
+# Subtest: Commented comma and split package spelling do not create extra package requests
+ok 510 - Commented comma and split package spelling do not create extra package requests
+  ---
+  duration_ms: 0.397157
+  type: 'test'
+  ...
+# Subtest: Dynamic or invalid declarations remain exact while literal names can be managed
+ok 511 - Dynamic or invalid declarations remain exact while literal names can be managed
+  ---
+  duration_ms: 0.928844
+  type: 'test'
+  ...
+# Subtest: Empty trailing list entries do not leave an empty usepackage after deletion
+ok 512 - Empty trailing list entries do not leave an empty usepackage after deletion
+  ---
+  duration_ms: 0.499379
+  type: 'test'
+  ...
+# Subtest: Appending packages preserves Windows preamble line endings and ends a trailing comment
+ok 513 - Appending packages preserves Windows preamble line endings and ends a trailing comment
+  ---
+  duration_ms: 0.280265
+  type: 'test'
+  ...
+# Subtest: Declaration records expose exact argument offsets, including astral Unicode before them
+ok 514 - Declaration records expose exact argument offsets, including astral Unicode before them
+  ---
+  duration_ms: 1.312211
+  type: 'test'
+  ...
+# Subtest: Live source tokens hide package-only lines without introducing visible placeholder lines
+ok 515 - Live source tokens hide package-only lines without introducing visible placeholder lines
+  ---
+  duration_ms: 0.864039
+  type: 'test'
+  ...
+# Subtest: A full document hides preamble and postlude while preserving math source offsets
+ok 516 - A full document hides preamble and postlude while preserving math source offsets
+  ---
+  duration_ms: 0.741577
+  type: 'test'
+  ...
+# Subtest: Ctrl+A replacement and cut preserve full-document setup and end markers
+ok 517 - Ctrl+A replacement and cut preserve full-document setup and end markers
+  ---
+  duration_ms: 7.748292
+  type: 'test'
+  ...
+# Subtest: Replacing across hidden declarations retains them once and in original order
+ok 518 - Replacing across hidden declarations retains them once and in original order
+  ---
+  duration_ms: 0.467412
+  type: 'test'
+  ...
+# Subtest: Insertion at visible edges remains inside document body with exact absolute positions
+ok 519 - Insertion at visible edges remains inside document body with exact absolute positions
+  ---
+  duration_ms: 0.452019
+  type: 'test'
+  ...
+# Subtest: All visible offsets round-trip through intervening hidden source, including Unicode
+ok 520 - All visible offsets round-trip through intervening hidden source, including Unicode
+  ---
+  duration_ms: 0.271622
+  type: 'test'
+  ...
+# Subtest: metadata normalizes dates, page groups, colors, and safe provenance
+ok 521 - metadata normalizes dates, page groups, colors, and safe provenance
+  ---
+  duration_ms: 115.320992
+  type: 'test'
+  ...
+# Subtest: invalid and crossed quadrilaterals cannot enter persisted metadata
+ok 522 - invalid and crossed quadrilaterals cannot enter persisted metadata
+  ---
+  duration_ms: 2.105104
+  type: 'test'
+  ...
+# Subtest: a highlight/comment export preserves original pages, forms, text, and attachments
+ok 523 - a highlight/comment export preserves original pages, forms, text, and attachments
+  ---
+  duration_ms: 66.159643
+  type: 'test'
+  ...
+# Subtest: optional typeset notes append a directory and pages with links in both directions
+ok 524 - optional typeset notes append a directory and pages with links in both directions
+  ---
+  duration_ms: 37.053398
+  type: 'test'
+  ...
+# Subtest: re-exporting a recovered original does not duplicate annotations or appendix pages
+ok 525 - re-exporting a recovered original does not duplicate annotations or appendix pages
+  ---
+  duration_ms: 45.85314
+  type: 'test'
+  ...
+# Subtest: image and project resources round-trip exactly without executing or renaming them
+ok 526 - image and project resources round-trip exactly without executing or renaming them
+  ---
+  duration_ms: 43.500244
+  type: 'test'
+  ...
+# Subtest: unsafe resource paths and duplicate resources fail rather than silently lose files
+ok 527 - unsafe resource paths and duplicate resources fail rather than silently lose files
+  ---
+  duration_ms: 6.084532
+  type: 'test'
+  ...
+# Subtest: comments without visible highlighting and highlights without notes are supported
+ok 528 - comments without visible highlighting and highlights without notes are supported
+  ---
+  duration_ms: 8.389301
+  type: 'test'
+  ...
+# Subtest: wrong originals and out-of-page selections fail with actionable diagnostics
+ok 529 - wrong originals and out-of-page selections fail with actionable diagnostics
+  ---
+  duration_ms: 5.345889
+  type: 'test'
+  ...
+# Subtest: unknown, duplicate, or orphan annotation-note identities are rejected
+ok 530 - unknown, duplicate, or orphan annotation-note identities are rejected
+  ---
+  duration_ms: 8.139802
+  type: 'test'
+  ...
+# Subtest: ordinary PDFs return no bundle and corrupt claimed bundles are never imported as originals
+ok 531 - ordinary PDFs return no bundle and corrupt claimed bundles are never imported as originals
+  ---
+  duration_ms: 12.144095
+  type: 'test'
+  ...
+# Subtest: signed inputs retain exact originals and report changed-copy signature limitations
+ok 532 - signed inputs retain exact originals and report changed-copy signature limitations
+  ---
+  duration_ms: 31.845653
+  type: 'test'
+  ...
+# Subtest: encrypted PDFs are refused for annotation with clear unencrypted-copy instructions
+ok 533 - encrypted PDFs are refused for annotation with clear unencrypted-copy instructions
+  ---
+  duration_ms: 7.305879
+  type: 'test'
+  ...
+# Subtest: inherited preambles and bibliography styles remain portable without overwriting explicit preambles
+ok 534 - inherited preambles and bibliography styles remain portable without overwriting explicit preambles
+  ---
+  duration_ms: 28.471691
+  type: 'test'
+  ...
+# Subtest: case-conflicting project files and reserved Windows names are rejected on export
+ok 535 - case-conflicting project files and reserved Windows names are rejected on export
+  ---
+  duration_ms: 6.973326
+  type: 'test'
+  ...
+# Subtest: large base64 resources use bounded linear validation and round-trip correctly
+ok 536 - large base64 resources use bounded linear validation and round-trip correctly
+  ---
+  duration_ms: 230.990681
+  type: 'test'
+  ...
+# Subtest: PDF highlights retain selection, color, text context and a unique source anchor
+ok 537 - PDF highlights retain selection, color, text context and a unique source anchor
+  ---
+  duration_ms: 6.098873
+  type: 'test'
+  ...
+# Subtest: Rectangles are never serialized in persisted highlight records
+ok 538 - Rectangles are never serialized in persisted highlight records
+  ---
+  duration_ms: 0.283199
+  type: 'test'
+  ...
+# Subtest: Recompiling identical text uses freshly computed current coordinates
+ok 539 - Recompiling identical text uses freshly computed current coordinates
+  ---
+  duration_ms: 0.717071
+  type: 'test'
+  ...
+# Subtest: Context relocates a source-anchored phrase after insertion before it
+ok 540 - Context relocates a source-anchored phrase after insertion before it
+  ---
+  duration_ms: 0.341465
+  type: 'test'
+  ...
+# Subtest: Deleting the anchored source phrase suspends an unrelated PDF occurrence
+ok 541 - Deleting the anchored source phrase suspends an unrelated PDF occurrence
+  ---
+  duration_ms: 0.566949
+  type: 'test'
+  ...
+# Subtest: Duplicate passages with indistinguishable context suspend after document changes
+ok 542 - Duplicate passages with indistinguishable context suspend after document changes
+  ---
+  duration_ms: 2.031696
+  type: 'test'
+  ...
+# Subtest: Repeated quotes resolve only with a unique context winner
+ok 543 - Repeated quotes resolve only with a unique context winner
+  ---
+  duration_ms: 0.52738
+  type: 'test'
+  ...
+# Subtest: Selections are bounded and malformed imported records are rejected
+ok 544 - Selections are bounded and malformed imported records are rejected
+  ---
+  duration_ms: 11.491096
+  type: 'test'
+  ...
+# Subtest: Selections touching only white space are rejected
+ok 545 - Selections touching only white space are rejected
+  ---
+  duration_ms: 0.404368
+  type: 'test'
+  ...
+# Subtest: Rotated text produces rotated PDF quadrilaterals with retained subword length
+ok 546 - Rotated text produces rotated PDF quadrilaterals with retained subword length
+  ---
+  duration_ms: 0.290821
+  type: 'test'
+  ...
+# Subtest: Adjacent styled fragments preserve a single word; line breaks preserve spaces
+ok 547 - Adjacent styled fragments preserve a single word; line breaks preserve spaces
+  ---
+  duration_ms: 0.271542
+  type: 'test'
+  ...
+# Subtest: Font advances are frozen before the originating PDF font is destroyed
+ok 548 - Font advances are frozen before the originating PDF font is destroyed
+  ---
+  duration_ms: 0.230631
+  type: 'test'
+  ...
+# Subtest: Text fingerprints change with text and do not change with page geometry
+ok 549 - Text fingerprints change with text and do not change with page geometry
+  ---
+  duration_ms: 0.166206
+  type: 'test'
+  ...
+# Subtest: Writing a highlight preserves existing links, metadata, page crop and rotation
+ok 550 - Writing a highlight preserves existing links, metadata, page crop and rotation
+  ---
+  duration_ms: 89.970929
+  type: 'test'
+  ...
+# Subtest: Prose font commands and footnotes leave subsequent independent groups editable
+ok 551 - Prose font commands and footnotes leave subsequent independent groups editable
+  ---
+  duration_ms: 12.708671
+  type: 'test'
+  ...
+# Subtest: Color/link fixed arities and optional models retain following ordinary groups
+ok 552 - Color/link fixed arities and optional models retain following ordinary groups
+  ---
+  duration_ms: 2.360913
+  type: 'test'
+  ...
+# Subtest: Grouped theorem/proof body is not mistaken for another environment header argument
+ok 553 - Grouped theorem/proof body is not mistaken for another environment header argument
+  ---
+  duration_ms: 0.833213
+  type: 'test'
+  ...
+# Subtest: Beamer block, column and overlay-area required headers remain separate from body groups
+ok 554 - Beamer block, column and overlay-area required headers remain separate from body groups
+  ---
+  duration_ms: 0.656271
+  type: 'test'
+  ...
+# Subtest: URL paths with ordinary terminal backslashes preserve the following source
+ok 555 - URL paths with ordinary terminal backslashes preserve the following source
+  ---
+  duration_ms: 0.514392
+  type: 'test'
+  ...
+# Subtest: Leading font correction remains before the preceding word endpoint, even through nested font commands
+ok 556 - Leading font correction remains before the preceding word endpoint, even through nested font commands
+  ---
+  duration_ms: 1.83843
+  type: 'test'
+  ...
+# Subtest: Relocated font boundary binds only its verified preceding word across a line break
+ok 557 - Relocated font boundary binds only its verified preceding word across a line break
+  ---
+  duration_ms: 1.368815
+  type: 'test'
+  ...
+# Subtest: Optional groups protect closing brackets inside brace groups
+ok 558 - Optional groups protect closing brackets inside brace groups
+  ---
+  duration_ms: 4.832429
+  type: 'test'
+  ...
+# Subtest: Measured clipped PDF word matches a pointer without accepting a partly generated selected word
+ok 559 - Measured clipped PDF word matches a pointer without accepting a partly generated selected word
+  ---
+  duration_ms: 0.837299
+  type: 'test'
+  ...
+# Subtest: Combining-accent and ligature substrings bind to their measured raw PDF characters
+ok 560 - Combining-accent and ligature substrings bind to their measured raw PDF characters
+  ---
+  duration_ms: 1.003384
+  type: 'test'
+  ...
+# Subtest: Pathological long PDF words retain whole-word matching without quadratic substring vectors
+ok 561 - Pathological long PDF words retain whole-word matching without quadratic substring vectors
+  ---
+  duration_ms: 0.365971
+  type: 'test'
+  ...
+# Subtest: PDF navigation compatibility permits only small horizontal drift, retaining font/baseline/text guards
+ok 562 - PDF navigation compatibility permits only small horizontal drift, retaining font/baseline/text guards
+  ---
+  duration_ms: 6.172642
+  type: 'test'
+  ...
+# Subtest: custom theorem declaration enables exact word ranges and preserves the environment
+ok 563 - custom theorem declaration enables exact word ranges and preserves the environment
+  ---
+  duration_ms: 4.526727
+  type: 'test'
+  ...
+# Subtest: commented or nested theorem declarations do not authorize unknown environments
+ok 564 - commented or nested theorem declarations do not authorize unknown environments
+  ---
+  duration_ms: 0.484177
+  type: 'test'
+  ...
+# Subtest: a native multiword selection combines independent physical word positions
+ok 565 - a native multiword selection combines independent physical word positions
+  ---
+  duration_ms: 0.287085
+  type: 'test'
+  ...
+# Subtest: verified physical endpoint distinguishes repeated words in one line
+ok 566 - verified physical endpoint distinguishes repeated words in one line
+  ---
+  duration_ms: 2.256488
+  type: 'test'
+  ...
+# Subtest: Beamer compilation maps duplicate words to independent frame-local source offsets
+ok 567 - Beamer compilation maps duplicate words to independent frame-local source offsets
+  ---
+  duration_ms: 81.72814
+  type: 'test'
+  ...
+# Subtest: Presentation exports and unsupported catcode documents stay clean
+ok 568 - Presentation exports and unsupported catcode documents stay clean
+  ---
+  duration_ms: 27.749603
+  type: 'test'
+  ...
+# Subtest: Overlay specifications are untouched while visible bodies receive positions
+ok 569 - Overlay specifications are untouched while visible bodies receive positions
+  ---
+  duration_ms: 1.423015
+  type: 'test'
+  ...
+# Subtest: Selection combines physically resolved hits without searching repeated text
+ok 570 - Selection combines physically resolved hits without searching repeated text
+  ---
+  duration_ms: 0.250481
+  type: 'test'
+  ...
+# Subtest: Forward matching and inverse physical location carry the correct frame ID
+ok 571 - Forward matching and inverse physical location carry the correct frame ID
+  ---
+  duration_ms: 0.570324
+  type: 'test'
+  ...
+# Subtest: fullscreen is granted only to the trusted application main frame
+ok 572 - fullscreen is granted only to the trusted application main frame
+  ---
+  duration_ms: 0.83152
+  type: 'test'
+  ...
+# Subtest: fullscreen rejects foreign, forged, missing and destroyed frame origins
+ok 573 - fullscreen rejects foreign, forged, missing and destroyed frame origins
+  ---
+  duration_ms: 0.428694
+  type: 'test'
+  ...
+# Subtest: automatic fullscreen and all other browser permissions stay denied
+ok 574 - automatic fullscreen and all other browser permissions stay denied
+  ---
+  duration_ms: 0.130032
+  type: 'test'
+  ...
+# Subtest: a named theme snapshots every appearance property independently and restores across built-ins
+ok 575 - a named theme snapshots every appearance property independently and restores across built-ins
+  ---
+  duration_ms: 3.286382
+  type: 'test'
+  ...
+# Subtest: renaming, updating and deleting saved themes never changes active appearance
+ok 576 - renaming, updating and deleting saved themes never changes active appearance
+  ---
+  duration_ms: 0.503144
+  type: 'test'
+  ...
+# Subtest: saved themes remain vault-local and survive an actual VaultStore JSON backup round trip
+ok 577 - saved themes remain vault-local and survive an actual VaultStore JSON backup round trip
+  ---
+  duration_ms: 4.894071
+  type: 'test'
+  ...
+# Subtest: theme names validate without overwriting built-ins or same-named themes
+ok 578 - theme names validate without overwriting built-ins or same-named themes
+  ---
+  duration_ms: 0.711693
+  type: 'test'
+  ...
+# Subtest: backup theme merge keeps both conflicting snapshots and is idempotent
+ok 579 - backup theme merge keeps both conflicting snapshots and is idempotent
+  ---
+  duration_ms: 3.272231
+  type: 'test'
+  ...
+# Subtest: imported theme data is bounded and cannot inject CSS or overwrite defaults
+ok 580 - imported theme data is bounded and cannot inject CSS or overwrite defaults
+  ---
+  duration_ms: 11.933434
+  type: 'test'
+  ...
+# Subtest: Enter closes simple, optional-title, argument and Beamer overlay environments
+ok 581 - Enter closes simple, optional-title, argument and Beamer overlay environments
+  ---
+  duration_ms: 3.951356
+  type: 'test'
+  ...
+# Subtest: existing environment endings are not duplicated whether adjacent or on later lines
+ok 582 - existing environment endings are not duplicated whether adjacent or on later lines
+  ---
+  duration_ms: 0.357859
+  type: 'test'
+  ...
+# Subtest: Enter treats comments, verbatim examples, macro definitions and malformed headers literally
+ok 583 - Enter treats comments, verbatim examples, macro definitions and malformed headers literally
+  ---
+  duration_ms: 0.505528
+  type: 'test'
+  ...
+# Subtest: cases shortcut uses bare cases and upgrades only the exact old default syntax
+ok 584 - cases shortcut uses bare cases and upgrades only the exact old default syntax
+  ---
+  duration_ms: 1.254827
+  type: 'test'
+  ...
+# Subtest: Notes preserve a custom document class byte-for-byte
+ok 585 - Notes preserve a custom document class byte-for-byte
+  ---
+  duration_ms: 2.857076
+  type: 'test'
+  ...
+# Subtest: custom Beamer classes retain their declaration through frame and appearance edits
+ok 586 - custom Beamer classes retain their declaration through frame and appearance edits
+  ---
+  duration_ms: 51.258092
+  type: 'test'
+  ...
+# Subtest: imported custom classes with explicit frames are recognized without metadata
+ok 587 - imported custom classes with explicit frames are recognized without metadata
+  ---
+  duration_ms: 0.633097
+  type: 'test'
+  ...
+# Subtest: standard note classes are rejected by the presentation editor even with frame-like commands
+ok 588 - standard note classes are rejected by the presentation editor even with frame-like commands
+  ---
+  duration_ms: 8.654003
+  type: 'test'
+  ...
+# Subtest: project-file backup restoration rejects malformed schema before native writes
+ok 589 - project-file backup restoration rejects malformed schema before native writes
+  ---
+  duration_ms: 1.387693
+  type: 'test'
+  ...
+# Subtest: usage exposes standard LaTeX names, not internal storage paths
+ok 590 - usage exposes standard LaTeX names, not internal storage paths
+  ---
+  duration_ms: 0.247456
+  type: 'test'
+  ...
+# Subtest: project files are saved as editable UTF-8 files, compiled by filename, and version guarded
+ok 591 - project files are saved as editable UTF-8 files, compiled by filename, and version guarded
+  ---
+  duration_ms: 32.570975
+  type: 'test'
+  ...
+# Subtest: external edits are observed and stale edits/deletes do not replace them
+ok 592 - external edits are observed and stale edits/deletes do not replace them
+  ---
+  duration_ms: 21.221726
+  type: 'test'
+  ...
+# Subtest: backup restoration is portable, preserves same-content files, and rejects conflicts as a unit
+ok 593 - backup restoration is portable, preserves same-content files, and rejects conflicts as a unit
+  ---
+  duration_ms: 38.834822
+  type: 'test'
+  ...
+# Subtest: all project-file operations reject stale vault identities
+ok 594 - all project-file operations reject stale vault identities
+  ---
+  duration_ms: 14.250633
+  type: 'test'
+  ...
+# Subtest: traversal, system-device filenames, executable types, and immutable bundle overrides are rejected
+ok 595 - traversal, system-device filenames, executable types, and immutable bundle overrides are rejected
+  ---
+  duration_ms: 5.935121
+  type: 'test'
+  ...
+# Subtest: project folders, files, and backup destinations cannot follow symlinks
+ok 596 - project folders, files, and backup destinations cannot follow symlinks
+  ---
+  duration_ms: 9.432786
+  type: 'test'
+  ...
+# Subtest: text, size, duplicate names, and case portability limits are enforced
+ok 597 - text, size, duplicate names, and case portability limits are enforced
+  ---
+  duration_ms: 10.570388
+  type: 'test'
+  ...
+# Subtest: LaTeX export plans copy support files without overwriting differing user files
+ok 598 - LaTeX export plans copy support files without overwriting differing user files
+  ---
+  duration_ms: 13.591758
+  type: 'test'
+  ...
+# Subtest: vault deletion recovery includes managed project files and preserves untracked originals
+ok 599 - vault deletion recovery includes managed project files and preserves untracked originals
+  ---
+  duration_ms: 13.941135
+  type: 'test'
+  ...
+# Subtest: a project file changed after delete-vault confirmation cancels before deleting any file
+ok 600 - a project file changed after delete-vault confirmation cancels before deleting any file
+  ---
+  duration_ms: 11.421067
+  type: 'test'
+  ...
+# Subtest: a replaced project file symlink rejects delete-vault planning
+ok 601 - a replaced project file symlink rejects delete-vault planning
+  ---
+  duration_ms: 4.741725
+  type: 'test'
+  ...
+# Subtest: four complete reading presets work from bare IDs and use only bundled fonts
+ok 602 - four complete reading presets work from bare IDs and use only bundled fonts
+  ---
+  duration_ms: 2.915613
+  type: 'test'
+  ...
+# Subtest: reading presets have legible main, secondary, link, Live and PDF contrast
+ok 603 - reading presets have legible main, secondary, link, Live and PDF contrast
+  ---
+  duration_ms: 0.734887
+  type: 'test'
+  ...
+# Subtest: reading presets preserve note geometry, source and saved independent themes
+ok 604 - reading presets preserve note geometry, source and saved independent themes
+  ---
+  duration_ms: 3.739853
+  type: 'test'
+  ...
+# Subtest: Live font opt-in is closed, explicit, and absent in every existing preset
+ok 605 - Live font opt-in is closed, explicit, and absent in every existing preset
+  ---
+  duration_ms: 1.475232
+  type: 'test'
+  ...
+# Subtest: the five added theme previews correspond to installed Beamer resources
+ok 606 - the five added theme previews correspond to installed Beamer resources
+  ---
+  duration_ms: 1.657252
+  type: 'test'
+  ...
+# Subtest: reading evidence identifies original sources and states the exact-preset evidence limit
+ok 607 - reading evidence identifies original sources and states the exact-preset evidence limit
+  ---
+  duration_ms: 0.333102
+  type: 'test'
+  ...
+# Subtest: paired replay metadata stays exact in source and out of Live reading text
+ok 608 - paired replay metadata stays exact in source and out of Live reading text
+  ---
+  duration_ms: 7.561221
+  type: 'test'
+  ...
+# Subtest: ordinary comments, unpaired markers, and verbatim examples remain visible
+ok 609 - ordinary comments, unpaired markers, and verbatim examples remain visible
+  ---
+  duration_ms: 0.926871
+  type: 'test'
+  ...
+# Subtest: editing across steps retains both pairs of source markers
+ok 610 - editing across steps retains both pairs of source markers
+  ---
+  duration_ms: 0.429775
+  type: 'test'
+  ...
+# Subtest: backup source replacements preserve replay snapshots, step identities, and linked source IDs
+ok 611 - backup source replacements preserve replay snapshots, step identities, and linked source IDs
+  ---
+  duration_ms: 100.004253
+  type: 'test'
+  ...
+# Subtest: existing pending derivation updates remain pending after an attachment and link rewrite
+ok 612 - existing pending derivation updates remain pending after an attachment and link rewrite
+  ---
+  duration_ms: 24.974317
+  type: 'test'
+  ...
+# Subtest: reimporting identical tracking is idempotent even when the first import assigned new hypothesis IDs
+ok 613 - reimporting identical tracking is idempotent even when the first import assigned new hypothesis IDs
+  ---
+  duration_ms: 42.321441
+  type: 'test'
+  ...
+# Subtest: restored dependency frame IDs follow an equivalent skipped deck with different persistent frame IDs
+ok 614 - restored dependency frame IDs follow an equivalent skipped deck with different persistent frame IDs
+  ---
+  duration_ms: 22.647916
+  type: 'test'
+  ...
+# Subtest: a missing backup source cannot bind to an unrelated existing note sharing its ID
+ok 615 - a missing backup source cannot bind to an unrelated existing note sharing its ID
+  ---
+  duration_ms: 32.498399
+  type: 'test'
+  ...
+# Subtest: selection fragments cut by a filename or wiki-link rename remain explicitly unresolved
+ok 616 - selection fragments cut by a filename or wiki-link rename remain explicitly unresolved
+  ---
+  duration_ms: 0.539829
+  type: 'test'
+  ...
+# Subtest: malformed research data is rejected instead of silently dropped
+ok 617 - malformed research data is rejected instead of silently dropped
+  ---
+  duration_ms: 0.677983
+  type: 'test'
+  ...
+# Subtest: failed import save restores notes, settings, savedAt, blocked flag, and source snapshot map
+ok 618 - failed import save restores notes, settings, savedAt, blocked flag, and source snapshot map
+  ---
+  duration_ms: 18.868243
+  type: 'test'
+  ...
+# Subtest: research frame edits preserve the other frame, frame identities, title, appearance, and inherited macros
+ok 619 - research frame edits preserve the other frame, frame identities, title, appearance, and inherited macros
+  ---
+  duration_ms: 70.003163
+  type: 'test'
+  ...
+# Subtest: research rejects stale content, preamble, and vault identity before saving
+ok 620 - research rejects stale content, preamble, and vault identity before saving
+  ---
+  duration_ms: 0.708107
+  type: 'test'
+  ...
+# Subtest: research commit failure rolls back note bytes, metadata, and assumption state while keeping the dialog context retryable
+ok 621 - research commit failure rolls back note bytes, metadata, and assumption state while keeping the dialog context retryable
+  ---
+  duration_ms: 3.257068
+  type: 'test'
+  ...
+# Subtest: a successful research edit notifies peer panes with the reconciled hypothesis revision
+ok 622 - a successful research edit notifies peer panes with the reconciled hypothesis revision
+  ---
+  duration_ms: 1.334444
+  type: 'test'
+  ...
+# Subtest: failed ordinary saves retain the old source snapshot and reconcile a later retry once
+ok 623 - failed ordinary saves retain the old source snapshot and reconcile a later retry once
+  ---
+  duration_ms: 0.913902
+  type: 'test'
+  ...
+# Subtest: deleting a tracked occurrence cannot silently rebind it to another prior identical occurrence
+ok 624 - deleting a tracked occurrence cannot silently rebind it to another prior identical occurrence
+  ---
+  duration_ms: 1.87228
+  type: 'test'
+  ...
+# Subtest: an oversized frame transaction restores every source and metadata field
+ok 625 - an oversized frame transaction restores every source and metadata field
+  ---
+  duration_ms: 113.61973
+  type: 'test'
+  ...
+# Subtest: bundled Beamer styles satisfy package declarations without a network installation
+ok 626 - bundled Beamer styles satisfy package declarations without a network installation
+  ---
+  duration_ms: 5.98152
+  type: 'test'
+  ...
+# Subtest: full presentation time budget reaches the TeX worker while normal note defaults stay unchanged
+ok 627 - full presentation time budget reaches the TeX worker while normal note defaults stay unchanged
+  ---
+  duration_ms: 1.913851
+  type: 'test'
+  ...
+# Subtest: simple shortcuts preserve the exact selected text and select its wrapped body
+ok 628 - simple shortcuts preserve the exact selected text and select its wrapped body
+  ---
+  duration_ms: 1.441303
+  type: 'test'
+  ...
+# Subtest: empty inline math and fractions have no placeholder characters
+ok 629 - empty inline math and fractions have no placeholder characters
+  ---
+  duration_ms: 1.075581
+  type: 'test'
+  ...
+# Subtest: complex templates do not incorporate a selected phrase as an argument
+ok 630 - complex templates do not incorporate a selected phrase as an argument
+  ---
+  duration_ms: 0.215228
+  type: 'test'
+  ...
+# Subtest: display aliases retain targets through a note rename
+ok 631 - display aliases retain targets through a note rename
+  ---
+  duration_ms: 1.319542
+  type: 'test'
+  ...
+# Subtest: a label cannot inject delimiters or silently produce a non-link
+ok 632 - a label cannot inject delimiters or silently produce a non-link
+  ---
+  duration_ms: 0.967532
+  type: 'test'
+  ...
+# Subtest: a link editor rejects changed source, note, or vault identities
+ok 633 - a link editor rejects changed source, note, or vault identities
+  ---
+  duration_ms: 0.255949
+  type: 'test'
+  ...
+# Subtest: private fragment link URIs contain only numeric indices and escaped display text
+ok 634 - private fragment link URIs contain only numeric indices and escaped display text
+  ---
+  duration_ms: 0.858861
+  type: 'test'
+  ...
+# Subtest: fragment hit regions account for crop offsets and reject untrusted annotations
+ok 635 - fragment hit regions account for crop offsets and reject untrusted annotations
+  ---
+  duration_ms: 0.555722
+  type: 'test'
+  ...
+# Subtest: A custom style error is attributed to the style rather than main source
+ok 636 - A custom style error is attributed to the style rather than main source
+  ---
+  duration_ms: 1.825331
+  type: 'test'
+  ...
+# Subtest: Closed class/package inputs leave the main source active
+ok 637 - Closed class/package inputs leave the main source active
+  ---
+  duration_ms: 1.512378
+  type: 'test'
+  ...
+# Subtest: Macro context retains the actual compiler line beyond twelve log lines
+ok 638 - Macro context retains the actual compiler line beyond twelve log lines
+  ---
+  duration_ms: 0.143943
+  type: 'test'
+  ...
+# Subtest: Unknown or generated input never claims a main-file source position
+ok 639 - Unknown or generated input never claims a main-file source position
+  ---
+  duration_ms: 0.110203
+  type: 'test'
+  ...
+# Subtest: package names reject declarations, extensions and paths
+ok 640 - package names reject declarations, extensions and paths
+  ---
+  duration_ms: 3.169448
+  type: 'test'
+  ...
+# Subtest: entry style discovery skips unused wrappers and follows referenced local styles
+ok 641 - entry style discovery skips unused wrappers and follows referenced local styles
+  ---
+  duration_ms: 1.402095
+  type: 'test'
+  ...
+# Subtest: read-only status neither downloads nor creates a cache folder
+ok 642 - read-only status neither downloads nor creates a cache folder
+  ---
+  duration_ms: 16.078888
+  type: 'test'
+  ...
+# Subtest: bundled packages are offline; unsupported engines and external programs are explained
+ok 643 - bundled packages are offline; unsupported engines and external programs are explained
+  ---
+  duration_ms: 9.168353
+  type: 'test'
+  ...
+# Subtest: fresh package resolves its differently named owner and dependency; restart works offline
+ok 644 - fresh package resolves its differently named owner and dependency; restart works offline
+  ---
+  duration_ms: 96.086632
+  type: 'test'
+  ...
+# Subtest: unknown names and an offline first installation report errors
+ok 645 - unknown names and an offline first installation report errors
+  ---
+  duration_ms: 26.713721
+  type: 'test'
+  ...
+# Subtest: RequirePackage dependencies omitted by the repository are installed and checked offline
+ok 646 - RequirePackage dependencies omitted by the repository are installed and checked offline
+  ---
+  duration_ms: 108.048132
+  type: 'test'
+  ...
+# Subtest: archive tampering is rejected before an installation manifest exists
+ok 647 - archive tampering is rejected before an installation manifest exists
+  ---
+  duration_ms: 9.717472
+  type: 'test'
+  ...
+# Subtest: a modified cached resource cannot be silently reused offline
+ok 648 - a modified cached resource cannot be silently reused offline
+  ---
+  duration_ms: 23.887079
+  type: 'test'
+  ...
+# Subtest: cache links cannot redirect installation outside the dedicated folder
+ok 649 - cache links cannot redirect installation outside the dedicated folder
+  ---
+  duration_ms: 14.358061
+  type: 'test'
+  ...
+# Subtest: XZ decoder checks corrupt and truncated streams and a decompressed size limit
+ok 650 - XZ decoder checks corrupt and truncated streams and a decompressed size limit
+  ---
+  duration_ms: 3.443044
+  type: 'test'
+  ...
+# Subtest: RELOC metadata and stripped archive paths resolve to exactly the expected runtime files
+ok 651 - RELOC metadata and stripped archive paths resolve to exactly the expected runtime files
+  ---
+  duration_ms: 1.406901
+  type: 'test'
+  ...
+# Subtest: TAR traversal, absolute paths, hard links, symlinks and devices are rejected
+ok 652 - TAR traversal, absolute paths, hard links, symlinks and devices are rejected
+  ---
+  duration_ms: 1.042503
+  type: 'test'
+  ...
+# Subtest: compile resources snapshot inputs and reject formats, scripts and arbitrary paths
+ok 653 - compile resources snapshot inputs and reject formats, scripts and arbitrary paths
+  ---
+  duration_ms: 2.014631
+  type: 'test'
+  ...
+# Subtest: closing a pane between ordinary compilation and navigation never restarts its engine
+ok 654 - closing a pane between ordinary compilation and navigation never restarts its engine
+  ---
+  duration_ms: 1.588841
+  type: 'test'
+  ...
+# Subtest: disposing an active PDF view cancels rendering and releases its document
+ok 655 - disposing an active PDF view cancels rendering and releases its document
+  ---
+  duration_ms: 1.321364
+  type: 'test'
+  ...
+# Subtest: PDF spacing preserves legacy1.12 and accepts the complete1..2 range
+ok 656 - PDF spacing preserves legacy1.12 and accepts the complete1..2 range
+  ---
+  duration_ms: 12.166239
+  type: 'test'
+  ...
+# Subtest: Full documents preserve source spacing until an explicit PDF override
+ok 657 - Full documents preserve source spacing until an explicit PDF override
+  ---
+  duration_ms: 0.63563
+  type: 'test'
+  ...
+# Subtest: Attachment normalization enforces containment, raster types and binary limits
+ok 658 - Attachment normalization enforces containment, raster types and binary limits
+  ---
+  duration_ms: 1.617402
+  type: 'test'
+  ...
+# Subtest: Closed mathematics shares its exact Live render keys with hover
+ok 659 - Closed mathematics shares its exact Live render keys with hover
+  ---
+  duration_ms: 1.74401
+  type: 'test'
+  ...
+# Subtest: Hover uses active macro context and leaves imported document boundaries untouched
+ok 660 - Hover uses active macro context and leaves imported document boundaries untouched
+  ---
+  duration_ms: 0.7438
+  type: 'test'
+  ...
+# Subtest: Live figure conversion boxes floats while preserving attachment and caption source
+ok 661 - Live figure conversion boxes floats while preserving attachment and caption source
+  ---
+  duration_ms: 1.18959
+  type: 'test'
+  ...
+# Subtest: Portable backups require matching originals, PDF nodes and annotation selections
+ok 662 - Portable backups require matching originals, PDF nodes and annotation selections
+  ---
+  duration_ms: 3.514669
+  type: 'test'
+  ...
+# Subtest: PDF and Annotation Note metadata survive copy and collision-safe remapping
+ok 663 - PDF and Annotation Note metadata survive copy and collision-safe remapping
+  ---
+  duration_ms: 1.40605
+  type: 'test'
+  ...
+# Subtest: History-only IDs cannot attach archived versions to unrelated current notes
+ok 664 - History-only IDs cannot attach archived versions to unrelated current notes
+  ---
+  duration_ms: 0.6694
+  type: 'test'
+  ...
+# Subtest: Saved search backup merging preserves existing order and refuses silent truncation
+ok 665 - Saved search backup merging preserves existing order and refuses silent truncation
+  ---
+  duration_ms: 6.325378
+  type: 'test'
+  ...
+# Subtest: Full backup includes attachments used only by old note versions and preserves unsaved source
+ok 666 - Full backup includes attachments used only by old note versions and preserves unsaved source
+  ---
+  duration_ms: 1.231712
+  type: 'test'
+  ...
+# Subtest: Backup generation rejects racing edits, missing assets and output-size excesses
+ok 667 - Backup generation rejects racing edits, missing assets and output-size excesses
+  ---
+  duration_ms: 0.650893
+  type: 'test'
+  ...
+# Subtest: Restore preflights history, stages originals and regenerates current annotated copies after commit
+ok 668 - Restore preflights history, stages originals and regenerates current annotated copies after commit
+  ---
+  duration_ms: 0.83137
+  type: 'test'
+  ...
+# Subtest: A failed import discards only newly staged uncommitted originals
+ok 669 - A failed import discards only newly staged uncommitted originals
+  ---
+  duration_ms: 0.395144
+  type: 'test'
+  ...
+# Subtest: History preflight failures stage no originals; postcommit errors report partial restore explicitly
+ok 670 - History preflight failures stage no originals; postcommit errors report partial restore explicitly
+  ---
+  duration_ms: 0.687807
+  type: 'test'
+  ...
+# Subtest: Annotated-copy generation errors are not reported as a successful full restore
+ok 671 - Annotated-copy generation errors are not reported as a successful full restore
+  ---
+  duration_ms: 1.58154
+  type: 'test'
+  ...
+# Subtest: folder Beamer files acquire stable frame metadata while original note bytes and legacy settings survive
+ok 672 - folder Beamer files acquire stable frame metadata while original note bytes and legacy settings survive
+  ---
+  duration_ms: 9.957181
+  type: 'test'
+  ...
+# Subtest: link ranges preserve UTF-16 offsets, surrounding whitespace, and independent labels
+ok 673 - link ranges preserve UTF-16 offsets, surrounding whitespace, and independent labels
+  ---
+  duration_ms: 2.5553
+  type: 'test'
+  ...
+# Subtest: Live link ranges reuse prose scanning across TeX exclusions and incomplete links
+ok 674 - Live link ranges reuse prose scanning across TeX exclusions and incomplete links
+  ---
+  duration_ms: 1.690591
+  type: 'test'
+  ...
+# Subtest: alias remains attached to its target when renamed and typesets only its display text
+ok 675 - alias remains attached to its target when renamed and typesets only its display text
+  ---
+  duration_ms: 0.705494
+  type: 'test'
+  ...
+# Subtest: two identical labels keep independent targets and offsets
+ok 676 - two identical labels keep independent targets and offsets
+  ---
+  duration_ms: 0.234507
+  type: 'test'
+  ...
+# Subtest: unlinking retains aliases and valid LaTeX without changing comments or math
+ok 677 - unlinking retains aliases and valid LaTeX without changing comments or math
+  ---
+  duration_ms: 5.087206
+  type: 'test'
+  ...
+# Subtest: deletion removes one note and Undo restores incoming links and note order
+ok 678 - deletion removes one note and Undo restores incoming links and note order
+  ---
+  duration_ms: 4.694665
+  type: 'test'
+  ...
+# Subtest: Undo preserves work performed after the deletion
+ok 679 - Undo preserves work performed after the deletion
+  ---
+  duration_ms: 0.422144
+  type: 'test'
+  ...
+# Subtest: last-note deletion keeps an empty editor and Undo removes only unchanged scratch
+ok 680 - last-note deletion keeps an empty editor and Undo removes only unchanged scratch
+  ---
+  duration_ms: 1.710621
+  type: 'test'
+  ...
+# Subtest: snapped reorder preserves exact pane objects, sizes, and minimized state
+ok 681 - snapped reorder preserves exact pane objects, sizes, and minimized state
+  ---
+  duration_ms: 0.347915
+  type: 'test'
+  ...
+# Subtest: PDF validation rejects disguised or oversized files before reader allocation
+ok 682 - PDF validation rejects disguised or oversized files before reader allocation
+  ---
+  duration_ms: 7.613303
+  type: 'test'
+  ...
+# Subtest: new note uses requested vault transaction and normalizes title
+ok 683 - new note uses requested vault transaction and normalizes title
+  ---
+  duration_ms: 3.411748
+  type: 'test'
+  ...
+# Subtest: invalid note titles and full vault fail without modifying contents
+ok 684 - invalid note titles and full vault fail without modifying contents
+  ---
+  duration_ms: 6.144641
+  type: 'test'
+  ...
+# Subtest: PDF navigation prefers visible Live then Source then a minimized same-note editor
+ok 685 - PDF navigation prefers visible Live then Source then a minimized same-note editor
+  ---
+  duration_ms: 1.320653
+  type: 'test'
+  ...
+# Subtest: presentation navigation never opens a notes editor with the same ID
+ok 686 - presentation navigation never opens a notes editor with the same ID
+  ---
+  duration_ms: 0.604785
+  type: 'test'
+  ...
+1..686
+# tests 686
+# suites 0
+# pass 686
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7471.622164

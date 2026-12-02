@@ -1,0 +1,13 @@
+Current embedded content
+
+A
+
+B
+Theorem 1. FIRST THEOREM BODY
+
+C
+Resolve the declaration conflict before including this content.
+
+1
+
+

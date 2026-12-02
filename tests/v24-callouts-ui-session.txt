@@ -1,0 +1,7 @@
+PASS Saving is opt-in and keeps exact editable source with no default icon
+PASS Edit button preserves card identity; source and title remain literal text
+PASS Conflicting changes keep the dialog open and leave the captured note untouched
+PASS Icon crop preview and saved PNG cover the exact selected square at a consistent size
+PASS Unsupported upload cannot replace an existing cropped icon
+PASS Theme colors and narrow-window dialog follow the reading surface
+PASS Removing a callout invokes the metadata-only action and Escape cancels edits

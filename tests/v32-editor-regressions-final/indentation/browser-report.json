@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-04T08:58:27.580Z",
+  "assetRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/app/src/main/assets",
+  "sourceHashes": {
+    "snippets.mjs": "d8c5e437031dd2d9ab0539d15a11473a6461b13616989a9e8d9878dd0f9cd815",
+    "shortcut-manager.mjs": "8595714e09b53b5e86ea05e073c8bf1460e7719053d9d46847c86369879b2733",
+    "editor.mjs": "7462393aee8fed6e6e45b9074bd07d224c65858d518aea31609d0bc012e376be",
+    "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70"
+  },
+  "scope": "Actual application editor and shortcut paths; in-memory Native vault; compiler initialization held. No PDF or native filesystem claims.",
+  "checks": [
+    {
+      "name": "source: real toolbar keeps spaces, tabs and mixed prefixes on matching environment lines",
+      "ok": true
+    },
+    {
+      "name": "source: nested multiline selection is wrapped exactly and selected after insertion",
+      "ok": true
+    },
+    {
+      "name": "source: insertion is one undoable edit and redo restores the aligned wrapper",
+      "ok": true
+    },
+    {
+      "name": "source: typed begin and command completion retain exact mixed indentation",
+      "ok": true
+    },
+    {
+      "name": "source: composing Enter does not generate an environment or change source",
+      "ok": true
+    },
+    {
+      "name": "live: real toolbar keeps spaces, tabs and mixed prefixes on matching environment lines",
+      "ok": true
+    },
+    {
+      "name": "live: nested multiline selection is wrapped exactly and selected after insertion",
+      "ok": true
+    },
+    {
+      "name": "live: insertion is one undoable edit and redo restores the aligned wrapper",
+      "ok": true
+    },
+    {
+      "name": "live: typed begin and command completion retain exact mixed indentation",
+      "ok": true
+    },
+    {
+      "name": "live: composing Enter does not generate an environment or change source",
+      "ok": true
+    },
+    {
+      "name": "custom environment created in the actual dialog inherits context and keeps its saved syntax",
+      "ok": true
+    },
+    {
+      "name": "Live environment insertion preserves hidden full-document preamble and postlude",
+      "ok": true
+    },
+    {
+      "name": "captured toolbar context rejects a source changed before the click",
+      "ok": true
+    },
+    {
+      "name": "actual note limit refuses a multiline shortcut at 10,000 lines without losing source",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

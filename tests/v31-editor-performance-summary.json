@@ -1,0 +1,125 @@
+{
+  "scope": "Renderer/input corrections; native persistence and duplicate compilation have separate owner evidence.",
+  "productionFiles": [
+    "app/src/main/assets/editor.mjs",
+    "app/src/main/assets/live-dom-offset.mjs",
+    "app/src/main/assets/editor-tools.mjs",
+    "app/src/main/assets/core.mjs",
+    "app/src/main/assets/live-source.mjs"
+  ],
+  "primaryBaseline": {
+    "report": "v31-editor-lag-live-baseline/report.json",
+    "scenario": "long-notes-live",
+    "position": "end",
+    "typingMs": 29887.5,
+    "limitation": "Initial cold-load overlap excluded; actual settled typing was in the clean window."
+  },
+  "finalProduction": {
+    "report": "v31-editor-lag-final/report.json",
+    "hashes": "v31-editor-lag-final/source-hashes.json",
+    "positions": [
+      {
+        "position": "start",
+        "typingMs": 2293.2000000011176,
+        "sourcePreserved": true,
+        "caretPreserved": true,
+        "widgetsRetained": 1100,
+        "widgetMetadataPreserved": true,
+        "inputLongTasks": {
+          "count": 17,
+          "maximumMs": 138
+        }
+      },
+      {
+        "position": "middle",
+        "typingMs": 3014.300000000745,
+        "sourcePreserved": true,
+        "caretPreserved": true,
+        "widgetsRetained": 1100,
+        "widgetMetadataPreserved": true,
+        "inputLongTasks": {
+          "count": 19,
+          "maximumMs": 221
+        }
+      },
+      {
+        "position": "end",
+        "typingMs": 2686.5,
+        "sourcePreserved": true,
+        "caretPreserved": true,
+        "widgetsRetained": 1100,
+        "widgetMetadataPreserved": true,
+        "inputLongTasks": {
+          "count": 18,
+          "maximumMs": 159
+        }
+      }
+    ]
+  },
+  "observedEndReductionPercent": 91.01,
+  "earlierMatrix": {
+    "reports": [
+      "v31-editor-lag-baseline/report.json",
+      "v31-editor-lag-long-baseline/report.json",
+      "v31-editor-lag-cached-baseline/report.json",
+      "v31-editor-lag-current/report.json"
+    ],
+    "scope": "Short Note Live/Source, short Render Source, inactive long notes, active long Note/Render, and mode-cached long Render. Current matrix predates the last retention/cache fixes; do not describe its values as final-stage measurements.",
+    "finding": "No settled idle observer loop or severe short-note typing penalty from eight inactive notes or a cached long mode was reproduced."
+  },
+  "focusedRegressionEvidence": [
+    "v31-live-selection/report.json",
+    "v31-live-native-prose-baseline/report.json",
+    "v31-live-native-prose-candidate/report.json",
+    "v31-completion-baseline/report.json",
+    "v31-completion-work/report.json",
+    "v31-live-context-cache/current.log",
+    "v31-live-context-cache/baseline119.log"
+  ],
+  "countedContextEvidence": "v31-live-context-cache/counted-work.json",
+  "rejectedDiagnostic": {
+    "diagnosticRetainedLocally": "v31-editor-lag-atomic-diagnostic/report.json",
+    "observedTypingMs": 7669.7,
+    "reason": "Replacing native selection atomically was slower in the actual long-note fixture; not adopted. The diagnostic folder is excluded from the source kit."
+  },
+  "limits": [
+    "Strict native-prose retention guards fall back to the complete original renderer for structural or ambiguous edits, IME, protected setup, callouts/links/embeds, changed context/cache, and incomplete parsing.",
+    "Large notes still incur parser, command-index and native browser work; the final observed17-character workloads took2.29\u20133.01seconds including intentional340ms pacing.",
+    "Cold compilation of1100distinct formatted fragments remains substantial and is not represented by the typing improvement.",
+    "No Source-mode speedup claim is made from these runs."
+  ],
+  "finalFocusedBrowserChecks": {
+    "passed": 39,
+    "failed": 0,
+    "browserErrors": 0,
+    "reports": [
+      "v31-live-native-prose-production/report.json",
+      "v31-live-selection-final/report.json",
+      "v31-completion-final/report.json"
+    ],
+    "scope": "Functional correctness runs; concurrent with other final functional gates, not benchmark measurements."
+  },
+  "finalPureCacheChecks": {
+    "passed": 7,
+    "failed": 0,
+    "log": "v31-live-context-cache/current.log",
+    "baselineLog": "v31-live-context-cache/baseline119.log",
+    "baselineExpectedCacheIdentityFailures": 2
+  },
+  "independentReview": "Focused read-only preservation review found no concrete defects in retention, source/widget remapping, cache/context guards, or bounded cache consumers. No tests were counted for this review.",
+  "lateLargeVaultCorrection": {
+    "file": "app/src/main/assets/workspace.mjs",
+    "problem": "Split command-usage keys also created zero-count records for every empty ordinary-note preamble, doubling per-notification seed entries in the10000-note fixture.",
+    "fix": "Keep ordinary body keys; add separate preamble keys only for nonempty preambles. The existing seed removes stale keys. Beamer indexing remains unchanged.",
+    "countedRecordsBefore": 20000,
+    "countedRecordsAfter": 10000,
+    "checksPassed": 10,
+    "reports": [
+      "v31-empty-usage-preambles-baseline/report.json",
+      "v31-empty-usage-preambles/report.json",
+      "v31-workspace-command-index-final/report.json"
+    ],
+    "adoptionHashes": "v31-empty-usage-preambles/adoption.json",
+    "measurementScope": "The earlier final all-position single-note Live report predates this later workspace-only correction; its recorded source hashes remain an honest as-measured snapshot. Do not treat those hashes as final-release hashes. Native large-vault timing is evaluated separately by the native persistence owner."
+  }
+}

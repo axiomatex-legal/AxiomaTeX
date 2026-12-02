@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "name": "Live: dollar promotion and generated closers survive ordinary keyboard input",
+      "ok": true
+    },
+    {
+      "name": "Live: environment completion adds a blank indented line and closing syntax",
+      "ok": true
+    },
+    {
+      "name": "Live: brace and left/right pair entry does not duplicate typed closing delimiters",
+      "ok": true
+    },
+    {
+      "name": "Live: Tab/Shift+Tab selection indentation is one undoable action",
+      "ok": true
+    },
+    {
+      "name": "Live: typed comments and escaped currency remain literal",
+      "ok": true
+    },
+    {
+      "name": "Source: dollar promotion and generated closers survive ordinary keyboard input",
+      "ok": true
+    },
+    {
+      "name": "Source: environment completion adds a blank indented line and closing syntax",
+      "ok": true
+    },
+    {
+      "name": "Source: brace and left/right pair entry does not duplicate typed closing delimiters",
+      "ok": true
+    },
+    {
+      "name": "Source: Tab/Shift+Tab selection indentation is one undoable action",
+      "ok": true
+    },
+    {
+      "name": "Source: typed comments and escaped currency remain literal",
+      "ok": true
+    },
+    {
+      "name": "Live: mouse-selected words wrap with each newly added toolbar shortcut",
+      "ok": true
+    },
+    {
+      "name": "Live: multiline indentation preserves hidden preamble, packages, postlude and undo",
+      "ok": true
+    },
+    {
+      "name": "Live: typing a generated environment in a full document keeps its protected setup intact",
+      "ok": true
+    },
+    {
+      "name": "Live: paste and IME are never expanded into accidental duplicate delimiters",
+      "ok": true
+    },
+    {
+      "name": "Source: line/column/depth reflects tab stops and keyboard focus can leave the editor",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

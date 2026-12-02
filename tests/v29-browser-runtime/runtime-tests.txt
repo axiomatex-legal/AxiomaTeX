@@ -1,0 +1,16 @@
+✔ missing browser dependency produces setup instructions without runtime-specific environment (2.477591ms)
+✔ ordinary project dependency works with the legacy environment unset (1.797804ms)
+✔ local dependency takes precedence over an unrelated inherited runtime directory (2.154452ms)
+✔ explicit offline dependency directory works and an invalid override fails clearly (1.76838ms)
+✔ existing optional runtime environment remains compatible when no local dependency exists (1.713058ms)
+✔ configured browser path is validated and takes precedence over the managed browser (1.096384ms)
+✔ standard managed browser is supported without temporary-path assumptions (1.312715ms)
+✔ missing managed browser explains the separate browser installation prerequisite (0.669592ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.234524

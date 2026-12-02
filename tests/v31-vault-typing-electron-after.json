@@ -1,0 +1,102 @@
+{
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "electronBootstrap": "Pinned playwright-core official Electron loader, explicitly preloaded with -r for the custom executable path.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "count": 10000,
+      "characters": 1600,
+      "sourceCharacters": 15998454,
+      "typingMs": 5064.69,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 131.64,
+        "p95Ms": 31.23,
+        "over50": 6,
+        "over100": 1
+      },
+      "inputIntervals": {
+        "maxMs": 519.69,
+        "p95Ms": 80.4
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "prepareMs": 121.32
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 83.72
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 88.46
+        }
+      ],
+      "nativeSaves": [
+        {
+          "ms": 286.19,
+          "bytes": 16606687
+        },
+        {
+          "ms": 186.7,
+          "bytes": 16606717
+        },
+        {
+          "ms": 190.81,
+          "bytes": 16606720
+        }
+      ],
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "errors": []
+    },
+    {
+      "name": "eight-long",
+      "count": 9,
+      "characters": 1000000,
+      "sourceCharacters": 8000054,
+      "typingMs": 4132.67,
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 155.55,
+        "p95Ms": 29.43,
+        "over50": 1,
+        "over100": 1
+      },
+      "inputIntervals": {
+        "maxMs": 204.65,
+        "p95Ms": 79.22
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "prepareMs": 43.03
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 38.67
+        }
+      ],
+      "nativeSaves": [
+        {
+          "ms": 59.53,
+          "bytes": 8001003
+        },
+        {
+          "ms": 71.38,
+          "bytes": 8001035
+        }
+      ],
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "errors": []
+    }
+  ],
+  "scope": "Actual production Linux Electron main/preload and real atomic filesystem commits; typing uses native keyboard input. No Windows execution. Main-process native save timing excludes IPC encoding; renderer preparation timing includes synchronous invoke encoding.",
+  "implementationStage": "Initial async-IPC measurements, before later acknowledgement/source-cache/cooperative-transaction refinements. Retained as diagnostic evidence; final paired measurements will be separate."
+}

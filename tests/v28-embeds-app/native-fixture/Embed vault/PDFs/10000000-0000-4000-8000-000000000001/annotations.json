@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "revision": "e58bbcefc8343e1fc2910866cdfa54435d777d7fff916f2f93553ee5927adb74",
+  "document": {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "title": "Managed source",
+    "kind": "pdf",
+    "source": "",
+    "pdfDocument": {
+      "version": 1,
+      "fileName": "Managed source.pdf",
+      "sha256": "adade48b9162e874d92fa047edd13ce7e76dcb304ce606ca0279b1522a0abd65",
+      "pageCount": 2,
+      "annotations": []
+    }
+  },
+  "notes": []
+}

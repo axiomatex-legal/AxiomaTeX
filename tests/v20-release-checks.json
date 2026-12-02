@@ -1,0 +1,9 @@
+{
+  "version": "1.10.0",
+  "nodeTests": 401,
+  "windowsExecutionPerformed": false,
+  "installerSha256": "fa5ef47b14214badf72b428b65f61bc2b32b012b179cdc32e956619c89073908",
+  "matchedProductionFiles": 1211,
+  "matchedInstallerPayloadFiles": 77,
+  "sourceBaseline": "shipped 1.9.0"
+}

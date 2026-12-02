@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "scope": "PDF.js and Poppler independently inspect portable native annotations, actual PDFLaTeX appendix rendering, unchanged original text/forms, original-byte/source/resource recovery. No Windows execution.",
+  "rows": [
+    {
+      "name": "PDF.js preserves original selectable text and native forms on annotated pages",
+      "ok": true,
+      "pages": 2
+    },
+    {
+      "name": "Actual PDF.js sees native highlight, exact Unicode LaTeX comments, and attachments",
+      "ok": true,
+      "nativeComments": true,
+      "attachmentCount": 6
+    },
+    {
+      "name": "Actual PDFLaTeX compiles annotation math and its PDF becomes a linked appendix",
+      "ok": true,
+      "totalPages": 4,
+      "appendix": [
+        {
+          "noteId": "note-one",
+          "startPage": 4,
+          "pageCount": 1,
+          "originPage": 1
+        }
+      ]
+    },
+    {
+      "name": "Source roundtrip and regenerated export preserve original PDF bytes without duplication",
+      "ok": true,
+      "exactOriginal": true,
+      "exactLaTeX": true,
+      "duplicateHighlights": 0
+    },
+    {
+      "name": "Poppler independently retains original text and renders highlight colors",
+      "ok": true,
+      "selectableTextUnchanged": true,
+      "highlightPixels": 9687
+    }
+  ],
+  "pageErrors": [],
+  "missing": []
+}

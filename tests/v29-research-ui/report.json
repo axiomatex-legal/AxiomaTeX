@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Inherited target conflict requires a choice and real preview before preserving old uses",
+      "ok": true
+    },
+    {
+      "name": "Changing only an incoming inherited definition invalidates a successful preview",
+      "ok": true
+    },
+    {
+      "name": "Changing incoming inheritance mode invalidates approval even if source bytes match",
+      "ok": true
+    },
+    {
+      "name": "Changing an embedded target dependency invalidates the whole-document preview",
+      "ok": true
+    },
+    {
+      "name": "Changing an incoming embed dependency invalidates insertion approval",
+      "ok": true
+    },
+    {
+      "name": "The theorem resolution UI commits renamed counter operations with its renamed environment",
+      "ok": true
+    },
+    {
+      "name": "Render real preview and commit preserve source ownership and navigation offsets",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

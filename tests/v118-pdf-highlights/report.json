@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "scope": "Real PDFLaTeX, browser mouse interaction, persistent source/text anchors, real PDF Highlight annotations, independent Poppler rendering/text extraction. No Windows execution.",
+  "rows": [
+    {
+      "name": "Real mouse selection survives opening the compact toolbar and creates a persistent highlight",
+      "ok": true,
+      "records": [
+        {
+          "v": 1,
+          "id": "41c575b1-617d-4fe0-86a6-4c8b27ffc32f",
+          "color": "#ffe66d",
+          "quote": "computer",
+          "prefix": "A ",
+          "suffix": " makes careful calculations. The selected word remains searchabl",
+          "start": 2,
+          "end": 10,
+          "textHash": "dab512f037a9415c:478",
+          "sourceAnchor": {
+            "exact": "computer",
+            "prefix": "\\noindent A ",
+            "suffix": " makes careful calculations. The selected word remains searchabl",
+            "start": 12,
+            "end": 20
+          }
+        }
+      ],
+      "mouseSelection": true
+    },
+    {
+      "name": "Highlight colors, saved selection and removal work without replacing PDF text",
+      "ok": true,
+      "records": [
+        {
+          "v": 1,
+          "id": "41c575b1-617d-4fe0-86a6-4c8b27ffc32f",
+          "color": "#9ce6ad",
+          "quote": "computer",
+          "prefix": "A ",
+          "suffix": " makes careful calculations. The selected word remains searchabl",
+          "start": 2,
+          "end": 10,
+          "textHash": "dab512f037a9415c:478",
+          "sourceAnchor": {
+            "exact": "computer",
+            "prefix": "\\noindent A ",
+            "suffix": " makes careful calculations. The selected word remains searchabl",
+            "start": 12,
+            "end": 20
+          }
+        }
+      ]
+    },
+    {
+      "name": "A multiline paragraph selection produces separate text quadrilaterals and exports them together",
+      "ok": true,
+      "quadrilaterals": 5,
+      "sourceAnchored": true
+    },
+    {
+      "name": "Export contains real printable Highlight annotations and retains every original text character",
+      "ok": true,
+      "annotations": [
+        {
+          "subtype": "Highlight",
+          "color": [
+            156,
+            230,
+            173
+          ],
+          "rect": [
+            83.18671970750047,
+            756.7486911999999,
+            132.23948965749744,
+            767.3051328
+          ],
+          "quadPoints": [
+            83.18672180175781,
+            767.3051147460938,
+            132.23948669433594,
+            767.3051147460938,
+            83.18672180175781,
+            756.7487182617188,
+            132.23948669433594,
+            756.7487182617188
+          ],
+          "contents": "computer"
+        }
+      ],
+      "selectableTextIdentical": true,
+      "poppler": {
+        "greenPixels": 843,
+        "bounds": [
+          109,
+          97,
+          172,
+          110
+        ]
+      }
+    },
+    {
+      "name": "JSON reload and zoom retain highlights using PDF coordinates",
+      "ok": true,
+      "restoredFromJSON": true,
+      "zoomWidth": 930
+    },
+    {
+      "name": "Changed margins, paper and font size recompute highlight geometry around the correct word",
+      "ok": true,
+      "before": [
+        83.18671970750047,
+        756.7486911999999,
+        132.23948965749744,
+        767.3051328
+      ],
+      "after": [
+        126.55261115868716,
+        690.3071462,
+        181.2390557934358,
+        702.6229653
+      ]
+    },
+    {
+      "name": "Deleting highlighted text suspends the anchor and never exports a stale rectangle",
+      "ok": true,
+      "pendingHighlightPreserved": true,
+      "staleAnnotationsExported": 0
+    },
+    {
+      "name": "Pending source edits disable selection mutations on an older PDF",
+      "ok": true,
+      "staleSelectionRejected": true
+    },
+    {
+      "name": "Cancelled document changes and closed controls do not leak errors or stale highlights",
+      "ok": true,
+      "hidden": true,
+      "errors": []
+    },
+    {
+      "name": "Dark PDF paper has a visible filled highlight and readable text in preview and exported pixels",
+      "ok": true,
+      "blendMode": "Normal",
+      "selectableTextIdentical": true,
+      "pixels": {
+        "paperCorner": [
+          0,
+          0,
+          0
+        ],
+        "highlightFillPixels": 661,
+        "lightTextPixels": 92,
+        "annotationPixelBox": [
+          108,
+          97,
+          173,
+          112
+        ],
+        "sampleColors": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            5,
+            5,
+            5
+          ],
+          [
+            65,
+            96,
+            72
+          ],
+          [
+            66,
+            97,
+            73
+          ],
+          [
+            67,
+            98,
+            74
+          ]
+        ]
+      }
+    }
+  ],
+  "pageErrors": [],
+  "missing": []
+}

@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "name": "Wrapped text and exact block boundaries",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "Fractional font metrics and spacing",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "First-line indentation and one parent padding",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "Negative indentation",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "No-wrap horizontal geometry",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "RTL mixed Unicode and combining marks",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "Centered wrapped text",
+      "ok": true,
+      "samples": 42,
+      "blocks": 4
+    },
+    {
+      "name": "Blank blocks and final LF",
+      "ok": true,
+      "samples": 43,
+      "blocks": 3
+    },
+    {
+      "name": "Empty source",
+      "ok": true,
+      "samples": 1,
+      "blocks": 1
+    },
+    {
+      "name": "Complete long document",
+      "ok": true,
+      "samples": 453,
+      "blocks": 141
+    },
+    {
+      "name": "Unchanged text blocks survive edits, while end and inserted-line offsets stay exact",
+      "ok": true
+    },
+    {
+      "name": "Native Source, syntax colors, indentation guides, and distant line reveal retain exact source offsets",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

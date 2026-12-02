@@ -1,0 +1,48 @@
+{
+  "scope": "Visual preview of requested quotation in actual Appearance component; explicit in-memory store",
+  "observations": [
+    {
+      "scenario": {
+        "preset": "default",
+        "width": 1280,
+        "height": 880
+      },
+      "text": "A theory with mathematical beauty is more likely to be correct than an ugly one that fits some experimental data.\n— Paul Dirac",
+      "width": 706,
+      "scrollWidth": 706,
+      "height": 148,
+      "scrollHeight": 148,
+      "font": "LM, serif",
+      "fontSize": "21px"
+    },
+    {
+      "scenario": {
+        "preset": "dark",
+        "width": 1280,
+        "height": 880
+      },
+      "text": "A theory with mathematical beauty is more likely to be correct than an ugly one that fits some experimental data.\n— Paul Dirac",
+      "width": 706,
+      "scrollWidth": 706,
+      "height": 148,
+      "scrollHeight": 148,
+      "font": "LM, serif",
+      "fontSize": "21px"
+    },
+    {
+      "scenario": {
+        "preset": "default",
+        "width": 480,
+        "height": 650
+      },
+      "text": "A theory with mathematical beauty is more likely to be correct than an ugly one that fits some experimental data.\n— Paul Dirac",
+      "width": 422,
+      "scrollWidth": 422,
+      "height": 183,
+      "scrollHeight": 183,
+      "font": "LM, serif",
+      "fontSize": "21px"
+    }
+  ],
+  "errors": []
+}

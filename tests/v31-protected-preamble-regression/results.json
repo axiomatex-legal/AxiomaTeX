@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "Full-document preamble and postlude are absent from readable Live content",
+      "ok": true
+    },
+    {
+      "name": "Ctrl+A typing replaces body and preserves exact preamble/postlude",
+      "ok": true
+    },
+    {
+      "name": "Ctrl+A Backspace and typing into the empty Live body retain document structure",
+      "ok": true
+    },
+    {
+      "name": "Backspace at the beginning and Delete at the end cannot erase hidden setup",
+      "ok": true
+    },
+    {
+      "name": "Live copy and cut omit hidden setup while preserving exact selected TeX",
+      "ok": true
+    },
+    {
+      "name": "Package-only Source lines disappear without blank placeholders",
+      "ok": true
+    },
+    {
+      "name": "Replacing a selection across package declarations retains each declaration once",
+      "ok": true
+    },
+    {
+      "name": "Toolbar-style wrapping predicts the protected source and excludes hidden packages from selection",
+      "ok": true
+    },
+    {
+      "name": "IME composition can replace a whole visible body without deleting hidden source",
+      "ok": true
+    },
+    {
+      "name": "Unexpected native DOM replacement is reconciled using visible text, not surviving hidden nodes",
+      "ok": true
+    },
+    {
+      "name": "Removing or mutating only a protected DOM atom cannot mutate stored preamble",
+      "ok": true
+    },
+    {
+      "name": "Protected replacement remains fully undoable and redoable",
+      "ok": true
+    },
+    {
+      "name": "Absolute PDF-to-Live source ranges select the intended repeated word after preamble",
+      "ok": true
+    },
+    {
+      "name": "Aliased links retain absolute source offsets when preamble is hidden",
+      "ok": true
+    },
+    {
+      "name": "Source mode changes are reflected in the next Live projection without stale protection",
+      "ok": true
+    },
+    {
+      "name": "Pasting a package before existing body text preserves following typing position",
+      "ok": true
+    },
+    {
+      "name": "UTF-16 selections and replacements stay exact around hidden declarations and emoji",
+      "ok": true
+    },
+    {
+      "name": "Background repaint preserves caret and the hidden source partition",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

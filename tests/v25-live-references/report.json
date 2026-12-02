@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "Standalone forward eqref/ref/pageref use full-note label values rather than fragment counters",
+      "ok": true
+    },
+    {
+      "name": "Name, automatic, starred and nested references render through real package semantics",
+      "ok": true
+    },
+    {
+      "name": "Literal URLs, hyperlinks, text colors and escaped symbols render without corrupting source",
+      "ok": true
+    },
+    {
+      "name": "Clicking a rendered reference exposes the exact editable source and preserves the note",
+      "ok": true
+    },
+    {
+      "name": "Standard citations resolve actual bibliography labels outside math",
+      "ok": true
+    },
+    {
+      "name": "Natbib citations use complete-note bibliography labels and optional notes",
+      "ok": true
+    },
+    {
+      "name": "Missing reference labels remain honest editable diagnostics instead of cached question marks",
+      "ok": true
+    },
+    {
+      "name": "Undefined natbib citations are not silently cached as question marks",
+      "ok": true
+    },
+    {
+      "name": "Beamer cross-frame references resolve from the deck auxiliary file",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "engine": "Bundled offline PDFLaTeX",
+  "network": "All non-local requests blocked"
+}

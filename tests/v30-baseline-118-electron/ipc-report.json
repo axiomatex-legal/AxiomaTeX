@@ -1,0 +1,2924 @@
+{
+  "ok": true,
+  "scope": "Linux Electron production main and preload; AXIOM_SELF_TEST skips single-instance socket only; CLI --no-sandbox is required in this build environment.",
+  "windowsExecutionPerformed": false,
+  "result": {
+    "url": "axiom://app/index.html",
+    "fonts": {
+      "ok": true,
+      "fonts": [],
+      "errors": [],
+      "directory": "/tmp/axiom-ipc-v14-UdddMD/user-data/fonts"
+    },
+    "packages": {
+      "ok": true,
+      "requested": [
+        {
+          "name": "amsmath",
+          "status": "bundled"
+        },
+        {
+          "name": "graphicx",
+          "status": "bundled"
+        }
+      ],
+      "downloaded": [],
+      "texResources": [],
+      "repository": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/",
+      "folder": "/tmp/axiom-ipc-v14-UdddMD/user-data/tex-packages",
+      "errors": []
+    },
+    "fontResources": {
+      "ok": true,
+      "resources": [
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-cs-sc.enc",
+          "base64Length": 3760
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-cs.enc",
+          "base64Length": 3260
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-csm-sc.enc",
+          "base64Length": 3780
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-csm.enc",
+          "base64Length": 3312
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-cszc.enc",
+          "base64Length": 3272
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc",
+          "base64Length": 3844
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-ec.enc",
+          "base64Length": 3276
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-l7x-sc.enc",
+          "base64Length": 3852
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-l7x.enc",
+          "base64Length": 3380
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-l7xzc.enc",
+          "base64Length": 3392
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-qx-sc.enc",
+          "base64Length": 3792
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-qx.enc",
+          "base64Length": 3280
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-qxm-sc.enc",
+          "base64Length": 3780
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-qxm.enc",
+          "base64Length": 3296
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-qxzc.enc",
+          "base64Length": 3288
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-rm-sc.enc",
+          "base64Length": 3780
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-rm.enc",
+          "base64Length": 3212
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-rmm-sc.enc",
+          "base64Length": 3780
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-rmm.enc",
+          "base64Length": 3248
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-rmzc.enc",
+          "base64Length": 3216
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-t5-sc.enc",
+          "base64Length": 4520
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-t5.enc",
+          "base64Length": 3968
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-texnansi-sc.enc",
+          "base64Length": 3880
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-texnansi.enc",
+          "base64Length": 3416
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-texnansizc.enc",
+          "base64Length": 3428
+        },
+        {
+          "path": "texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc",
+          "base64Length": 4168
+        },
+        {
+          "path": "texmf/fonts/map/dvips/axiom/axiom-tex-gyre.map",
+          "base64Length": 57600
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-cs.map",
+          "base64Length": 1344
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-ec.map",
+          "base64Length": 1344
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-l7x.map",
+          "base64Length": 1376
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-qx.map",
+          "base64Length": 1344
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-rm.map",
+          "base64Length": 1344
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-t5.map",
+          "base64Length": 1344
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-texnansi.map",
+          "base64Length": 1536
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag-ts1.map",
+          "base64Length": 920
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qag.map",
+          "base64Length": 7100
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-cs.map",
+          "base64Length": 1304
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-ec.map",
+          "base64Length": 1304
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-l7x.map",
+          "base64Length": 1336
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-qx.map",
+          "base64Length": 1304
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-rm.map",
+          "base64Length": 1304
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-t5.map",
+          "base64Length": 1304
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-texnansi.map",
+          "base64Length": 1496
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk-ts1.map",
+          "base64Length": 896
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qbk.map",
+          "base64Length": 6896
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-cs.map",
+          "base64Length": 1340
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-ec.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-l7x.map",
+          "base64Length": 1352
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-qx.map",
+          "base64Length": 1340
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-rm.map",
+          "base64Length": 1340
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-t5.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-texnansi.map",
+          "base64Length": 1512
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr-ts1.map",
+          "base64Length": 904
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcr.map",
+          "base64Length": 7044
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-cs.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-ec.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-l7x.map",
+          "base64Length": 1352
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-qx.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-rm.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-t5.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-texnansi.map",
+          "base64Length": 1512
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs-ts1.map",
+          "base64Length": 904
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qcs.map",
+          "base64Length": 6980
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-cs.map",
+          "base64Length": 2232
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-ec.map",
+          "base64Length": 2232
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-l7x.map",
+          "base64Length": 2296
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-qx.map",
+          "base64Length": 2232
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-rm.map",
+          "base64Length": 2232
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-t5.map",
+          "base64Length": 2232
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-texnansi.map",
+          "base64Length": 2616
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv-ts1.map",
+          "base64Length": 1352
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qhv.map",
+          "base64Length": 14056
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-cs.map",
+          "base64Length": 1332
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-ec.map",
+          "base64Length": 1332
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-l7x.map",
+          "base64Length": 1364
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-qx.map",
+          "base64Length": 1332
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-rm.map",
+          "base64Length": 1332
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-t5.map",
+          "base64Length": 1332
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-texnansi.map",
+          "base64Length": 1524
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl-ts1.map",
+          "base64Length": 912
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qpl.map",
+          "base64Length": 7016
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-cs.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-ec.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-l7x.map",
+          "base64Length": 1352
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-qx.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-rm.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-t5.map",
+          "base64Length": 1320
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-texnansi.map",
+          "base64Length": 1512
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm-ts1.map",
+          "base64Length": 904
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qtm.map",
+          "base64Length": 6980
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-cs.map",
+          "base64Length": 612
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-ec.map",
+          "base64Length": 604
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-l7x.map",
+          "base64Length": 616
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-qx.map",
+          "base64Length": 612
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-rm.map",
+          "base64Length": 612
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-t5.map",
+          "base64Length": 604
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-texnansi.map",
+          "base64Length": 636
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc-ts1.map",
+          "base64Length": 608
+        },
+        {
+          "path": "texmf/fonts/map/dvips/tex-gyre/qzc.map",
+          "base64Length": 1524
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagb-sc.tfm",
+          "base64Length": 13904
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagb.tfm",
+          "base64Length": 12156
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagbi-sc.tfm",
+          "base64Length": 14240
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagbi.tfm",
+          "base64Length": 12780
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagr-sc.tfm",
+          "base64Length": 13728
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagr.tfm",
+          "base64Length": 12680
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagri-sc.tfm",
+          "base64Length": 14016
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qagri.tfm",
+          "base64Length": 12876
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkb-sc.tfm",
+          "base64Length": 15192
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkb.tfm",
+          "base64Length": 13936
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkbi-sc.tfm",
+          "base64Length": 15612
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkbi.tfm",
+          "base64Length": 14608
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkr-sc.tfm",
+          "base64Length": 15624
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkr.tfm",
+          "base64Length": 14396
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkri-sc.tfm",
+          "base64Length": 16152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qbkri.tfm",
+          "base64Length": 14760
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrb-sc.tfm",
+          "base64Length": 1932
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrb.tfm",
+          "base64Length": 1900
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrbi-sc.tfm",
+          "base64Length": 2156
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrbi.tfm",
+          "base64Length": 2140
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrr-sc.tfm",
+          "base64Length": 1864
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrr.tfm",
+          "base64Length": 1852
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrri-sc.tfm",
+          "base64Length": 2152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcrri.tfm",
+          "base64Length": 2136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsb-sc.tfm",
+          "base64Length": 14640
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsb.tfm",
+          "base64Length": 13948
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsbi-sc.tfm",
+          "base64Length": 15136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsbi.tfm",
+          "base64Length": 14112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsr-sc.tfm",
+          "base64Length": 15328
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsr.tfm",
+          "base64Length": 14072
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsri-sc.tfm",
+          "base64Length": 15048
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qcsri.tfm",
+          "base64Length": 13840
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvb-sc.tfm",
+          "base64Length": 15644
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvb.tfm",
+          "base64Length": 13272
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvbi-sc.tfm",
+          "base64Length": 15580
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvbi.tfm",
+          "base64Length": 14136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcb-sc.tfm",
+          "base64Length": 14860
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcb.tfm",
+          "base64Length": 13228
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcbi-sc.tfm",
+          "base64Length": 16300
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcbi.tfm",
+          "base64Length": 14280
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcr-sc.tfm",
+          "base64Length": 15708
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcr.tfm",
+          "base64Length": 13404
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcri-sc.tfm",
+          "base64Length": 16380
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvcri.tfm",
+          "base64Length": 14624
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvr-sc.tfm",
+          "base64Length": 16016
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvr.tfm",
+          "base64Length": 13752
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvri-sc.tfm",
+          "base64Length": 16360
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qhvri.tfm",
+          "base64Length": 14704
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplb-sc.tfm",
+          "base64Length": 14520
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplb.tfm",
+          "base64Length": 12608
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplbi-sc.tfm",
+          "base64Length": 11532
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplbi.tfm",
+          "base64Length": 10840
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplr-sc.tfm",
+          "base64Length": 14832
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplr.tfm",
+          "base64Length": 13408
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplri-sc.tfm",
+          "base64Length": 14624
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qplri.tfm",
+          "base64Length": 13260
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmb-sc.tfm",
+          "base64Length": 13740
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmb.tfm",
+          "base64Length": 12848
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmbi-sc.tfm",
+          "base64Length": 15132
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmbi.tfm",
+          "base64Length": 12920
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmr-sc.tfm",
+          "base64Length": 13644
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmr.tfm",
+          "base64Length": 12712
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmri-sc.tfm",
+          "base64Length": 14076
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qtmri.tfm",
+          "base64Length": 12888
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/cs-qzcmi.tfm",
+          "base64Length": 9264
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagb-sc.tfm",
+          "base64Length": 16316
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagb.tfm",
+          "base64Length": 14152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagbi-sc.tfm",
+          "base64Length": 16848
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagbi.tfm",
+          "base64Length": 14848
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagr-sc.tfm",
+          "base64Length": 16296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagr.tfm",
+          "base64Length": 14752
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagri-sc.tfm",
+          "base64Length": 16408
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qagri.tfm",
+          "base64Length": 14816
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkb-sc.tfm",
+          "base64Length": 17888
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkb.tfm",
+          "base64Length": 16424
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkbi-sc.tfm",
+          "base64Length": 18412
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkbi.tfm",
+          "base64Length": 17104
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkr-sc.tfm",
+          "base64Length": 18240
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkr.tfm",
+          "base64Length": 16912
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkri-sc.tfm",
+          "base64Length": 18944
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qbkri.tfm",
+          "base64Length": 17384
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrb-sc.tfm",
+          "base64Length": 1960
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrb.tfm",
+          "base64Length": 1936
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrbi-sc.tfm",
+          "base64Length": 2192
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrbi.tfm",
+          "base64Length": 2176
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrr-sc.tfm",
+          "base64Length": 1896
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrr.tfm",
+          "base64Length": 1904
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrri-sc.tfm",
+          "base64Length": 2156
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcrri.tfm",
+          "base64Length": 2176
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsb-sc.tfm",
+          "base64Length": 17272
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsb.tfm",
+          "base64Length": 16440
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsbi-sc.tfm",
+          "base64Length": 17804
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsbi.tfm",
+          "base64Length": 16524
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsr-sc.tfm",
+          "base64Length": 18160
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsr.tfm",
+          "base64Length": 16608
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsri-sc.tfm",
+          "base64Length": 17820
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qcsri.tfm",
+          "base64Length": 16312
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvb-sc.tfm",
+          "base64Length": 18604
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvb.tfm",
+          "base64Length": 15728
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvbi-sc.tfm",
+          "base64Length": 18112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvbi.tfm",
+          "base64Length": 16528
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcb-sc.tfm",
+          "base64Length": 17500
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcb.tfm",
+          "base64Length": 15644
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcbi-sc.tfm",
+          "base64Length": 19152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcbi.tfm",
+          "base64Length": 16648
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcr-sc.tfm",
+          "base64Length": 18332
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcr.tfm",
+          "base64Length": 15596
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcri-sc.tfm",
+          "base64Length": 19256
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvcri.tfm",
+          "base64Length": 17216
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvr-sc.tfm",
+          "base64Length": 18732
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvr.tfm",
+          "base64Length": 16112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvri-sc.tfm",
+          "base64Length": 19260
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qhvri.tfm",
+          "base64Length": 17336
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplb-sc.tfm",
+          "base64Length": 17436
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplb.tfm",
+          "base64Length": 15064
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplbi-sc.tfm",
+          "base64Length": 13324
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplbi.tfm",
+          "base64Length": 12520
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplr-sc.tfm",
+          "base64Length": 17680
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplr.tfm",
+          "base64Length": 15932
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplri-sc.tfm",
+          "base64Length": 17344
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qplri.tfm",
+          "base64Length": 15596
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmb-sc.tfm",
+          "base64Length": 16608
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmb.tfm",
+          "base64Length": 15312
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmbi-sc.tfm",
+          "base64Length": 17916
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmbi.tfm",
+          "base64Length": 15296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmr-sc.tfm",
+          "base64Length": 16624
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmr.tfm",
+          "base64Length": 15340
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmri-sc.tfm",
+          "base64Length": 16880
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qtmri.tfm",
+          "base64Length": 15144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ec-qzcmi.tfm",
+          "base64Length": 10956
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagb-sc.tfm",
+          "base64Length": 12192
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagb.tfm",
+          "base64Length": 10648
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagbi-sc.tfm",
+          "base64Length": 12696
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagbi.tfm",
+          "base64Length": 11160
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagr-sc.tfm",
+          "base64Length": 12188
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagr.tfm",
+          "base64Length": 10972
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagri-sc.tfm",
+          "base64Length": 12384
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qagri.tfm",
+          "base64Length": 11176
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkb-sc.tfm",
+          "base64Length": 13272
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkb.tfm",
+          "base64Length": 11968
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkbi-sc.tfm",
+          "base64Length": 13704
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkbi.tfm",
+          "base64Length": 12508
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkr-sc.tfm",
+          "base64Length": 13560
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkr.tfm",
+          "base64Length": 12384
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkri-sc.tfm",
+          "base64Length": 14000
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qbkri.tfm",
+          "base64Length": 12648
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrb-sc.tfm",
+          "base64Length": 1920
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrb.tfm",
+          "base64Length": 1900
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrbi-sc.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrbi.tfm",
+          "base64Length": 2136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrr-sc.tfm",
+          "base64Length": 1848
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrr.tfm",
+          "base64Length": 1864
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrri-sc.tfm",
+          "base64Length": 2124
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcrri.tfm",
+          "base64Length": 2140
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsb-sc.tfm",
+          "base64Length": 12860
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsb.tfm",
+          "base64Length": 12028
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsbi-sc.tfm",
+          "base64Length": 13240
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsbi.tfm",
+          "base64Length": 12072
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsr-sc.tfm",
+          "base64Length": 13436
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsr.tfm",
+          "base64Length": 11968
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsri-sc.tfm",
+          "base64Length": 13232
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qcsri.tfm",
+          "base64Length": 11888
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvb-sc.tfm",
+          "base64Length": 13600
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvb.tfm",
+          "base64Length": 11360
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvbi-sc.tfm",
+          "base64Length": 13328
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvbi.tfm",
+          "base64Length": 12024
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcb-sc.tfm",
+          "base64Length": 12952
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcb.tfm",
+          "base64Length": 11272
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcbi-sc.tfm",
+          "base64Length": 13996
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcbi.tfm",
+          "base64Length": 12060
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcr-sc.tfm",
+          "base64Length": 13436
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcr.tfm",
+          "base64Length": 11408
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcri-sc.tfm",
+          "base64Length": 14112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvcri.tfm",
+          "base64Length": 12476
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvr-sc.tfm",
+          "base64Length": 13708
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvr.tfm",
+          "base64Length": 11680
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvri-sc.tfm",
+          "base64Length": 14156
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qhvri.tfm",
+          "base64Length": 12568
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplb-sc.tfm",
+          "base64Length": 12952
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplb.tfm",
+          "base64Length": 10812
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplbi-sc.tfm",
+          "base64Length": 10464
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplbi.tfm",
+          "base64Length": 9312
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplr-sc.tfm",
+          "base64Length": 13120
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplr.tfm",
+          "base64Length": 11560
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplri-sc.tfm",
+          "base64Length": 12812
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qplri.tfm",
+          "base64Length": 11212
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmb-sc.tfm",
+          "base64Length": 12364
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmb.tfm",
+          "base64Length": 11020
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmbi-sc.tfm",
+          "base64Length": 13232
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmbi.tfm",
+          "base64Length": 11048
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmr-sc.tfm",
+          "base64Length": 12332
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmr.tfm",
+          "base64Length": 11104
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmri-sc.tfm",
+          "base64Length": 12664
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qtmri.tfm",
+          "base64Length": 10968
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/l7x-qzcmi.tfm",
+          "base64Length": 7144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagb-sc.tfm",
+          "base64Length": 13020
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagb.tfm",
+          "base64Length": 11388
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagbi-sc.tfm",
+          "base64Length": 13512
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagbi.tfm",
+          "base64Length": 11648
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagr-sc.tfm",
+          "base64Length": 12828
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagr.tfm",
+          "base64Length": 11720
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagri-sc.tfm",
+          "base64Length": 13240
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qagri.tfm",
+          "base64Length": 11884
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkb-sc.tfm",
+          "base64Length": 13756
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkb.tfm",
+          "base64Length": 12668
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkbi-sc.tfm",
+          "base64Length": 14220
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkbi.tfm",
+          "base64Length": 13200
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkr-sc.tfm",
+          "base64Length": 14208
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkr.tfm",
+          "base64Length": 13120
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkri-sc.tfm",
+          "base64Length": 14720
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qbkri.tfm",
+          "base64Length": 13452
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrb-sc.tfm",
+          "base64Length": 1920
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrb.tfm",
+          "base64Length": 1896
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrbi-sc.tfm",
+          "base64Length": 2152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrbi.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrr-sc.tfm",
+          "base64Length": 1856
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrr.tfm",
+          "base64Length": 1852
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrri-sc.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcrri.tfm",
+          "base64Length": 2140
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsb-sc.tfm",
+          "base64Length": 13376
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsb.tfm",
+          "base64Length": 12796
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsbi-sc.tfm",
+          "base64Length": 13984
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsbi.tfm",
+          "base64Length": 12796
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsr-sc.tfm",
+          "base64Length": 13920
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsr.tfm",
+          "base64Length": 12760
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsri-sc.tfm",
+          "base64Length": 14080
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qcsri.tfm",
+          "base64Length": 12748
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvb-sc.tfm",
+          "base64Length": 14408
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvb.tfm",
+          "base64Length": 12256
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvbi-sc.tfm",
+          "base64Length": 14168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvbi.tfm",
+          "base64Length": 12816
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcb-sc.tfm",
+          "base64Length": 13692
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcb.tfm",
+          "base64Length": 12048
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcbi-sc.tfm",
+          "base64Length": 14752
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcbi.tfm",
+          "base64Length": 12764
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcr-sc.tfm",
+          "base64Length": 14268
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcr.tfm",
+          "base64Length": 12104
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcri-sc.tfm",
+          "base64Length": 14860
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvcri.tfm",
+          "base64Length": 13168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvr-sc.tfm",
+          "base64Length": 14536
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvr.tfm",
+          "base64Length": 12536
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvri-sc.tfm",
+          "base64Length": 14840
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qhvri.tfm",
+          "base64Length": 13256
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplb-sc.tfm",
+          "base64Length": 13436
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplb.tfm",
+          "base64Length": 11628
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplbi-sc.tfm",
+          "base64Length": 10892
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplbi.tfm",
+          "base64Length": 9992
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplr-sc.tfm",
+          "base64Length": 13656
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplr.tfm",
+          "base64Length": 12392
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplri-sc.tfm",
+          "base64Length": 13708
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qplri.tfm",
+          "base64Length": 12268
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmb-sc.tfm",
+          "base64Length": 12896
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmb.tfm",
+          "base64Length": 12024
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmbi-sc.tfm",
+          "base64Length": 14060
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmbi.tfm",
+          "base64Length": 11932
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmr-sc.tfm",
+          "base64Length": 13112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmr.tfm",
+          "base64Length": 12080
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmri-sc.tfm",
+          "base64Length": 13200
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qtmri.tfm",
+          "base64Length": 11720
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/qx-qzcmi.tfm",
+          "base64Length": 8112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagb-sc.tfm",
+          "base64Length": 16232
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagb.tfm",
+          "base64Length": 14056
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagbi-sc.tfm",
+          "base64Length": 16748
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagbi.tfm",
+          "base64Length": 14736
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagr-sc.tfm",
+          "base64Length": 16184
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagr.tfm",
+          "base64Length": 14620
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagri-sc.tfm",
+          "base64Length": 16300
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qagri.tfm",
+          "base64Length": 14688
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkb-sc.tfm",
+          "base64Length": 17784
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkb.tfm",
+          "base64Length": 16296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkbi-sc.tfm",
+          "base64Length": 18296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkbi.tfm",
+          "base64Length": 16972
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkr-sc.tfm",
+          "base64Length": 18144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkr.tfm",
+          "base64Length": 16792
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkri-sc.tfm",
+          "base64Length": 18840
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qbkri.tfm",
+          "base64Length": 17260
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrb-sc.tfm",
+          "base64Length": 1932
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrb.tfm",
+          "base64Length": 1916
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrbi-sc.tfm",
+          "base64Length": 2152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrbi.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrr-sc.tfm",
+          "base64Length": 1856
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrr.tfm",
+          "base64Length": 1856
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrri-sc.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcrri.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsb-sc.tfm",
+          "base64Length": 17164
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsb.tfm",
+          "base64Length": 16312
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsbi-sc.tfm",
+          "base64Length": 17712
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsbi.tfm",
+          "base64Length": 16416
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsr-sc.tfm",
+          "base64Length": 18060
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsr.tfm",
+          "base64Length": 16488
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsri-sc.tfm",
+          "base64Length": 17724
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qcsri.tfm",
+          "base64Length": 16188
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvb-sc.tfm",
+          "base64Length": 18504
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvb.tfm",
+          "base64Length": 15612
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvbi-sc.tfm",
+          "base64Length": 18008
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvbi.tfm",
+          "base64Length": 16408
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcb-sc.tfm",
+          "base64Length": 17376
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcb.tfm",
+          "base64Length": 15512
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcbi-sc.tfm",
+          "base64Length": 19048
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcbi.tfm",
+          "base64Length": 16520
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcr-sc.tfm",
+          "base64Length": 18208
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcr.tfm",
+          "base64Length": 15452
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcri-sc.tfm",
+          "base64Length": 19132
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvcri.tfm",
+          "base64Length": 17072
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvr-sc.tfm",
+          "base64Length": 18620
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvr.tfm",
+          "base64Length": 15976
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvri-sc.tfm",
+          "base64Length": 19148
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qhvri.tfm",
+          "base64Length": 17196
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplb-sc.tfm",
+          "base64Length": 17340
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplb.tfm",
+          "base64Length": 14944
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplbi-sc.tfm",
+          "base64Length": 13244
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplbi.tfm",
+          "base64Length": 12428
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplr-sc.tfm",
+          "base64Length": 17592
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplr.tfm",
+          "base64Length": 15816
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplri-sc.tfm",
+          "base64Length": 17292
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qplri.tfm",
+          "base64Length": 15500
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmb-sc.tfm",
+          "base64Length": 16476
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmb.tfm",
+          "base64Length": 15164
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmbi-sc.tfm",
+          "base64Length": 17804
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmbi.tfm",
+          "base64Length": 15168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmr-sc.tfm",
+          "base64Length": 16480
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmr.tfm",
+          "base64Length": 15184
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmri-sc.tfm",
+          "base64Length": 16780
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qtmri.tfm",
+          "base64Length": 15020
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/rm-qzcmi.tfm",
+          "base64Length": 10908
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagb-sc.tfm",
+          "base64Length": 11360
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagb.tfm",
+          "base64Length": 10076
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagbi-sc.tfm",
+          "base64Length": 11836
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagbi.tfm",
+          "base64Length": 10492
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagr-sc.tfm",
+          "base64Length": 11352
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagr.tfm",
+          "base64Length": 10604
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagri-sc.tfm",
+          "base64Length": 11784
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qagri.tfm",
+          "base64Length": 10808
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkb-sc.tfm",
+          "base64Length": 12264
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkb.tfm",
+          "base64Length": 11448
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkbi-sc.tfm",
+          "base64Length": 12200
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkbi.tfm",
+          "base64Length": 11816
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkr-sc.tfm",
+          "base64Length": 12256
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkr.tfm",
+          "base64Length": 11724
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkri-sc.tfm",
+          "base64Length": 13084
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qbkri.tfm",
+          "base64Length": 12256
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrb-sc.tfm",
+          "base64Length": 1952
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrb.tfm",
+          "base64Length": 1920
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrbi-sc.tfm",
+          "base64Length": 2176
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrbi.tfm",
+          "base64Length": 2168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrr-sc.tfm",
+          "base64Length": 1872
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrr.tfm",
+          "base64Length": 1856
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrri-sc.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcrri.tfm",
+          "base64Length": 2152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsb-sc.tfm",
+          "base64Length": 12028
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsb.tfm",
+          "base64Length": 11448
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsbi-sc.tfm",
+          "base64Length": 12304
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsbi.tfm",
+          "base64Length": 11612
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsr-sc.tfm",
+          "base64Length": 12624
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsr.tfm",
+          "base64Length": 11624
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsri-sc.tfm",
+          "base64Length": 12440
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qcsri.tfm",
+          "base64Length": 11400
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvb-sc.tfm",
+          "base64Length": 12872
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvb.tfm",
+          "base64Length": 11232
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvbi-sc.tfm",
+          "base64Length": 12524
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvbi.tfm",
+          "base64Length": 11496
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcb-sc.tfm",
+          "base64Length": 11884
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcb.tfm",
+          "base64Length": 10888
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcbi-sc.tfm",
+          "base64Length": 13080
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcbi.tfm",
+          "base64Length": 11596
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcr-sc.tfm",
+          "base64Length": 12696
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcr.tfm",
+          "base64Length": 10988
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcri-sc.tfm",
+          "base64Length": 13164
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvcri.tfm",
+          "base64Length": 12016
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvr-sc.tfm",
+          "base64Length": 12712
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvr.tfm",
+          "base64Length": 11328
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvri-sc.tfm",
+          "base64Length": 13164
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qhvri.tfm",
+          "base64Length": 12044
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplb-sc.tfm",
+          "base64Length": 12072
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplb.tfm",
+          "base64Length": 10688
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplbi-sc.tfm",
+          "base64Length": 9660
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplbi.tfm",
+          "base64Length": 9272
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplr-sc.tfm",
+          "base64Length": 12204
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplr.tfm",
+          "base64Length": 11228
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplri-sc.tfm",
+          "base64Length": 12268
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qplri.tfm",
+          "base64Length": 10992
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmb-sc.tfm",
+          "base64Length": 11632
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmb.tfm",
+          "base64Length": 10940
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmbi-sc.tfm",
+          "base64Length": 12632
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmbi.tfm",
+          "base64Length": 10892
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmr-sc.tfm",
+          "base64Length": 11740
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmr.tfm",
+          "base64Length": 10844
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmri-sc.tfm",
+          "base64Length": 12080
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qtmri.tfm",
+          "base64Length": 10784
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/t5-qzcmi.tfm",
+          "base64Length": 9992
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagb-sc.tfm",
+          "base64Length": 10492
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagb.tfm",
+          "base64Length": 9280
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagbi-sc.tfm",
+          "base64Length": 10896
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagbi.tfm",
+          "base64Length": 9612
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagr-sc.tfm",
+          "base64Length": 10480
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagr.tfm",
+          "base64Length": 9584
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagri-sc.tfm",
+          "base64Length": 10800
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qagri.tfm",
+          "base64Length": 9808
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkb-sc.tfm",
+          "base64Length": 11112
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkb.tfm",
+          "base64Length": 10312
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkbi-sc.tfm",
+          "base64Length": 11368
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkbi.tfm",
+          "base64Length": 10688
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkr-sc.tfm",
+          "base64Length": 11264
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkr.tfm",
+          "base64Length": 10616
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkri-sc.tfm",
+          "base64Length": 11768
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qbkri.tfm",
+          "base64Length": 10908
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrb-sc.tfm",
+          "base64Length": 1948
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrb.tfm",
+          "base64Length": 1920
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrbi-sc.tfm",
+          "base64Length": 2168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrbi.tfm",
+          "base64Length": 2152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrr-sc.tfm",
+          "base64Length": 1872
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrr.tfm",
+          "base64Length": 1880
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrri-sc.tfm",
+          "base64Length": 2136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcrri.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsb-sc.tfm",
+          "base64Length": 10888
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsb.tfm",
+          "base64Length": 10412
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsbi-sc.tfm",
+          "base64Length": 11232
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsbi.tfm",
+          "base64Length": 10428
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsr-sc.tfm",
+          "base64Length": 11296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsr.tfm",
+          "base64Length": 10412
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsri-sc.tfm",
+          "base64Length": 11228
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qcsri.tfm",
+          "base64Length": 10336
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvb-sc.tfm",
+          "base64Length": 11456
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvb.tfm",
+          "base64Length": 9960
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvbi-sc.tfm",
+          "base64Length": 11308
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvbi.tfm",
+          "base64Length": 10384
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcb-sc.tfm",
+          "base64Length": 10952
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcb.tfm",
+          "base64Length": 9852
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcbi-sc.tfm",
+          "base64Length": 11696
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcbi.tfm",
+          "base64Length": 10364
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcr-sc.tfm",
+          "base64Length": 11356
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcr.tfm",
+          "base64Length": 9888
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcri-sc.tfm",
+          "base64Length": 11800
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvcri.tfm",
+          "base64Length": 10664
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvr-sc.tfm",
+          "base64Length": 11512
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvr.tfm",
+          "base64Length": 10152
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvri-sc.tfm",
+          "base64Length": 11800
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qhvri.tfm",
+          "base64Length": 10732
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplb-sc.tfm",
+          "base64Length": 10876
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplb.tfm",
+          "base64Length": 9564
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplbi-sc.tfm",
+          "base64Length": 9084
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplbi.tfm",
+          "base64Length": 8284
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplr-sc.tfm",
+          "base64Length": 10972
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplr.tfm",
+          "base64Length": 10136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplri-sc.tfm",
+          "base64Length": 11000
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qplri.tfm",
+          "base64Length": 9916
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmb-sc.tfm",
+          "base64Length": 10492
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmb.tfm",
+          "base64Length": 9868
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmbi-sc.tfm",
+          "base64Length": 11244
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmbi.tfm",
+          "base64Length": 9760
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmr-sc.tfm",
+          "base64Length": 10632
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmr.tfm",
+          "base64Length": 9916
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmri-sc.tfm",
+          "base64Length": 10860
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qtmri.tfm",
+          "base64Length": 9644
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/texnansi-qzcmi.tfm",
+          "base64Length": 6928
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qagb.tfm",
+          "base64Length": 2188
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qagbi.tfm",
+          "base64Length": 2376
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qagr.tfm",
+          "base64Length": 2236
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qagri.tfm",
+          "base64Length": 2416
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qbkb.tfm",
+          "base64Length": 2168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qbkbi.tfm",
+          "base64Length": 2364
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qbkr.tfm",
+          "base64Length": 2136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qbkri.tfm",
+          "base64Length": 2348
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcrb.tfm",
+          "base64Length": 1868
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcrbi.tfm",
+          "base64Length": 2104
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcrr.tfm",
+          "base64Length": 1824
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcrri.tfm",
+          "base64Length": 2048
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcsb.tfm",
+          "base64Length": 2160
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcsbi.tfm",
+          "base64Length": 2344
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcsr.tfm",
+          "base64Length": 2104
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qcsri.tfm",
+          "base64Length": 2296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvb.tfm",
+          "base64Length": 2096
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvbi.tfm",
+          "base64Length": 2296
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvcb.tfm",
+          "base64Length": 2120
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvcbi.tfm",
+          "base64Length": 2320
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvcr.tfm",
+          "base64Length": 2124
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvcri.tfm",
+          "base64Length": 2284
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvr.tfm",
+          "base64Length": 2080
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qhvri.tfm",
+          "base64Length": 2248
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qplb.tfm",
+          "base64Length": 2168
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qplbi.tfm",
+          "base64Length": 2304
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qplr.tfm",
+          "base64Length": 2172
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qplri.tfm",
+          "base64Length": 2300
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qtmb.tfm",
+          "base64Length": 2144
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qtmbi.tfm",
+          "base64Length": 2272
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qtmr.tfm",
+          "base64Length": 2136
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qtmri.tfm",
+          "base64Length": 2328
+        },
+        {
+          "path": "texmf/fonts/tfm/public/tex-gyre/ts1-qzcmi.tfm",
+          "base64Length": 2312
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qagb.pfb",
+          "base64Length": 283344
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qagbi.pfb",
+          "base64Length": 248088
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qagr.pfb",
+          "base64Length": 247820
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qagri.pfb",
+          "base64Length": 237996
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qbkb.pfb",
+          "base64Length": 173600
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qbkbi.pfb",
+          "base64Length": 174360
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qbkr.pfb",
+          "base64Length": 172336
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qbkri.pfb",
+          "base64Length": 176452
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcrb.pfb",
+          "base64Length": 173616
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcrbi.pfb",
+          "base64Length": 172744
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcrr.pfb",
+          "base64Length": 167940
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcrri.pfb",
+          "base64Length": 165288
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcsb.pfb",
+          "base64Length": 170432
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcsbi.pfb",
+          "base64Length": 177552
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcsr.pfb",
+          "base64Length": 169728
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qcsri.pfb",
+          "base64Length": 170832
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvb.pfb",
+          "base64Length": 149552
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvbi.pfb",
+          "base64Length": 139904
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvcb.pfb",
+          "base64Length": 152456
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvcbi.pfb",
+          "base64Length": 144020
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvcr.pfb",
+          "base64Length": 146980
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvcri.pfb",
+          "base64Length": 141368
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvr.pfb",
+          "base64Length": 146728
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qhvri.pfb",
+          "base64Length": 142972
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qplb.pfb",
+          "base64Length": 448024
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qplbi.pfb",
+          "base64Length": 453484
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qplr.pfb",
+          "base64Length": 442440
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qplri.pfb",
+          "base64Length": 430528
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qtmb.pfb",
+          "base64Length": 175704
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qtmbi.pfb",
+          "base64Length": 172824
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qtmr.pfb",
+          "base64Length": 177736
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qtmri.pfb",
+          "base64Length": 172892
+        },
+        {
+          "path": "texmf/fonts/type1/public/tex-gyre/qzcmi.pfb",
+          "base64Length": 136752
+        },
+        {
+          "path": "texmf/tex/latex/kvoptions/kvoptions-patch.sty",
+          "base64Length": 19768
+        },
+        {
+          "path": "texmf/tex/latex/kvoptions/kvoptions.sty",
+          "base64Length": 30076
+        },
+        {
+          "path": "texmf/tex/latex/kvsetkeys/kvsetkeys.sty",
+          "base64Length": 18420
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qag.fd",
+          "base64Length": 2216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qbk.fd",
+          "base64Length": 2208
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qcr.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qcs.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qhv.fd",
+          "base64Length": 3216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qhvc.fd",
+          "base64Length": 2952
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qpl.fd",
+          "base64Length": 2216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qtm.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/il2qzc.fd",
+          "base64Length": 1148
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqag.fd",
+          "base64Length": 2228
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqbk.fd",
+          "base64Length": 2220
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqcr.fd",
+          "base64Length": 2224
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqcs.fd",
+          "base64Length": 2224
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqhv.fd",
+          "base64Length": 3236
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqhvc.fd",
+          "base64Length": 2972
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqpl.fd",
+          "base64Length": 2224
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqtm.fd",
+          "base64Length": 2224
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/l7xqzc.fd",
+          "base64Length": 1148
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qag.fd",
+          "base64Length": 2280
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qbk.fd",
+          "base64Length": 2272
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qcr.fd",
+          "base64Length": 2276
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qcs.fd",
+          "base64Length": 2276
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qhv.fd",
+          "base64Length": 3344
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qhvc.fd",
+          "base64Length": 3080
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qpl.fd",
+          "base64Length": 2280
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qtm.fd",
+          "base64Length": 2276
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ly1qzc.fd",
+          "base64Length": 1156
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qag.fd",
+          "base64Length": 2216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qbk.fd",
+          "base64Length": 2208
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qcr.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qcs.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qhv.fd",
+          "base64Length": 3216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qhvc.fd",
+          "base64Length": 2952
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qpl.fd",
+          "base64Length": 2216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qtm.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot1qzc.fd",
+          "base64Length": 1148
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qag.fd",
+          "base64Length": 2216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qbk.fd",
+          "base64Length": 2208
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qcr.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qcs.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qhv.fd",
+          "base64Length": 3216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qhvc.fd",
+          "base64Length": 2952
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qpl.fd",
+          "base64Length": 2216
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qtm.fd",
+          "base64Length": 2212
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ot4qzc.fd",
+          "base64Length": 1148
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qbookman.sty",
+          "base64Length": 972
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qcourier.sty",
+          "base64Length": 980
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qpalatin.sty",
+          "base64Length": 984
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qswiss.sty",
+          "base64Length": 956
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qtimes.sty",
+          "base64Length": 964
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqag.fd",
+          "base64Length": 2192
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqbk.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqcr.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqcs.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqhv.fd",
+          "base64Length": 3172
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqhvc.fd",
+          "base64Length": 2912
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqpl.fd",
+          "base64Length": 2188
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqtm.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qxqzc.fd",
+          "base64Length": 1136
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/qzapfcha.sty",
+          "base64Length": 976
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qag.fd",
+          "base64Length": 2192
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qbk.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qcr.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qcs.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qhv.fd",
+          "base64Length": 3172
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qhvc.fd",
+          "base64Length": 2912
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qpl.fd",
+          "base64Length": 2188
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qtm.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t1qzc.fd",
+          "base64Length": 1136
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qag.fd",
+          "base64Length": 2192
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qbk.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qcr.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qcs.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qhv.fd",
+          "base64Length": 3172
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qhvc.fd",
+          "base64Length": 2912
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qpl.fd",
+          "base64Length": 2188
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qtm.fd",
+          "base64Length": 2184
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/t5qzc.fd",
+          "base64Length": 1136
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgadventor.sty",
+          "base64Length": 2816
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgbonum.sty",
+          "base64Length": 2928
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgchorus.sty",
+          "base64Length": 2956
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgcursor.sty",
+          "base64Length": 2768
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgheros.sty",
+          "base64Length": 2840
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgpagella.sty",
+          "base64Length": 2976
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgschola.sty",
+          "base64Length": 2944
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/tgtermes.sty",
+          "base64Length": 2948
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qag.fd",
+          "base64Length": 1552
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qbk.fd",
+          "base64Length": 1544
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qcr.fd",
+          "base64Length": 1548
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qcs.fd",
+          "base64Length": 1548
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qhv.fd",
+          "base64Length": 2036
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qhvc.fd",
+          "base64Length": 1912
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qpl.fd",
+          "base64Length": 1552
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qtm.fd",
+          "base64Length": 1548
+        },
+        {
+          "path": "texmf/tex/latex/tex-gyre/ts1qzc.fd",
+          "base64Length": 1148
+        }
+      ],
+      "packages": [
+        "tgtermes"
+      ]
+    }
+  },
+  "native": {
+    "userData": "/tmp/axiom-ipc-v14-UdddMD/user-data",
+    "contextIsolation": true,
+    "sandboxPreference": true,
+    "nodeIntegration": false
+  },
+  "compilation": {
+    "state": "ready",
+    "log": "",
+    "bytes": 107485
+  },
+  "errors": []
+}

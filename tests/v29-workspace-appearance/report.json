@@ -1,0 +1,1612 @@
+{
+  "scope": "Actual application UI and local PDF.js, in-memory Native, TeX load suspended; no production edits",
+  "checks": [
+    {
+      "theme": "light",
+      "label": "notes-three-panes",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-notes-three-panes.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notebook-three-panes",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-notebook-three-panes.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notebook-filters-help",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-notebook-filters-help.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notebook-filtered",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-notebook-filtered.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "note-chooser",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-note-chooser.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "render-source-pdf",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-render-source-pdf.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "render",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ],
+      "sourceStrip": [
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 32,
+          "width": 657.203125
+        },
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 32,
+          "width": 719.796875
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "label": "beamer-editor-slides",
+      "width": 1440,
+      "height": 1000,
+      "file": "light-1440-beamer-editor-slides.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "beamer",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notes-three-panes",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-notes-three-panes.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "mode-selected-focus",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-mode-selected-focus.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "mode-inactive-focus",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-mode-inactive-focus.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notebook-three-panes",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-notebook-three-panes.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notebook-filters-help",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-notebook-filters-help.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "notebook-filtered",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-notebook-filtered.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "note-chooser",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-note-chooser.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "light",
+      "label": "render-source-pdf",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-render-source-pdf.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "render",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ],
+      "sourceStrip": [
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 43,
+          "width": 399.484375
+        },
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 43,
+          "width": 437.515625
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "label": "beamer-editor-slides",
+      "width": 900,
+      "height": 800,
+      "file": "light-900-beamer-editor-slides.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "beamer",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "true",
+          "color": "rgb(36, 49, 60)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.348235 0.402353 0.454902)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notes-three-panes",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-notes-three-panes.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notebook-three-panes",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-notebook-three-panes.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notebook-filters-help",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-notebook-filters-help.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notebook-filtered",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-notebook-filtered.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "note-chooser",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-note-chooser.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "render-source-pdf",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-render-source-pdf.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "render",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        }
+      ],
+      "sourceStrip": [
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 32,
+          "width": 657.203125
+        },
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 32,
+          "width": 719.796875
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "label": "beamer-editor-slides",
+      "width": 1440,
+      "height": 1000,
+      "file": "dark-1440-beamer-editor-slides.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clipped": [],
+      "mode": "beamer",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notes-three-panes",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-notes-three-panes.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "mode-selected-focus",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-mode-selected-focus.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "mode-inactive-focus",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-mode-inactive-focus.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notebook-three-panes",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-notebook-three-panes.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notebook-filters-help",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-notebook-filters-help.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "notebook-filtered",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-notebook-filtered.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "note-chooser",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-note-chooser.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "notes",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    },
+    {
+      "theme": "dark",
+      "label": "render-source-pdf",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-render-source-pdf.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "render",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Render",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        }
+      ],
+      "sourceStrip": [
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 43,
+          "width": 399.484375
+        },
+        {
+          "text": "Document class, packages and layout are defined in Source.Edit full sourceExport PDF ↗",
+          "height": 43,
+          "width": 437.515625
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "label": "beamer-editor-slides",
+      "width": 900,
+      "height": 800,
+      "file": "dark-900-beamer-editor-slides.png",
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "scrollWidth": 900,
+      "clipped": [],
+      "mode": "beamer",
+      "reading": {
+        "fontSize": 19,
+        "liveSize": 19,
+        "uiSize": 12
+      },
+      "modeButtons": [
+        {
+          "text": "Note Taking",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Beamer",
+          "selected": "true",
+          "color": "rgb(229, 233, 228)",
+          "background": "rgb(34, 40, 39)"
+        },
+        {
+          "text": "Render",
+          "selected": "false",
+          "color": "color(srgb 0.694118 0.744314 0.712157)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "sourceStrip": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "light-1440-notes-three-panes.png",
+    "light-1440-notebook-three-panes.png",
+    "light-1440-notebook-filters-help.png",
+    "light-1440-notebook-filtered.png",
+    "light-1440-note-chooser.png",
+    "light-1440-render-source-pdf.png",
+    "light-1440-beamer-editor-slides.png",
+    "light-900-notes-three-panes.png",
+    "light-900-mode-selected-focus.png",
+    "light-900-mode-inactive-focus.png",
+    "light-900-notebook-three-panes.png",
+    "light-900-notebook-filters-help.png",
+    "light-900-notebook-filtered.png",
+    "light-900-note-chooser.png",
+    "light-900-render-source-pdf.png",
+    "light-900-beamer-editor-slides.png",
+    "dark-1440-notes-three-panes.png",
+    "dark-1440-notebook-three-panes.png",
+    "dark-1440-notebook-filters-help.png",
+    "dark-1440-notebook-filtered.png",
+    "dark-1440-note-chooser.png",
+    "dark-1440-render-source-pdf.png",
+    "dark-1440-beamer-editor-slides.png",
+    "dark-900-notes-three-panes.png",
+    "dark-900-mode-selected-focus.png",
+    "dark-900-mode-inactive-focus.png",
+    "dark-900-notebook-three-panes.png",
+    "dark-900-notebook-filters-help.png",
+    "dark-900-notebook-filtered.png",
+    "dark-900-note-chooser.png",
+    "dark-900-render-source-pdf.png",
+    "dark-900-beamer-editor-slides.png"
+  ],
+  "functional": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "check": "selected mode hover contrast and focus",
+      "ratio": 13.294609564631902,
+      "foreground": "rgb(36, 49, 60)",
+      "background": "rgb(255, 255, 255)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "check": "selected mode focus contrast and focus",
+      "ratio": 13.294609564631902,
+      "foreground": "rgb(36, 49, 60)",
+      "background": "rgb(255, 255, 255)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "check": "inactive mode hover contrast and focus",
+      "ratio": 5.124621905656301,
+      "foreground": "color(srgb 0.348235 0.402353 0.454902)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "check": "inactive mode focus contrast and focus",
+      "ratio": 5.124621905656301,
+      "foreground": "color(srgb 0.348235 0.402353 0.454902)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "check": "First notebook title immediately visible",
+      "panelHeight": 328.6875,
+      "firstTitle": "Calculation on research paper",
+      "visibleTitleHeight": 23,
+      "titleHeight": 23
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "check": "Notebook page/type filters and full instructions reachable"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "selected mode hover contrast and focus",
+      "ratio": 13.294609564631902,
+      "foreground": "rgb(36, 49, 60)",
+      "background": "rgb(255, 255, 255)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "selected mode focus contrast and focus",
+      "ratio": 13.294609564631902,
+      "foreground": "rgb(36, 49, 60)",
+      "background": "rgb(255, 255, 255)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "inactive mode hover contrast and focus",
+      "ratio": 5.124621905656301,
+      "foreground": "color(srgb 0.348235 0.402353 0.454902)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "inactive mode focus contrast and focus",
+      "ratio": 5.124621905656301,
+      "foreground": "color(srgb 0.348235 0.402353 0.454902)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "First notebook title immediately visible",
+      "panelHeight": 239.015625,
+      "firstTitle": "Calculation on research paper",
+      "visibleTitleHeight": 23,
+      "titleHeight": 23
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "Notebook page/type filters and full instructions reachable"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "Narrow Live More / English / Find / Colors pointer and keyboard reachable"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "Narrow Source More / English / Find / Colors pointer and keyboard reachable"
+    },
+    {
+      "theme": "light",
+      "width": 900,
+      "check": "Narrow Beamer More menu pointer and keyboard reachable"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "check": "selected mode hover contrast and focus",
+      "ratio": 12.21237382839003,
+      "foreground": "rgb(229, 233, 228)",
+      "background": "rgb(34, 40, 39)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "check": "selected mode focus contrast and focus",
+      "ratio": 12.21237382839003,
+      "foreground": "rgb(229, 233, 228)",
+      "background": "rgb(34, 40, 39)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "check": "inactive mode hover contrast and focus",
+      "ratio": 9.023988888533864,
+      "foreground": "color(srgb 0.694118 0.744314 0.712157)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "check": "inactive mode focus contrast and focus",
+      "ratio": 9.023988888533864,
+      "foreground": "color(srgb 0.694118 0.744314 0.712157)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "check": "First notebook title immediately visible",
+      "panelHeight": 328.6875,
+      "firstTitle": "Calculation on research paper",
+      "visibleTitleHeight": 23,
+      "titleHeight": 23
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "check": "Notebook page/type filters and full instructions reachable"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "selected mode hover contrast and focus",
+      "ratio": 12.21237382839003,
+      "foreground": "rgb(229, 233, 228)",
+      "background": "rgb(34, 40, 39)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "selected mode focus contrast and focus",
+      "ratio": 12.21237382839003,
+      "foreground": "rgb(229, 233, 228)",
+      "background": "rgb(34, 40, 39)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "inactive mode hover contrast and focus",
+      "ratio": 9.023988888533864,
+      "foreground": "color(srgb 0.694118 0.744314 0.712157)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": false,
+      "outline": "none"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "inactive mode focus contrast and focus",
+      "ratio": 9.023988888533864,
+      "foreground": "color(srgb 0.694118 0.744314 0.712157)",
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "First notebook title immediately visible",
+      "panelHeight": 239.015625,
+      "firstTitle": "Calculation on research paper",
+      "visibleTitleHeight": 23,
+      "titleHeight": 23
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "Notebook page/type filters and full instructions reachable"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "Narrow Live More / English / Find / Colors pointer and keyboard reachable"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "Narrow Source More / English / Find / Colors pointer and keyboard reachable"
+    },
+    {
+      "theme": "dark",
+      "width": 900,
+      "check": "Narrow Beamer More menu pointer and keyboard reachable"
+    }
+  ]
+}

@@ -1,0 +1,886 @@
+{
+  "scope": "Final functional editor browser checks on the settled 1.21 source. Historical v31 collection plus the new v32 scroll/focusout regressions. No real TeX compilation, profiling, latency gates, or performance claims.",
+  "date": "2026-10-04T08:49:12.756Z",
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/",
+  "sourceHashes": {
+    "editor.mjs": "640189d885b0ece3e1f8e764832351502bfad312350de63bb0e31fec5bbdc3cb",
+    "editor-gutters.mjs": "3826f906e064674e1a2b6af67c5adf6eb9631fe502bae9565671cdf1dad29b03",
+    "editor-gutters.css": "4de06b03d72bc26d0d0cbbed43f803a01720fceb65d065b087bd66af76d9f635",
+    "style.css": "9f18aefe05358b25e16b2f650812b64540f08d904fd5f44cb59c5b36952c1c6e",
+    "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70",
+    "editor-tools.mjs": "ecdca0ba2a330b2b82226b73ab21a9b5a73665bdc41a8a0f539b702149b7e65c",
+    "core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+    "live-source.mjs": "b63819cd67c7a42f64a0a014d4b8f7683a61cc3cd4064c19ba0e77451f626ae8",
+    "live-dom-offset.mjs": "6d465c4e679be82d41f414b174e3ea9164a3930ffcbae5f162d27000dc70c74f",
+    "fragment-cursor.mjs": "1b9c00ad8c19e9efb9cee6f1f6a1201fd5c2b7a8fb80127c1db6cb61e08a10f2",
+    "source-mirror.mjs": "50592e8267355fb2e92865164bdf1ad83f6e348802932eb0a611acd4f1a11cc2",
+    "embed-live.mjs": "2272dcde1017996e8e64d5dd6c92802bb1edaa66791dad7b435ee1dec43b1bc1",
+    "embed-model.mjs": "20aac3a72998f0504d88378e7cee874b1881878fa0f881c34e6088d66f4c66fc",
+    "snippets.mjs": "d8c5e437031dd2d9ab0539d15a11473a6461b13616989a9e8d9878dd0f9cd815",
+    "shortcut-manager.mjs": "8595714e09b53b5e86ea05e073c8bf1460e7719053d9d46847c86369879b2733",
+    "link-workflow.mjs": "d19e5271b3107c29fb3ddd4ec130e27af4ed2da15ff9c4eaa815503dd0aafd9f",
+    "equation-preview.mjs": "b4b8ae832cd99d170e7b4d775e3c08749cae95d988740841e8690a07e619f683",
+    "app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6"
+  },
+  "excludedChecks": [
+    {
+      "harness": "tools/test-completion-work-v31.mjs",
+      "name": "Long Source completion latency and caret profile",
+      "reason": "Explicit CPU profiler and elapsed-time benchmark; excluded from this functional collection."
+    }
+  ],
+  "executionNotes": [
+    "Canonical production files and historical test harnesses are unchanged.",
+    "The completion harness is evaluated from the tools directory after excluding only its profiler/latency check.",
+    "The selection harness retains all functional assertions, including no DOM cloning; its diagnostic elapsed-time field is omitted in the evaluated copy.",
+    "Indentation exercises the full application while its existing fixture holds TeX worker initialization.",
+    "Live rendering fixtures use synthetic cached images where needed; actual TeX navigation is validated separately."
+  ],
+  "reports": [
+    {
+      "name": "Live native prose",
+      "harness": "tools/test-live-native-prose-v31.mjs",
+      "harnessSha256": "369bf7c037411d6ff33129946dc12f3cd6fdf142ab9a5d3acd89f804b0a7836a",
+      "evaluatedSha256": "369bf7c037411d6ff33129946dc12f3cd6fdf142ab9a5d3acd89f804b0a7836a",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/live-native-prose/report.json",
+      "log": "tests/v32-editor-regressions-final/live-native-prose.log",
+      "exitCode": 0,
+      "passed": 18,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Plain prose start retains atoms with identical source, selection and widget metadata",
+          "ok": true
+        },
+        {
+          "name": "Plain prose middle retains atoms with identical source, selection and widget metadata",
+          "ok": true
+        },
+        {
+          "name": "Plain prose end retains atoms with identical source, selection and widget metadata",
+          "ok": true
+        },
+        {
+          "name": "Downstream widget clicks still reveal the correct shifted source",
+          "ok": true
+        },
+        {
+          "name": "Undo and redo match the full renderer after native edits",
+          "ok": true
+        },
+        {
+          "name": "Structural math delimiters follows the full renderer",
+          "ok": true
+        },
+        {
+          "name": "Structural wiki links follows the full renderer",
+          "ok": true
+        },
+        {
+          "name": "Structural command text follows the full renderer",
+          "ok": true
+        },
+        {
+          "name": "Selected replacements and newline retain normal source and undo semantics",
+          "ok": true
+        },
+        {
+          "name": "Protected setup uses the normal renderer and preserves author source",
+          "ok": true
+        },
+        {
+          "name": "Native caret after a trailing newline keeps placeholder behavior",
+          "ok": true
+        },
+        {
+          "name": "Composition keeps normal reconciliation",
+          "ok": true
+        },
+        {
+          "name": "Incomplete parser state retains full rendering and recovery",
+          "ok": true
+        },
+        {
+          "name": "Changed preamble bypasses retention and refreshes the rendered context",
+          "ok": true
+        },
+        {
+          "name": "Changed layout bypasses retention and refreshes the rendered context",
+          "ok": true
+        },
+        {
+          "name": "Changed fragment cache bypasses retention and refreshes the rendered context",
+          "ok": true
+        },
+        {
+          "name": "Later ordinary paints remain full after a retained native edit",
+          "ok": true
+        },
+        {
+          "name": "No browser errors",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Live selection",
+      "harness": "tools/test-live-selection-v31.mjs",
+      "harnessSha256": "e7cd218727b0810c672c1de2e6aff6a2e8380c5d724bfcd0567012a0576fce0c",
+      "evaluatedSha256": "259eefc85faebff720f468d859dd8eb46b9d335be6dd7cc306368e92d2eb9014",
+      "functionalExecutionCopy": true,
+      "file": "tests/v32-editor-regressions-final/live-selection/report.json",
+      "log": "tests/v32-editor-regressions-final/live-selection.log",
+      "exitCode": 0,
+      "passed": 13,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Empty editor with a zero-length caret",
+          "ok": true
+        },
+        {
+          "name": "Plain UTF-16, nested native blocks and element boundaries",
+          "ok": true
+        },
+        {
+          "name": "Empty editor and browser trailing BR placeholders",
+          "ok": true
+        },
+        {
+          "name": "Explicit Live placeholder contributes no source",
+          "ok": true
+        },
+        {
+          "name": "Math, wiki links, embeds and partial rendered labels",
+          "ok": true
+        },
+        {
+          "name": "Anchored formulas, wiki links and embeds",
+          "ok": true
+        },
+        {
+          "name": "Protected author setup and postlude retain source and visible offsets",
+          "ok": true
+        },
+        {
+          "name": "Callout wrappers, read-only controls and native empty nested blocks",
+          "ok": true
+        },
+        {
+          "name": "Protected preamble has explicit source and visible caret coordinates",
+          "ok": true
+        },
+        {
+          "name": "Backward and full selections preserve normalized offsets",
+          "ok": true
+        },
+        {
+          "name": "Unfocused/outside selections and supplied target ranges remain independent",
+          "ok": true
+        },
+        {
+          "name": "Repeated caret reads after1100rendered atoms never clone DOM",
+          "ok": true
+        },
+        {
+          "name": "No browser errors",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Completion",
+      "harness": "tools/test-completion-work-v31.mjs",
+      "harnessSha256": "7dd99da1c05b5763f9033df320f702489721cb8395adfc060d49914b8b7f464f",
+      "evaluatedSha256": "9ce024e3540d130c8c9b6c8fcbd1c10269d77a1137d8f5528bc1a12686d2f036",
+      "functionalExecutionCopy": true,
+      "file": "tests/v32-editor-regressions-final/completion/report.json",
+      "log": "tests/v32-editor-regressions-final/completion.log",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Ordinary prose skips completion indexes regardless of document length",
+          "ok": true
+        },
+        {
+          "name": "Selection edits and escaped command prefixes skip completion indexes",
+          "ok": true
+        },
+        {
+          "name": "Eligible local command and environment completion stays available",
+          "ok": true
+        },
+        {
+          "name": "Comment and verbatim candidates remain suppressed by lexical context",
+          "ok": true
+        },
+        {
+          "name": "Shared completion index does not build an unused second frequency index",
+          "ok": true
+        },
+        {
+          "name": "Composition never opens a completion or builds an index",
+          "ok": true
+        },
+        {
+          "name": "No browser errors",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Indentation",
+      "harness": "tools/test-indentation-v31.mjs",
+      "harnessSha256": "af6aa341567dcf1f5327ff5a9669faa3122f7fd62f095f627fb20bb45e6cbaa5",
+      "evaluatedSha256": "af6aa341567dcf1f5327ff5a9669faa3122f7fd62f095f627fb20bb45e6cbaa5",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/indentation/browser-report.json",
+      "log": "tests/v32-editor-regressions-final/indentation.log",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "source: real toolbar keeps spaces, tabs and mixed prefixes on matching environment lines",
+          "ok": true
+        },
+        {
+          "name": "source: nested multiline selection is wrapped exactly and selected after insertion",
+          "ok": true
+        },
+        {
+          "name": "source: insertion is one undoable edit and redo restores the aligned wrapper",
+          "ok": true
+        },
+        {
+          "name": "source: typed begin and command completion retain exact mixed indentation",
+          "ok": true
+        },
+        {
+          "name": "source: composing Enter does not generate an environment or change source",
+          "ok": true
+        },
+        {
+          "name": "live: real toolbar keeps spaces, tabs and mixed prefixes on matching environment lines",
+          "ok": true
+        },
+        {
+          "name": "live: nested multiline selection is wrapped exactly and selected after insertion",
+          "ok": true
+        },
+        {
+          "name": "live: insertion is one undoable edit and redo restores the aligned wrapper",
+          "ok": true
+        },
+        {
+          "name": "live: typed begin and command completion retain exact mixed indentation",
+          "ok": true
+        },
+        {
+          "name": "live: composing Enter does not generate an environment or change source",
+          "ok": true
+        },
+        {
+          "name": "custom environment created in the actual dialog inherits context and keeps its saved syntax",
+          "ok": true
+        },
+        {
+          "name": "Live environment insertion preserves hidden full-document preamble and postlude",
+          "ok": true
+        },
+        {
+          "name": "captured toolbar context rejects a source changed before the click",
+          "ok": true
+        },
+        {
+          "name": "actual note limit refuses a multiline shortcut at 10,000 lines without losing source",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Source and Live editor tools",
+      "harness": "tools/test-editor-tools-v27.mjs",
+      "harnessSha256": "a3f9fd1eca660a74b2c039dc61e5e7ec828d07b991a2bb962593987556b646c6",
+      "evaluatedSha256": "a3f9fd1eca660a74b2c039dc61e5e7ec828d07b991a2bb962593987556b646c6",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/editor-tools/results.json",
+      "log": "tests/v32-editor-regressions-final/editor-tools.log",
+      "exitCode": 0,
+      "passed": 20,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "source: syntax preserves exact source, selection, and native IME composition",
+          "ok": true
+        },
+        {
+          "name": "source: Ctrl+H replaces all plain matches as one source edit",
+          "ok": true
+        },
+        {
+          "name": "source: regex captures, next/previous and invalid regex are safe",
+          "ok": true
+        },
+        {
+          "name": "source: replacing the current match advances and stale source cannot be replaced",
+          "ok": true
+        },
+        {
+          "name": "source: prose and local command completion uses keyboard and preserves argument pairing",
+          "ok": true
+        },
+        {
+          "name": "source: environment completion cooperates with Enter and nested delimiters",
+          "ok": true
+        },
+        {
+          "name": "source: completion stays out of comments, verbatim, and selection edits",
+          "ok": true
+        },
+        {
+          "name": "source: typed complete commands update local frequency without accepting suggestions",
+          "ok": true
+        },
+        {
+          "name": "live: syntax preserves exact source, selection, and native IME composition",
+          "ok": true
+        },
+        {
+          "name": "live: Ctrl+H replaces all plain matches as one source edit",
+          "ok": true
+        },
+        {
+          "name": "live: regex captures, next/previous and invalid regex are safe",
+          "ok": true
+        },
+        {
+          "name": "live: replacing the current match advances and stale source cannot be replaced",
+          "ok": true
+        },
+        {
+          "name": "live: prose and local command completion uses keyboard and preserves argument pairing",
+          "ok": true
+        },
+        {
+          "name": "live: environment completion cooperates with Enter and nested delimiters",
+          "ok": true
+        },
+        {
+          "name": "live: completion stays out of comments, verbatim, and selection edits",
+          "ok": true
+        },
+        {
+          "name": "live: typed complete commands update local frequency without accepting suggestions",
+          "ok": true
+        },
+        {
+          "name": "Source hidden overlay and large-source painting stay bounded",
+          "ok": true
+        },
+        {
+          "name": "Find navigation includes all matches beyond its in-memory page",
+          "ok": true
+        },
+        {
+          "name": "A pathological regular expression can be stopped without blocking editing",
+          "ok": true
+        },
+        {
+          "name": "Dark theme uses readable syntax colors and keeps the source exact",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Editor gutters and shortcuts",
+      "harness": "tests/editor-ui-v19.browser.mjs",
+      "harnessSha256": "697e9a90ec95bf4b23acea049eae1f747ff66748c19d6ee7d6cf015f3efe05bf",
+      "evaluatedSha256": "697e9a90ec95bf4b23acea049eae1f747ff66748c19d6ee7d6cf015f3efe05bf",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/editor-ui/results.json",
+      "log": "tests/v32-editor-regressions-final/editor-ui.log",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Source gutter counts logical wrapped lines and shows actual indentation guides",
+          "ok": true
+        },
+        {
+          "name": "Gutter redraw settles without a viewport style MutationObserver feedback loop",
+          "ok": true
+        },
+        {
+          "name": "Source revealOffset finds wrapped continuations and deep lines without changing selection",
+          "ok": true
+        },
+        {
+          "name": "Resize and font zoom recalculate line geometry without altering source or caret",
+          "ok": true
+        },
+        {
+          "name": "Live footer and gutter retain absolute lines across a protected preamble",
+          "ok": true
+        },
+        {
+          "name": "Rendered multiline atoms retain source line ranges; later prose keeps its true number",
+          "ok": true
+        },
+        {
+          "name": "Live keeps the last empty editable line before a hidden document postlude",
+          "ok": true
+        },
+        {
+          "name": "Live atom selection, composition, and gutter redraw never rewrite selected source",
+          "ok": true
+        },
+        {
+          "name": "source: equation* and Bold shortcuts preserve mouse-selected content",
+          "ok": true
+        },
+        {
+          "name": "live: equation* and Bold shortcuts preserve mouse-selected content",
+          "ok": true
+        },
+        {
+          "name": "Custom environment is saved, reloads, wraps selection, and keeps built-in tools available",
+          "ok": true
+        },
+        {
+          "name": "Footnote dialog retains selected prose, inserts after it, and cancels without editing",
+          "ok": true
+        },
+        {
+          "name": "Shortcut dialogs reject concurrent vault changes and roll back failed saves",
+          "ok": true
+        },
+        {
+          "name": "PDF mode hides the entire line gutter and teardown removes its mirror",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Live embeds",
+      "harness": "tools/test-live-embeds-v29.mjs",
+      "harnessSha256": "e5cfdef99fe96f944eac2a83195cf7b5328b0f38acfb2134a69b603cf10d7909",
+      "evaluatedSha256": "e5cfdef99fe96f944eac2a83195cf7b5328b0f38acfb2134a69b603cf10d7909",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/live-embeds/report.json",
+      "log": "tests/v32-editor-regressions-final/live-embeds.log",
+      "exitCode": 0,
+      "passed": 8,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Enter after an embed-only document keeps its source, new line, caret and undo/redo",
+          "ok": true
+        },
+        {
+          "name": "A final embed after prose stays after that prose on Enter, including repeated newlines",
+          "ok": true
+        },
+        {
+          "name": "Enter immediately after a middle embed changes only its exact boundary",
+          "ok": true
+        },
+        {
+          "name": "Protected full-document preamble and postlude survive end navigation, Enter and typing",
+          "ok": true
+        },
+        {
+          "name": "Arrow keys cross an atomic embed without changing source or selecting its control labels",
+          "ok": true
+        },
+        {
+          "name": "Adjacent embed cards retain an editable exact-source boundary",
+          "ok": true
+        },
+        {
+          "name": "Syntax, find, and gutters retain source offsets after a multiline embed card",
+          "ok": true
+        },
+        {
+          "name": "Synthetic caret line boxes never enter copied source or create gutter line numbers",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Typed wiki links",
+      "harness": "tools/test-typed-wiki-links-v28.mjs",
+      "harnessSha256": "ad45d8715896ee7ef54773c50a774d748ac59ec40ec8fc602e5912e08c209996",
+      "evaluatedSha256": "ad45d8715896ee7ef54773c50a774d748ac59ec40ec8fc602e5912e08c209996",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/typed-links/results.json",
+      "log": "tests/v32-editor-regressions-final/typed-links.log",
+      "exitCode": 0,
+      "passed": 16,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "source: typing [[ pairs once, offers current-vault targets and restores the native caret on Escape",
+          "ok": true
+        },
+        {
+          "name": "source: a complete typed empty placeholder opens without duplicate closers and saves an independent alias",
+          "ok": true
+        },
+        {
+          "name": "source: Create new linked note creates and links explicitly in the captured vault",
+          "ok": true
+        },
+        {
+          "name": "source: ![[ uses the embed chooser, never the ordinary link chooser",
+          "ok": true
+        },
+        {
+          "name": "source: import and paste stay quiet; clicking an imported empty placeholder activates it",
+          "ok": true
+        },
+        {
+          "name": "source: comments, math, verbatim, legacy Markdown and composition never open a chooser",
+          "ok": true
+        },
+        {
+          "name": "source: stale note, frame, vault and source snapshots cannot be overwritten",
+          "ok": true
+        },
+        {
+          "name": "live: typing [[ pairs once, offers current-vault targets and restores the native caret on Escape",
+          "ok": true
+        },
+        {
+          "name": "live: a complete typed empty placeholder opens without duplicate closers and saves an independent alias",
+          "ok": true
+        },
+        {
+          "name": "live: Create new linked note creates and links explicitly in the captured vault",
+          "ok": true
+        },
+        {
+          "name": "live: ![[ uses the embed chooser, never the ordinary link chooser",
+          "ok": true
+        },
+        {
+          "name": "live: import and paste stay quiet; clicking an imported empty placeholder activates it",
+          "ok": true
+        },
+        {
+          "name": "live: comments, math, verbatim, legacy Markdown and composition never open a chooser",
+          "ok": true
+        },
+        {
+          "name": "live: stale note, frame, vault and source snapshots cannot be overwritten",
+          "ok": true
+        },
+        {
+          "name": "Deferred creation rejects a changed frame before creating a note",
+          "ok": true
+        },
+        {
+          "name": "Existing imported links remain clickable and an anchored link preserves its target selector",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Editor assistance",
+      "harness": "tools/test-editor-assist-v15.mjs",
+      "harnessSha256": "4bbf4c5bd321c8ab676e5fda07ddee6b75b8dd10f7d1f5abb18f65ac5be12fb3",
+      "evaluatedSha256": "4bbf4c5bd321c8ab676e5fda07ddee6b75b8dd10f7d1f5abb18f65ac5be12fb3",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/editor-assist/results.json",
+      "log": "tests/v32-editor-regressions-final/editor-assist.log",
+      "exitCode": 0,
+      "passed": 19,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Live: dollar promotion and generated closers survive ordinary keyboard input",
+          "ok": true
+        },
+        {
+          "name": "Live: environment completion adds a blank indented line and closing syntax",
+          "ok": true
+        },
+        {
+          "name": "Live: Enter completion is one undoable edit and accepts optional headers",
+          "ok": true
+        },
+        {
+          "name": "Live: existing closing syntax is not duplicated on Enter",
+          "ok": true
+        },
+        {
+          "name": "Live: brace and left/right pair entry does not duplicate typed closing delimiters",
+          "ok": true
+        },
+        {
+          "name": "Live: Tab/Shift+Tab selection indentation is one undoable action",
+          "ok": true
+        },
+        {
+          "name": "Live: typed comments and escaped currency remain literal",
+          "ok": true
+        },
+        {
+          "name": "Source: dollar promotion and generated closers survive ordinary keyboard input",
+          "ok": true
+        },
+        {
+          "name": "Source: environment completion adds a blank indented line and closing syntax",
+          "ok": true
+        },
+        {
+          "name": "Source: Enter completion is one undoable edit and accepts optional headers",
+          "ok": true
+        },
+        {
+          "name": "Source: existing closing syntax is not duplicated on Enter",
+          "ok": true
+        },
+        {
+          "name": "Source: brace and left/right pair entry does not duplicate typed closing delimiters",
+          "ok": true
+        },
+        {
+          "name": "Source: Tab/Shift+Tab selection indentation is one undoable action",
+          "ok": true
+        },
+        {
+          "name": "Source: typed comments and escaped currency remain literal",
+          "ok": true
+        },
+        {
+          "name": "Live: mouse-selected words wrap with each newly added toolbar shortcut",
+          "ok": true
+        },
+        {
+          "name": "Live: multiline indentation preserves hidden preamble, packages, postlude and undo",
+          "ok": true
+        },
+        {
+          "name": "Live: typing a generated environment in a full document keeps its protected setup intact",
+          "ok": true
+        },
+        {
+          "name": "Live: paste and IME are never expanded into accidental duplicate delimiters",
+          "ok": true
+        },
+        {
+          "name": "Source: line/column/depth reflects tab stops and keyboard focus can leave the editor",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Protected preamble",
+      "harness": "tools/test-editor-packages-v14.mjs",
+      "harnessSha256": "feaa66b1100e9d9731b3d860c0f53cbaaa8eafc2a72e5f00fb81ecb611677deb",
+      "evaluatedSha256": "feaa66b1100e9d9731b3d860c0f53cbaaa8eafc2a72e5f00fb81ecb611677deb",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/protected-preamble/results.json",
+      "log": "tests/v32-editor-regressions-final/protected-preamble.log",
+      "exitCode": 0,
+      "passed": 18,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Full-document preamble and postlude are absent from readable Live content",
+          "ok": true
+        },
+        {
+          "name": "Ctrl+A typing replaces body and preserves exact preamble/postlude",
+          "ok": true
+        },
+        {
+          "name": "Ctrl+A Backspace and typing into the empty Live body retain document structure",
+          "ok": true
+        },
+        {
+          "name": "Backspace at the beginning and Delete at the end cannot erase hidden setup",
+          "ok": true
+        },
+        {
+          "name": "Live copy and cut omit hidden setup while preserving exact selected TeX",
+          "ok": true
+        },
+        {
+          "name": "Package-only Source lines disappear without blank placeholders",
+          "ok": true
+        },
+        {
+          "name": "Replacing a selection across package declarations retains each declaration once",
+          "ok": true
+        },
+        {
+          "name": "Toolbar-style wrapping predicts the protected source and excludes hidden packages from selection",
+          "ok": true
+        },
+        {
+          "name": "IME composition can replace a whole visible body without deleting hidden source",
+          "ok": true
+        },
+        {
+          "name": "Unexpected native DOM replacement is reconciled using visible text, not surviving hidden nodes",
+          "ok": true
+        },
+        {
+          "name": "Removing or mutating only a protected DOM atom cannot mutate stored preamble",
+          "ok": true
+        },
+        {
+          "name": "Protected replacement remains fully undoable and redoable",
+          "ok": true
+        },
+        {
+          "name": "Absolute PDF-to-Live source ranges select the intended repeated word after preamble",
+          "ok": true
+        },
+        {
+          "name": "Aliased links retain absolute source offsets when preamble is hidden",
+          "ok": true
+        },
+        {
+          "name": "Source mode changes are reflected in the next Live projection without stale protection",
+          "ok": true
+        },
+        {
+          "name": "Pasting a package before existing body text preserves following typing position",
+          "ok": true
+        },
+        {
+          "name": "UTF-16 selections and replacements stay exact around hidden declarations and emoji",
+          "ok": true
+        },
+        {
+          "name": "Background repaint preserves caret and the hidden source partition",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Scroll ownership",
+      "harness": "tools/test-editor-scroll-v32.mjs",
+      "harnessSha256": "af50db5ecb63e37f737b34b8096e1ae9eb0dbc69b0499e22342bc34692a48297",
+      "evaluatedSha256": "af50db5ecb63e37f737b34b8096e1ae9eb0dbc69b0499e22342bc34692a48297",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/scroll-ownership/report.json",
+      "log": "tests/v32-editor-regressions-final/scroll-ownership.log",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Scrolled Live to Source releases obsolete outer range without a reset",
+          "ok": true
+        },
+        {
+          "name": "Live contraction releases blank tail when the viewport was near the old end",
+          "ok": true
+        },
+        {
+          "name": "Short Source viewport has one native scroll owner",
+          "ok": true
+        },
+        {
+          "name": "Source gutter and syntax align across wrapping, zoom, horizontal scroll, and sidebar layout",
+          "ok": true
+        },
+        {
+          "name": "Source navigation and hidden restore preserve native selection and scroll",
+          "ok": true
+        },
+        {
+          "name": "Fallback and detached gutter hosts align at borders and clean up on reparenting",
+          "ok": true
+        },
+        {
+          "name": "Hidden panes, empty content, and PDF preserve independent geometry",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Focusout context",
+      "harness": "tools/test-live-collapse-v32.mjs",
+      "harnessSha256": "92ff60b5a5c6b022403c6a96687967e158eb6457141f46613489a3e7fe4dd60f",
+      "evaluatedSha256": "92ff60b5a5c6b022403c6a96687967e158eb6457141f46613489a3e7fe4dd60f",
+      "functionalExecutionCopy": false,
+      "file": "tests/v32-editor-regressions-final/focusout-context/report.json",
+      "log": "tests/v32-editor-regressions-final/focusout-context.log",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "errors": [],
+      "checks": [
+        {
+          "name": "Visible caret preserves rendered context across focusout",
+          "ok": true
+        },
+        {
+          "name": "Visible caret preserves rendered context across focusout",
+          "ok": true
+        },
+        {
+          "name": "Blur after scrolling away from the caret does not return to it",
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "finalSourceHashes": {
+    "editor.mjs": "640189d885b0ece3e1f8e764832351502bfad312350de63bb0e31fec5bbdc3cb",
+    "editor-gutters.mjs": "3826f906e064674e1a2b6af67c5adf6eb9631fe502bae9565671cdf1dad29b03",
+    "editor-gutters.css": "4de06b03d72bc26d0d0cbbed43f803a01720fceb65d065b087bd66af76d9f635",
+    "style.css": "9f18aefe05358b25e16b2f650812b64540f08d904fd5f44cb59c5b36952c1c6e",
+    "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70",
+    "editor-tools.mjs": "ecdca0ba2a330b2b82226b73ab21a9b5a73665bdc41a8a0f539b702149b7e65c",
+    "core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+    "live-source.mjs": "b63819cd67c7a42f64a0a014d4b8f7683a61cc3cd4064c19ba0e77451f626ae8",
+    "live-dom-offset.mjs": "6d465c4e679be82d41f414b174e3ea9164a3930ffcbae5f162d27000dc70c74f",
+    "fragment-cursor.mjs": "1b9c00ad8c19e9efb9cee6f1f6a1201fd5c2b7a8fb80127c1db6cb61e08a10f2",
+    "source-mirror.mjs": "50592e8267355fb2e92865164bdf1ad83f6e348802932eb0a611acd4f1a11cc2",
+    "embed-live.mjs": "2272dcde1017996e8e64d5dd6c92802bb1edaa66791dad7b435ee1dec43b1bc1",
+    "embed-model.mjs": "20aac3a72998f0504d88378e7cee874b1881878fa0f881c34e6088d66f4c66fc",
+    "snippets.mjs": "d8c5e437031dd2d9ab0539d15a11473a6461b13616989a9e8d9878dd0f9cd815",
+    "shortcut-manager.mjs": "8595714e09b53b5e86ea05e073c8bf1460e7719053d9d46847c86369879b2733",
+    "link-workflow.mjs": "d19e5271b3107c29fb3ddd4ec130e27af4ed2da15ff9c4eaa815503dd0aafd9f",
+    "equation-preview.mjs": "b4b8ae832cd99d170e7b4d775e3c08749cae95d988740841e8690a07e619f683",
+    "app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6"
+  },
+  "productionFilesUnchanged": true,
+  "passed": 157,
+  "failed": 0,
+  "browserErrors": [],
+  "ok": true
+}

@@ -1,0 +1,76 @@
+\PassOptionsToPackage{T1}{fontenc}
+\PassOptionsToPackage{utf8}{inputenc}
+\documentclass[aspectratio=169,11pt]{beamer}
+\makeatletter
+\theoremstyle{plain}
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\theoremstyle{plain}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{c@lemma}{\@ifundefined{c@theorem}{}{\expandafter\let\csname c@lemma\endcsname\c@theorem\expandafter\def\csname cl@lemma\endcsname{\cl@theorem}}}{}
+\theoremstyle{plain}
+\makeatother
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx}
+\title{Theorem context}
+\author{}
+\date{}
+% AXIOMATEX BEAMER SETTINGS BEGIN
+% settings: {"aspectRatio":"169","fontSize":11,"theme":"default","themeStyle":"custom","fontFamily":"lm-sans","accentColor":"#386657","paperColor":"#ffffff","textColorMode":"auto","textColor":"#000000","margin":8,"showPageNumbers":true,"followAppearance":false}
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{AxiomaTeXAccent}{HTML}{386657}
+\definecolor{AxiomaTeXPaper}{HTML}{ffffff}
+\definecolor{AxiomaTeXInk}{HTML}{000000}
+\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}
+\setbeamercolor{structure}{fg=AxiomaTeXAccent}
+\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamercolor{title}{fg=AxiomaTeXInk}
+\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}
+\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}
+\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\hfill\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+% AXIOMATEX BEAMER SETTINGS END
+\makeatletter
+\newcommand{\PrivateLabel@name}{Private observation}
+\theoremstyle{definition}
+\newtheorem{observation}[lemma]{\PrivateLabel@name}
+\makeatother
+
+\IfFileExists{sansmathaccent.map}{\pdfmapfile{+sansmathaccent.map}}{}
+
+% AXIOMATEX DOCUMENT IDENTITY BEGIN
+% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Theorem%20context%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D
+\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]
+\RemoveFromHook{shipout/foreground}[axiomatex-watermark]
+% AXIOMATEX DOCUMENT IDENTITY END
+
+% Internal page/frame map, only in the compilation copy.
+\newcount\AxiomaTeXSlidePage
+\AxiomaTeXSlidePage=0
+\gdef\AxiomaTeXCurrentFrame{none}
+\AddToHook{shipout/before}{\global\advance\AxiomaTeXSlidePage by1\typeout{AXIOMATEX-SLIDE:\the\AxiomaTeXSlidePage:\AxiomaTeXCurrentFrame}}
+
+\begin{document}
+
+
+\gdef\AxiomaTeXCurrentFrame{frame-b11b2ebf259b161b-0}
+\typeout{AXIOMATEX-FRAME:frame-b11b2ebf259b161b-0}
+\begin{frame}{First slide}
+\relax % AXIOMATEX FRAME BODY frame-80f9c039-916b-479e-b7be-90e3c722b2f0
+\begin{observation}A current theorem.\end{observation}
+% AXIOMATEX FRAME END frame-80f9c039-916b-479e-b7be-90e3c722b2f0
+\end{frame}
+\gdef\AxiomaTeXCurrentFrame{none}
+
+
+\end{document}

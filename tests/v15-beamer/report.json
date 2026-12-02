@@ -1,0 +1,103 @@
+[
+  {
+    "name": "default-offline",
+    "status": 0,
+    "pages": 1,
+    "pageFrames": [
+      "frame-b11b2ebf259b161b-0"
+    ],
+    "bytes": 77177,
+    "ms": 2767
+  },
+  {
+    "name": "overlays",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-b11b2ebf259b161b-0",
+      "frame-b11b2ebf259b161b-0",
+      "frame-c5fd17cc-d314-4125-b5d6-413a81854888"
+    ],
+    "bytes": 100800,
+    "ms": 1984
+  },
+  {
+    "name": "reordered-overlays",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-c5fd17cc-d314-4125-b5d6-413a81854888",
+      "frame-b11b2ebf259b161b-0",
+      "frame-b11b2ebf259b161b-0"
+    ],
+    "bytes": 100786,
+    "ms": 2029
+  },
+  {
+    "name": "dark-madrid-4x3",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-c5fd17cc-d314-4125-b5d6-413a81854888",
+      "frame-b11b2ebf259b161b-0",
+      "frame-b11b2ebf259b161b-0"
+    ],
+    "bytes": 88457,
+    "ms": 3163
+  },
+  {
+    "name": "fragile-nested",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-6f6c554b21cacee5-0",
+      "frame-6f6c554b21cacee5-0",
+      "frame-c93814d8e2ef5ede-1"
+    ],
+    "bytes": 71072,
+    "ms": 1975
+  },
+  {
+    "name": "frame-breaks-large-font",
+    "status": 0,
+    "pages": 3,
+    "pageFrames": [
+      "frame-8299441c67561e0e-0",
+      "frame-8299441c67561e0e-0",
+      "frame-4786249d34b0e24d-1"
+    ],
+    "bytes": 15763,
+    "ms": 1894
+  },
+  {
+    "name": "live-block",
+    "status": 0,
+    "bytes": 74136
+  },
+  {
+    "name": "live-frame-article",
+    "status": 0,
+    "bytes": 45712
+  },
+  {
+    "name": "cross-frame-reference",
+    "status": 0,
+    "pages": 2,
+    "pageFrames": [
+      "frame-4593139fbd159f7d-0",
+      "frame-288c4ae9e740d31b-1"
+    ],
+    "bytes": 39169,
+    "ms": 1984
+  },
+  {
+    "name": "cross-frame-reference-live",
+    "status": 0,
+    "bytes": 45967
+  },
+  {
+    "name": "no-network-compiler",
+    "networkAttempts": 0,
+    "ok": true
+  }
+]

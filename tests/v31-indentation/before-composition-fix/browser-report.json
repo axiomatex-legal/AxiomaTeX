@@ -1,0 +1,48 @@
+{
+  "scope": "Actual application editor and shortcut paths; in-memory Native vault; compiler initialization held. No PDF or native filesystem claims.",
+  "checks": [
+    {
+      "name": "source: real toolbar keeps spaces, tabs and mixed prefixes on matching environment lines",
+      "ok": true
+    },
+    {
+      "name": "source: nested multiline selection is wrapped exactly and selected after insertion",
+      "ok": true
+    },
+    {
+      "name": "source: insertion is one undoable edit and redo restores the aligned wrapper",
+      "ok": true
+    },
+    {
+      "name": "source: typed begin and command completion retain exact mixed indentation",
+      "ok": true
+    },
+    {
+      "name": "source: composing Enter does not generate an environment or change source",
+      "ok": true
+    },
+    {
+      "name": "live: real toolbar keeps spaces, tabs and mixed prefixes on matching environment lines",
+      "ok": true
+    },
+    {
+      "name": "live: nested multiline selection is wrapped exactly and selected after insertion",
+      "ok": true
+    },
+    {
+      "name": "live: insertion is one undoable edit and redo restores the aligned wrapper",
+      "ok": true
+    },
+    {
+      "name": "live: typed begin and command completion retain exact mixed indentation",
+      "ok": true
+    },
+    {
+      "name": "failure",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   input: true,\n-   input: false,\n    key: false\n  }\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-indentation-v31.mjs:92:14\n    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-indentation-v31.mjs:53:31)\n    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-indentation-v31.mjs:83:5",
+      "source": "\t \\begin{equation*}\n"
+    }
+  ],
+  "errors": []
+}

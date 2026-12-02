@@ -1,0 +1,700 @@
+{
+  "checks": [
+    {
+      "name": "geometry",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.0004645328719723182,
+      "changed": 17,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 88400,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 5,
+        "y": 15,
+        "width": 340,
+        "height": 260
+      },
+      "composition": {
+        "pixels": 88400,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "geometry",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.0028006720787862663,
+      "changed": 41,
+      "large": 0,
+      "alphaChanged": 15,
+      "pixels": 88400,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 5,
+        "y": 15,
+        "width": 340,
+        "height": 260
+      },
+      "composition": {
+        "pixels": 88400,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 255,
+      "heightPt": 195
+    },
+    {
+      "name": "degenerate-shapes",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.00015823529411764723,
+      "changed": 5,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 55000,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 25,
+        "y": 25,
+        "width": 250,
+        "height": 220
+      },
+      "composition": {
+        "pixels": 55000,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "degenerate-shapes",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.008416791443850291,
+      "changed": 100,
+      "large": 2,
+      "alphaChanged": 10,
+      "pixels": 55000,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 25,
+        "y": 25,
+        "width": 250,
+        "height": 220
+      },
+      "composition": {
+        "pixels": 55000,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 187.5,
+      "heightPt": 165
+    },
+    {
+      "name": "sequential-erase",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.0100823567522247,
+      "changed": 130,
+      "large": 0,
+      "alphaChanged": 8,
+      "pixels": 51450,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 15,
+        "y": 15,
+        "width": 245,
+        "height": 210
+      },
+      "composition": {
+        "pixels": 51450,
+        "stages": 3,
+        "pixelStages": 154350,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "sequential-erase",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.02956782713085231,
+      "changed": 307,
+      "large": 0,
+      "alphaChanged": 28,
+      "pixels": 51450,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 15,
+        "y": 15,
+        "width": 245,
+        "height": 210
+      },
+      "composition": {
+        "pixels": 51450,
+        "stages": 3,
+        "pixelStages": 154350,
+        "limit": 256000000
+      },
+      "widthPt": 183.75,
+      "heightPt": 157.5
+    },
+    {
+      "name": "layer-erase",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 48300,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 15,
+        "y": 15,
+        "width": 230,
+        "height": 210
+      },
+      "composition": {
+        "pixels": 48300,
+        "stages": 2,
+        "pixelStages": 96600,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "layer-erase",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 48300,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 15,
+        "y": 15,
+        "width": 230,
+        "height": 210
+      },
+      "composition": {
+        "pixels": 48300,
+        "stages": 2,
+        "pixelStages": 96600,
+        "limit": 256000000
+      },
+      "widthPt": 172.5,
+      "heightPt": 157.5
+    },
+    {
+      "name": "flood-fill",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 44650,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "width": 235,
+        "height": 190
+      },
+      "composition": {
+        "pixels": 44650,
+        "stages": 2,
+        "pixelStages": 89300,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "flood-fill",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 44650,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "width": 235,
+        "height": 190
+      },
+      "composition": {
+        "pixels": 44650,
+        "stages": 2,
+        "pixelStages": 89300,
+        "limit": 256000000
+      },
+      "widthPt": 176.25,
+      "heightPt": 142.5
+    },
+    {
+      "name": "white-crop",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.012166666666666666,
+      "changed": 19,
+      "large": 2,
+      "alphaChanged": 0,
+      "pixels": 13500,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "width": 135,
+        "height": 100
+      },
+      "composition": {
+        "pixels": 13500,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "white-crop",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.03844444444444445,
+      "changed": 42,
+      "large": 3,
+      "alphaChanged": 0,
+      "pixels": 13500,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "width": 135,
+        "height": 100
+      },
+      "composition": {
+        "pixels": 13500,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 101.25,
+      "heightPt": 75
+    },
+    {
+      "name": "legacy-text",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 25571,
+      "vectorMode": "mixed",
+      "diagnostics": [
+        "Ordinary text is preserved as an image to retain its current system font and appearance. Mathematical labels remain vectors."
+      ],
+      "bounds": {
+        "x": 18,
+        "y": 38,
+        "width": 281,
+        "height": 91
+      },
+      "composition": {
+        "pixels": 25571,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": true,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "legacy-text",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 25571,
+      "vectorMode": "mixed",
+      "diagnostics": [
+        "Ordinary text is preserved as an image to retain its current system font and appearance. Mathematical labels remain vectors."
+      ],
+      "bounds": {
+        "x": 18,
+        "y": 38,
+        "width": 281,
+        "height": 91
+      },
+      "composition": {
+        "pixels": 25571,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 210.75,
+      "heightPt": 68.25
+    },
+    {
+      "name": "empty",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 120000,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 300
+      },
+      "composition": {
+        "pixels": 120000,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "empty",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 120000,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 300
+      },
+      "composition": {
+        "pixels": 120000,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 300,
+      "heightPt": 225
+    },
+    {
+      "name": "complex-fill-pixel-region",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 44650,
+      "vectorMode": "mixed",
+      "diagnostics": [
+        "A complex flood-filled region is preserved as pixels; the surrounding geometry remains vector artwork."
+      ],
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "width": 235,
+        "height": 190
+      },
+      "composition": {
+        "pixels": 44650,
+        "stages": 2,
+        "pixelStages": 89300,
+        "limit": 256000000
+      },
+      "hasSVGImages": true,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "complex-fill-pixel-region",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 44650,
+      "vectorMode": "mixed",
+      "diagnostics": [
+        "A complex flood-filled region is preserved as pixels; the surrounding geometry remains vector artwork."
+      ],
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "width": 235,
+        "height": 190
+      },
+      "composition": {
+        "pixels": 44650,
+        "stages": 2,
+        "pixelStages": 89300,
+        "limit": 256000000
+      },
+      "widthPt": 176.25,
+      "heightPt": 142.5
+    },
+    {
+      "name": "full-canvas-export",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.0003422058823529411,
+      "changed": 17,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 120000,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 300
+      },
+      "composition": {
+        "pixels": 120000,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "full-canvas-export",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.002063161764705883,
+      "changed": 41,
+      "large": 0,
+      "alphaChanged": 15,
+      "pixels": 120000,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 300
+      },
+      "composition": {
+        "pixels": 120000,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 300,
+      "heightPt": 225
+    },
+    {
+      "name": "math-vector",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.517228612756578,
+      "changed": 1442,
+      "large": 26,
+      "alphaChanged": 1114,
+      "pixels": 29036,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 12,
+        "y": 22,
+        "width": 244,
+        "height": 119
+      },
+      "composition": {
+        "pixels": 29036,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "math-vector",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.6184133489461359,
+      "changed": 1452,
+      "large": 75,
+      "alphaChanged": 1126,
+      "pixels": 29036,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 12,
+        "y": 22,
+        "width": 244,
+        "height": 119
+      },
+      "composition": {
+        "pixels": 29036,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 183,
+      "heightPt": 89.25
+    },
+    {
+      "name": "600-sequential-erasers",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.00006103515625,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 4096,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64
+      },
+      "composition": {
+        "pixels": 4096,
+        "stages": 601,
+        "pixelStages": 2461696,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "600-sequential-erasers",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.00018310546875,
+      "changed": 0,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 4096,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64
+      },
+      "composition": {
+        "pixels": 4096,
+        "stages": 601,
+        "pixelStages": 2461696,
+        "limit": 256000000
+      },
+      "widthPt": 48,
+      "heightPt": 48
+    },
+    {
+      "name": "actual-compiler-math",
+      "format": "svg",
+      "geometry": true,
+      "mean": 0.013649707635090427,
+      "changed": 1093,
+      "large": 0,
+      "alphaChanged": 0,
+      "pixels": 189060,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 26,
+        "y": 24,
+        "width": 690,
+        "height": 274
+      },
+      "composition": {
+        "pixels": 189060,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "hasSVGImages": false,
+      "privateNoteIdsExposed": false
+    },
+    {
+      "name": "actual-compiler-math",
+      "format": "pdf",
+      "geometry": true,
+      "mean": 0.45094003770978397,
+      "changed": 4178,
+      "large": 757,
+      "alphaChanged": 3291,
+      "pixels": 189060,
+      "vectorMode": "vector",
+      "diagnostics": [],
+      "bounds": {
+        "x": 26,
+        "y": 24,
+        "width": 690,
+        "height": 274
+      },
+      "composition": {
+        "pixels": 189060,
+        "stages": 0,
+        "pixelStages": 0,
+        "limit": 256000000
+      },
+      "widthPt": 517.5,
+      "heightPt": 205.5
+    }
+  ],
+  "extraChecks": [
+    "Export captures an immutable project before its first await.",
+    "Cancellation during artwork preparation returns no file.",
+    "Both formats reject an excessive cropped composition stack; the same operations in a small used corner export successfully."
+  ],
+  "guardTimes": [
+    500.70000000018626,
+    339.70000000018626
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "browser": "151.0.7922.34"
+}

@@ -1,0 +1,5159 @@
+[
+  {
+    "name": "nested-fonts-and-punctuation",
+    "instrumented": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\n\n\\newwrite\\AxiomNavInternalFile\n\\immediate\\openout\\AxiomNavInternalFile=\\jobname.axmap\n\\newcount\\AxiomNavInternalPage\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomNavInternalPage by 1}\n\\protected\\def\\AxiomNavInternalMark#1#2{\\pdfsavepos\\write\\AxiomNavInternalFile{#1,#2,\\the\\AxiomNavInternalPage,\\the\\pdflastxpos,\\the\\pdflastypos}}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\begin{center}{\\Large\\bfseries Test}\\end{center}\nOrdinary\\AxiomNavInternalMark{0}{1} text \\textbf{\\AxiomNavInternalMark{1}{1}bold \\textit{\\AxiomNavInternalMark{2}{1}nested\\AxiomNavInternalMark{3}{1} italic}\\AxiomNavInternalMark{4}{1}}. \\textit{\\AxiomNavInternalMark{5}{1}Italic\\AxiomNavInternalMark{6}{1} words\\AxiomNavInternalMark{7}{1}}, \\textbf{\\AxiomNavInternalMark{8}{1}bold \\textsl{\\AxiomNavInternalMark{9}{1}slanted}\\AxiomNavInternalMark{10}{1} result\\AxiomNavInternalMark{11}{1}}. \\emph{\\AxiomNavInternalMark{12}{1}Emphasized \\textnormal{\\AxiomNavInternalMark{13}{1}upright}\\AxiomNavInternalMark{14}{1} words\\AxiomNavInternalMark{15}{1}}.\\AxiomNavInternalMark{16}{1} More\\AxiomNavInternalMark{17}{1} words\\AxiomNavInternalMark{18}{1} to\\AxiomNavInternalMark{19}{1} test\\AxiomNavInternalMark{20}{1} wrapping.\\AxiomNavInternalMark{21}{1} Ordinary\\AxiomNavInternalMark{22}{1} text \\textbf{\\AxiomNavInternalMark{23}{1}bold \\textit{\\AxiomNavInternalMark{24}{1}nested\\AxiomNavInternalMark{25}{1} italic}\\AxiomNavInternalMark{26}{1}}. \\textit{\\AxiomNavInternalMark{27}{1}Italic\\AxiomNavInternalMark{28}{1} words\\AxiomNavInternalMark{29}{1}}, \\textbf{\\AxiomNavInternalMark{30}{1}bold \\textsl{\\AxiomNavInternalMark{31}{1}slanted}\\AxiomNavInternalMark{32}{1} result\\AxiomNavInternalMark{33}{1}}. \\emph{\\AxiomNavInternalMark{34}{1}Emphasized \\textnormal{\\AxiomNavInternalMark{35}{1}upright}\\AxiomNavInternalMark{36}{1} words\\AxiomNavInternalMark{37}{1}}.\\AxiomNavInternalMark{38}{1} More\\AxiomNavInternalMark{39}{1} words\\AxiomNavInternalMark{40}{1} to\\AxiomNavInternalMark{41}{1} test\\AxiomNavInternalMark{42}{1} wrapping.\\AxiomNavInternalMark{43}{1} Ordinary\\AxiomNavInternalMark{44}{1} text \\textbf{\\AxiomNavInternalMark{45}{1}bold \\textit{\\AxiomNavInternalMark{46}{1}nested\\AxiomNavInternalMark{47}{1} italic}\\AxiomNavInternalMark{48}{1}}. \\textit{\\AxiomNavInternalMark{49}{1}Italic\\AxiomNavInternalMark{50}{1} words\\AxiomNavInternalMark{51}{1}}, \\textbf{\\AxiomNavInternalMark{52}{1}bold \\textsl{\\AxiomNavInternalMark{53}{1}slanted}\\AxiomNavInternalMark{54}{1} result\\AxiomNavInternalMark{55}{1}}. \\emph{\\AxiomNavInternalMark{56}{1}Emphasized \\textnormal{\\AxiomNavInternalMark{57}{1}upright}\\AxiomNavInternalMark{58}{1} words\\AxiomNavInternalMark{59}{1}}.\\AxiomNavInternalMark{60}{1} More\\AxiomNavInternalMark{61}{1} words\\AxiomNavInternalMark{62}{1} to\\AxiomNavInternalMark{63}{1} test\\AxiomNavInternalMark{64}{1} wrapping.\\AxiomNavInternalMark{65}{1} Ordinary\\AxiomNavInternalMark{66}{1} text \\textbf{\\AxiomNavInternalMark{67}{1}bold \\textit{\\AxiomNavInternalMark{68}{1}nested\\AxiomNavInternalMark{69}{1} italic}\\AxiomNavInternalMark{70}{1}}. \\textit{\\AxiomNavInternalMark{71}{1}Italic\\AxiomNavInternalMark{72}{1} words\\AxiomNavInternalMark{73}{1}}, \\textbf{\\AxiomNavInternalMark{74}{1}bold \\textsl{\\AxiomNavInternalMark{75}{1}slanted}\\AxiomNavInternalMark{76}{1} result\\AxiomNavInternalMark{77}{1}}. \\emph{\\AxiomNavInternalMark{78}{1}Emphasized \\textnormal{\\AxiomNavInternalMark{79}{1}upright}\\AxiomNavInternalMark{80}{1} words\\AxiomNavInternalMark{81}{1}}.\\AxiomNavInternalMark{82}{1} More\\AxiomNavInternalMark{83}{1} words\\AxiomNavInternalMark{84}{1} to\\AxiomNavInternalMark{85}{1} test\\AxiomNavInternalMark{86}{1} wrapping.\\AxiomNavInternalMark{87}{1} \n\\end{document}\n",
+    "differences": [],
+    "status": 0,
+    "mapped": true,
+    "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg)) (/tex/geometry.sty\n(/tex/ifvtex.sty (/tex/iftex.sty))) (/tex/t1lmr.fd) (/tex/l3backend-pdftex.def)\n (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n[1{/tex/pdftex.map}] (main.aux) ){/tex/lm-ec.enc}</tex/lmbx12.pfb></tex/lmbxi10\n.pfb></tex/lmbxo10.pfb></tex/lmr12.pfb></tex/lmri12.pfb>\nOutput written on main.pdf (1 page, 104511 bytes).\nTranscript written on main.log.\n",
+    "entries": [
+      {
+        "id": 0,
+        "start": 0,
+        "end": 8,
+        "kind": "text",
+        "expected": "Ordinary",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 1,
+        "start": 9,
+        "end": 13,
+        "kind": "text",
+        "expected": "text",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 2,
+        "start": 22,
+        "end": 26,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 3,
+        "start": 35,
+        "end": 41,
+        "kind": "text",
+        "expected": "nested",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 4,
+        "start": 42,
+        "end": 48,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 5,
+        "start": 50,
+        "end": 51,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 6,
+        "start": 60,
+        "end": 66,
+        "kind": "text",
+        "expected": "Italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 7,
+        "start": 67,
+        "end": 72,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 8,
+        "start": 73,
+        "end": 74,
+        "kind": "text",
+        "expected": ",",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 9,
+        "start": 83,
+        "end": 87,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 10,
+        "start": 96,
+        "end": 103,
+        "kind": "text",
+        "expected": "slanted",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 11,
+        "start": 105,
+        "end": 111,
+        "kind": "text",
+        "expected": "result",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 12,
+        "start": 112,
+        "end": 113,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 13,
+        "start": 120,
+        "end": 130,
+        "kind": "text",
+        "expected": "Emphasized",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 14,
+        "start": 143,
+        "end": 150,
+        "kind": "text",
+        "expected": "upright",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 15,
+        "start": 152,
+        "end": 157,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 16,
+        "start": 158,
+        "end": 159,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 17,
+        "start": 160,
+        "end": 164,
+        "kind": "text",
+        "expected": "More",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 18,
+        "start": 165,
+        "end": 170,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 19,
+        "start": 171,
+        "end": 173,
+        "kind": "text",
+        "expected": "to",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 20,
+        "start": 174,
+        "end": 178,
+        "kind": "text",
+        "expected": "test",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 21,
+        "start": 179,
+        "end": 188,
+        "kind": "text",
+        "expected": "wrapping.",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 22,
+        "start": 189,
+        "end": 197,
+        "kind": "text",
+        "expected": "Ordinary",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 23,
+        "start": 198,
+        "end": 202,
+        "kind": "text",
+        "expected": "text",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 24,
+        "start": 211,
+        "end": 215,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 25,
+        "start": 224,
+        "end": 230,
+        "kind": "text",
+        "expected": "nested",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 26,
+        "start": 231,
+        "end": 237,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 27,
+        "start": 239,
+        "end": 240,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 28,
+        "start": 249,
+        "end": 255,
+        "kind": "text",
+        "expected": "Italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 29,
+        "start": 256,
+        "end": 261,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 30,
+        "start": 262,
+        "end": 263,
+        "kind": "text",
+        "expected": ",",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 31,
+        "start": 272,
+        "end": 276,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 32,
+        "start": 285,
+        "end": 292,
+        "kind": "text",
+        "expected": "slanted",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 33,
+        "start": 294,
+        "end": 300,
+        "kind": "text",
+        "expected": "result",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 34,
+        "start": 301,
+        "end": 302,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 35,
+        "start": 309,
+        "end": 319,
+        "kind": "text",
+        "expected": "Emphasized",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 36,
+        "start": 332,
+        "end": 339,
+        "kind": "text",
+        "expected": "upright",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 37,
+        "start": 341,
+        "end": 346,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 38,
+        "start": 347,
+        "end": 348,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 39,
+        "start": 349,
+        "end": 353,
+        "kind": "text",
+        "expected": "More",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 40,
+        "start": 354,
+        "end": 359,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 41,
+        "start": 360,
+        "end": 362,
+        "kind": "text",
+        "expected": "to",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 42,
+        "start": 363,
+        "end": 367,
+        "kind": "text",
+        "expected": "test",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 43,
+        "start": 368,
+        "end": 377,
+        "kind": "text",
+        "expected": "wrapping.",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 44,
+        "start": 378,
+        "end": 386,
+        "kind": "text",
+        "expected": "Ordinary",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 45,
+        "start": 387,
+        "end": 391,
+        "kind": "text",
+        "expected": "text",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 46,
+        "start": 400,
+        "end": 404,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 47,
+        "start": 413,
+        "end": 419,
+        "kind": "text",
+        "expected": "nested",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 48,
+        "start": 420,
+        "end": 426,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 49,
+        "start": 428,
+        "end": 429,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 50,
+        "start": 438,
+        "end": 444,
+        "kind": "text",
+        "expected": "Italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 51,
+        "start": 445,
+        "end": 450,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 52,
+        "start": 451,
+        "end": 452,
+        "kind": "text",
+        "expected": ",",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 53,
+        "start": 461,
+        "end": 465,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 54,
+        "start": 474,
+        "end": 481,
+        "kind": "text",
+        "expected": "slanted",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 55,
+        "start": 483,
+        "end": 489,
+        "kind": "text",
+        "expected": "result",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 56,
+        "start": 490,
+        "end": 491,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 57,
+        "start": 498,
+        "end": 508,
+        "kind": "text",
+        "expected": "Emphasized",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 58,
+        "start": 521,
+        "end": 528,
+        "kind": "text",
+        "expected": "upright",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 59,
+        "start": 530,
+        "end": 535,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 60,
+        "start": 536,
+        "end": 537,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 61,
+        "start": 538,
+        "end": 542,
+        "kind": "text",
+        "expected": "More",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 62,
+        "start": 543,
+        "end": 548,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 63,
+        "start": 549,
+        "end": 551,
+        "kind": "text",
+        "expected": "to",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 64,
+        "start": 552,
+        "end": 556,
+        "kind": "text",
+        "expected": "test",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 65,
+        "start": 557,
+        "end": 566,
+        "kind": "text",
+        "expected": "wrapping.",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 66,
+        "start": 567,
+        "end": 575,
+        "kind": "text",
+        "expected": "Ordinary",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 67,
+        "start": 576,
+        "end": 580,
+        "kind": "text",
+        "expected": "text",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 68,
+        "start": 589,
+        "end": 593,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 69,
+        "start": 602,
+        "end": 608,
+        "kind": "text",
+        "expected": "nested",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 70,
+        "start": 609,
+        "end": 615,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 71,
+        "start": 617,
+        "end": 618,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 72,
+        "start": 627,
+        "end": 633,
+        "kind": "text",
+        "expected": "Italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 73,
+        "start": 634,
+        "end": 639,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 74,
+        "start": 640,
+        "end": 641,
+        "kind": "text",
+        "expected": ",",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 75,
+        "start": 650,
+        "end": 654,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 76,
+        "start": 663,
+        "end": 670,
+        "kind": "text",
+        "expected": "slanted",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 77,
+        "start": 672,
+        "end": 678,
+        "kind": "text",
+        "expected": "result",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 78,
+        "start": 679,
+        "end": 680,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 79,
+        "start": 687,
+        "end": 697,
+        "kind": "text",
+        "expected": "Emphasized",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 80,
+        "start": 710,
+        "end": 717,
+        "kind": "text",
+        "expected": "upright",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 81,
+        "start": 719,
+        "end": 724,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 82,
+        "start": 725,
+        "end": 726,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 83,
+        "start": 727,
+        "end": 731,
+        "kind": "text",
+        "expected": "More",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 84,
+        "start": 732,
+        "end": 737,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 85,
+        "start": 738,
+        "end": 740,
+        "kind": "text",
+        "expected": "to",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 86,
+        "start": 741,
+        "end": 745,
+        "kind": "text",
+        "expected": "test",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 87,
+        "start": 746,
+        "end": 755,
+        "kind": "text",
+        "expected": "wrapping.",
+        "exact": true,
+        "endOnly": true
+      }
+    ],
+    "regions": 88,
+    "missing": [],
+    "words": [
+      {
+        "text": "Test",
+        "page": 1,
+        "itemIndex": 0,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 191.754,
+        "right": 227.61195666,
+        "advances": [
+          191.754,
+          204.02119569947368,
+          212.51386964526316,
+          220.06291315263158,
+          227.61195666
+        ],
+        "y": 549.305,
+        "fontHeight": 17.2154
+      },
+      {
+        "text": "Ordinary",
+        "page": 1,
+        "itemIndex": 2,
+        "rawStart": 0,
+        "rawEnd": 8,
+        "left": 34.016,
+        "right": 82.74403787537534,
+        "advances": [
+          34.016,
+          43.15250710163288,
+          48.22834438031781,
+          55.33451657047671,
+          58.380018937687666,
+          65.48619112784657,
+          71.5771958622685,
+          76.65303314095343,
+          82.74403787537534
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "text",
+        "page": 1,
+        "itemIndex": 2,
+        "rawStart": 9,
+        "rawEnd": 13,
+        "left": 86.80470769832328,
+        "right": 108.12322426879999,
+        "advances": [
+          86.80470769832328,
+          91.88054497700821,
+          96.95638225569314,
+          103.04738699011506,
+          108.12322426879999
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 4,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 113.9,
+        "right": 140.19091942400001,
+        "advances": [
+          113.9,
+          121.26145743872,
+          128.62291487744,
+          132.82946198528,
+          140.19091942400001
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "nested",
+        "page": 1,
+        "itemIndex": 6,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 146.828,
+        "right": 186.78453394773334,
+        "advances": [
+          146.828,
+          155.23990188373332,
+          161.54882829653334,
+          167.85775470933334,
+          173.11519338666668,
+          179.42411979946667,
+          186.78453394773334
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 6,
+        "rawStart": 7,
+        "rawEnd": 13,
+        "left": 190.9904848896,
+        "right": 222.53511695359998,
+        "advances": [
+          190.9904848896,
+          195.19643583146666,
+          200.4538745088,
+          207.81428865706667,
+          212.02023959893333,
+          216.2261905408,
+          222.53511695359998
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 7,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 222.923,
+        "right": 226.239850688,
+        "advances": [
+          222.923,
+          226.239850688
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Italic",
+        "page": 1,
+        "itemIndex": 9,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 237.077,
+        "right": 264.6063009718558,
+        "advances": [
+          237.077,
+          242.1750186984918,
+          246.25343365728526,
+          252.3710560954754,
+          255.4298673145705,
+          259.50828227336393,
+          264.6063009718558
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 9,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 268.6847159306492,
+        "right": 299.2728281216,
+        "advances": [
+          268.6847159306492,
+          276.8415458482361,
+          282.95916828642623,
+          288.0571869849181,
+          294.17480942310823,
+          299.2728281216
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ",",
+        "page": 1,
+        "itemIndex": 10,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 299.268,
+        "right": 302.58485068799996,
+        "advances": [
+          299.268,
+          302.58485068799996
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 12,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 308.834,
+        "right": 335.124919424,
+        "advances": [
+          308.834,
+          316.19545743872,
+          323.55691487744,
+          327.76346198528,
+          335.124919424
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "slanted",
+        "page": 1,
+        "itemIndex": 14,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 341.761,
+        "right": 385.08858154240005,
+        "advances": [
+          341.761,
+          346.7990908770233,
+          350.8295635786419,
+          357.88289080647445,
+          365.94383620971166,
+          370.9819270867349,
+          377.02763613916284,
+          385.08858154240005
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "result",
+        "page": 1,
+        "itemIndex": 16,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 34.016,
+        "right": 68.056399616,
+        "advances": [
+          34.016,
+          39.33481244,
+          45.717387368,
+          51.036199808,
+          58.482537224,
+          62.737587176,
+          68.056399616
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 17,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 68.057,
+        "right": 71.373850688,
+        "advances": [
+          68.057,
+          71.373850688
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Emphasized",
+        "page": 1,
+        "itemIndex": 19,
+        "rawStart": 0,
+        "rawEnd": 10,
+        "left": 79.334,
+        "right": 139.87140277760003,
+        "advances": [
+          79.334,
+          87.2733315118164,
+          97.19749590158689,
+          103.15199453544919,
+          109.10649316931148,
+          115.06099180317378,
+          120.02307399805903,
+          123.99273975396723,
+          128.95482194885247,
+          133.91690414373772,
+          139.87140277760003
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "upright",
+        "page": 1,
+        "itemIndex": 21,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 145.837,
+        "right": 183.9832217728,
+        "advances": [
+          145.837,
+          152.51258881023998,
+          159.18817762048,
+          163.95645534207998,
+          166.81742197504,
+          172.53935524096,
+          179.21494405119998,
+          183.9832217728
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 23,
+        "rawStart": 0,
+        "rawEnd": 5,
+        "left": 189.015,
+        "right": 218.445952704,
+        "advances": [
+          189.015,
+          196.8632540544,
+          202.7494445952,
+          207.65460337919998,
+          213.54079392,
+          218.445952704
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 24,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 218.446,
+        "right": 221.762850688,
+        "advances": [
+          218.446,
+          221.762850688
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "More",
+        "page": 1,
+        "itemIndex": 26,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 229.72573119999998,
+        "right": 256.9067882135643,
+        "advances": [
+          229.72573119999998,
+          240.79949516848916,
+          246.83973006039236,
+          251.87325913697833,
+          256.9067882135643
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 26,
+        "rawStart": 5,
+        "rawEnd": 10,
+        "left": 260.9336114748331,
+        "right": 292.1414917496663,
+        "advances": [
+          260.9336114748331,
+          268.9872579973707,
+          275.0274928892739,
+          280.0610219658599,
+          287.1079626730803,
+          292.1414917496663
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "to",
+        "page": 1,
+        "itemIndex": 26,
+        "rawStart": 11,
+        "rawEnd": 13,
+        "left": 296.1683150109351,
+        "right": 307.24207897942426,
+        "advances": [
+          296.1683150109351,
+          301.20184408752107,
+          307.24207897942426
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "test",
+        "page": 1,
+        "itemIndex": 26,
+        "rawStart": 14,
+        "rawEnd": 18,
+        "left": 311.268902240693,
+        "right": 331.403018547037,
+        "advances": [
+          311.268902240693,
+          316.302431317279,
+          321.335960393865,
+          326.369489470451,
+          331.403018547037
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "wrapping.",
+        "page": 1,
+        "itemIndex": 26,
+        "rawStart": 19,
+        "rawEnd": 28,
+        "left": 335.4298418083058,
+        "right": 387.7785442048001,
+        "advances": [
+          335.4298418083058,
+          343.4834883308434,
+          348.51701740742936,
+          354.5572522993325,
+          361.6041930065529,
+          368.65113371377333,
+          371.6712511597249,
+          378.7181918669453,
+          384.7584267588485,
+          387.7785442048001
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Ordinary",
+        "page": 1,
+        "itemIndex": 27,
+        "rawStart": 0,
+        "rawEnd": 8,
+        "left": 34.016,
+        "right": 82.74403787537534,
+        "advances": [
+          34.016,
+          43.15250710163288,
+          48.22834438031781,
+          55.33451657047671,
+          58.380018937687666,
+          65.48619112784657,
+          71.5771958622685,
+          76.65303314095343,
+          82.74403787537534
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "text",
+        "page": 1,
+        "itemIndex": 27,
+        "rawStart": 9,
+        "rawEnd": 13,
+        "left": 86.80470769832328,
+        "right": 108.12322426879999,
+        "advances": [
+          86.80470769832328,
+          91.88054497700821,
+          96.95638225569314,
+          103.04738699011506,
+          108.12322426879999
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 29,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 113.9,
+        "right": 140.19091942400001,
+        "advances": [
+          113.9,
+          121.26145743872,
+          128.62291487744,
+          132.82946198528,
+          140.19091942400001
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "nested",
+        "page": 1,
+        "itemIndex": 31,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 146.828,
+        "right": 186.78453394773334,
+        "advances": [
+          146.828,
+          155.23990188373332,
+          161.54882829653334,
+          167.85775470933334,
+          173.11519338666668,
+          179.42411979946667,
+          186.78453394773334
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 31,
+        "rawStart": 7,
+        "rawEnd": 13,
+        "left": 190.9904848896,
+        "right": 222.53511695359998,
+        "advances": [
+          190.9904848896,
+          195.19643583146666,
+          200.4538745088,
+          207.81428865706667,
+          212.02023959893333,
+          216.2261905408,
+          222.53511695359998
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 32,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 222.923,
+        "right": 226.239850688,
+        "advances": [
+          222.923,
+          226.239850688
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Italic",
+        "page": 1,
+        "itemIndex": 34,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 237.077,
+        "right": 264.6063009718558,
+        "advances": [
+          237.077,
+          242.1750186984918,
+          246.25343365728526,
+          252.3710560954754,
+          255.4298673145705,
+          259.50828227336393,
+          264.6063009718558
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 34,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 268.6847159306492,
+        "right": 299.2728281216,
+        "advances": [
+          268.6847159306492,
+          276.8415458482361,
+          282.95916828642623,
+          288.0571869849181,
+          294.17480942310823,
+          299.2728281216
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ",",
+        "page": 1,
+        "itemIndex": 35,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 299.268,
+        "right": 302.58485068799996,
+        "advances": [
+          299.268,
+          302.58485068799996
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 37,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 308.834,
+        "right": 335.124919424,
+        "advances": [
+          308.834,
+          316.19545743872,
+          323.55691487744,
+          327.76346198528,
+          335.124919424
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "slanted",
+        "page": 1,
+        "itemIndex": 39,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 341.761,
+        "right": 385.08858154240005,
+        "advances": [
+          341.761,
+          346.7990908770233,
+          350.8295635786419,
+          357.88289080647445,
+          365.94383620971166,
+          370.9819270867349,
+          377.02763613916284,
+          385.08858154240005
+        ],
+        "y": 480.543,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "result",
+        "page": 1,
+        "itemIndex": 41,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 34.016,
+        "right": 68.056399616,
+        "advances": [
+          34.016,
+          39.33481244,
+          45.717387368,
+          51.036199808,
+          58.482537224,
+          62.737587176,
+          68.056399616
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 42,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 68.057,
+        "right": 71.373850688,
+        "advances": [
+          68.057,
+          71.373850688
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Emphasized",
+        "page": 1,
+        "itemIndex": 44,
+        "rawStart": 0,
+        "rawEnd": 10,
+        "left": 79.334,
+        "right": 139.87140277760003,
+        "advances": [
+          79.334,
+          87.2733315118164,
+          97.19749590158689,
+          103.15199453544919,
+          109.10649316931148,
+          115.06099180317378,
+          120.02307399805903,
+          123.99273975396723,
+          128.95482194885247,
+          133.91690414373772,
+          139.87140277760003
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "upright",
+        "page": 1,
+        "itemIndex": 46,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 145.837,
+        "right": 183.9832217728,
+        "advances": [
+          145.837,
+          152.51258881023998,
+          159.18817762048,
+          163.95645534207998,
+          166.81742197504,
+          172.53935524096,
+          179.21494405119998,
+          183.9832217728
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 48,
+        "rawStart": 0,
+        "rawEnd": 5,
+        "left": 189.015,
+        "right": 218.445952704,
+        "advances": [
+          189.015,
+          196.8632540544,
+          202.7494445952,
+          207.65460337919998,
+          213.54079392,
+          218.445952704
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 49,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 218.446,
+        "right": 221.762850688,
+        "advances": [
+          218.446,
+          221.762850688
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "More",
+        "page": 1,
+        "itemIndex": 51,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 229.72573119999998,
+        "right": 256.9067882135643,
+        "advances": [
+          229.72573119999998,
+          240.79949516848916,
+          246.83973006039236,
+          251.87325913697833,
+          256.9067882135643
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 51,
+        "rawStart": 5,
+        "rawEnd": 10,
+        "left": 260.9336114748331,
+        "right": 292.1414917496663,
+        "advances": [
+          260.9336114748331,
+          268.9872579973707,
+          275.0274928892739,
+          280.0610219658599,
+          287.1079626730803,
+          292.1414917496663
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "to",
+        "page": 1,
+        "itemIndex": 51,
+        "rawStart": 11,
+        "rawEnd": 13,
+        "left": 296.1683150109351,
+        "right": 307.24207897942426,
+        "advances": [
+          296.1683150109351,
+          301.20184408752107,
+          307.24207897942426
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "test",
+        "page": 1,
+        "itemIndex": 51,
+        "rawStart": 14,
+        "rawEnd": 18,
+        "left": 311.268902240693,
+        "right": 331.403018547037,
+        "advances": [
+          311.268902240693,
+          316.302431317279,
+          321.335960393865,
+          326.369489470451,
+          331.403018547037
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "wrapping.",
+        "page": 1,
+        "itemIndex": 51,
+        "rawStart": 19,
+        "rawEnd": 28,
+        "left": 335.4298418083058,
+        "right": 387.7785442048001,
+        "advances": [
+          335.4298418083058,
+          343.4834883308434,
+          348.51701740742936,
+          354.5572522993325,
+          361.6041930065529,
+          368.65113371377333,
+          371.6712511597249,
+          378.7181918669453,
+          384.7584267588485,
+          387.7785442048001
+        ],
+        "y": 464.476,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Ordinary",
+        "page": 1,
+        "itemIndex": 52,
+        "rawStart": 0,
+        "rawEnd": 8,
+        "left": 34.016,
+        "right": 82.74403787537534,
+        "advances": [
+          34.016,
+          43.15250710163288,
+          48.22834438031781,
+          55.33451657047671,
+          58.380018937687666,
+          65.48619112784657,
+          71.5771958622685,
+          76.65303314095343,
+          82.74403787537534
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "text",
+        "page": 1,
+        "itemIndex": 52,
+        "rawStart": 9,
+        "rawEnd": 13,
+        "left": 86.80470769832328,
+        "right": 108.12322426879999,
+        "advances": [
+          86.80470769832328,
+          91.88054497700821,
+          96.95638225569314,
+          103.04738699011506,
+          108.12322426879999
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 54,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 113.9,
+        "right": 140.19091942400001,
+        "advances": [
+          113.9,
+          121.26145743872,
+          128.62291487744,
+          132.82946198528,
+          140.19091942400001
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "nested",
+        "page": 1,
+        "itemIndex": 56,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 146.828,
+        "right": 186.78453394773334,
+        "advances": [
+          146.828,
+          155.23990188373332,
+          161.54882829653334,
+          167.85775470933334,
+          173.11519338666668,
+          179.42411979946667,
+          186.78453394773334
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 56,
+        "rawStart": 7,
+        "rawEnd": 13,
+        "left": 190.9904848896,
+        "right": 222.53511695359998,
+        "advances": [
+          190.9904848896,
+          195.19643583146666,
+          200.4538745088,
+          207.81428865706667,
+          212.02023959893333,
+          216.2261905408,
+          222.53511695359998
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 57,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 222.923,
+        "right": 226.239850688,
+        "advances": [
+          222.923,
+          226.239850688
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Italic",
+        "page": 1,
+        "itemIndex": 59,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 237.077,
+        "right": 264.6063009718558,
+        "advances": [
+          237.077,
+          242.1750186984918,
+          246.25343365728526,
+          252.3710560954754,
+          255.4298673145705,
+          259.50828227336393,
+          264.6063009718558
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 59,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 268.6847159306492,
+        "right": 299.2728281216,
+        "advances": [
+          268.6847159306492,
+          276.8415458482361,
+          282.95916828642623,
+          288.0571869849181,
+          294.17480942310823,
+          299.2728281216
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ",",
+        "page": 1,
+        "itemIndex": 60,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 299.268,
+        "right": 302.58485068799996,
+        "advances": [
+          299.268,
+          302.58485068799996
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 62,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 308.834,
+        "right": 335.124919424,
+        "advances": [
+          308.834,
+          316.19545743872,
+          323.55691487744,
+          327.76346198528,
+          335.124919424
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "slanted",
+        "page": 1,
+        "itemIndex": 64,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 341.761,
+        "right": 385.08858154240005,
+        "advances": [
+          341.761,
+          346.7990908770233,
+          350.8295635786419,
+          357.88289080647445,
+          365.94383620971166,
+          370.9819270867349,
+          377.02763613916284,
+          385.08858154240005
+        ],
+        "y": 448.408,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "result",
+        "page": 1,
+        "itemIndex": 66,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 34.016,
+        "right": 68.056399616,
+        "advances": [
+          34.016,
+          39.33481244,
+          45.717387368,
+          51.036199808,
+          58.482537224,
+          62.737587176,
+          68.056399616
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 67,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 68.057,
+        "right": 71.373850688,
+        "advances": [
+          68.057,
+          71.373850688
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Emphasized",
+        "page": 1,
+        "itemIndex": 69,
+        "rawStart": 0,
+        "rawEnd": 10,
+        "left": 79.334,
+        "right": 139.87140277760003,
+        "advances": [
+          79.334,
+          87.2733315118164,
+          97.19749590158689,
+          103.15199453544919,
+          109.10649316931148,
+          115.06099180317378,
+          120.02307399805903,
+          123.99273975396723,
+          128.95482194885247,
+          133.91690414373772,
+          139.87140277760003
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "upright",
+        "page": 1,
+        "itemIndex": 71,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 145.837,
+        "right": 183.9832217728,
+        "advances": [
+          145.837,
+          152.51258881023998,
+          159.18817762048,
+          163.95645534207998,
+          166.81742197504,
+          172.53935524096,
+          179.21494405119998,
+          183.9832217728
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 73,
+        "rawStart": 0,
+        "rawEnd": 5,
+        "left": 189.015,
+        "right": 218.445952704,
+        "advances": [
+          189.015,
+          196.8632540544,
+          202.7494445952,
+          207.65460337919998,
+          213.54079392,
+          218.445952704
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 74,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 218.446,
+        "right": 221.762850688,
+        "advances": [
+          218.446,
+          221.762850688
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "More",
+        "page": 1,
+        "itemIndex": 76,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 229.72573119999998,
+        "right": 256.9067882135643,
+        "advances": [
+          229.72573119999998,
+          240.79949516848916,
+          246.83973006039236,
+          251.87325913697833,
+          256.9067882135643
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 76,
+        "rawStart": 5,
+        "rawEnd": 10,
+        "left": 260.9336114748331,
+        "right": 292.1414917496663,
+        "advances": [
+          260.9336114748331,
+          268.9872579973707,
+          275.0274928892739,
+          280.0610219658599,
+          287.1079626730803,
+          292.1414917496663
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "to",
+        "page": 1,
+        "itemIndex": 76,
+        "rawStart": 11,
+        "rawEnd": 13,
+        "left": 296.1683150109351,
+        "right": 307.24207897942426,
+        "advances": [
+          296.1683150109351,
+          301.20184408752107,
+          307.24207897942426
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "test",
+        "page": 1,
+        "itemIndex": 76,
+        "rawStart": 14,
+        "rawEnd": 18,
+        "left": 311.268902240693,
+        "right": 331.403018547037,
+        "advances": [
+          311.268902240693,
+          316.302431317279,
+          321.335960393865,
+          326.369489470451,
+          331.403018547037
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "wrapping.",
+        "page": 1,
+        "itemIndex": 76,
+        "rawStart": 19,
+        "rawEnd": 28,
+        "left": 335.4298418083058,
+        "right": 387.7785442048001,
+        "advances": [
+          335.4298418083058,
+          343.4834883308434,
+          348.51701740742936,
+          354.5572522993325,
+          361.6041930065529,
+          368.65113371377333,
+          371.6712511597249,
+          378.7181918669453,
+          384.7584267588485,
+          387.7785442048001
+        ],
+        "y": 432.34,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Ordinary",
+        "page": 1,
+        "itemIndex": 77,
+        "rawStart": 0,
+        "rawEnd": 8,
+        "left": 34.016,
+        "right": 79.23846141755615,
+        "advances": [
+          34.016,
+          42.49521151579178,
+          47.20588458012054,
+          53.80082687018081,
+          56.62723070877807,
+          63.222172998838346,
+          68.87498067603286,
+          73.58565374036164,
+          79.23846141755615
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "text",
+        "page": 1,
+        "itemIndex": 77,
+        "rawStart": 9,
+        "rawEnd": 13,
+        "left": 83.00699986901917,
+        "right": 102.79182673919999,
+        "advances": [
+          83.00699986901917,
+          87.71767293334793,
+          92.4283459976767,
+          98.08115367487122,
+          102.79182673919999
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 79,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 105.912,
+        "right": 131.183619072,
+        "advances": [
+          105.912,
+          112.98805334016001,
+          120.06410668032,
+          124.10756573184,
+          131.183619072
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "nested",
+        "page": 1,
+        "itemIndex": 81,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 134.773,
+        "right": 171.7775081429333,
+        "advances": [
+          134.773,
+          142.56342276693331,
+          148.40623984213332,
+          154.24905691733332,
+          159.11807114666667,
+          164.96088822186664,
+          171.7775081429333
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 81,
+        "rawStart": 7,
+        "rawEnd": 13,
+        "left": 175.6727195264,
+        "right": 204.88680490239997,
+        "advances": [
+          175.6727195264,
+          179.56793090986665,
+          184.43694513919996,
+          191.25356506026665,
+          195.1487764437333,
+          199.04398782719997,
+          204.88680490239997
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 82,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 205.273,
+        "right": 208.459778112,
+        "advances": [
+          205.273,
+          208.459778112
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Italic",
+        "page": 1,
+        "itemIndex": 84,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 213.403,
+        "right": 238.86223026171803,
+        "advances": [
+          213.403,
+          218.11767227068853,
+          221.88941008723933,
+          227.54701681206558,
+          230.3758201744787,
+          234.14755799102952,
+          238.86223026171803
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 84,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 242.63396807826885,
+        "right": 270.9220017024,
+        "advances": [
+          242.63396807826885,
+          250.1774437113705,
+          255.83505043619672,
+          260.54972270688523,
+          266.20732943171146,
+          270.9220017024
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ",",
+        "page": 1,
+        "itemIndex": 85,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 270.924,
+        "right": 274.110778112,
+        "advances": [
+          270.924,
+          274.110778112
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 87,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 277.391,
+        "right": 302.66261907200004,
+        "advances": [
+          277.391,
+          284.46705334016,
+          291.54310668032,
+          295.58656573184004,
+          302.66261907200004
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "slanted",
+        "page": 1,
+        "itemIndex": 89,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 306.252,
+        "right": 347.8570285056,
+        "advances": [
+          306.252,
+          311.08979401227907,
+          314.9600292221023,
+          321.732940839293,
+          329.47341125893956,
+          334.3112052712186,
+          340.1165580859535,
+          347.8570285056
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "result",
+        "page": 1,
+        "itemIndex": 91,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 351.89,
+        "right": 384.595481984,
+        "advances": [
+          351.89,
+          357.00023156,
+          363.132509432,
+          368.242740992,
+          375.397065176,
+          379.485250424,
+          384.595481984
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 92,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 384.596,
+        "right": 387.782778112,
+        "advances": [
+          384.596,
+          387.782778112
+        ],
+        "y": 416.273,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "Emphasized",
+        "page": 1,
+        "itemIndex": 94,
+        "rawStart": 0,
+        "rawEnd": 10,
+        "left": 33.382,
+        "right": 92.72043968,
+        "advances": [
+          33.382,
+          41.16409044983607,
+          50.891703512131144,
+          56.72827134950819,
+          62.56483918688525,
+          68.4014070242623,
+          73.26521355540984,
+          77.15625878032787,
+          82.0200653114754,
+          86.88387184262297,
+          92.72043968
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "upright",
+        "page": 1,
+        "itemIndex": 96,
+        "rawStart": 0,
+        "rawEnd": 7,
+        "left": 97.84100000000001,
+        "right": 135.23925664,
+        "advances": [
+          97.84100000000001,
+          104.385694912,
+          110.930389824,
+          115.605171904,
+          118.410041152,
+          124.01977964800001,
+          130.56447456,
+          135.23925664
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 98,
+        "rawStart": 0,
+        "rawEnd": 5,
+        "left": 139.42000000000002,
+        "right": 168.26192000000003,
+        "advances": [
+          139.42000000000002,
+          147.1111786666667,
+          152.8795626666667,
+          157.68654933333335,
+          163.45493333333334,
+          168.26192000000003
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 99,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 168.262,
+        "right": 171.19077614829268,
+        "advances": [
+          168.262,
+          171.19077614829268
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "More",
+        "page": 1,
+        "itemIndex": 99,
+        "rawStart": 2,
+        "rawEnd": 6,
+        "left": 175.09581101268293,
+        "right": 201.45479634731709,
+        "advances": [
+          175.09581101268293,
+          185.8346568897561,
+          191.69220918634147,
+          196.57350276682928,
+          201.45479634731709
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 99,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 205.35983121170733,
+        "right": 235.62385141073173,
+        "advances": [
+          205.35983121170733,
+          213.16990094048782,
+          219.0274532370732,
+          223.908746817561,
+          230.74255783024392,
+          235.62385141073173
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "to",
+        "page": 1,
+        "itemIndex": 99,
+        "rawStart": 13,
+        "rawEnd": 15,
+        "left": 239.52888627512198,
+        "right": 250.26773215219515,
+        "advances": [
+          239.52888627512198,
+          244.41017985560978,
+          250.26773215219515
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "test",
+        "page": 1,
+        "itemIndex": 99,
+        "rawStart": 16,
+        "rawEnd": 20,
+        "left": 254.1727670165854,
+        "right": 273.69794133853657,
+        "advances": [
+          254.1727670165854,
+          259.0540605970732,
+          263.935354177561,
+          268.8166477580488,
+          273.69794133853657
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "wrapping.",
+        "page": 1,
+        "itemIndex": 99,
+        "rawStart": 21,
+        "rawEnd": 30,
+        "left": 277.6029762029268,
+        "right": 328.36842944,
+        "advances": [
+          277.6029762029268,
+          285.41304593170736,
+          290.29433951219517,
+          296.15189180878053,
+          302.9857028214634,
+          309.8195138341464,
+          312.748289982439,
+          319.582100995122,
+          325.4396532917074,
+          328.36842944
+        ],
+        "y": 400.205,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "1",
+        "page": 1,
+        "itemIndex": 100,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 206.837,
+        "right": 212.69026592,
+        "advances": [
+          206.837,
+          212.69026592
+        ],
+        "y": 4.127999999999986,
+        "fontHeight": 11.9552
+      }
+    ],
+    "items": [
+      [
+        {
+          "str": "Test",
+          "dir": "ltr",
+          "width": 35.857956660000006,
+          "height": 17.2154,
+          "transform": [
+            17.2154,
+            0,
+            0,
+            17.2154,
+            191.754,
+            549.305
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": true
+        },
+        {
+          "str": "Ordinary text",
+          "dir": "ltr",
+          "width": 74.1072242688,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.663505618823561,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            108.12322426879997,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 26.290919424000002,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            113.9,
+            512.679
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.506941741176459,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            140.19091942400001,
+            512.679
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "nested italic",
+          "dir": "ltr",
+          "width": 75.70711695359999,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            146.828,
+            512.679
+          ],
+          "fontName": "g_d2_f3",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            222.923,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 10.624656188235303,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            226.239850688,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Italic words",
+          "dir": "ltr",
+          "width": 62.19582812160003,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            237.077,
+            512.679
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ",",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            299.268,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.126616972549061,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            302.58485068799996,
+            512.679
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 26.290919423999995,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            308.834,
+            512.679
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.505961349019647,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            335.124919424,
+            512.679
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "slanted",
+          "dir": "ltr",
+          "width": 43.32758154240001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            341.761,
+            512.679
+          ],
+          "fontName": "g_d2_f5",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            496.611
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": true
+        },
+        {
+          "str": "result",
+          "dir": "ltr",
+          "width": 34.040399616,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            496.611
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            68.057,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 7.804067952941175,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            71.373850688,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Emphasized",
+          "dir": "ltr",
+          "width": 60.537402777600015,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            79.334,
+            496.611
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.84862472784313,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            139.8714027776,
+            496.611
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": "upright",
+          "dir": "ltr",
+          "width": 38.1462217728,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            145.837,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.933115909019573,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            183.98322177280002,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "words",
+          "dir": "ltr",
+          "width": 29.43095270400001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            189.015,
+            496.611
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            218.446,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 7.806745599999998,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            221.762850688,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "More words to test wrapping.",
+          "dir": "ltr",
+          "width": 158.0528130048001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            229.72573119999998,
+            496.611
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": true
+        },
+        {
+          "str": "Ordinary text",
+          "dir": "ltr",
+          "width": 74.1072242688,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            480.543
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.663505618823561,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            108.12322426879997,
+            480.543
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 26.290919424000002,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            113.9,
+            480.543
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.506941741176459,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            140.19091942400001,
+            480.543
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "nested italic",
+          "dir": "ltr",
+          "width": 75.70711695359999,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            146.828,
+            480.543
+          ],
+          "fontName": "g_d2_f3",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            222.923,
+            480.543
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 10.624656188235303,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            226.239850688,
+            480.543
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Italic words",
+          "dir": "ltr",
+          "width": 62.19582812160003,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            237.077,
+            480.543
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ",",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            299.268,
+            480.543
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.126616972549061,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            302.58485068799996,
+            480.543
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 26.290919423999995,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            308.834,
+            480.543
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.505961349019647,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            335.124919424,
+            480.543
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "slanted",
+          "dir": "ltr",
+          "width": 43.32758154240001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            341.761,
+            480.543
+          ],
+          "fontName": "g_d2_f5",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            464.476
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": true
+        },
+        {
+          "str": "result",
+          "dir": "ltr",
+          "width": 34.040399616,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            464.476
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            68.057,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 7.804067952941175,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            71.373850688,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Emphasized",
+          "dir": "ltr",
+          "width": 60.537402777600015,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            79.334,
+            464.476
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.84862472784313,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            139.8714027776,
+            464.476
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": "upright",
+          "dir": "ltr",
+          "width": 38.1462217728,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            145.837,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.933115909019573,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            183.98322177280002,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "words",
+          "dir": "ltr",
+          "width": 29.43095270400001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            189.015,
+            464.476
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            218.446,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 7.806745599999998,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            221.762850688,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "More words to test wrapping.",
+          "dir": "ltr",
+          "width": 158.0528130048001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            229.72573119999998,
+            464.476
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": true
+        },
+        {
+          "str": "Ordinary text",
+          "dir": "ltr",
+          "width": 74.1072242688,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            448.408
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.663505618823561,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            108.12322426879997,
+            448.408
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 26.290919424000002,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            113.9,
+            448.408
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.506941741176459,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            140.19091942400001,
+            448.408
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "nested italic",
+          "dir": "ltr",
+          "width": 75.70711695359999,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            146.828,
+            448.408
+          ],
+          "fontName": "g_d2_f3",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            222.923,
+            448.408
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 10.624656188235303,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            226.239850688,
+            448.408
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Italic words",
+          "dir": "ltr",
+          "width": 62.19582812160003,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            237.077,
+            448.408
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ",",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            299.268,
+            448.408
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.126616972549061,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            302.58485068799996,
+            448.408
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 26.290919423999995,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            308.834,
+            448.408
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.505961349019647,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            335.124919424,
+            448.408
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "slanted",
+          "dir": "ltr",
+          "width": 43.32758154240001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            341.761,
+            448.408
+          ],
+          "fontName": "g_d2_f5",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            432.34
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": true
+        },
+        {
+          "str": "result",
+          "dir": "ltr",
+          "width": 34.040399616,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            34.016,
+            432.34
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            68.057,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 7.804067952941175,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            71.373850688,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Emphasized",
+          "dir": "ltr",
+          "width": 60.537402777600015,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            79.334,
+            432.34
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.84862472784313,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            139.8714027776,
+            432.34
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": "upright",
+          "dir": "ltr",
+          "width": 38.1462217728,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            145.837,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.933115909019573,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            183.98322177280002,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "words",
+          "dir": "ltr",
+          "width": 29.43095270400001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            189.015,
+            432.34
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.3168506879999997,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            218.446,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 7.806745599999998,
+          "height": 0,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            221.762850688,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "More words to test wrapping.",
+          "dir": "ltr",
+          "width": 158.0528130048001,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            229.72573119999998,
+            432.34
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": true
+        },
+        {
+          "str": "Ordinary text",
+          "dir": "ltr",
+          "width": 68.77582673919999,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            34.016,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 3.1838502661224797,
+          "height": 0,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            102.79182673919998,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 25.27161907199999,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            105.912,
+            416.273
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 3.6626335999999973,
+          "height": 0,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            131.183619072,
+            416.273
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "nested italic",
+          "dir": "ltr",
+          "width": 70.11380490239998,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            134.773,
+            416.273
+          ],
+          "fontName": "g_d2_f3",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.186778112,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            205.273,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.044103967346921,
+          "height": 0,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            208.459778112,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Italic words",
+          "dir": "ltr",
+          "width": 57.51900170240002,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            213.403,
+            416.273
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ",",
+          "dir": "ltr",
+          "width": 3.186778112,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            270.924,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 3.3471651918367638,
+          "height": 0,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            274.110778112,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 25.271619072000018,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            277.391,
+            416.273
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 3.662633599999968,
+          "height": 0,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            302.66261907200004,
+            416.273
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "slanted",
+          "dir": "ltr",
+          "width": 41.60502850559999,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            306.252,
+            416.273
+          ],
+          "fontName": "g_d2_f5",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.11527703510197,
+          "height": 0,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            347.85702850560006,
+            416.273
+          ],
+          "fontName": "g_d2_f5",
+          "hasEOL": false
+        },
+        {
+          "str": "result",
+          "dir": "ltr",
+          "width": 32.705481984,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            351.89,
+            416.273
+          ],
+          "fontName": "g_d2_f1",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.186778112,
+          "height": 11.9552,
+          "transform": [
+            11.716096,
+            0,
+            0,
+            11.9552,
+            384.596,
+            416.273
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            33.382,
+            400.205
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": true
+        },
+        {
+          "str": "Emphasized",
+          "dir": "ltr",
+          "width": 59.33843968000001,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            33.382,
+            400.205
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 5.12056032000001,
+          "height": 0,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            92.72043968,
+            400.205
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": "upright",
+          "dir": "ltr",
+          "width": 37.39825664,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            97.84100000000001,
+            400.205
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.180743360000008,
+          "height": 0,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            135.23925664,
+            400.205
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "words",
+          "dir": "ltr",
+          "width": 28.841920000000005,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            139.42000000000002,
+            400.205
+          ],
+          "fontName": "g_d2_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ". More words to test wrapping.",
+          "dir": "ltr",
+          "width": 160.10642944000003,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            168.262,
+            400.205
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": true
+        },
+        {
+          "str": "1",
+          "dir": "ltr",
+          "width": 5.85326592,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            206.837,
+            4.127999999999986
+          ],
+          "fontName": "g_d2_f2",
+          "hasEOL": false
+        }
+      ]
+    ],
+    "positions": "0,1,1,5357626,33724898\n1,1,1,7492444,33724898\n2,1,1,9658388,33724898\n3,1,1,12160899,33724898\n4,1,1,14664038,33724898\n5,1,1,15594885,33724898\n6,1,1,17361131,33724898\n7,1,1,19685871,33724898\n8,1,1,20315078,33724898\n9,1,1,22481022,33724898\n10,1,1,25359646,33724898\n11,1,1,4476910,32667939\n12,1,1,5218763,32667939\n13,1,1,9593401,32667939\n14,1,1,12102932,32667939\n15,1,1,14369766,32667939\n16,1,1,14587953,32667939\n17,1,1,16878599,32667939\n18,1,1,19185978,32667939\n19,1,1,20201301,32667939\n20,1,1,21788231,32667939\n21,1,1,25509033,32667939\n22,1,1,5357626,31610980\n23,1,1,7492444,31610980\n24,1,1,9658388,31610980\n25,1,1,12160899,31610980\n26,1,1,14664038,31610980\n27,1,1,15594885,31610980\n28,1,1,17361131,31610980\n29,1,1,19685871,31610980\n30,1,1,20315078,31610980\n31,1,1,22481022,31610980\n32,1,1,25359646,31610980\n33,1,1,4476910,30554021\n34,1,1,5218763,30554021\n35,1,1,9593401,30554021\n36,1,1,12102932,30554021\n37,1,1,14369766,30554021\n38,1,1,14587953,30554021\n39,1,1,16878599,30554021\n40,1,1,19185978,30554021\n41,1,1,20201301,30554021\n42,1,1,21788231,30554021\n43,1,1,25509033,30554021\n44,1,1,5357626,29497062\n45,1,1,7492444,29497062\n46,1,1,9658388,29497062\n47,1,1,12160899,29497062\n48,1,1,14664038,29497062\n49,1,1,15594885,29497062\n50,1,1,17361131,29497062\n51,1,1,19685871,29497062\n52,1,1,20315078,29497062\n53,1,1,22481022,29497062\n54,1,1,25359646,29497062\n55,1,1,4476910,28440103\n56,1,1,5218763,28440103\n57,1,1,9593401,28440103\n58,1,1,12102932,28440103\n59,1,1,14369766,28440103\n60,1,1,14587953,28440103\n61,1,1,16878599,28440103\n62,1,1,19185978,28440103\n63,1,1,20201301,28440103\n64,1,1,21788231,28440103\n65,1,1,25509033,28440103\n66,1,1,5235276,27383144\n67,1,1,6967076,27383144\n68,1,1,8865617,27383144\n69,1,1,11268172,27383144\n70,1,1,13503192,27383144\n71,1,1,14038033,27383144\n72,1,1,15735013,27383144\n73,1,1,17821844,27383144\n74,1,1,18247287,27383144\n75,1,1,20145827,27383144\n76,1,1,22911702,27383144\n77,1,1,25299402,27383144\n78,1,1,2195934,26326185\n79,1,1,6436132,26326185\n80,1,1,8896039,26326185\n81,1,1,11068555,26326185\n82,1,1,11282464,26326185\n83,1,1,13357036,26326185\n84,1,1,15564496,26326185\n85,1,1,16505654,26326185\n86,1,1,18007211,26326185\n87,1,1,21600801,26326185\n"
+  },
+  {
+    "name": "tiny-fonts",
+    "instrumented": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\n\n\\newwrite\\AxiomNavInternalFile\n\\immediate\\openout\\AxiomNavInternalFile=\\jobname.axmap\n\\newcount\\AxiomNavInternalPage\n\\AddToHook{shipout/before}{\\global\\advance\\AxiomNavInternalPage by 1}\n\\protected\\def\\AxiomNavInternalMark#1#2{\\pdfsavepos\\write\\AxiomNavInternalFile{#1,#2,\\the\\AxiomNavInternalPage,\\the\\pdflastxpos,\\the\\pdflastypos}}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\begin{center}{\\Large\\bfseries Test}\\end{center}\n{\\AxiomNavInternalMark{0}{0}\\fontsize{6}{8}\\AxiomNavInternalMark{0}{1}\\AxiomNavInternalMark{1}{0}\\selectfont \\AxiomNavInternalMark{1}{1}Small \\textit{\\AxiomNavInternalMark{2}{1}italic\\AxiomNavInternalMark{3}{1} words\\AxiomNavInternalMark{4}{1}}, \\textbf{\\AxiomNavInternalMark{5}{1}bold\\AxiomNavInternalMark{6}{1} words\\AxiomNavInternalMark{7}{1}}.\\AxiomNavInternalMark{8}{1} Adjacent \\textit{\\AxiomNavInternalMark{9}{1}one}\\AxiomNavInternalMark{10}{1}{two\\AxiomNavInternalMark{11}{1}}. \\textbf{\\AxiomNavInternalMark{12}{1}bold \\textit{\\AxiomNavInternalMark{13}{1}nested\\AxiomNavInternalMark{14}{1} italic}\\AxiomNavInternalMark{15}{1}}.\\AxiomNavInternalMark{16}{1}} Ordinary\\AxiomNavInternalMark{17}{1} twelve-point \\textit{\\AxiomNavInternalMark{18}{1}italic\\AxiomNavInternalMark{19}{1} words\\AxiomNavInternalMark{20}{1}}.\\AxiomNavInternalMark{21}{1}\n\\end{document}\n",
+    "differences": [],
+    "status": 0,
+    "mapped": true,
+    "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg)) (/tex/geometry.sty\n(/tex/ifvtex.sty (/tex/iftex.sty))) (/tex/t1lmr.fd) (/tex/l3backend-pdftex.def)\n (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\n[1{/tex/pdftex.map}] (main.aux) ){/tex/lm-ec.enc}</tex/lmbx12.pfb></tex/lmbx6.p\nfb></tex/lmbxi10.pfb></tex/lmr12.pfb></tex/lmr6.pfb></tex/lmri12.pfb></tex/lmri\n7.pfb>\nOutput written on main.pdf (1 page, 134198 bytes).\nTranscript written on main.log.\n",
+    "entries": [
+      {
+        "id": 0,
+        "start": 1,
+        "end": 16,
+        "kind": "command",
+        "expected": "",
+        "exact": false,
+        "endOnly": false
+      },
+      {
+        "id": 1,
+        "start": 16,
+        "end": 28,
+        "kind": "command",
+        "expected": "",
+        "exact": false,
+        "endOnly": false
+      },
+      {
+        "id": 2,
+        "start": 28,
+        "end": 33,
+        "kind": "text",
+        "expected": "Small",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 3,
+        "start": 42,
+        "end": 48,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 4,
+        "start": 49,
+        "end": 54,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 5,
+        "start": 55,
+        "end": 56,
+        "kind": "text",
+        "expected": ",",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 6,
+        "start": 65,
+        "end": 69,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 7,
+        "start": 70,
+        "end": 75,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 8,
+        "start": 76,
+        "end": 77,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 9,
+        "start": 78,
+        "end": 86,
+        "kind": "text",
+        "expected": "Adjacent",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 10,
+        "start": 95,
+        "end": 98,
+        "kind": "text",
+        "expected": "one",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 11,
+        "start": 100,
+        "end": 103,
+        "kind": "text",
+        "expected": "two",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 12,
+        "start": 104,
+        "end": 105,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 13,
+        "start": 114,
+        "end": 118,
+        "kind": "text",
+        "expected": "bold",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 14,
+        "start": 127,
+        "end": 133,
+        "kind": "text",
+        "expected": "nested",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 15,
+        "start": 134,
+        "end": 140,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 16,
+        "start": 142,
+        "end": 143,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 17,
+        "start": 145,
+        "end": 153,
+        "kind": "text",
+        "expected": "Ordinary",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 18,
+        "start": 154,
+        "end": 166,
+        "kind": "text",
+        "expected": "twelve-point",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      {
+        "id": 19,
+        "start": 175,
+        "end": 181,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 20,
+        "start": 182,
+        "end": 187,
+        "kind": "text",
+        "expected": "words",
+        "exact": true,
+        "endOnly": true
+      },
+      {
+        "id": 21,
+        "start": 188,
+        "end": 189,
+        "kind": "text",
+        "expected": ".",
+        "exact": true,
+        "endOnly": true
+      }
+    ],
+    "regions": 22,
+    "missing": [],
+    "words": [
+      {
+        "text": "Test",
+        "page": 1,
+        "itemIndex": 0,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 191.754,
+        "right": 227.61195666,
+        "advances": [
+          191.754,
+          204.02119569947368,
+          212.51386964526316,
+          220.06291315263158,
+          227.61195666
+        ],
+        "y": 549.305,
+        "fontHeight": 17.2154
+      },
+      {
+        "text": "Small",
+        "page": 1,
+        "itemIndex": 2,
+        "rawStart": 0,
+        "rawEnd": 5,
+        "left": 34.016,
+        "right": 52.2501427712,
+        "advances": [
+          34.016,
+          38.06803172693333,
+          44.14607931733333,
+          48.19811104426667,
+          50.22412690773333,
+          52.2501427712
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 4,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 55.051,
+        "right": 70.21817369600001,
+        "advances": [
+          55.051,
+          57.07328982613333,
+          59.09557965226667,
+          63.140159304533334,
+          65.16244913066667,
+          67.1847389568,
+          70.21817369600001
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 4,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 72.24046352213334,
+        "right": 91.45221687040001,
+        "advances": [
+          72.24046352213334,
+          77.29618808746667,
+          81.34076773973334,
+          84.37420247893334,
+          88.4187821312,
+          91.45221687040001
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": ",",
+        "page": 1,
+        "itemIndex": 5,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 91.453,
+        "right": 93.5979780736,
+        "advances": [
+          91.453,
+          93.5979780736
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 7,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 96.476,
+        "right": 113.28437849403076,
+        "advances": [
+          96.476,
+          101.72861827938462,
+          105.93071290289231,
+          108.03176021464616,
+          113.28437849403076
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 7,
+        "rawStart": 5,
+        "rawEnd": 10,
+        "left": 115.3854258057846,
+        "right": 137.44642257919998,
+        "advances": [
+          115.3854258057846,
+          121.68856774104614,
+          125.89066236455383,
+          129.0422333321846,
+          134.29485161156921,
+          137.44642257919998
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 8,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 137.447,
+        "right": 139.5919780736,
+        "advances": [
+          137.447,
+          139.5919780736
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "Adjacent",
+        "page": 1,
+        "itemIndex": 10,
+        "rawStart": 0,
+        "rawEnd": 8,
+        "left": 143.78681864959998,
+        "right": 172.7757278336,
+        "advances": [
+          143.78681864959998,
+          148.96340957531427,
+          153.1046823158857,
+          155.1753186861714,
+          159.31659142674283,
+          162.4225459821714,
+          165.5285005376,
+          169.66977327817142,
+          172.7757278336
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "one",
+        "page": 1,
+        "itemIndex": 12,
+        "rawStart": 0,
+        "rawEnd": 3,
+        "left": 175.574,
+        "right": 186.60679654400002,
+        "advances": [
+          175.574,
+          179.585926016,
+          183.59785203200002,
+          186.60679654400002
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "two.",
+        "page": 1,
+        "itemIndex": 13,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 186.749,
+        "right": 200.47795715840002,
+        "advances": [
+          186.749,
+          189.6909193910857,
+          194.59411837622858,
+          198.51667756434287,
+          200.47795715840002
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "bold",
+        "page": 1,
+        "itemIndex": 15,
+        "rawStart": 0,
+        "rawEnd": 4,
+        "left": 204.671,
+        "right": 220.89552147199998,
+        "advances": [
+          204.671,
+          209.74116296,
+          213.797293328,
+          215.82535851199998,
+          220.89552147199998
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "nested",
+        "page": 1,
+        "itemIndex": 17,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 224.053,
+        "right": 243.64511401386665,
+        "advances": [
+          224.053,
+          228.17765558186667,
+          231.27114726826665,
+          234.36463895466665,
+          236.4269667456,
+          239.520458432,
+          243.64511401386665
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 17,
+        "rawStart": 7,
+        "rawEnd": 13,
+        "left": 245.7074418048,
+        "right": 261.1749002368,
+        "advances": [
+          245.7074418048,
+          247.76976959573332,
+          249.83209738666665,
+          253.95675296853332,
+          256.01908075946665,
+          258.0814085504,
+          261.1749002368
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 18,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 261.366,
+        "right": 263.5109780736,
+        "advances": [
+          261.366,
+          263.5109780736
+        ],
+        "y": 512.679,
+        "fontHeight": 5.9776
+      },
+      {
+        "text": "Ordinary",
+        "page": 1,
+        "itemIndex": 20,
+        "rawStart": 0,
+        "rawEnd": 8,
+        "left": 270.275,
+        "right": 318.0881090961655,
+        "advances": [
+          270.275,
+          279.239957955531,
+          284.2204901530483,
+          291.1932352295724,
+          294.1815545480828,
+          301.1542996246069,
+          307.1309382616276,
+          312.1114704591448,
+          318.0881090961655
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "twelve-point",
+        "page": 1,
+        "itemIndex": 20,
+        "rawStart": 9,
+        "rawEnd": 21,
+        "left": 322.0725348541793,
+        "right": 385.82334698240004,
+        "advances": [
+          322.0725348541793,
+          327.05306705169653,
+          335.02191856772413,
+          340.0024507652414,
+          342.9907700837517,
+          348.9674087207724,
+          353.9479409182897,
+          357.93236667630345,
+          364.9051117528276,
+          370.8817503898483,
+          373.87006970835864,
+          380.8428147848828,
+          385.82334698240004
+        ],
+        "y": 512.679,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "italic",
+        "page": 1,
+        "itemIndex": 22,
+        "rawStart": 0,
+        "rawEnd": 6,
+        "left": 33.263,
+        "right": 58.583117333333334,
+        "advances": [
+          33.263,
+          37.15840266666667,
+          41.05380533333333,
+          46.89690933333333,
+          49.81846133333333,
+          53.713864,
+          58.583117333333334
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "words",
+        "page": 1,
+        "itemIndex": 22,
+        "rawStart": 7,
+        "rawEnd": 12,
+        "left": 62.47852,
+        "right": 91.69404,
+        "advances": [
+          62.47852,
+          70.26932533333334,
+          76.11242933333334,
+          80.98168266666667,
+          86.82478666666668,
+          91.69404
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": ".",
+        "page": 1,
+        "itemIndex": 23,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 91.693,
+        "right": 94.9448144,
+        "advances": [
+          91.693,
+          94.9448144
+        ],
+        "y": 496.611,
+        "fontHeight": 11.9552
+      },
+      {
+        "text": "1",
+        "page": 1,
+        "itemIndex": 24,
+        "rawStart": 0,
+        "rawEnd": 1,
+        "left": 206.837,
+        "right": 212.69026592,
+        "advances": [
+          206.837,
+          212.69026592
+        ],
+        "y": 4.127999999999986,
+        "fontHeight": 11.9552
+      }
+    ],
+    "items": [
+      [
+        {
+          "str": "Test",
+          "dir": "ltr",
+          "width": 35.857956660000006,
+          "height": 17.2154,
+          "transform": [
+            17.2154,
+            0,
+            0,
+            17.2154,
+            191.754,
+            549.305
+          ],
+          "fontName": "g_d5_f1",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            34.016,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": true
+        },
+        {
+          "str": "Small",
+          "dir": "ltr",
+          "width": 18.2341427712,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            34.016,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 2.7459384596078484,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            52.2501427712,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "italic words",
+          "dir": "ltr",
+          "width": 36.401216870400006,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            55.051,
+            512.679
+          ],
+          "fontName": "g_d5_f3",
+          "hasEOL": false
+        },
+        {
+          "str": ",",
+          "dir": "ltr",
+          "width": 2.1449780736,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            91.453,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 2.821590123921564,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            93.5979780736,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold words",
+          "dir": "ltr",
+          "width": 40.97042257919999,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            96.476,
+            512.679
+          ],
+          "fontName": "g_d5_f4",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 2.1449780736,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            137.447,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.11258879999999,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            139.5919780736,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Adjacent",
+          "dir": "ltr",
+          "width": 28.98890918400002,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            143.78681864959998,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 2.743404084705893,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            172.7757278336,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "one",
+          "dir": "ltr",
+          "width": 11.032796544,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            175.574,
+            512.679
+          ],
+          "fontName": "g_d5_f3",
+          "hasEOL": false
+        },
+        {
+          "str": "two.",
+          "dir": "ltr",
+          "width": 13.728957158400013,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            186.749,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 4.110826315294093,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            200.47795715840002,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "bold",
+          "dir": "ltr",
+          "width": 16.224521471999996,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            204.671,
+            512.679
+          ],
+          "fontName": "g_d5_f4",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 3.095567184313738,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            220.89552147199998,
+            512.679
+          ],
+          "fontName": "g_d5_f4",
+          "hasEOL": false
+        },
+        {
+          "str": "nested italic",
+          "dir": "ltr",
+          "width": 37.12190023679998,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            224.053,
+            512.679
+          ],
+          "fontName": "g_d5_f5",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 2.1449780736,
+          "height": 5.9776,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            261.366,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": " ",
+          "dir": "ltr",
+          "width": 6.631394045490201,
+          "height": 0,
+          "transform": [
+            6.0971519999999995,
+            0,
+            0,
+            5.9776,
+            263.5109780736,
+            512.679
+          ],
+          "fontName": "g_d5_f2",
+          "hasEOL": false
+        },
+        {
+          "str": "Ordinary twelve-point",
+          "dir": "ltr",
+          "width": 115.54834698240006,
+          "height": 11.9552,
+          "transform": [
+            12.194303999999999,
+            0,
+            0,
+            11.9552,
+            270.275,
+            512.679
+          ],
+          "fontName": "g_d5_f6",
+          "hasEOL": false
+        },
+        {
+          "str": "",
+          "dir": "ltr",
+          "width": 0,
+          "height": 0,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            33.263,
+            496.611
+          ],
+          "fontName": "g_d5_f7",
+          "hasEOL": true
+        },
+        {
+          "str": "italic words",
+          "dir": "ltr",
+          "width": 58.43104000000001,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            33.263,
+            496.611
+          ],
+          "fontName": "g_d5_f7",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 3.2518143999999998,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            91.693,
+            496.611
+          ],
+          "fontName": "g_d5_f6",
+          "hasEOL": true
+        },
+        {
+          "str": "1",
+          "dir": "ltr",
+          "width": 5.85326592,
+          "height": 11.9552,
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            206.837,
+            4.127999999999986
+          ],
+          "fontName": "g_d5_f6",
+          "hasEOL": false
+        }
+      ]
+    ],
+    "positions": "0,0,1,2237615,35282261\n0,1,1,2237615,35282261\n1,0,1,2237615,35282261\n1,1,1,2237615,35282261\n2,1,1,3621355,33724898\n3,1,1,4660664,33724898\n4,1,1,6015910,33724898\n5,1,1,6346356,33724898\n6,1,1,7413533,33724898\n7,1,1,9041508,33724898\n8,1,1,9182621,33724898\n9,1,1,11549582,33724898\n10,1,1,12284691,33724898\n11,1,1,13046504,33724898\n12,1,1,13463610,33724898\n13,1,1,14738615,33724898\n14,1,1,15989868,33724898\n15,1,1,17193129,33724898\n16,1,1,17334242,33724898\n17,1,1,20899191,33724898\n18,1,1,2188070,32667939\n19,1,1,3859236,32667939\n20,1,1,6031752,32667939\n21,1,1,6245661,32667939\n"
+  }
+]

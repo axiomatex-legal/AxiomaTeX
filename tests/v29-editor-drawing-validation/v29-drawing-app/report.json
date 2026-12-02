@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "name": "Draw + opens an independent editable pane and retains its originating note while another pane has focus",
+      "ok": true
+    },
+    {
+      "name": "A real offline PDF includes the centered transparent drawing and its caption",
+      "ok": true
+    },
+    {
+      "name": "Figure size edits the existing Live figure while preserving its caption and attachment",
+      "ok": true
+    },
+    {
+      "name": "Duplicate panes synchronize edits in both directions without overwriting the saved drawing",
+      "ok": true
+    },
+    {
+      "name": "JSON backup import preserves colliding editable drawings and deduplicates a repeated recovery",
+      "ok": true
+    },
+    {
+      "name": "Closing and reopening a drawing pane preserves editable project data in the vault",
+      "ok": true
+    },
+    {
+      "name": "Drawing projects and the originating editor survive an app reload",
+      "ok": true
+    },
+    {
+      "name": "Switching the originating editor to another note cannot silently redirect its drawing",
+      "ok": true
+    },
+    {
+      "name": "Draw + and insertion work in Beamer, and the note drawing survives mode switches",
+      "ok": true
+    },
+    {
+      "name": "A late attachment result from the old vault cannot insert into the new vault",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "attachmentWrites": [
+    {
+      "vaultId": "legacy",
+      "path": "attachments/Drawing.png",
+      "width": 604,
+      "height": 220
+    },
+    {
+      "vaultId": "legacy",
+      "path": "attachments/Drawing-1.png",
+      "width": 604,
+      "height": 220
+    },
+    {
+      "vaultId": "legacy",
+      "path": "attachments/Drawing-2.png",
+      "width": 604,
+      "height": 229
+    }
+  ],
+  "scope": "Full app Chromium; real filesystem VaultStore and PNG validation; real offline PDFLaTeX; explicit local Native bridge; no native Windows execution"
+}

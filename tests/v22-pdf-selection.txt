@@ -1,0 +1,29 @@
+{"name":"Original PDF and mapped text geometry match at DPR 1","ok":true,"ms":1794}
+{"name":"PDF word selection at width 600, DPR 1","ok":true}
+{"name":"Double-click selects the second occurrence at width 600, DPR 1","ok":true}
+{"name":"Alias display maps to the original link at width 600, DPR 1","ok":true}
+{"name":"PDF word selection at width 380, DPR 1","ok":true}
+{"name":"Double-click selects the second occurrence at width 380, DPR 1","ok":true}
+{"name":"Alias display maps to the original link at width 380, DPR 1","ok":true}
+{"name":"PDF word selection at width 820, DPR 1","ok":true}
+{"name":"Double-click selects the second occurrence at width 820, DPR 1","ok":true}
+{"name":"Alias display maps to the original link at width 820, DPR 1","ok":true}
+{"name":"Generated title does not navigate to unrelated source at DPR 1","ok":true}
+{"name":"Clicking blank PDF background does not navigate at DPR 1","ok":true}
+{"name":"Superseded page rendering releases jobs at DPR 1","ok":true}
+{"name":"Unsupported marker consumption retains the original PDF","ok":true}
+{"name":"Both printed halves of a hyphenated word navigate to its complete source word","ok":true}
+{"name":"Adjacent measure measurement measure use the clicked source occurrence","ok":true}
+{"name":"Original PDF and mapped text geometry match at DPR 2","ok":true,"ms":1550}
+{"name":"PDF word selection at width 600, DPR 2","ok":true}
+{"name":"Double-click selects the second occurrence at width 600, DPR 2","ok":true}
+{"name":"Alias display maps to the original link at width 600, DPR 2","ok":true}
+{"name":"PDF word selection at width 380, DPR 2","ok":true}
+{"name":"Double-click selects the second occurrence at width 380, DPR 2","ok":true}
+{"name":"Alias display maps to the original link at width 380, DPR 2","ok":true}
+{"name":"PDF word selection at width 820, DPR 2","ok":true}
+{"name":"Double-click selects the second occurrence at width 820, DPR 2","ok":true}
+{"name":"Alias display maps to the original link at width 820, DPR 2","ok":true}
+{"name":"Generated title does not navigate to unrelated source at DPR 2","ok":true}
+{"name":"Clicking blank PDF background does not navigate at DPR 2","ok":true}
+{"name":"Superseded page rendering releases jobs at DPR 2","ok":true}

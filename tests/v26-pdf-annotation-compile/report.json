@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "name": "Shared annotation compiler preserves custom packages, class, inherited preamble, image, identity and layout",
+      "ok": true,
+      "mainPages": 1,
+      "images": 1,
+      "paper": "Letter landscape",
+      "customClass": true,
+      "identity": true
+    },
+    {
+      "name": "Frozen shared and local preambles compile together and remain portable without changing raw note source",
+      "ok": true,
+      "frozenContext": true,
+      "sharedAndLocal": true,
+      "exactSource": true
+    },
+    {
+      "name": "PDF text highlights from Annotation Notes survive their separately compiled appendix PDFs",
+      "ok": true,
+      "nativeHighlights": 1
+    },
+    {
+      "name": "Compiler reports real LaTeX diagnostics and blocks changed vaults and cancelled exports",
+      "ok": true,
+      "diagnostic": "“Portable annotation” could not be typeset. Undefined control sequence. You can still export highlights and LaTeX source comments.",
+      "staleVaultRejected": true,
+      "cancellation": true
+    },
+    {
+      "name": "Actual background worker exports compiled notes without detaching caller bytes or blocking UI timers",
+      "ok": true,
+      "timerTicks": 22,
+      "callerBuffersIntact": true,
+      "appendixHighlights": true
+    },
+    {
+      "name": "Background worker cancellation terminates the job and malformed data returns an actionable error",
+      "ok": true,
+      "cancelled": true,
+      "invalidFingerprintRejected": true,
+      "originalBytes": 2484
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "scope": "Actual PDFLaTeX, custom vault package/class, inherited preamble, image, typography/layout/identity, persistent note PDF highlight, dedicated export Web Worker, cancellation and original-byte preservation."
+}

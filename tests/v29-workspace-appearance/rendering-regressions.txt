@@ -1,0 +1,19 @@
+✔ exactly 1000 selection fragments succeed; one more rejects instead of truncating (14.139879ms)
+✔ the local PDF adapter rejects a 1100-run single-page selection (4.054767ms)
+✔ closing the engine cancels queued work but permits newly submitted work (4.399528ms)
+✔ closing during engine load prevents a request from reaching the replacement worker (0.618687ms)
+✔ every layout inserts one editable frame while preserving source and stable existing IDs (32.593909ms)
+✔ speaker notes survive duplication and remain ordinary source without changing other frame IDs (26.887575ms)
+✔ speaker note editing refuses overlay commands, multiple notes, and unbalanced braces (2.59835ms)
+✔ notebook joins notes by document and anchor and searches body, quote, and page (0.44521ms)
+✔ annotation templates are source-only drafts with predictable fallback (0.328397ms)
+✔ portable annotation sources over old250k limit round-trip and 10001 lines reject (191.461906ms)
+✔ automatic Beamer envelopes do not grow an already valid document beyond10000 lines (78.220768ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 489.7628

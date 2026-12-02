@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "visible Annotation Note rename updates normal wikilinks, graph, recoverable history and native PDF comments",
+      "ok": true
+    },
+    {
+      "name": "duplicate annotation titles use ordinary validation and keep the existing name",
+      "ok": true
+    },
+    {
+      "name": "compiled inherited text is editable and Apply saves an isolated complete context with deletions",
+      "ok": true
+    },
+    {
+      "name": "a rejected compiled-preamble save keeps the draft, rolls back the saved note, and can retry",
+      "ok": true
+    },
+    {
+      "name": "Revert discards only the unapplied draft and reload preserves the local context",
+      "ok": true
+    },
+    {
+      "name": "later global changes stay out of local context and native PDF copies until inheritance is explicitly resumed",
+      "ok": true
+    },
+    {
+      "name": "a changed inherited context rejects an outdated draft until explicit Revert",
+      "ok": true
+    },
+    {
+      "name": "rejected Annotation Note rename does not change saved or open linked notes",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "scope": "Real Chromium note editor, filesystem VaultStore and NoteHistory, regenerated managed PDF comments inspected using pdf-lib; no native Windows execution or full TeX-layout claim."
+}

@@ -1,0 +1,82 @@
+\PassOptionsToPackage{T1}{fontenc}
+\PassOptionsToPackage{utf8}{inputenc}
+\documentclass[aspectratio=169,11pt]{beamer}
+% AXIOMATEX BEAMER SETTINGS BEGIN
+% settings: {"aspectRatio":"169","fontSize":11,"theme":"default","themeStyle":"custom","fontFamily":"lm-sans","accentColor":"#386657","paperColor":"#ffffff","textColorMode":"auto","textColor":"#000000","margin":8,"showPageNumbers":true,"followAppearance":false}
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{AxiomaTeXAccent}{HTML}{386657}
+\definecolor{AxiomaTeXPaper}{HTML}{ffffff}
+\definecolor{AxiomaTeXInk}{HTML}{000000}
+\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}
+\setbeamercolor{structure}{fg=AxiomaTeXAccent}
+\setbeamercolor{frametitle}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamercolor{title}{fg=AxiomaTeXInk}
+\setbeamercolor{block title}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!20!AxiomaTeXPaper}
+\setbeamercolor{block body}{fg=AxiomaTeXInk,bg=AxiomaTeXAccent!7!AxiomaTeXPaper}
+\setbeamercolor{page number in head/foot}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.2ex,rightskip=2mm]{page number in head/foot}\hfill\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+% AXIOMATEX BEAMER SETTINGS END
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx}
+\title{Untitled presentation}
+\author{}
+\date{}
+\newcommand{\R}{\mathbb{R}}
+
+\IfFileExists{sansmathaccent.map}{\pdfmapfile{+sansmathaccent.map}}{}
+
+% AXIOMATEX DOCUMENT IDENTITY BEGIN
+% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22Derivation%20replay%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D
+\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]
+\RemoveFromHook{shipout/foreground}[axiomatex-watermark]
+% AXIOMATEX DOCUMENT IDENTITY END
+
+\begin{document}
+
+\begin{frame}{Step 1}
+\relax % AXIOMATEX FRAME BODY frame-e28002a3-a2a7-4293-9377-f1390649bb21
+% AXIOMATEX DERIVATION replay-bffbd79a-9328-46bb-9dd4-fdd46990cfd1 step-e3d1fa1b-b9d0-42c6-a5da-b1610d98019a BEGIN
+Let $x\in\R$ and $x>0$.
+
+% AXIOMATEX DERIVATION replay-bffbd79a-9328-46bb-9dd4-fdd46990cfd1 step-e3d1fa1b-b9d0-42c6-a5da-b1610d98019a END
+
+Stage one explanation.
+% AXIOMATEX FRAME END frame-e28002a3-a2a7-4293-9377-f1390649bb21
+\end{frame}
+
+\begin{frame}{Step 2}
+\relax % AXIOMATEX FRAME BODY frame-88ffe57e-ed63-4b10-b901-eb97a949acdf
+
+% AXIOMATEX DERIVATION replay-bffbd79a-9328-46bb-9dd4-fdd46990cfd1 step-75d07a99-3fa4-42a9-9e03-9a4a60657fd7 BEGIN
+\begin{align*}
+ (x+1)^2 &= x^2+2x+1,\\
+ (x-1)^2 &= x^2-2x+1.
+\end{align*}
+
+% AXIOMATEX DERIVATION replay-bffbd79a-9328-46bb-9dd4-fdd46990cfd1 step-75d07a99-3fa4-42a9-9e03-9a4a60657fd7 END
+% AXIOMATEX FRAME END frame-88ffe57e-ed63-4b10-b901-eb97a949acdf
+\end{frame}
+
+\begin{frame}{Step 3}
+\relax % AXIOMATEX FRAME BODY frame-4dcfe234-7f2d-4fd5-9a2b-acc18f773307
+
+% AXIOMATEX DERIVATION replay-bffbd79a-9328-46bb-9dd4-fdd46990cfd1 step-6edf288e-1442-4c02-ae76-08ba502ddd11 BEGIN
+Their difference is $4x$.
+% AXIOMATEX DERIVATION replay-bffbd79a-9328-46bb-9dd4-fdd46990cfd1 step-6edf288e-1442-4c02-ae76-08ba502ddd11 END
+
+Stage three conclusion.
+% AXIOMATEX FRAME END frame-4dcfe234-7f2d-4fd5-9a2b-acc18f773307
+\end{frame}
+
+\end{document}

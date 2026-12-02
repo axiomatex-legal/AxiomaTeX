@@ -1,0 +1,428 @@
+{
+  "scope": "Largest input-event intervals from two isolated diagnostic runs. Lane durations can overlap and must not be added. Renderer store-call duration includes encoding/callbacks; transfer wait is between that call returning and native handler start, not measured CPU. Worker post markers do not measure complete update/backlink callback CPU. Native before-input-event hook observed no events for this CDP input path; conclusions use actual renderer input events and shared epochs.",
+  "runs": [
+    {
+      "mode": "immediate",
+      "sourceReport": "tests/v31-vault-typing-timeline-immediate.json",
+      "topFiveGaps": [
+        {
+          "fromCharacter": 31,
+          "toCharacter": 32,
+          "startMs": 1961.03,
+          "endMs": 2207.04,
+          "gapMs": 246.01,
+          "rendererStoreCalls": [
+            {
+              "method": "autosave",
+              "capturedChars": 31,
+              "startMs": 1988.37,
+              "endMs": 2071.74,
+              "overlapMs": 83.37
+            }
+          ],
+          "nativeSlices": [
+            {
+              "phase": 0,
+              "startMs": 2096.13,
+              "endMs": 2123.11,
+              "overlapMs": 26.98
+            },
+            {
+              "phase": 1,
+              "startMs": 2126.65,
+              "endMs": 2197.14,
+              "overlapMs": 70.49
+            }
+          ],
+          "nativeYields": [
+            {
+              "phase": 0,
+              "startMs": 2123.22,
+              "endMs": 2126.49,
+              "overlapMs": 3.27
+            },
+            {
+              "phase": 1,
+              "startMs": 2197.15,
+              "endMs": 2210.02,
+              "overlapMs": 9.89
+            }
+          ],
+          "betweenRendererReturnAndNativeStart": [
+            {
+              "startMs": 2071.74,
+              "endMs": 2095.81,
+              "overlapMs": 24.07
+            }
+          ],
+          "workerPostMarkers": [
+            {
+              "kind": "worker-update",
+              "timeMs": 2154.11,
+              "upserts": 1
+            },
+            {
+              "kind": "worker-backlinks",
+              "timeMs": 2157.18,
+              "upserts": null
+            }
+          ],
+          "ackMarkers": []
+        },
+        {
+          "fromCharacter": 61,
+          "toCharacter": 62,
+          "startMs": 4385.69,
+          "endMs": 4614.11,
+          "gapMs": 228.42,
+          "rendererStoreCalls": [],
+          "nativeSlices": [
+            {
+              "phase": 2,
+              "startMs": 4379.76,
+              "endMs": 4540.03,
+              "overlapMs": 154.34
+            }
+          ],
+          "nativeYields": [],
+          "betweenRendererReturnAndNativeStart": [],
+          "workerPostMarkers": [],
+          "ackMarkers": [
+            {
+              "kind": "store-ack",
+              "timeMs": 4548.22,
+              "capturedChars": 60
+            }
+          ]
+        },
+        {
+          "fromCharacter": 60,
+          "toCharacter": 61,
+          "startMs": 4171.8,
+          "endMs": 4385.69,
+          "gapMs": 213.9,
+          "rendererStoreCalls": [
+            {
+              "method": "autosave",
+              "capturedChars": 60,
+              "startMs": 4198.76,
+              "endMs": 4266.65,
+              "overlapMs": 67.89
+            }
+          ],
+          "nativeSlices": [
+            {
+              "phase": 0,
+              "startMs": 4288.36,
+              "endMs": 4316.92,
+              "overlapMs": 28.56
+            },
+            {
+              "phase": 1,
+              "startMs": 4319.9,
+              "endMs": 4379.24,
+              "overlapMs": 59.34
+            },
+            {
+              "phase": 2,
+              "startMs": 4379.76,
+              "endMs": 4540.03,
+              "overlapMs": 5.93
+            }
+          ],
+          "nativeYields": [
+            {
+              "phase": 0,
+              "startMs": 4316.93,
+              "endMs": 4319.82,
+              "overlapMs": 2.89
+            },
+            {
+              "phase": 1,
+              "startMs": 4379.26,
+              "endMs": 4379.69,
+              "overlapMs": 0.43
+            }
+          ],
+          "betweenRendererReturnAndNativeStart": [
+            {
+              "startMs": 4266.65,
+              "endMs": 4288.33,
+              "overlapMs": 21.69
+            }
+          ],
+          "workerPostMarkers": [
+            {
+              "kind": "worker-update",
+              "timeMs": 4359.37,
+              "upserts": 1
+            },
+            {
+              "kind": "worker-backlinks",
+              "timeMs": 4362.89,
+              "upserts": null
+            }
+          ],
+          "ackMarkers": []
+        },
+        {
+          "fromCharacter": 32,
+          "toCharacter": 33,
+          "startMs": 2207.04,
+          "endMs": 2389.92,
+          "gapMs": 182.89,
+          "rendererStoreCalls": [],
+          "nativeSlices": [
+            {
+              "phase": 2,
+              "startMs": 2210.1,
+              "endMs": 2324.98,
+              "overlapMs": 114.88
+            }
+          ],
+          "nativeYields": [
+            {
+              "phase": 1,
+              "startMs": 2197.15,
+              "endMs": 2210.02,
+              "overlapMs": 2.99
+            }
+          ],
+          "betweenRendererReturnAndNativeStart": [],
+          "workerPostMarkers": [],
+          "ackMarkers": [
+            {
+              "kind": "store-ack",
+              "timeMs": 2332.25,
+              "capturedChars": 31
+            }
+          ]
+        },
+        {
+          "fromCharacter": 52,
+          "toCharacter": 53,
+          "startMs": 3623.64,
+          "endMs": 3710.61,
+          "gapMs": 86.98,
+          "rendererStoreCalls": [],
+          "nativeSlices": [],
+          "nativeYields": [],
+          "betweenRendererReturnAndNativeStart": [],
+          "workerPostMarkers": [],
+          "ackMarkers": []
+        }
+      ]
+    },
+    {
+      "mode": "timer",
+      "sourceReport": "tests/v31-vault-typing-timeline-timer.json",
+      "topFiveGaps": [
+        {
+          "fromCharacter": 30,
+          "toCharacter": 31,
+          "startMs": 1988.17,
+          "endMs": 2259.58,
+          "gapMs": 271.42,
+          "rendererStoreCalls": [
+            {
+              "method": "autosave",
+              "capturedChars": 30,
+              "startMs": 1991.16,
+              "endMs": 2102.1,
+              "overlapMs": 110.94
+            }
+          ],
+          "nativeSlices": [
+            {
+              "phase": 0,
+              "startMs": 2126.73,
+              "endMs": 2150.2,
+              "overlapMs": 23.48
+            },
+            {
+              "phase": 1,
+              "startMs": 2153.86,
+              "endMs": 2248.09,
+              "overlapMs": 94.22
+            },
+            {
+              "phase": 2,
+              "startMs": 2249.59,
+              "endMs": 2377.17,
+              "overlapMs": 9.99
+            }
+          ],
+          "nativeYields": [
+            {
+              "phase": 0,
+              "startMs": 2150.38,
+              "endMs": 2153.71,
+              "overlapMs": 3.33
+            },
+            {
+              "phase": 1,
+              "startMs": 2248.1,
+              "endMs": 2249.51,
+              "overlapMs": 1.41
+            }
+          ],
+          "betweenRendererReturnAndNativeStart": [
+            {
+              "startMs": 2102.1,
+              "endMs": 2126.5,
+              "overlapMs": 24.4
+            }
+          ],
+          "workerPostMarkers": [
+            {
+              "kind": "worker-update",
+              "timeMs": 2173.95,
+              "upserts": 1
+            },
+            {
+              "kind": "worker-backlinks",
+              "timeMs": 2176.83,
+              "upserts": null
+            }
+          ],
+          "ackMarkers": []
+        },
+        {
+          "fromCharacter": 58,
+          "toCharacter": 59,
+          "startMs": 4214.98,
+          "endMs": 4471.21,
+          "gapMs": 256.23,
+          "rendererStoreCalls": [
+            {
+              "method": "autosave",
+              "capturedChars": 58,
+              "startMs": 4259.64,
+              "endMs": 4341.52,
+              "overlapMs": 81.89
+            }
+          ],
+          "nativeSlices": [
+            {
+              "phase": 0,
+              "startMs": 4370.42,
+              "endMs": 4394.01,
+              "overlapMs": 23.59
+            },
+            {
+              "phase": 1,
+              "startMs": 4397.35,
+              "endMs": 4462.32,
+              "overlapMs": 64.98
+            },
+            {
+              "phase": 2,
+              "startMs": 4462.87,
+              "endMs": 4572.81,
+              "overlapMs": 8.33
+            }
+          ],
+          "nativeYields": [
+            {
+              "phase": 0,
+              "startMs": 4394.03,
+              "endMs": 4397.24,
+              "overlapMs": 3.21
+            },
+            {
+              "phase": 1,
+              "startMs": 4462.34,
+              "endMs": 4462.79,
+              "overlapMs": 0.44
+            }
+          ],
+          "betweenRendererReturnAndNativeStart": [
+            {
+              "startMs": 4341.52,
+              "endMs": 4370.4,
+              "overlapMs": 28.87
+            }
+          ],
+          "workerPostMarkers": [
+            {
+              "kind": "worker-update",
+              "timeMs": 4398.26,
+              "upserts": 1
+            },
+            {
+              "kind": "worker-backlinks",
+              "timeMs": 4400.33,
+              "upserts": null
+            }
+          ],
+          "ackMarkers": []
+        },
+        {
+          "fromCharacter": 31,
+          "toCharacter": 32,
+          "startMs": 2259.58,
+          "endMs": 2444.86,
+          "gapMs": 185.28,
+          "rendererStoreCalls": [],
+          "nativeSlices": [
+            {
+              "phase": 2,
+              "startMs": 2249.59,
+              "endMs": 2377.17,
+              "overlapMs": 117.59
+            }
+          ],
+          "nativeYields": [],
+          "betweenRendererReturnAndNativeStart": [],
+          "workerPostMarkers": [],
+          "ackMarkers": [
+            {
+              "kind": "store-ack",
+              "timeMs": 2385.58,
+              "capturedChars": 30
+            }
+          ]
+        },
+        {
+          "fromCharacter": 59,
+          "toCharacter": 60,
+          "startMs": 4471.21,
+          "endMs": 4639.98,
+          "gapMs": 168.77,
+          "rendererStoreCalls": [],
+          "nativeSlices": [
+            {
+              "phase": 2,
+              "startMs": 4462.87,
+              "endMs": 4572.81,
+              "overlapMs": 101.6
+            }
+          ],
+          "nativeYields": [],
+          "betweenRendererReturnAndNativeStart": [],
+          "workerPostMarkers": [],
+          "ackMarkers": [
+            {
+              "kind": "store-ack",
+              "timeMs": 4580.27,
+              "capturedChars": 58
+            }
+          ]
+        },
+        {
+          "fromCharacter": 9,
+          "toCharacter": 10,
+          "startMs": 541.68,
+          "endMs": 624.52,
+          "gapMs": 82.85,
+          "rendererStoreCalls": [],
+          "nativeSlices": [],
+          "nativeYields": [],
+          "betweenRendererReturnAndNativeStart": [],
+          "workerPostMarkers": [],
+          "ackMarkers": []
+        }
+      ]
+    }
+  ]
+}

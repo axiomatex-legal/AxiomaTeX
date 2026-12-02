@@ -1,0 +1,32 @@
+✔ All-vault local search reads saved registered notes without switching, writing or leaking paths (91.970011ms)
+✔ Native search rejects old vault tokens, oversized queries, and reports unavailable folders (64.894829ms)
+✔ Native search does not follow a replaced registered folder symlink or arbitrary payload path (68.693372ms)
+✔ Actual native worker keeps the main loop responsive while searching large registered vaults (743.834389ms)
+✔ Native worker notices modified saved notes and preserves source offsets without activation or writes (57.911084ms)
+✔ Vault changes during a background job reject its results instead of crossing identities (60.515663ms)
+✔ Cached native results are discarded after containment changes or unreadable state files (70.562266ms)
+✔ Search matches all case-insensitive terms, ranks titles, and supports exact phrases (3.845898ms)
+✔ Accents, decomposed characters, emoji offsets, and line breaks retain exact source ranges (0.796609ms)
+✔ A changed or deleted source cannot be navigated using old results (0.415805ms)
+✔ Expanded ligatures and removed combining marks map complete matches to original UTF-16 (0.573188ms)
+✔ Live index refreshes renamed titles, edits and removals while preserving other records (1.314845ms)
+✔ Search snippets keep markup literal and results have bounded counts (9.365212ms)
+✔ Backlinks use true targets and source offsets, skip comments, code, math and aliases as targets (2.05507ms)
+✔ Backlinks respect case-normalized full paths, rename updates and vault boundaries (0.33804ms)
+✔ Imported relative folder links and display aliases resolve into actual backlinks (4.208725ms)
+✔ Beamer search and backlinks select the frame body instead of protected deck wrappers (23.985696ms)
+✔ Worker deltas retain unchanged note records and preserve precise search and backlink offsets (2.925596ms)
+✔ Client sends only changed note deltas, detects kinds, and clears deleted records (2.579225ms)
+✔ Old queries and vault responses cannot be returned after a new revision or vault switch (2.580227ms)
+✔ Worker errors surface without a main-thread indexing fallback, and retry recovers (0.749929ms)
+✔ Search distinguishes PDF documents and annotation notes while retaining title-only results (0.253485ms)
+✔ Saved searches retain order, phrase syntax and scope, and reject incomplete input (1.011386ms)
+✔ Saved-search persistence rolls back on false return, exceptions and vault races (0.45287ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1025.602148

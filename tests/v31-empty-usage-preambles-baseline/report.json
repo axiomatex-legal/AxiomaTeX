@@ -1,0 +1,32 @@
+{
+  "candidate": false,
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "workspaceSha256": "6c70734f68dccc663579b387fc4b62090c04a8cc2e2cb1c0cdef71a8e15d4b43",
+  "extractedBlockSha256": "76463c43aaaef870878c24403a535d2a66a56785a50ecd46122b67f2cb724247",
+  "scope": "Counted actual workspace initializer/refresh with real command index in a Node VM; no browser, compiler or timing measurements.",
+  "checks": [
+    {
+      "name": "Ten thousand empty-preamble notes seed exactly ten thousand body records",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n20000 !== 10000\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:26:9\n    at check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:22:43)\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:23:1"
+    },
+    {
+      "name": "Nonempty local and inherited note preambles keep distinct contributions and body identity",
+      "ok": true
+    },
+    {
+      "name": "Emptying/removing preambles and deleting notes remove stale separate keys and counts",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!f.ids().includes('a/preamble'))\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:38:64\n    at check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:22:43)\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:36:1"
+    },
+    {
+      "name": "A stale save notification indexes current source and a vault switch clears prior keys",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'shared-id',\n+   'shared-id/preamble'\n  ]\n\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:45:154\n    at check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:22:43)\n    at file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/test-empty-usage-preambles-v31.mjs:42:1"
+    },
+    {
+      "name": "Beamer frame and preamble seeding remains unchanged",
+      "ok": true
+    }
+  ]
+}

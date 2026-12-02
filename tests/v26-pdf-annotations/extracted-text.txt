@@ -1,0 +1,24 @@
+Original selectable text stays editable.
+A second passage for linked comments.
+
+Preserved field
+
+Rotated and cropped page.
+
+Annotation notes
+Select a note to read its typeset LaTeX. Select Source to return to the PDF.
+Full titles, editable sources, and settings are preserved in PDF comments and attachments.
+
+Annotation 1 - rendered page 4
+
+Source page 1
+
+Annotation 2 - rendered page 5
+
+Source page 2
+
+Typeset annotation content supplied by PDFLaTeX.
+
+Typeset annotation content supplied by PDFLaTeX.
+
+

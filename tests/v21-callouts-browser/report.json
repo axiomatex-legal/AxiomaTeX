@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "scope": "Callout component and icon crop; fragment DOM is a fixture",
+  "checks": [
+    {
+      "name": "Saving is opt-in and keeps exact editable source with no default icon",
+      "ok": true
+    },
+    {
+      "name": "Edit button preserves card identity; source and title remain literal text",
+      "ok": true
+    },
+    {
+      "name": "Conflicting changes keep the dialog open and leave the captured note untouched",
+      "ok": true
+    },
+    {
+      "name": "Icon crop preview and saved PNG cover the exact selected square at a consistent size",
+      "ok": true
+    },
+    {
+      "name": "Unsupported upload cannot replace an existing cropped icon",
+      "ok": true
+    },
+    {
+      "name": "Theme colors and narrow-window dialog follow the reading surface",
+      "ok": true
+    },
+    {
+      "name": "Removing a callout invokes the metadata-only action and Escape cancels edits",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

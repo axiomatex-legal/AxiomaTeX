@@ -1,0 +1,54 @@
+[
+  {
+    "document": "attached-figures-pdf",
+    "page": 1,
+    "pageWidthPDFPt": 419.52801513671875,
+    "imageRectPDFPt": [
+      113.10199737548828,
+      34.01519775390625,
+      306.4267883300781,
+      227.33999633789062
+    ],
+    "centerOffsetPDFPt": 0.000385284423828125,
+    "passed": true
+  },
+  {
+    "document": "attached-figures-pdf",
+    "page": 1,
+    "pageWidthPDFPt": 419.52801513671875,
+    "imageRectPDFPt": [
+      113.0989990234375,
+      275.98199462890625,
+      306.4302062988281,
+      396.8139953613281
+    ],
+    "centerOffsetPDFPt": 0.0005950927734375,
+    "passed": true
+  },
+  {
+    "document": "attached-figures-live",
+    "page": 1,
+    "pageWidthPDFPt": 352.677001953125,
+    "imageRectPDFPt": [
+      80.4489974975586,
+      1.990875244140625,
+      272.2301330566406,
+      193.77200317382812
+    ],
+    "centerOffsetPDFPt": 0.001064300537109375,
+    "passed": true
+  },
+  {
+    "document": "attached-figures-live",
+    "page": 2,
+    "pageWidthPDFPt": 352.677001953125,
+    "imageRectPDFPt": [
+      80.44499969482422,
+      1.9930038452148438,
+      272.2305908203125,
+      121.8590087890625
+    ],
+    "centerOffsetPDFPt": -0.000705718994140625,
+    "passed": true
+  }
+]

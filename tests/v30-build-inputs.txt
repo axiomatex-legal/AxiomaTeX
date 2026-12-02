@@ -1,0 +1,13 @@
+test_changed_build_or_verification_script_is_rejected (__main__.BuildInputFreezeTests.test_changed_build_or_verification_script_is_rejected) ... ok
+test_changed_original_icon_is_rejected_even_when_production_is_unchanged (__main__.BuildInputFreezeTests.test_changed_original_icon_is_rejected_even_when_production_is_unchanged) ... ok
+test_changed_snapshot_lock_is_rejected (__main__.BuildInputFreezeTests.test_changed_snapshot_lock_is_rejected) ... ok
+test_generated_evidence_and_build_outputs_are_excluded (__main__.BuildInputFreezeTests.test_generated_evidence_and_build_outputs_are_excluded) ... ok
+test_identical_original_and_snapshot_pass (__main__.BuildInputFreezeTests.test_identical_original_and_snapshot_pass) ... ok
+test_new_build_resource_is_rejected (__main__.BuildInputFreezeTests.test_new_build_resource_is_rejected) ... ok
+test_production_changes_still_use_the_original_strict_manifest (__main__.BuildInputFreezeTests.test_production_changes_still_use_the_original_strict_manifest) ... ok
+test_source_packaging_checks_the_additional_build_input_manifest (__main__.BuildInputFreezeTests.test_source_packaging_checks_the_additional_build_input_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.194s
+
+OK

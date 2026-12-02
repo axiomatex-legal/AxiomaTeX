@@ -1,0 +1,66 @@
+{
+  "productionChanged": false,
+  "control": "Delay a healthy fixture archive beyond the 3 ms hedge interval; bytes and production algorithms remain unchanged.",
+  "queued": {
+    "ok": true,
+    "firstDownloaded": [
+      "axiom-test-dep",
+      "axiom-test-owner"
+    ],
+    "secondDownloaded": [],
+    "archiveRequests": [
+      "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+      "https://texlive.texjp.org/2023/tlnet/archive/axiom-test-dep.tar.xz",
+      "https://texlive.texjp.org/2023/tlnet/archive/axiom-test-owner.tar.xz"
+    ],
+    "requestsAtFirstCompletion": 7,
+    "requestsAtSecondCompletion": 7
+  },
+  "archiveStall": {
+    "ok": true,
+    "stalledRepository": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/",
+    "abortCount": 2,
+    "events": [
+      {
+        "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://texlive.texjp.org/2023/tlnet/archive/axiom-test-dep.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+        "kind": "aborted"
+      },
+      {
+        "url": "https://texlive.texjp.org/2023/tlnet/archive/axiom-test-owner.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+        "kind": "started"
+      },
+      {
+        "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+        "kind": "aborted"
+      }
+    ]
+  }
+}

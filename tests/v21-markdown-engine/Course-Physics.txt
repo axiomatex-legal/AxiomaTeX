@@ -1,0 +1,34 @@
+Course/Physics
+Conservation with a linked note
+We retain bold emphasis, italic emphasis, and 50% confidence. Inline E = mc2 and p = mv. Also
+wrapped xn + y and an + b.
+Energy identity
+For a massive particle,
+E 2 = p 2 c2 + m 2 c4 .
+1. Use the identity.
+• Retain a nested list.
+2. Check the limit.
+Quantity
+E
+m
+
+Meaning
+Energy
+Mass
+
+x=y+1
+y = 2.
+See the footnote1 , the reference, and code below.
+Code keeps its _underscores_ and # symbols.
+
+1
+
+Retained footnote content.
+
+1
+
+Figure 1: A centered figure
+
+2
+
+

@@ -1,0 +1,41 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usefonttheme{professionalfonts}
+\usepackage{tikz}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=black}
+\setbeamercolor{normal text}{fg=white}
+% AXIOMATEX DOCUMENT IDENTITY BEGIN
+% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Atrue%2C%22text%22%3A%22AXIOMA%20PRIVATE%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.19%2C%22fontSize%22%3A48%2C%22angle%22%3A30%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22%22%2C%22paperColor%22%3A%22%2320282b%22%2C%22includeAuthor%22%3Afalse%7D
+\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]
+\RemoveFromHook{shipout/foreground}[axiomatex-watermark]
+\RequirePackage{graphicx,xcolor}
+\makeatletter
+\@ifundefined{AxiomaTeXWatermarkBox}{\newsavebox{\AxiomaTeXWatermarkBox}}{}
+\@ifundefined{AxiomaTeXWatermarkPage}{\newcount\AxiomaTeXWatermarkPage}{}
+\makeatother
+\AddToHook{begindocument/end}[axiomatex-watermark-build]{%
+  \global\AxiomaTeXWatermarkPage=0
+  \setbox\AxiomaTeXWatermarkBox=\hbox{\rotatebox{30}{\color[HTML]{FFFFFF}\sffamily\fontsize{48pt}{60pt}\selectfont\bfseries\upshape AXIOMA PRIVATE}}%
+  \ifdim\wd\AxiomaTeXWatermarkBox>0.88\paperwidth
+    \setbox\AxiomaTeXWatermarkBox=\hbox{\resizebox{0.88\paperwidth}{!}{\usebox\AxiomaTeXWatermarkBox}}%
+  \fi
+  \ifdim\dimexpr\ht\AxiomaTeXWatermarkBox+\dp\AxiomaTeXWatermarkBox\relax>0.78\paperheight
+    \setbox\AxiomaTeXWatermarkBox=\hbox{\resizebox*{!}{0.78\paperheight}{\usebox\AxiomaTeXWatermarkBox}}%
+  \fi
+  \setbox\AxiomaTeXWatermarkBox=\hbox{\pdfliteral direct{q /AXWM gs}\usebox\AxiomaTeXWatermarkBox\pdfliteral direct{Q}}%
+  \immediate\pdfxform attr{/Group << /S /Transparency /I true /K false >>} resources{/ExtGState << /AXWM << /Type /ExtGState /ca 0.19 /CA 0.19 >> >>}\AxiomaTeXWatermarkBox
+  \xdef\AxiomaTeXWatermarkObject{\the\pdflastxform}%
+}
+\AddToHook{shipout/foreground}[axiomatex-watermark]{%
+  \global\advance\AxiomaTeXWatermarkPage by 1
+  \put(0.5\paperwidth,-0.5\paperheight){\makebox(0,0){\pdfrefxform\AxiomaTeXWatermarkObject}}%
+}
+% AXIOMATEX DOCUMENT IDENTITY END
+\begin{document}
+\begin{frame}{ProbeTitle}ProbeBody with $E=mc^2$.\footnote{ProbeFootnote retained.}
+\begin{tikzpicture}\fill[blue,opacity=.4] (0,0) rectangle (2,.4);\end{tikzpicture}
+\end{frame}
+\begin{frame}{ProbeNext}ProbeSecond page.\end{frame}
+\end{document}

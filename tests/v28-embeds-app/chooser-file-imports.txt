@@ -1,0 +1,33 @@
+                 Chooser file imports
+
+      Embedded: Chooser source / page 1
+
+
+
+
+          CHOOSERPDFIMPORTED
+
+
+
+
+Import before.
+
+      Embedded: Chooser-image.png
+
+
+
+
+                                 1
+Embedded: Managed source / page 2
+
+
+
+
+    MANAGEDPAGETWO
+    Immutable local PDF fixture.
+
+
+
+
+                                   2
+

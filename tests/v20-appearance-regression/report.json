@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "scope": "Appearance component with in-memory storage",
+  "checks": [
+    {
+      "name": "Dark removes white note override and changes Live immediately",
+      "ok": true
+    },
+    {
+      "name": "Interface font and size persist from actual controls",
+      "ok": true
+    },
+    {
+      "name": "Live font, size and hexadecimal ink save without replacing source",
+      "ok": true
+    },
+    {
+      "name": "PDF custom text may equal paper while automatic chooses readable ink",
+      "ok": true
+    },
+    {
+      "name": "Default restores typography, size and every original color",
+      "ok": true
+    },
+    {
+      "name": "Keyboard switches tabs and Escape closes the dialog",
+      "ok": true
+    },
+    {
+      "name": "At 740 and 480 pixels the dialog scrolls inside the viewport",
+      "ok": true
+    },
+    {
+      "name": "Vault replacement applies new appearance and closes the previous dialog",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

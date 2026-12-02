@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Appearance starts collapsed; every preset has a real slide preview",
+      "ok": true
+    },
+    {
+      "name": "Madrid applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Cambridge US applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Boadilla applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Berkeley applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Ann Arbor applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Singapore applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Warsaw applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Berlin applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Copenhagen applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Darmstadt applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Frankfurt applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Montpellier applies with one click and compiles without changing any frame",
+      "ok": true
+    },
+    {
+      "name": "Color customization stays available and switches off classic design",
+      "ok": true
+    },
+    {
+      "name": "Failed saving leaves the prior style and frames intact",
+      "ok": true
+    },
+    {
+      "name": "Presets fit a narrow pane and reserve space without covering the slide",
+      "ok": true
+    },
+    {
+      "name": "Chosen style survives restart while Note Taking opens first",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

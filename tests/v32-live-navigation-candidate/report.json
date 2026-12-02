@@ -1,0 +1,3169 @@
+{
+  "assets": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/app/src/main/assets",
+  "fixtures": {
+    "outer": {
+      "length": 7653,
+      "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+    },
+    "embedded": {
+      "length": 200,
+      "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+    }
+  },
+  "checks": [
+    {
+      "name": "Generated definition label belongs to opener",
+      "ok": false,
+      "target": {
+        "x": 251.28797385443315,
+        "y": 56.783960685810804,
+        "normalized": {
+          "x": 0.08828881367098011,
+          "y": 0.5154380540540539
+        },
+        "tokenStart": 0,
+        "expected": 0,
+        "printed": "f",
+        "rawRun": "Definition.",
+        "matches": 2,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 698,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 142,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 698,
+        "clientHeight": 698,
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": false,
+        "around": "|\\begin{definition}Definition here is repeated"
+      }
+    },
+    {
+      "name": "Repeated definition body retains its own glyph",
+      "ok": true,
+      "target": {
+        "x": 377.9088949197161,
+        "y": 56.67901190202703,
+        "normalized": {
+          "x": 0.4341885468184152,
+          "y": 0.511399135135135
+        },
+        "tokenStart": 0,
+        "expected": 22,
+        "printed": "n",
+        "rawRun": "Definition here is repeated.",
+        "matches": 2,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 698,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 22,
+          "end": 22
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 142,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 698,
+        "clientHeight": 698,
+        "caret": {
+          "top": 35,
+          "bottom": 65,
+          "left": 240,
+          "right": 240,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\\begin{definition}Defi|nition here is repeated.\\end{definition}\n\n\\be"
+      }
+    },
+    {
+      "name": "Outer proof word remains distinct from nested heading",
+      "ok": true,
+      "target": {
+        "x": 166.41677673131247,
+        "y": 172.7329124705616,
+        "normalized": {
+          "x": 0.1809879966738748,
+          "y": 0.13713237681159413
+        },
+        "tokenStart": 64,
+        "expected": 81,
+        "printed": "o",
+        "rawRun": "Proof.",
+        "matches": 3,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 698,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 81,
+          "end": 81
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 142,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 698,
+        "clientHeight": 698,
+        "caret": {
+          "top": 151.046875,
+          "bottom": 181.046875,
+          "left": 212,
+          "right": 212,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\\end{definition}\n\n\\begin{theorem}Pr|oof.\n\\begin{proof}[Proof]Proof ends.\\end{proo"
+      }
+    },
+    {
+      "name": "Optional proof title has literal source provenance",
+      "ok": true,
+      "target": {
+        "x": 50.31661356010186,
+        "y": 243.9161778691123,
+        "normalized": {
+          "x": 0.023767234460686792,
+          "y": 0.8713352753623187
+        },
+        "tokenStart": 64,
+        "expected": 101,
+        "printed": "r",
+        "rawRun": "Proof.",
+        "matches": 3,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 698,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 101,
+          "end": 101
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 142,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 698,
+        "clientHeight": 698,
+        "caret": {
+          "top": 185.6875,
+          "bottom": 215.6875,
+          "left": 184,
+          "right": 184,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "egin{theorem}Proof.\n\\begin{proof}[P|roof]Proof ends.\\end{proof}\n\\end{theorem}"
+      }
+    },
+    {
+      "name": "Nested repeated proof body retains its own glyph",
+      "ok": true,
+      "target": {
+        "x": 134.29641861162816,
+        "y": 243.9161778691123,
+        "normalized": {
+          "x": 0.137491182817634,
+          "y": 0.8713352753623187
+        },
+        "tokenStart": 64,
+        "expected": 109,
+        "printed": "o",
+        "rawRun": "Proof ends.",
+        "matches": 3,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 698,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 109,
+          "end": 109
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 142,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 698,
+        "clientHeight": 698,
+        "caret": {
+          "top": 185.6875,
+          "bottom": 215.6875,
+          "left": 262,
+          "right": 262,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "orem}Proof.\n\\begin{proof}[Proof]Pro|of ends.\\end{proof}\n\\end{theorem}"
+      }
+    },
+    {
+      "name": "Definition opening glyph",
+      "ok": true,
+      "target": {
+        "x": 447.1720331135232,
+        "y": 129.5093059167095,
+        "normalized": {
+          "x": 0.5669811698039214,
+          "y": 0.04199258316221781
+        },
+        "tokenStart": 56,
+        "expected": 100,
+        "printed": "e",
+        "rawRun": "Let",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 100,
+          "end": 100
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 27,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 114.390625,
+          "bottom": 144.390625,
+          "left": 44,
+          "right": 44,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "finition}[Lebesgue Outer Measure]\nL|et $A \\subseteq \\mathbb{R}$. The \\textit{(Leb"
+      }
+    },
+    {
+      "name": "Definition text after first equation",
+      "ok": true,
+      "target": {
+        "x": 96.2619543086831,
+        "y": 306.1157755329826,
+        "normalized": {
+          "x": 0.046741065944444354,
+          "y": 0.6458016180698153
+        },
+        "tokenStart": 56,
+        "expected": 401,
+        "printed": "e",
+        "rawRun": "where",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 30,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 401,
+          "end": 401
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 128,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.515625,
+          "bottom": 320.515625,
+          "left": 58,
+          "right": 58,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "_{\\bigstar_{A}}\n\\end{equation*}\n\nwh|ere $\\ell(I_{k})$ is the length of $I_{k}$ de"
+      }
+    },
+    {
+      "name": "Nested proof opening prose",
+      "ok": true,
+      "target": {
+        "x": 170.3472995475684,
+        "y": 305.72906675109044,
+        "normalized": {
+          "x": 0.17517258601823713,
+          "y": 0.06331250782190125
+        },
+        "tokenStart": 911,
+        "expected": 994,
+        "printed": "T",
+        "rawRun": "(WTS: Show that",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 596,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 994,
+          "end": 994
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 633,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.328125,
+          "bottom": 320.328125,
+          "left": 117,
+          "right": 117,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": " 0$.\n      \\begin{proof}\n        (W|TS: Show that $\\forall \\eps > 0$, we have $0 "
+      }
+    },
+    {
+      "name": "Nested second proof final word",
+      "ok": true,
+      "target": {
+        "x": 557.0948412765335,
+        "y": 306.3938659623195,
+        "normalized": {
+          "x": 0.7174766627601364,
+          "y": 0.6222279711191336
+        },
+        "tokenStart": 911,
+        "expected": 2051,
+        "printed": "t",
+        "rawRun": "). This is the monotocity property of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1248,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2051,
+          "end": 2051
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1741,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.828125,
+          "bottom": 320.828125,
+          "left": 119,
+          "right": 119,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\\leq m^{\\ast}(B)$. This is the mono|tocity property of outer measure. \n  \n  \\begi"
+      }
+    },
+    {
+      "name": "Examples first proof opening prose",
+      "ok": true,
+      "target": {
+        "x": 275.03464693435205,
+        "y": 306.5905612769124,
+        "normalized": {
+          "x": 0.3221532909536308,
+          "y": 0.017570313320497136
+        },
+        "tokenStart": 2603,
+        "expected": 2714,
+        "printed": "n",
+        "rawRun": "be a countable set.",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1852,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2714,
+          "end": 2714
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1893,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.59375,
+          "bottom": 320.59375,
+          "left": 248,
+          "right": 248,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "gin{proof}\n        Let $A$ be a cou|ntable set. \n        \n        \n        \\textb"
+      }
+    },
+    {
+      "name": "Host word before embedded note",
+      "ok": true,
+      "target": {
+        "x": 157.65054961735143,
+        "y": 306.4781294670611,
+        "normalized": {
+          "x": 0.15771740704161996,
+          "y": 0.5658667425170667
+        },
+        "tokenStart": 2603,
+        "expected": 5650,
+        "printed": "e",
+        "rawRun": "Recall the following:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 4053,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 5650,
+          "end": 5650
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 5253,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.734375,
+          "bottom": 320.734375,
+          "left": 114,
+          "right": 114,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "l(I_{k})\n\\end{equation*}\n\nRecall th|e following: \n![[Heine-Borel Theorem and comp"
+      }
+    },
+    {
+      "name": "Focusout collapse retains the clicked rendered context",
+      "ok": true,
+      "target": {
+        "x": 157.65054961735143,
+        "y": 304.4781294670611,
+        "normalized": {
+          "x": 0.15771740704161996,
+          "y": 0.5658667425170667
+        },
+        "tokenStart": 2603,
+        "expected": 5650,
+        "printed": "e",
+        "rawRun": "Recall the following:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 4055,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 4055,
+        "scrollHeight": 6267,
+        "clientHeight": 698,
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": false,
+        "around": "|All sets considered here are subsets of $\\mat"
+      },
+      "contextVisible": true
+    },
+    {
+      "name": "Background repaint preserves collapsed view",
+      "ok": true,
+      "actual": {
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 4055,
+        "scrollHeight": 6267,
+        "clientHeight": 698,
+        "caret": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "height": 0
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": false,
+        "around": "|All sets considered here are subsets of $\\mat"
+      }
+    },
+    {
+      "name": "Host word after embedded note",
+      "ok": true,
+      "target": {
+        "x": 364.8619680928498,
+        "y": 305.900649329928,
+        "normalized": {
+          "x": 0.4479866473601328,
+          "y": 0.6491798004551026
+        },
+        "tokenStart": 2603,
+        "expected": 5790,
+        "printed": "p",
+        "rawRun": "is compact and this implies that",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 4388,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 5790,
+          "end": 5790
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 5392,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.296875,
+          "bottom": 320.296875,
+          "left": 349,
+          "right": 349,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\n\nHence, $I$ is compact and this im|plies that $\\mathlarger{\\{I_{k}\\}_{k=1}^{\\inf"
+      }
+    },
+    {
+      "name": "Nested interval proof late word",
+      "ok": true,
+      "target": {
+        "x": 517.0926222750745,
+        "y": 305.9710650894899,
+        "normalized": {
+          "x": 0.6612368469281146,
+          "y": 0.9100313670575882
+        },
+        "tokenStart": 2603,
+        "expected": 7175,
+        "printed": "m",
+        "rawRun": ", we will continue the process until it terminates. It should",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 5435,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 7175,
+          "end": 7175
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 6743,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.28125,
+          "bottom": 320.28125,
+          "left": 549,
+          "right": 549,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "l continue the process until it ter|minates. It should terminate since $\\{I_{k}\\}"
+      }
+    },
+    {
+      "name": "Last host sentence",
+      "ok": true,
+      "target": {
+        "x": 143.1011077483189,
+        "y": 374.0944502896368,
+        "normalized": {
+          "x": 0.13733602328654562,
+          "y": 0.9603853842114479
+        },
+        "tokenStart": 2603,
+        "expected": 7448,
+        "printed": "o",
+        "rawRun": "This process gives us the following:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 5569,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 7448,
+          "end": 7448
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 6986,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 359.046875,
+          "bottom": 389.046875,
+          "left": 99,
+          "right": 99,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "b < b_{m}.\n\\end{equation*}\n\nThis pr|ocess gives us the following:\n  \\begin{itemiz"
+      }
+    },
+    {
+      "name": "Definition infimum operator",
+      "ok": true,
+      "target": {
+        "x": 362.44211113484283,
+        "y": 223.65751088655034,
+        "normalized": {
+          "x": 0.4413652183888888,
+          "y": 0.31714145379876807
+        },
+        "tokenStart": 56,
+        "expected": 245,
+        "printed": "n",
+        "rawRun": ") = inf",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 245,
+          "end": 245
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 37,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 208.3125,
+          "bottom": 238.3125,
+          "left": 183,
+          "right": 183,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\n  \\begin{equation*}\nm^{\\ast}(A) = |\\inf\\underbrace{\\left\\{\\left.\\sum_{k=1}^{\\inf"
+      }
+    },
+    {
+      "name": "Definition sum operator",
+      "ok": true,
+      "target": {
+        "x": 405.3457863362085,
+        "y": 218.56271710841253,
+        "normalized": {
+          "x": 0.50497186234375,
+          "y": 0.3022518788501028
+        },
+        "tokenStart": 56,
+        "expected": 274,
+        "printed": "∑",
+        "rawRun": "∑",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 274,
+          "end": 274
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 42,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 203.3125,
+          "bottom": 233.3125,
+          "left": 450,
+          "right": 450,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "(A) = \\inf\\underbrace{\\left\\{\\left.|\\sum_{k=1}^{\\infty}\\ell(I_{k}) \\;\\right|\\; A "
+      }
+    },
+    {
+      "name": "Nested proof epsilon alias",
+      "ok": true,
+      "target": {
+        "x": 318.8941201322085,
+        "y": 305.8340644797306,
+        "normalized": {
+          "x": 0.38346750117131906,
+          "y": 0.06340242358604083
+        },
+        "tokenStart": 911,
+        "expected": 1017,
+        "printed": "ε",
+        "rawRun": "ε >",
+        "matches": 3,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 596,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1017,
+          "end": 1017
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 633,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.328125,
+          "bottom": 320.328125,
+          "left": 336,
+          "right": 336,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "}\n        (WTS: Show that $\\forall |\\eps > 0$, we have $0 \\leq m^{\\ast}(\\emptyset"
+      }
+    },
+    {
+      "name": "Nested proof less-than-or-equal symbol",
+      "ok": true,
+      "target": {
+        "x": 474.33573865168955,
+        "y": 306.6580899189605,
+        "normalized": {
+          "x": 0.6014304209655171,
+          "y": 0.062395367027677416
+        },
+        "tokenStart": 911,
+        "expected": 1039,
+        "printed": "≤",
+        "rawRun": "≤",
+        "matches": 5,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 594,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1039,
+          "end": 1039
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 632,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.328125,
+          "bottom": 321.328125,
+          "left": 548,
+          "right": 548,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "hat $\\forall \\eps > 0$, we have $0 |\\leq m^{\\ast}(\\emptyset) < \\eps$). \n        \n"
+      }
+    },
+    {
+      "name": "Last nested item quantifier",
+      "ok": true,
+      "target": {
+        "x": 216.75492231149596,
+        "y": 470.69322959669944,
+        "normalized": {
+          "x": 0.24051294740157464,
+          "y": 0.9844505688779979
+        },
+        "tokenStart": 2603,
+        "expected": 7568,
+        "printed": "∀",
+        "rawRun": "∀",
+        "matches": 2,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 5569,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 7568,
+          "end": 7568
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 6994,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 454.96875,
+          "bottom": 484.96875,
+          "left": 322,
+          "right": 322,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "> -a$.\n    \\item $a_{n+1} < b_{n}, |\\forall n \\in \\{1,2, \\ldots, m-1\\}$\n  \\end{it"
+      }
+    },
+    {
+      "name": "Unique prose at 56: Outer",
+      "ok": true,
+      "target": {
+        "x": 303.2529043736875,
+        "y": 129.5093059167095,
+        "normalized": {
+          "x": 0.3536145354285714,
+          "y": 0.04199258316221781
+        },
+        "tokenStart": 56,
+        "expected": 86,
+        "printed": "t",
+        "rawRun": "(Lebesgue Outer Measure)",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 86,
+          "end": 86
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 106.75,
+          "bottom": 136.75,
+          "left": 328,
+          "right": 328,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "$. \n\n\\begin{definition}[Lebesgue Ou|ter Measure]\nLet $A \\subseteq \\mathbb{R}$. Th"
+      }
+    },
+    {
+      "name": "Unique prose at 56: Measure",
+      "ok": true,
+      "target": {
+        "x": 363.4098266067875,
+        "y": 129.5093059167095,
+        "normalized": {
+          "x": 0.44279990045714285,
+          "y": 0.04199258316221781
+        },
+        "tokenStart": 56,
+        "expected": 92,
+        "printed": "a",
+        "rawRun": "(Lebesgue Outer Measure)",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 92,
+          "end": 92
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 106.75,
+          "bottom": 136.75,
+          "left": 388,
+          "right": 388,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "begin{definition}[Lebesgue Outer Me|asure]\nLet $A \\subseteq \\mathbb{R}$. The \\tex"
+      }
+    },
+    {
+      "name": "Unique prose at 56: measure",
+      "ok": true,
+      "target": {
+        "x": 96.07882500813801,
+        "y": 164.3685961541325,
+        "normalized": {
+          "x": 0.046469568452380934,
+          "y": 0.14386913347022603
+        },
+        "tokenStart": 56,
+        "expected": 160,
+        "printed": "a",
+        "rawRun": "measure",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 160,
+          "end": 160
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 0,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 141.390625,
+          "bottom": 171.390625,
+          "left": 645,
+          "right": 645,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "}$. The \\textit{(Lebesgue) outer me|asure} of $A$, denoted $m^{\\ast}(A)$, is give"
+      }
+    },
+    {
+      "name": "Unique prose at 56: denoted",
+      "ok": true,
+      "target": {
+        "x": 221.55351663146095,
+        "y": 164.1585995832906,
+        "normalized": {
+          "x": 0.2324914884387755,
+          "y": 0.1432554168377825
+        },
+        "tokenStart": 56,
+        "expected": 177,
+        "printed": "n",
+        "rawRun": ", denoted",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 177,
+          "end": 177
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 27,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 149.03125,
+          "bottom": 179.03125,
+          "left": 103,
+          "right": 103,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "Lebesgue) outer measure} of $A$, de|noted $m^{\\ast}(A)$, is given by \n  \\begin{eq"
+      }
+    },
+    {
+      "name": "Unique prose at 56: where",
+      "ok": true,
+      "target": {
+        "x": 96.2619543086831,
+        "y": 306.1157755329826,
+        "normalized": {
+          "x": 0.046741065944444354,
+          "y": 0.6458016180698153
+        },
+        "tokenStart": 56,
+        "expected": 401,
+        "printed": "e",
+        "rawRun": "where",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 30,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 401,
+          "end": 401
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 128,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.515625,
+          "bottom": 320.515625,
+          "left": 58,
+          "right": 58,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "_{\\bigstar_{A}}\n\\end{equation*}\n\nwh|ere $\\ell(I_{k})$ is the length of $I_{k}$ de"
+      }
+    },
+    {
+      "name": "Unique prose at 56: length",
+      "ok": true,
+      "target": {
+        "x": 249.1445953000609,
+        "y": 306.1157755329826,
+        "normalized": {
+          "x": 0.2733965136835205,
+          "y": 0.6458016180698153
+        },
+        "tokenStart": 56,
+        "expected": 428,
+        "printed": "n",
+        "rawRun": ") is the length of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 30,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 428,
+          "end": 428
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 128,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.515625,
+          "bottom": 320.515625,
+          "left": 297,
+          "right": 297,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "on*}\n\nwhere $\\ell(I_{k})$ is the le|ngth of $I_{k}$ defined by \n\\begin{equation*}"
+      }
+    },
+    {
+      "name": "Unique prose at 56: defined",
+      "ok": true,
+      "target": {
+        "x": 365.96071347074854,
+        "y": 306.1157755329826,
+        "normalized": {
+          "x": 0.44658170590303015,
+          "y": 0.6458016180698153
+        },
+        "tokenStart": 56,
+        "expected": 446,
+        "printed": "f",
+        "rawRun": "defined by",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 30,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 446,
+          "end": 446
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 128,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.515625,
+          "bottom": 320.515625,
+          "left": 478,
+          "right": 478,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "I_{k})$ is the length of $I_{k}$ de|fined by \n\\begin{equation*}\n\\ell(I_{k}) = \\be"
+      }
+    },
+    {
+      "name": "Unique prose at 56: bounded",
+      "ok": true,
+      "target": {
+        "x": 433.98660554442796,
+        "y": 306.64034809137576,
+        "normalized": {
+          "x": 0.5474331755390069,
+          "y": 0.8139176344969199
+        },
+        "tokenStart": 56,
+        "expected": 543,
+        "printed": "u",
+        "rawRun": "is bounded with endpoints",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 87,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 543,
+          "end": 543
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 197,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.796875,
+          "bottom": 320.796875,
+          "left": 676,
+          "right": 676,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "-a\\right|,& \\text{ if $I_{k}$ is bo|unded with endpoints $a$ and $b$} \\\\ \\infty ,"
+      }
+    },
+    {
+      "name": "Unique prose at 56: endpoints",
+      "ok": true,
+      "target": {
+        "x": 562.4901487729622,
+        "y": 306.64034809137576,
+        "normalized": {
+          "x": 0.7379455053735223,
+          "y": 0.8139176344969199
+        },
+        "tokenStart": 56,
+        "expected": 556,
+        "printed": "d",
+        "rawRun": "is bounded with endpoints",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 87,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 556,
+          "end": 556
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 231,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.4375,
+          "bottom": 321.4375,
+          "left": 100,
+          "right": 100,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "text{ if $I_{k}$ is bounded with en|dpoints $a$ and $b$} \\\\ \\infty ,& \\text{ othe"
+      }
+    },
+    {
+      "name": "Unique prose at 56: otherwise",
+      "ok": true,
+      "target": {
+        "x": 367.1320795064973,
+        "y": 306.22090571457903,
+        "normalized": {
+          "x": 0.44831830916666654,
+          "y": 0.9354371416837782
+        },
+        "tokenStart": 56,
+        "expected": 599,
+        "printed": "h",
+        "rawRun": "otherwise.",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 129,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 599,
+          "end": 599
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 231,
+        "scrollHeight": 6424,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.4375,
+          "bottom": 321.4375,
+          "left": 512,
+          "right": 512,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "$a$ and $b$} \\\\ \\infty ,& \\text{ ot|herwise.}\\end{cases}\n\\end{equation*}\n\n\\end{de"
+      }
+    },
+    {
+      "name": "Unique prose at 708: cover",
+      "ok": true,
+      "target": {
+        "x": 473.6614414527362,
+        "y": 305.9076863965517,
+        "normalized": {
+          "x": 0.7377705796990887,
+          "y": 0.18138265517241361
+        },
+        "tokenStart": 708,
+        "expected": 775,
+        "printed": "v",
+        "rawRun": "is an open cover of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 328,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 775,
+          "end": 775
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 321,
+        "scrollHeight": 6234,
+        "clientHeight": 698,
+        "caret": {
+          "top": 289.734375,
+          "bottom": 319.734375,
+          "left": 526,
+          "right": 526,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "k}\\}_{k=1}^{\\infty} $ is an open co|ver of $A$.\n  \\item For any $A \\subseteq \\mat"
+      }
+    },
+    {
+      "name": "Unique prose at 868: properties",
+      "ok": true,
+      "target": {
+        "x": 122.43164621000585,
+        "y": 305.7359640970745,
+        "normalized": {
+          "x": 0.2455261762027598,
+          "y": 0.4950788936170213
+        },
+        "tokenStart": 868,
+        "expected": 883,
+        "printed": "o",
+        "rawRun": "Some properties of Outer Measure:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 495,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 883,
+          "end": 883
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 492,
+        "scrollHeight": 6265,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.296875,
+          "bottom": 320.296875,
+          "left": 184,
+          "right": 184,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "$.\n\\end{enumerate}\n\n\\textbf{Some pr|operties of Outer Measure:}\n\\begin{enumerate}"
+      }
+    },
+    {
+      "name": "Unique prose at 868: Outer",
+      "ok": true,
+      "target": {
+        "x": 268.861901079045,
+        "y": 305.7359640970745,
+        "normalized": {
+          "x": 0.6387429895128134,
+          "y": 0.4950788936170213
+        },
+        "tokenStart": 868,
+        "expected": 897,
+        "printed": "t",
+        "rawRun": "Some properties of Outer Measure:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 495,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 897,
+          "end": 897
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 492,
+        "scrollHeight": 6265,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.296875,
+          "bottom": 320.296875,
+          "left": 315,
+          "right": 315,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "ate}\n\n\\textbf{Some properties of Ou|ter Measure:}\n\\begin{enumerate}\n  \\item $m^{\\"
+      }
+    },
+    {
+      "name": "Unique prose at 868: Measure",
+      "ok": true,
+      "target": {
+        "x": 340.441951225945,
+        "y": 305.7359640970745,
+        "normalized": {
+          "x": 0.8309606377065615,
+          "y": 0.4950788936170213
+        },
+        "tokenStart": 868,
+        "expected": 903,
+        "printed": "a",
+        "rawRun": "Some properties of Outer Measure:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 495,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 903,
+          "end": 903
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 492,
+        "scrollHeight": 6265,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.296875,
+          "bottom": 320.296875,
+          "left": 375,
+          "right": 375,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\\textbf{Some properties of Outer Me|asure:}\n\\begin{enumerate}\n  \\item $m^{\\ast}(\\"
+      }
+    },
+    {
+      "name": "Unique prose at 911: Recall",
+      "ok": true,
+      "target": {
+        "x": 110.27439281591558,
+        "y": 306.1274018941786,
+        "normalized": {
+          "x": 0.09093731957886589,
+          "y": 0.10047706859205767
+        },
+        "tokenStart": 911,
+        "expected": 1095,
+        "printed": "c",
+        "rawRun": "(Recall: If",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 639,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1095,
+          "end": 1095
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 736,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.25,
+          "bottom": 321.25,
+          "left": 119,
+          "right": 119,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "et) < \\eps$). \n        \n        (Re|call: If $a \\geq 0$ and $\\forall \\eps > 0$, $"
+      }
+    },
+    {
+      "name": "Unique prose at 911: means",
+      "ok": true,
+      "target": {
+        "x": 147.6199875751957,
+        "y": 306.4890494291518,
+        "normalized": {
+          "x": 0.1433039569872601,
+          "y": 0.36283266425992794
+        },
+        "tokenStart": 911,
+        "expected": 1621,
+        "printed": "a",
+        "rawRun": "This means that",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 945,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1621,
+          "end": 1621
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1221,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.21875,
+          "bottom": 321.21875,
+          "left": 106,
+          "right": 106,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\\eps}{2}. \n\\end{equation*}\n\nThis me|ans that $\\mathlarger{\\frac{\\eps}{2} \\in \\big"
+      }
+    },
+    {
+      "name": "Unique prose at 911: Since",
+      "ok": true,
+      "target": {
+        "x": 329.6088601928196,
+        "y": 306.48904942915163,
+        "normalized": {
+          "x": 0.3984918945782493,
+          "y": 0.36283266425992783
+        },
+        "tokenStart": 911,
+        "expected": 1688,
+        "printed": "n",
+        "rawRun": ". Since inf",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 945,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1688,
+          "end": 1688
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1256,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.859375,
+          "bottom": 320.859375,
+          "left": 49,
+          "right": 49,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "}{2} \\in \\bigstar_{\\emptyset}}$. Si|nce $\\inf{\\bigstar_{\\emptyset}}$ is a lower b"
+      }
+    },
+    {
+      "name": "Unique prose at 911: lower",
+      "ok": true,
+      "target": {
+        "x": 484.3540194011523,
+        "y": 306.48904942915163,
+        "normalized": {
+          "x": 0.6154782271082281,
+          "y": 0.36283266425992783
+        },
+        "tokenStart": 911,
+        "expected": 1728,
+        "printed": "w",
+        "rawRun": "is a lower bound of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 945,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1728,
+          "end": 1728
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1256,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.859375,
+          "bottom": 320.859375,
+          "left": 433,
+          "right": 433,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "\\inf{\\bigstar_{\\emptyset}}$ is a lo|wer bound of $\\bigstar_{\\emptyset}$. Then we "
+      }
+    },
+    {
+      "name": "Unique prose at 911: bound",
+      "ok": true,
+      "target": {
+        "x": 543.4325335657916,
+        "y": 306.48904942915163,
+        "normalized": {
+          "x": 0.6983191391308589,
+          "y": 0.36283266425992783
+        },
+        "tokenStart": 911,
+        "expected": 1734,
+        "printed": "u",
+        "rawRun": "is a lower bound of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 945,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 1734,
+          "end": 1734
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1256,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.859375,
+          "bottom": 320.859375,
+          "left": 495,
+          "right": 495,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "bigstar_{\\emptyset}}$ is a lower bo|und of $\\bigstar_{\\emptyset}$. Then we have\n\\"
+      }
+    },
+    {
+      "name": "Unique prose at 911: monotocity",
+      "ok": true,
+      "target": {
+        "x": 535.4893477369983,
+        "y": 306.3938659623195,
+        "normalized": {
+          "x": 0.6871810668938234,
+          "y": 0.6222279711191336
+        },
+        "tokenStart": 911,
+        "expected": 2049,
+        "printed": "n",
+        "rawRun": "). This is the monotocity property of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1248,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2049,
+          "end": 2049
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1741,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.828125,
+          "bottom": 320.828125,
+          "left": 96,
+          "right": 96,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": ") \\leq m^{\\ast}(B)$. This is the mo|notocity property of outer measure. \n  \n  \\be"
+      }
+    },
+    {
+      "name": "Unique prose at 911: outer",
+      "ok": true,
+      "target": {
+        "x": 98.13328699844828,
+        "y": 306.0429758919978,
+        "normalized": {
+          "x": 0.07391285149425288,
+          "y": 0.6519000529482553
+        },
+        "tokenStart": 911,
+        "expected": 2072,
+        "printed": "t",
+        "rawRun": "outer measure.",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1283,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2072,
+          "end": 2072
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1741,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.828125,
+          "bottom": 320.828125,
+          "left": 312,
+          "right": 312,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "is is the monotocity property of ou|ter measure. \n  \n  \\begin{proof}\nNote that an"
+      }
+    },
+    {
+      "name": "Unique prose at 911: greater",
+      "ok": true,
+      "target": {
+        "x": 360.5690607028539,
+        "y": 306.2396146837393,
+        "normalized": {
+          "x": 0.44190482198375725,
+          "y": 0.805356731648616
+        },
+        "tokenStart": 911,
+        "expected": 2286,
+        "printed": "e",
+        "rawRun": "is greater than or equal to the infimum of",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1462,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2286,
+          "end": 2286
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 2018,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.953125,
+          "bottom": 320.953125,
+          "left": 440,
+          "right": 440,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "the infimum of $\\bigstar_{B}$ is gr|eater than or equal to the infimum of $\\bigst"
+      }
+    },
+    {
+      "name": "Unique prose at 911: nonempty",
+      "ok": true,
+      "target": {
+        "x": 304.8350303618071,
+        "y": 306.46044037849697,
+        "normalized": {
+          "x": 0.36375360289110154,
+          "y": 0.9622595595667868
+        },
+        "tokenStart": 911,
+        "expected": 2494,
+        "printed": "n",
+        "rawRun": "is nonempty since",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1645,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2494,
+          "end": 2494
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 2330,
+        "scrollHeight": 6950,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.71875,
+          "bottom": 320.71875,
+          "left": 637,
+          "right": 637,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "t \\mathbb{R}$, $\\bigstar_{A}$ is no|nempty since $\\{I_{k} = (-k,k)\\}_{k=1}^{\\inft"
+      }
+    },
+    {
+      "name": "Unique prose at 2584: Examples",
+      "ok": true,
+      "target": {
+        "x": 65.09003222690993,
+        "y": 306.0015890970745,
+        "normalized": {
+          "x": 0.3013899796273291,
+          "y": 0.4950788936170213
+        },
+        "tokenStart": 2584,
+        "expected": 2594,
+        "printed": "a",
+        "rawRun": "Examples:",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1755,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2594,
+          "end": 2594
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1752,
+        "scrollHeight": 6265,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.5625,
+          "bottom": 320.5625,
+          "left": 132,
+          "right": 132,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": " of $A$.\n\\end{enumerate}\n\\textbf{Ex|amples:}\n\\begin{enumerate}\n  \\item Any counta"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: countably",
+      "ok": true,
+      "target": {
+        "x": 231.32890917068127,
+        "y": 306.4271459253897,
+        "normalized": {
+          "x": 0.26092871466551976,
+          "y": 0.028989359005776365
+        },
+        "tokenStart": 2603,
+        "expected": 2778,
+        "printed": "u",
+        "rawRun": "is countably infinite.",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1898,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2778,
+          "end": 2778
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 1997,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.515625,
+          "bottom": 320.515625,
+          "left": 323,
+          "right": 323,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": " \n        \\textbf{Case 1: $A$ is co|untably infinite.}\n        \n        Let $A = "
+      }
+    },
+    {
+      "name": "Unique prose at 2603: again",
+      "ok": true,
+      "target": {
+        "x": 335.0320465373032,
+        "y": 306.3900214240001,
+        "normalized": {
+          "x": 0.4061998156672008,
+          "y": 0.03919424120427097
+        },
+        "tokenStart": 2603,
+        "expected": 2862,
+        "printed": "a",
+        "rawRun": ". We again show that",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 1939,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 2862,
+          "end": 2862
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 2066,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.796875,
+          "bottom": 320.796875,
+          "left": 603,
+          "right": 603,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "{k} \\mid k \\in \\mathbb{N}\\}$. We ag|ain show that $\\forall \\eps > 0$, we have $0 "
+      }
+    },
+    {
+      "name": "Unique prose at 2603: Consider",
+      "ok": true,
+      "target": {
+        "x": 100.3971328334159,
+        "y": 305.829635332247,
+        "normalized": {
+          "x": 0.07751475258473126,
+          "y": 0.1765717136355681
+        },
+        "tokenStart": 2603,
+        "expected": 3647,
+        "printed": "n",
+        "rawRun": "Consider",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 2491,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 3647,
+          "end": 3647
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 3002,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.09375,
+          "bottom": 320.09375,
+          "left": 57,
+          "right": 57,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "textbf{Case 2: $A$ is finite.}\n\n\nCo|nsider $A \\cup \\mathbb{N}$. from the monotici"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: length",
+      "ok": true,
+      "target": {
+        "x": 441.58811697615,
+        "y": 306.32745233130606,
+        "normalized": {
+          "x": 0.5554674083759844,
+          "y": 0.23847876772273768
+        },
+        "tokenStart": 2603,
+        "expected": 3959,
+        "printed": "n",
+        "rawRun": "2. The outer measure of an interval is its length.",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 2739,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 3959,
+          "end": 3959
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 3313,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.859375,
+          "bottom": 320.859375,
+          "left": 479,
+          "right": 479,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "er measure of an interval is its le|ngth.\n  \n  \\begin{proof}\nLet $I$ be an interv"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: hence",
+      "ok": true,
+      "target": {
+        "x": 235.18295860298403,
+        "y": 305.7245364213204,
+        "normalized": {
+          "x": 0.2663276063342084,
+          "y": 0.3155573604060915
+        },
+        "tokenStart": 2603,
+        "expected": 4438,
+        "printed": "n",
+        "rawRun": ", and hence, we have",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 3049,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 4438,
+          "end": 4438
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 3937,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.390625,
+          "bottom": 320.390625,
+          "left": 333,
+          "right": 333,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "*}\n\nSo $ I \\subseteq I_{1}$, and he|nce, we have\n\\begin{equation*}\nI \\subseteq \\b"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: Taking",
+      "ok": true,
+      "target": {
+        "x": 100.03177301383461,
+        "y": 306.32689852994326,
+        "normalized": {
+          "x": 0.07700294335118119,
+          "y": 0.4681720112025207
+        },
+        "tokenStart": 2603,
+        "expected": 5047,
+        "printed": "k",
+        "rawRun": "Taking the limit as",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 3661,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 5047,
+          "end": 5047
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 4629,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.203125,
+          "bottom": 321.203125,
+          "left": 55,
+          "right": 55,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "a + \\frac{3\\eps}{4}\n\\end{align*}\nTa|king the limit as $\\eps \\rightarrow 0$, we ob"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: remains",
+      "ok": true,
+      "target": {
+        "x": 165.64761842657055,
+        "y": 306.62658877177137,
+        "normalized": {
+          "x": 0.16891998991618,
+          "y": 0.49589956240154054
+        },
+        "tokenStart": 2603,
+        "expected": 5163,
+        "printed": "m",
+        "rawRun": "Now, it remains to show that",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 3772,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 5163,
+          "end": 5163
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 4768,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.765625,
+          "bottom": 320.765625,
+          "left": 123,
+          "right": 123,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "leq b-a.\n\\end{equation*}\nNow, it re|mains to show that $m^{\\ast}(I) \\geq b-a$. On"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: nonempty",
+      "ok": true,
+      "target": {
+        "x": 567.8643206390688,
+        "y": 306.0755713485155,
+        "normalized": {
+          "x": 0.7323596760763543,
+          "y": 0.5261555575004379
+        },
+        "tokenStart": 2603,
+        "expected": 5464,
+        "printed": "n",
+        "rawRun": ", a collection of nonempty open",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 3894,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 5464,
+          "end": 5464
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 5045,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.890625,
+          "bottom": 320.890625,
+          "left": 54,
+          "right": 54,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": " an $\\{I_{k}\\}$, a collection of no|nempty open bounded interavls, such that\n\\beg"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: Observe",
+      "ok": true,
+      "target": {
+        "x": 102.70562302724093,
+        "y": 305.93043680066376,
+        "normalized": {
+          "x": 0.08074856904028323,
+          "y": 0.6947771223525295
+        },
+        "tokenStart": 2603,
+        "expected": 6027,
+        "printed": "s",
+        "rawRun": "Observe that",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 4571,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 6027,
+          "end": 6027
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 5635,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 289.78125,
+          "bottom": 319.78125,
+          "left": 59,
+          "right": 59,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "p_{k=1}^{N}I_{k}\n\\end{equation*}\nOb|serve that $\\mathlarger{a \\in I \\subseteq \\bi"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: Since",
+      "ok": true,
+      "target": {
+        "x": 375.5052538151698,
+        "y": 306.6170261924567,
+        "normalized": {
+          "x": 0.46289614647866717,
+          "y": 0.7348081918431649
+        },
+        "tokenStart": 2603,
+        "expected": 6367,
+        "printed": "n",
+        "rawRun": ". Since (",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 4731,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 6367,
+          "end": 6367
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 5876,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 291.265625,
+          "bottom": 321.265625,
+          "left": 542,
+          "right": 542,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": " then  $b-a \\leq b_{1} - a_{1}$. Si|nce $(a_{1}, b_{1})$ is one of the $I_{k}'s$,"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: continue",
+      "ok": true,
+      "target": {
+        "x": 246.52588670521288,
+        "y": 305.9710650894899,
+        "normalized": {
+          "x": 0.2822171897724435,
+          "y": 0.9100313670575882
+        },
+        "tokenStart": 2603,
+        "expected": 7144,
+        "printed": "n",
+        "rawRun": ", we will continue the process until it terminates. It should",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 5435,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 7144,
+          "end": 7144
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 6743,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.28125,
+          "bottom": 320.28125,
+          "left": 280,
+          "right": 280,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "align*}\n\nIf $b > b_{2}$, we will co|ntinue the process until it terminates. It sh"
+      }
+    },
+    {
+      "name": "Unique prose at 2603: terminates",
+      "ok": true,
+      "target": {
+        "x": 506.79185823053666,
+        "y": 305.9710650894899,
+        "normalized": {
+          "x": 0.6468071645490916,
+          "y": 0.9100313670575882
+        },
+        "tokenStart": 2603,
+        "expected": 7174,
+        "printed": "r",
+        "rawRun": ", we will continue the process until it terminates. It should",
+        "matches": 1,
+        "mapDisabled": false,
+        "before": {
+          "scrollTop": 5435,
+          "scrollHeight": 6267,
+          "clientHeight": 698
+        }
+      },
+      "actual": {
+        "selection": {
+          "start": 7174,
+          "end": 7174
+        },
+        "exact": true,
+        "unchanged": true,
+        "sourceLength": 7653,
+        "changes": 0,
+        "scrollTop": 6743,
+        "scrollHeight": 7775,
+        "clientHeight": 698,
+        "caret": {
+          "top": 290.28125,
+          "bottom": 320.28125,
+          "left": 541,
+          "right": 541,
+          "height": 30
+        },
+        "viewport": {
+          "top": 13,
+          "bottom": 711,
+          "left": 13,
+          "right": 791
+        },
+        "visible": true,
+        "around": "ll continue the process until it te|rminates. It should terminate since $\\{I_{k}\\"
+      }
+    }
+  ],
+  "errors": [],
+  "compiles": [
+    {
+      "status": 0,
+      "sourceLength": 2931,
+      "pdfBytes": 61001
+    },
+    {
+      "status": 0,
+      "sourceLength": 7167,
+      "pdfBytes": 139928
+    },
+    {
+      "status": 0,
+      "sourceLength": 7949,
+      "pdfBytes": 141944
+    }
+  ],
+  "uniqueProseProbes": [
+    {
+      "name": "Unique prose at 56: Outer",
+      "sourceAt": 84,
+      "printed": "Outer",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: Measure",
+      "sourceAt": 90,
+      "printed": "Measure",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: measure",
+      "sourceAt": 158,
+      "printed": "measure",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: denoted",
+      "sourceAt": 175,
+      "printed": "denoted",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: where",
+      "sourceAt": 399,
+      "printed": "where",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: length",
+      "sourceAt": 426,
+      "printed": "length",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: defined",
+      "sourceAt": 444,
+      "printed": "defined",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: bounded",
+      "sourceAt": 541,
+      "printed": "bounded",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: endpoints",
+      "sourceAt": 554,
+      "printed": "endpoints",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 56: otherwise",
+      "sourceAt": 597,
+      "printed": "otherwise",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 708: cover",
+      "sourceAt": 773,
+      "printed": "cover",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 868: properties",
+      "sourceAt": 881,
+      "printed": "properties",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 868: Outer",
+      "sourceAt": 895,
+      "printed": "Outer",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 868: Measure",
+      "sourceAt": 901,
+      "printed": "Measure",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: Recall",
+      "sourceAt": 1093,
+      "printed": "Recall",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: means",
+      "sourceAt": 1619,
+      "printed": "means",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: Since",
+      "sourceAt": 1686,
+      "printed": "Since",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: lower",
+      "sourceAt": 1726,
+      "printed": "lower",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: bound",
+      "sourceAt": 1732,
+      "printed": "bound",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: monotocity",
+      "sourceAt": 2047,
+      "printed": "monotocity",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: outer",
+      "sourceAt": 2070,
+      "printed": "outer",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: greater",
+      "sourceAt": 2284,
+      "printed": "greater",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 911: nonempty",
+      "sourceAt": 2492,
+      "printed": "nonempty",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2584: Examples",
+      "sourceAt": 2592,
+      "printed": "Examples",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: countably",
+      "sourceAt": 2776,
+      "printed": "countably",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: again",
+      "sourceAt": 2860,
+      "printed": "again",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: Consider",
+      "sourceAt": 3645,
+      "printed": "Consider",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: length",
+      "sourceAt": 3957,
+      "printed": "length",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: hence",
+      "sourceAt": 4436,
+      "printed": "hence",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: Taking",
+      "sourceAt": 5045,
+      "printed": "Taking",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: remains",
+      "sourceAt": 5161,
+      "printed": "remains",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: nonempty",
+      "sourceAt": 5462,
+      "printed": "nonempty",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: Observe",
+      "sourceAt": 6025,
+      "printed": "Observe",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: Since",
+      "sourceAt": 6365,
+      "printed": "Since",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: continue",
+      "sourceAt": 7142,
+      "printed": "continue",
+      "character": 2
+    },
+    {
+      "name": "Unique prose at 2603: terminates",
+      "sourceAt": 7172,
+      "printed": "terminates",
+      "character": 2
+    }
+  ],
+  "final": {
+    "selection": {
+      "start": 7174,
+      "end": 7174
+    },
+    "exact": true,
+    "unchanged": true,
+    "sourceLength": 7653,
+    "changes": 0,
+    "scrollTop": 6743,
+    "scrollHeight": 7775,
+    "clientHeight": 698,
+    "caret": {
+      "top": 290.28125,
+      "bottom": 320.28125,
+      "left": 541,
+      "right": 541,
+      "height": 30
+    },
+    "viewport": {
+      "top": 13,
+      "bottom": 711,
+      "left": 13,
+      "right": 791
+    },
+    "visible": true,
+    "around": "ll continue the process until it te|rminates. It should terminate since $\\{I_{k}\\"
+  },
+  "ok": false
+}

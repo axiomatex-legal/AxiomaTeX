@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "Durable automatic versions show exact added/removed LaTeX with a compact modal",
+      "ok": true
+    },
+    {
+      "name": "Named checkpoints are persisted and remain after reopening the application",
+      "ok": true
+    },
+    {
+      "name": "A restored copy receives a new note ID and retains exact metadata and preamble",
+      "ok": true
+    },
+    {
+      "name": "Stale source disables restoration until refreshed",
+      "ok": true
+    },
+    {
+      "name": "A failed source commit leaves current content unchanged and recovery history available",
+      "ok": true
+    },
+    {
+      "name": "Restore is an explicit confirmation and can recover the original source",
+      "ok": true
+    },
+    {
+      "name": "Storage controls remain bounded and readable at narrow width",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "scope": "Chromium history dialog with actual filesystem VaultStore; no native Windows execution"
+}

@@ -1,0 +1,15 @@
+/* The invisible selectable layer follows PDF.js's viewport, independently of
+   the canvas backing resolution. The visible page remains the actual PDF. */
+.pdf-preview .pdf-page{position:relative;flex:none;align-self:center;background:var(--pdf-paper,#fff);box-shadow:0 2px 10px #0001;--scale-round-x:1px;--scale-round-y:1px;}
+.pdf-preview .pdf-page canvas{position:absolute;inset:0;margin:0;max-width:none;box-shadow:none;}
+.pdf-text-layer{position:absolute;inset:0;overflow:clip;line-height:1;text-align:initial;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;caret-color:CanvasText;z-index:1;--min-font-size:1;--min-font-size-inv:calc(1 / var(--min-font-size));}
+.pdf-text-layer[data-main-rotation="90"]{transform:rotate(90deg) translateY(-100%);}
+.pdf-text-layer[data-main-rotation="180"]{transform:rotate(180deg) translate(-100%,-100%);}
+.pdf-text-layer[data-main-rotation="270"]{transform:rotate(270deg) translateX(-100%);}
+.pdf-text-layer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0;}
+.pdf-text-layer>span,.pdf-text-layer .markedContent>span{font-size:calc(var(--total-scale-factor) * var(--font-height) * var(--min-font-size));transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(var(--min-font-size-inv));}
+.pdf-text-layer .markedContent{display:contents;}
+.pdf-text-layer ::selection{background:rgba(66,119,190,.35);color:transparent;}
+.pdf-text-layer br::selection{background:transparent;}
+.hiddenCanvasElement{position:absolute;top:0;left:0;width:0;height:0;visibility:hidden;contain:strict;}
+.pdf-navigation-hint{flex:none;margin:0;padding:7px 14px;font-size:11px;line-height:1.45;color:#74846f;background:#f7f8f1;border-bottom:1px solid #e4e8dc;}

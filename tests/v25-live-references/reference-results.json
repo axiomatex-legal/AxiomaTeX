@@ -1,0 +1,138 @@
+[
+  {
+    "source": "The Laplace transform of Equation \\eqref{Bologna wtd} is given by the expression below. See \\ref{Bologna wtd} on page \\pageref{Bologna wtd}.\n\\setcounter{equation}{27}\n\\begin{equation}E=mc^2\\label{Bologna wtd}\\end{equation}\nThe formatted reference is \\textbf{Equation \\eqref{Bologna wtd}}. Inside math: $\\eqref{Bologna wtd}$.\n\\section{Energy and momentum}\\label{sec:energy}\nSee \\nameref{sec:energy} and \\autoref{sec:energy}; \\ref*{sec:energy}.\n\\textcolor[HTML]{246080}{A colored reference: \\eqref{Bologna wtd}}.\n\\url{https://example.test/a%20b?q=x_1} and \\href{https://example.test/#a%20b}{Read \\textbf{more}}.\n50\\% of \\LaTeX{} prose.",
+    "serialized": "The Laplace transform of Equation \\eqref{Bologna wtd} is given by the expression below. See \\ref{Bologna wtd} on page \\pageref{Bologna wtd}.\n\\setcounter{equation}{27}\n\\begin{equation}E=mc^2\\label{Bologna wtd}\\end{equation}\nThe formatted reference is \\textbf{Equation \\eqref{Bologna wtd}}. Inside math: $\\eqref{Bologna wtd}$.\n\\section{Energy and momentum}\\label{sec:energy}\nSee \\nameref{sec:energy} and \\autoref{sec:energy}; \\ref*{sec:energy}.\n\\textcolor[HTML]{246080}{A colored reference: \\eqref{Bologna wtd}}.\n\\url{https://example.test/a%20b?q=x_1} and \\href{https://example.test/#a%20b}{Read \\textbf{more}}.\n50\\% of \\LaTeX{} prose.",
+    "tokens": [
+      {
+        "command": "eqref",
+        "source": "\\eqref{Bologna wtd}",
+        "text": "(28)"
+      },
+      {
+        "command": "ref",
+        "source": "\\ref{Bologna wtd}",
+        "text": "28"
+      },
+      {
+        "command": "pageref",
+        "source": "\\pageref{Bologna wtd}",
+        "text": "1"
+      },
+      {
+        "source": "\\begin{equation}E=mc^2\\label{Bologna wtd}\\end{equation}",
+        "text": "E = mc 2"
+      },
+      {
+        "command": "textbf",
+        "source": "\\textbf{Equation \\eqref{Bologna wtd}}",
+        "text": "Equation (28)"
+      },
+      {
+        "source": "$\\eqref{Bologna wtd}$",
+        "text": "(28)"
+      },
+      {
+        "command": "section",
+        "source": "\\section{Energy and momentum}",
+        "text": "Energy and momentum"
+      },
+      {
+        "command": "nameref",
+        "source": "\\nameref{sec:energy}",
+        "text": "Energy and momentum"
+      },
+      {
+        "command": "autoref",
+        "source": "\\autoref{sec:energy}",
+        "text": "section 1"
+      },
+      {
+        "command": "ref",
+        "source": "\\ref*{sec:energy}",
+        "text": "1"
+      },
+      {
+        "command": "textcolor",
+        "source": "\\textcolor[HTML]{246080}{A colored reference: \\eqref{Bologna wtd}}",
+        "text": "A colored reference: (28)"
+      },
+      {
+        "command": "url",
+        "source": "\\url{https://example.test/a%20b?q=x_1}",
+        "text": "https://example.test/a%20b?q=x_1"
+      },
+      {
+        "command": "href",
+        "source": "\\href{https://example.test/#a%20b}{Read \\textbf{more}}",
+        "text": "Read more"
+      },
+      {
+        "command": "%",
+        "source": "\\%",
+        "text": "%"
+      },
+      {
+        "command": "LaTeX",
+        "source": "\\LaTeX{}",
+        "text": "L A TEX"
+      }
+    ],
+    "fullText": [
+      "The Laplace transform of Equation (28) is given by the expression below. See 28 on page 1. E = mc 2 (28) The formatted reference is Equation (28). Inside math: (28). 1 Energy and momentum See Energy and momentum and section 1; 1. A colored reference: (28). https://example.test/a%20b?q=x_1 and Read more . 50% of L A TEX prose. 1"
+    ],
+    "aux": "\\relax \n\\providecommand\\hyper@newdestlabel[2]{}\n\\providecommand\\HyField@AuxAddToFields[1]{}\n\\providecommand\\HyField@AuxAddToCoFields[2]{}\n\\newlabel{Bologna wtd}{{28}{1}{}{equation.0.28}{}}\n\\@writefile{toc}{\\contentsline {section}{\\numberline {1}Energy and momentum}{1}{section.1}\\protected@file@percent }\n\\newlabel{sec:energy}{{1}{1}{Energy and momentum}{section.1}{}}\n\\gdef \\@abspage@last{1}\n"
+  },
+  {
+    "source": "See \\cite[Theorem 1]{euclid}.\n\\begin{thebibliography}{9}\n\\bibitem{euclid} Euclid. Elements.\n\\end{thebibliography}",
+    "serialized": "See \\cite[Theorem 1]{euclid}.\n\\begin{thebibliography}{9}\n\\bibitem{euclid} Euclid. Elements.\n\\end{thebibliography}",
+    "tokens": [
+      {
+        "command": "cite",
+        "source": "\\cite[Theorem 1]{euclid}",
+        "text": "[1, Theorem 1]"
+      },
+      {
+        "source": "\\begin{thebibliography}{9}\n\\bibitem{euclid} Euclid. Elements.\n\\end{thebibliography}",
+        "text": "References [1] Euclid. Elements."
+      }
+    ],
+    "fullText": [
+      "See [1, Theorem 1]. References [1] Euclid. Elements. 1"
+    ],
+    "aux": "\\relax \n\\citation{euclid}\n\\bibcite{euclid}{1}\n\\gdef \\@abspage@last{1}\n"
+  },
+  {
+    "source": "According to \\citep[see][pp.~2--3]{smith} and \\citet{smith}, the result follows. Author: \\citeauthor{smith}; year: \\citeyear{smith}.\n\\begin{thebibliography}{9}\n\\bibitem[Smith(2024)]{smith} Alice Smith. A paper. 2024.\n\\end{thebibliography}",
+    "serialized": "According to \\citep[see][pp.~2--3]{smith} and \\citet{smith}, the result follows. Author: \\citeauthor{smith}; year: \\citeyear{smith}.\n\\begin{thebibliography}{9}\n\\bibitem[Smith(2024)]{smith} Alice Smith. A paper. 2024.\n\\end{thebibliography}",
+    "tokens": [
+      {
+        "command": "citep",
+        "source": "\\citep[see][pp.~2--3]{smith}",
+        "text": "(see Smith, 2024, pp. 2–3)"
+      },
+      {
+        "command": "citet",
+        "source": "\\citet{smith}",
+        "text": "Smith (2024)"
+      },
+      {
+        "command": "citeauthor",
+        "source": "\\citeauthor{smith}",
+        "text": "Smith"
+      },
+      {
+        "command": "citeyear",
+        "source": "\\citeyear{smith}",
+        "text": "2024"
+      },
+      {
+        "source": "\\begin{thebibliography}{9}\n\\bibitem[Smith(2024)]{smith} Alice Smith. A paper. 2024.\n\\end{thebibliography}",
+        "text": "References Alice Smith. A paper. 2024."
+      }
+    ],
+    "fullText": [
+      "According to (see Smith, 2024, pp. 2–3) and Smith (2024), the result follows. Author: Smith; year: 2024. References Alice Smith. A paper. 2024. 1"
+    ],
+    "aux": "\\relax \n\\citation{smith}\n\\citation{smith}\n\\citation{smith}\n\\citation{smith}\n\\bibcite{smith}{{1}{2024}{{Smith}}{{}}}\n\\gdef \\@abspage@last{1}\n"
+  }
+]

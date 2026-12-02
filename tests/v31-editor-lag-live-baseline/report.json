@@ -1,0 +1,2742 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "scenarios": [
+    {
+      "name": "long-notes-live",
+      "workspace": "notes",
+      "mode": "live",
+      "long": true,
+      "characters": 493889,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 2,
+          "tokenizeLatex": 2,
+          "syntax.draw": 95,
+          "publishPaint": 95,
+          "gutters.draw": 92
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987779,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 1711.9000000003725,
+            "end": 29104.700000001118
+          },
+          {
+            "name": "document",
+            "start": 29682.700000001118,
+            "end": 56766.800000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 56768.70000000112,
+            "size": 25,
+            "end": 57605.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 57762.60000000149,
+            "size": 25,
+            "end": 58587.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 58745,
+            "size": 25,
+            "end": 59554.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 59719.5,
+            "size": 25,
+            "end": 60704.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 60850.90000000037,
+            "size": 25,
+            "end": 61674.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 61823.40000000037,
+            "size": 25,
+            "end": 62721.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 62867.40000000037,
+            "size": 25,
+            "end": 63687.60000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 63832.5,
+            "size": 25,
+            "end": 64704
+          },
+          {
+            "name": "fragmentImages",
+            "start": 64856.40000000037,
+            "size": 25,
+            "end": 65670.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 65816.70000000112,
+            "size": 25,
+            "end": 66687.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 66835.90000000037,
+            "size": 25,
+            "end": 67754.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 67896,
+            "size": 25,
+            "end": 68853.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 68994.10000000149,
+            "size": 25,
+            "end": 69837.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 69983.20000000112,
+            "size": 25,
+            "end": 70789
+          },
+          {
+            "name": "fragmentImages",
+            "start": 70942.20000000112,
+            "size": 25,
+            "end": 72003.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 72148.70000000112,
+            "size": 25,
+            "end": 73003.80000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 73152.80000000075,
+            "size": 25,
+            "end": 74087.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 74236,
+            "size": 25,
+            "end": 75120.30000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 75267,
+            "size": 25,
+            "end": 76170.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 76324.70000000112,
+            "size": 25,
+            "end": 77237.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 77457.70000000112,
+            "size": 25,
+            "end": 78336.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 78503.20000000112,
+            "size": 25,
+            "end": 79303.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 79456.80000000075,
+            "size": 25,
+            "end": 80270.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 80434.20000000112,
+            "size": 25,
+            "end": 81287.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 81464.20000000112,
+            "size": 25,
+            "end": 82270.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 82431.90000000037,
+            "size": 25,
+            "end": 83269.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 83435.10000000149,
+            "size": 25,
+            "end": 84256.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 84426.80000000075,
+            "size": 25,
+            "end": 85287
+          },
+          {
+            "name": "fragmentImages",
+            "start": 85458.40000000037,
+            "size": 25,
+            "end": 86269.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 86438.80000000075,
+            "size": 25,
+            "end": 87303.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 87476.60000000149,
+            "size": 25,
+            "end": 88303.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 88474.60000000149,
+            "size": 25,
+            "end": 89303.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 89473.80000000075,
+            "size": 25,
+            "end": 90303.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 90476.60000000149,
+            "size": 25,
+            "end": 91303.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 91526.10000000149,
+            "size": 25,
+            "end": 92469.80000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 92664.5,
+            "size": 25,
+            "end": 93486.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 93682.20000000112,
+            "size": 25,
+            "end": 94536.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 94723,
+            "size": 25,
+            "end": 95603.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 95861.90000000037,
+            "size": 25,
+            "end": 96986.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 97180,
+            "size": 25,
+            "end": 98053.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 98244.80000000075,
+            "size": 25,
+            "end": 99086.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 99305.5,
+            "size": 25,
+            "end": 100169.60000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 100361,
+            "size": 25,
+            "end": 101202.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 101395.30000000075,
+            "size": 25,
+            "end": 102302.40000000037
+          }
+        ],
+        "tasks": [
+          {
+            "start": 388.5,
+            "duration": 263
+          },
+          {
+            "start": 651.7000000011176,
+            "duration": 53
+          },
+          {
+            "start": 724.9000000003725,
+            "duration": 102
+          },
+          {
+            "start": 909.1000000014901,
+            "duration": 59
+          },
+          {
+            "start": 1175.7000000011176,
+            "duration": 537
+          },
+          {
+            "start": 29204.800000000745,
+            "duration": 479
+          },
+          {
+            "start": 57135.70000000112,
+            "duration": 63
+          },
+          {
+            "start": 57605.10000000149,
+            "duration": 161
+          },
+          {
+            "start": 58118.90000000037,
+            "duration": 62
+          },
+          {
+            "start": 58587.40000000037,
+            "duration": 162
+          },
+          {
+            "start": 59085.800000000745,
+            "duration": 64
+          },
+          {
+            "start": 59554.20000000112,
+            "duration": 169
+          },
+          {
+            "start": 60103.10000000149,
+            "duration": 67
+          },
+          {
+            "start": 60704,
+            "duration": 150
+          },
+          {
+            "start": 61202.20000000112,
+            "duration": 72
+          },
+          {
+            "start": 61673.90000000037,
+            "duration": 154
+          },
+          {
+            "start": 62235.5,
+            "duration": 76
+          },
+          {
+            "start": 62721.60000000149,
+            "duration": 149
+          },
+          {
+            "start": 63235.5,
+            "duration": 60
+          },
+          {
+            "start": 63687.40000000037,
+            "duration": 148
+          },
+          {
+            "start": 64235.40000000037,
+            "duration": 64
+          },
+          {
+            "start": 64704,
+            "duration": 155
+          },
+          {
+            "start": 65202.40000000037,
+            "duration": 67
+          },
+          {
+            "start": 65670.5,
+            "duration": 151
+          },
+          {
+            "start": 66218.70000000112,
+            "duration": 63
+          },
+          {
+            "start": 66687.20000000112,
+            "duration": 152
+          },
+          {
+            "start": 67268.60000000149,
+            "duration": 79
+          },
+          {
+            "start": 67754.60000000149,
+            "duration": 144
+          },
+          {
+            "start": 68335.60000000149,
+            "duration": 59
+          },
+          {
+            "start": 68853.70000000112,
+            "duration": 144
+          },
+          {
+            "start": 69368.5,
+            "duration": 62
+          },
+          {
+            "start": 69837.10000000149,
+            "duration": 149
+          },
+          {
+            "start": 70335.10000000149,
+            "duration": 60
+          },
+          {
+            "start": 70788.60000000149,
+            "duration": 157
+          },
+          {
+            "start": 71485.30000000075,
+            "duration": 116
+          },
+          {
+            "start": 72003.80000000075,
+            "duration": 148
+          },
+          {
+            "start": 72535.30000000075,
+            "duration": 69
+          },
+          {
+            "start": 73003.70000000112,
+            "duration": 152
+          },
+          {
+            "start": 73601.80000000075,
+            "duration": 79
+          },
+          {
+            "start": 74087.30000000075,
+            "duration": 152
+          },
+          {
+            "start": 74668.30000000075,
+            "duration": 59
+          },
+          {
+            "start": 75120.20000000112,
+            "duration": 151
+          },
+          {
+            "start": 75685,
+            "duration": 59
+          },
+          {
+            "start": 76170.10000000149,
+            "duration": 157
+          },
+          {
+            "start": 76701.60000000149,
+            "duration": 133
+          },
+          {
+            "start": 77236.90000000037,
+            "duration": 227
+          },
+          {
+            "start": 77463.90000000037,
+            "duration": 52
+          },
+          {
+            "start": 77834.80000000075,
+            "duration": 101
+          },
+          {
+            "start": 78336.70000000112,
+            "duration": 170
+          },
+          {
+            "start": 78851.5,
+            "duration": 60
+          },
+          {
+            "start": 79303.30000000075,
+            "duration": 157
+          },
+          {
+            "start": 79818.10000000149,
+            "duration": 58
+          },
+          {
+            "start": 80270.40000000037,
+            "duration": 166
+          },
+          {
+            "start": 80801.5,
+            "duration": 66
+          },
+          {
+            "start": 81287.10000000149,
+            "duration": 180
+          },
+          {
+            "start": 81818,
+            "duration": 59
+          },
+          {
+            "start": 82270.20000000112,
+            "duration": 165
+          },
+          {
+            "start": 82801.70000000112,
+            "duration": 62
+          },
+          {
+            "start": 83269.70000000112,
+            "duration": 168
+          },
+          {
+            "start": 83801.30000000075,
+            "duration": 61
+          },
+          {
+            "start": 84256.60000000149,
+            "duration": 173
+          },
+          {
+            "start": 84834.60000000149,
+            "duration": 62
+          },
+          {
+            "start": 85286.80000000075,
+            "duration": 174
+          },
+          {
+            "start": 85817.80000000075,
+            "duration": 63
+          },
+          {
+            "start": 86269.70000000112,
+            "duration": 172
+          },
+          {
+            "start": 86834.5,
+            "duration": 65
+          },
+          {
+            "start": 87303.10000000149,
+            "duration": 177
+          },
+          {
+            "start": 87834.40000000037,
+            "duration": 64
+          },
+          {
+            "start": 88303,
+            "duration": 174
+          },
+          {
+            "start": 88834.40000000037,
+            "duration": 62
+          },
+          {
+            "start": 89303.30000000075,
+            "duration": 175
+          },
+          {
+            "start": 89834.40000000037,
+            "duration": 61
+          },
+          {
+            "start": 90303.10000000149,
+            "duration": 176
+          },
+          {
+            "start": 90834.40000000037,
+            "duration": 65
+          },
+          {
+            "start": 91303.10000000149,
+            "duration": 228
+          },
+          {
+            "start": 92000.90000000037,
+            "duration": 66
+          },
+          {
+            "start": 92469.60000000149,
+            "duration": 198
+          },
+          {
+            "start": 93017.60000000149,
+            "duration": 64
+          },
+          {
+            "start": 93486.60000000149,
+            "duration": 199
+          },
+          {
+            "start": 94067.5,
+            "duration": 63
+          },
+          {
+            "start": 94536.40000000037,
+            "duration": 189
+          },
+          {
+            "start": 95100.90000000037,
+            "duration": 73
+          },
+          {
+            "start": 95603.10000000149,
+            "duration": 266
+          },
+          {
+            "start": 96459.10000000149,
+            "duration": 80
+          },
+          {
+            "start": 96986.60000000149,
+            "duration": 197
+          },
+          {
+            "start": 97550.70000000112,
+            "duration": 81
+          },
+          {
+            "start": 98053,
+            "duration": 195
+          },
+          {
+            "start": 98617.60000000149,
+            "duration": 61
+          },
+          {
+            "start": 99086.20000000112,
+            "duration": 222
+          },
+          {
+            "start": 99700.70000000112,
+            "duration": 65
+          },
+          {
+            "start": 100169.40000000037,
+            "duration": 194
+          },
+          {
+            "start": 100734,
+            "duration": 74
+          },
+          {
+            "start": 101202.80000000075,
+            "duration": 196
+          },
+          {
+            "start": 101767.20000000112,
+            "duration": 135
+          },
+          {
+            "start": 102302.40000000037,
+            "duration": 226
+          }
+        ],
+        "mutations": []
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 2,
+          "tokenizeLatex": 2,
+          "syntax.draw": 95,
+          "publishPaint": 95,
+          "gutters.draw": 92
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 987779,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 1711.9000000003725,
+            "end": 29104.700000001118
+          },
+          {
+            "name": "document",
+            "start": 29682.700000001118,
+            "end": 56766.800000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 56768.70000000112,
+            "size": 25,
+            "end": 57605.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 57762.60000000149,
+            "size": 25,
+            "end": 58587.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 58745,
+            "size": 25,
+            "end": 59554.300000000745
+          },
+          {
+            "name": "fragmentImages",
+            "start": 59719.5,
+            "size": 25,
+            "end": 60704.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 60850.90000000037,
+            "size": 25,
+            "end": 61674.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 61823.40000000037,
+            "size": 25,
+            "end": 62721.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 62867.40000000037,
+            "size": 25,
+            "end": 63687.60000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 63832.5,
+            "size": 25,
+            "end": 64704
+          },
+          {
+            "name": "fragmentImages",
+            "start": 64856.40000000037,
+            "size": 25,
+            "end": 65670.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 65816.70000000112,
+            "size": 25,
+            "end": 66687.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 66835.90000000037,
+            "size": 25,
+            "end": 67754.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 67896,
+            "size": 25,
+            "end": 68853.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 68994.10000000149,
+            "size": 25,
+            "end": 69837.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 69983.20000000112,
+            "size": 25,
+            "end": 70789
+          },
+          {
+            "name": "fragmentImages",
+            "start": 70942.20000000112,
+            "size": 25,
+            "end": 72003.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 72148.70000000112,
+            "size": 25,
+            "end": 73003.80000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 73152.80000000075,
+            "size": 25,
+            "end": 74087.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 74236,
+            "size": 25,
+            "end": 75120.30000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 75267,
+            "size": 25,
+            "end": 76170.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 76324.70000000112,
+            "size": 25,
+            "end": 77237.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 77457.70000000112,
+            "size": 25,
+            "end": 78336.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 78503.20000000112,
+            "size": 25,
+            "end": 79303.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 79456.80000000075,
+            "size": 25,
+            "end": 80270.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 80434.20000000112,
+            "size": 25,
+            "end": 81287.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 81464.20000000112,
+            "size": 25,
+            "end": 82270.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 82431.90000000037,
+            "size": 25,
+            "end": 83269.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 83435.10000000149,
+            "size": 25,
+            "end": 84256.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 84426.80000000075,
+            "size": 25,
+            "end": 85287
+          },
+          {
+            "name": "fragmentImages",
+            "start": 85458.40000000037,
+            "size": 25,
+            "end": 86269.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 86438.80000000075,
+            "size": 25,
+            "end": 87303.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 87476.60000000149,
+            "size": 25,
+            "end": 88303.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 88474.60000000149,
+            "size": 25,
+            "end": 89303.40000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 89473.80000000075,
+            "size": 25,
+            "end": 90303.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 90476.60000000149,
+            "size": 25,
+            "end": 91303.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 91526.10000000149,
+            "size": 25,
+            "end": 92469.80000000075
+          },
+          {
+            "name": "fragmentImages",
+            "start": 92664.5,
+            "size": 25,
+            "end": 93486.70000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 93682.20000000112,
+            "size": 25,
+            "end": 94536.5
+          },
+          {
+            "name": "fragmentImages",
+            "start": 94723,
+            "size": 25,
+            "end": 95603.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 95861.90000000037,
+            "size": 25,
+            "end": 96986.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 97180,
+            "size": 25,
+            "end": 98053.10000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 98244.80000000075,
+            "size": 25,
+            "end": 99086.20000000112
+          },
+          {
+            "name": "fragmentImages",
+            "start": 99305.5,
+            "size": 25,
+            "end": 100169.60000000149
+          },
+          {
+            "name": "fragmentImages",
+            "start": 100361,
+            "size": 25,
+            "end": 101202.90000000037
+          },
+          {
+            "name": "fragmentImages",
+            "start": 101395.30000000075,
+            "size": 25,
+            "end": 102302.40000000037
+          }
+        ],
+        "tasks": [
+          {
+            "start": 388.5,
+            "duration": 263
+          },
+          {
+            "start": 651.7000000011176,
+            "duration": 53
+          },
+          {
+            "start": 724.9000000003725,
+            "duration": 102
+          },
+          {
+            "start": 909.1000000014901,
+            "duration": 59
+          },
+          {
+            "start": 1175.7000000011176,
+            "duration": 537
+          },
+          {
+            "start": 29204.800000000745,
+            "duration": 479
+          },
+          {
+            "start": 57135.70000000112,
+            "duration": 63
+          },
+          {
+            "start": 57605.10000000149,
+            "duration": 161
+          },
+          {
+            "start": 58118.90000000037,
+            "duration": 62
+          },
+          {
+            "start": 58587.40000000037,
+            "duration": 162
+          },
+          {
+            "start": 59085.800000000745,
+            "duration": 64
+          },
+          {
+            "start": 59554.20000000112,
+            "duration": 169
+          },
+          {
+            "start": 60103.10000000149,
+            "duration": 67
+          },
+          {
+            "start": 60704,
+            "duration": 150
+          },
+          {
+            "start": 61202.20000000112,
+            "duration": 72
+          },
+          {
+            "start": 61673.90000000037,
+            "duration": 154
+          },
+          {
+            "start": 62235.5,
+            "duration": 76
+          },
+          {
+            "start": 62721.60000000149,
+            "duration": 149
+          },
+          {
+            "start": 63235.5,
+            "duration": 60
+          },
+          {
+            "start": 63687.40000000037,
+            "duration": 148
+          },
+          {
+            "start": 64235.40000000037,
+            "duration": 64
+          },
+          {
+            "start": 64704,
+            "duration": 155
+          },
+          {
+            "start": 65202.40000000037,
+            "duration": 67
+          },
+          {
+            "start": 65670.5,
+            "duration": 151
+          },
+          {
+            "start": 66218.70000000112,
+            "duration": 63
+          },
+          {
+            "start": 66687.20000000112,
+            "duration": 152
+          },
+          {
+            "start": 67268.60000000149,
+            "duration": 79
+          },
+          {
+            "start": 67754.60000000149,
+            "duration": 144
+          },
+          {
+            "start": 68335.60000000149,
+            "duration": 59
+          },
+          {
+            "start": 68853.70000000112,
+            "duration": 144
+          },
+          {
+            "start": 69368.5,
+            "duration": 62
+          },
+          {
+            "start": 69837.10000000149,
+            "duration": 149
+          },
+          {
+            "start": 70335.10000000149,
+            "duration": 60
+          },
+          {
+            "start": 70788.60000000149,
+            "duration": 157
+          },
+          {
+            "start": 71485.30000000075,
+            "duration": 116
+          },
+          {
+            "start": 72003.80000000075,
+            "duration": 148
+          },
+          {
+            "start": 72535.30000000075,
+            "duration": 69
+          },
+          {
+            "start": 73003.70000000112,
+            "duration": 152
+          },
+          {
+            "start": 73601.80000000075,
+            "duration": 79
+          },
+          {
+            "start": 74087.30000000075,
+            "duration": 152
+          },
+          {
+            "start": 74668.30000000075,
+            "duration": 59
+          },
+          {
+            "start": 75120.20000000112,
+            "duration": 151
+          },
+          {
+            "start": 75685,
+            "duration": 59
+          },
+          {
+            "start": 76170.10000000149,
+            "duration": 157
+          },
+          {
+            "start": 76701.60000000149,
+            "duration": 133
+          },
+          {
+            "start": 77236.90000000037,
+            "duration": 227
+          },
+          {
+            "start": 77463.90000000037,
+            "duration": 52
+          },
+          {
+            "start": 77834.80000000075,
+            "duration": 101
+          },
+          {
+            "start": 78336.70000000112,
+            "duration": 170
+          },
+          {
+            "start": 78851.5,
+            "duration": 60
+          },
+          {
+            "start": 79303.30000000075,
+            "duration": 157
+          },
+          {
+            "start": 79818.10000000149,
+            "duration": 58
+          },
+          {
+            "start": 80270.40000000037,
+            "duration": 166
+          },
+          {
+            "start": 80801.5,
+            "duration": 66
+          },
+          {
+            "start": 81287.10000000149,
+            "duration": 180
+          },
+          {
+            "start": 81818,
+            "duration": 59
+          },
+          {
+            "start": 82270.20000000112,
+            "duration": 165
+          },
+          {
+            "start": 82801.70000000112,
+            "duration": 62
+          },
+          {
+            "start": 83269.70000000112,
+            "duration": 168
+          },
+          {
+            "start": 83801.30000000075,
+            "duration": 61
+          },
+          {
+            "start": 84256.60000000149,
+            "duration": 173
+          },
+          {
+            "start": 84834.60000000149,
+            "duration": 62
+          },
+          {
+            "start": 85286.80000000075,
+            "duration": 174
+          },
+          {
+            "start": 85817.80000000075,
+            "duration": 63
+          },
+          {
+            "start": 86269.70000000112,
+            "duration": 172
+          },
+          {
+            "start": 86834.5,
+            "duration": 65
+          },
+          {
+            "start": 87303.10000000149,
+            "duration": 177
+          },
+          {
+            "start": 87834.40000000037,
+            "duration": 64
+          },
+          {
+            "start": 88303,
+            "duration": 174
+          },
+          {
+            "start": 88834.40000000037,
+            "duration": 62
+          },
+          {
+            "start": 89303.30000000075,
+            "duration": 175
+          },
+          {
+            "start": 89834.40000000037,
+            "duration": 61
+          },
+          {
+            "start": 90303.10000000149,
+            "duration": 176
+          },
+          {
+            "start": 90834.40000000037,
+            "duration": 65
+          },
+          {
+            "start": 91303.10000000149,
+            "duration": 228
+          },
+          {
+            "start": 92000.90000000037,
+            "duration": 66
+          },
+          {
+            "start": 92469.60000000149,
+            "duration": 198
+          },
+          {
+            "start": 93017.60000000149,
+            "duration": 64
+          },
+          {
+            "start": 93486.60000000149,
+            "duration": 199
+          },
+          {
+            "start": 94067.5,
+            "duration": 63
+          },
+          {
+            "start": 94536.40000000037,
+            "duration": 189
+          },
+          {
+            "start": 95100.90000000037,
+            "duration": 73
+          },
+          {
+            "start": 95603.10000000149,
+            "duration": 266
+          },
+          {
+            "start": 96459.10000000149,
+            "duration": 80
+          },
+          {
+            "start": 96986.60000000149,
+            "duration": 197
+          },
+          {
+            "start": 97550.70000000112,
+            "duration": 81
+          },
+          {
+            "start": 98053,
+            "duration": 195
+          },
+          {
+            "start": 98617.60000000149,
+            "duration": 61
+          },
+          {
+            "start": 99086.20000000112,
+            "duration": 222
+          },
+          {
+            "start": 99700.70000000112,
+            "duration": 65
+          },
+          {
+            "start": 100169.40000000037,
+            "duration": 194
+          },
+          {
+            "start": 100734,
+            "duration": 74
+          },
+          {
+            "start": 101202.80000000075,
+            "duration": 196
+          },
+          {
+            "start": 101767.20000000112,
+            "duration": 135
+          },
+          {
+            "start": 102302.40000000037,
+            "duration": 226
+          }
+        ],
+        "mutations": []
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "typingStart": 106652.60000000149,
+      "typingMs": 29887.5,
+      "final": {
+        "clock": 138162.30000000075,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 25,
+            "tokenizeLatex": 46,
+            "syntax.draw": 130,
+            "publishPaint": 130,
+            "gutters.draw": 134
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 20743713,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 1711.9000000003725,
+              "end": 29104.700000001118
+            },
+            {
+              "name": "document",
+              "start": 29682.700000001118,
+              "end": 56766.800000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 56768.70000000112,
+              "size": 25,
+              "end": 57605.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 57762.60000000149,
+              "size": 25,
+              "end": 58587.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 58745,
+              "size": 25,
+              "end": 59554.300000000745
+            },
+            {
+              "name": "fragmentImages",
+              "start": 59719.5,
+              "size": 25,
+              "end": 60704.10000000149
+            },
+            {
+              "name": "fragmentImages",
+              "start": 60850.90000000037,
+              "size": 25,
+              "end": 61674.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 61823.40000000037,
+              "size": 25,
+              "end": 62721.70000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 62867.40000000037,
+              "size": 25,
+              "end": 63687.60000000149
+            },
+            {
+              "name": "fragmentImages",
+              "start": 63832.5,
+              "size": 25,
+              "end": 64704
+            },
+            {
+              "name": "fragmentImages",
+              "start": 64856.40000000037,
+              "size": 25,
+              "end": 65670.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 65816.70000000112,
+              "size": 25,
+              "end": 66687.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 66835.90000000037,
+              "size": 25,
+              "end": 67754.70000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 67896,
+              "size": 25,
+              "end": 68853.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 68994.10000000149,
+              "size": 25,
+              "end": 69837.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 69983.20000000112,
+              "size": 25,
+              "end": 70789
+            },
+            {
+              "name": "fragmentImages",
+              "start": 70942.20000000112,
+              "size": 25,
+              "end": 72003.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 72148.70000000112,
+              "size": 25,
+              "end": 73003.80000000075
+            },
+            {
+              "name": "fragmentImages",
+              "start": 73152.80000000075,
+              "size": 25,
+              "end": 74087.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 74236,
+              "size": 25,
+              "end": 75120.30000000075
+            },
+            {
+              "name": "fragmentImages",
+              "start": 75267,
+              "size": 25,
+              "end": 76170.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 76324.70000000112,
+              "size": 25,
+              "end": 77237.10000000149
+            },
+            {
+              "name": "fragmentImages",
+              "start": 77457.70000000112,
+              "size": 25,
+              "end": 78336.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 78503.20000000112,
+              "size": 25,
+              "end": 79303.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 79456.80000000075,
+              "size": 25,
+              "end": 80270.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 80434.20000000112,
+              "size": 25,
+              "end": 81287.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 81464.20000000112,
+              "size": 25,
+              "end": 82270.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 82431.90000000037,
+              "size": 25,
+              "end": 83269.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 83435.10000000149,
+              "size": 25,
+              "end": 84256.70000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 84426.80000000075,
+              "size": 25,
+              "end": 85287
+            },
+            {
+              "name": "fragmentImages",
+              "start": 85458.40000000037,
+              "size": 25,
+              "end": 86269.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 86438.80000000075,
+              "size": 25,
+              "end": 87303.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 87476.60000000149,
+              "size": 25,
+              "end": 88303.10000000149
+            },
+            {
+              "name": "fragmentImages",
+              "start": 88474.60000000149,
+              "size": 25,
+              "end": 89303.40000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 89473.80000000075,
+              "size": 25,
+              "end": 90303.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 90476.60000000149,
+              "size": 25,
+              "end": 91303.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 91526.10000000149,
+              "size": 25,
+              "end": 92469.80000000075
+            },
+            {
+              "name": "fragmentImages",
+              "start": 92664.5,
+              "size": 25,
+              "end": 93486.70000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 93682.20000000112,
+              "size": 25,
+              "end": 94536.5
+            },
+            {
+              "name": "fragmentImages",
+              "start": 94723,
+              "size": 25,
+              "end": 95603.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 95861.90000000037,
+              "size": 25,
+              "end": 96986.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 97180,
+              "size": 25,
+              "end": 98053.10000000149
+            },
+            {
+              "name": "fragmentImages",
+              "start": 98244.80000000075,
+              "size": 25,
+              "end": 99086.20000000112
+            },
+            {
+              "name": "fragmentImages",
+              "start": 99305.5,
+              "size": 25,
+              "end": 100169.60000000149
+            },
+            {
+              "name": "fragmentImages",
+              "start": 100361,
+              "size": 25,
+              "end": 101202.90000000037
+            },
+            {
+              "name": "fragmentImages",
+              "start": 101395.30000000075,
+              "size": 25,
+              "end": 102302.40000000037
+            },
+            {
+              "name": "document",
+              "start": 137292.40000000037
+            }
+          ],
+          "tasks": [
+            {
+              "start": 388.5,
+              "duration": 263
+            },
+            {
+              "start": 651.7000000011176,
+              "duration": 53
+            },
+            {
+              "start": 724.9000000003725,
+              "duration": 102
+            },
+            {
+              "start": 909.1000000014901,
+              "duration": 59
+            },
+            {
+              "start": 1175.7000000011176,
+              "duration": 537
+            },
+            {
+              "start": 29204.800000000745,
+              "duration": 479
+            },
+            {
+              "start": 57135.70000000112,
+              "duration": 63
+            },
+            {
+              "start": 57605.10000000149,
+              "duration": 161
+            },
+            {
+              "start": 58118.90000000037,
+              "duration": 62
+            },
+            {
+              "start": 58587.40000000037,
+              "duration": 162
+            },
+            {
+              "start": 59085.800000000745,
+              "duration": 64
+            },
+            {
+              "start": 59554.20000000112,
+              "duration": 169
+            },
+            {
+              "start": 60103.10000000149,
+              "duration": 67
+            },
+            {
+              "start": 60704,
+              "duration": 150
+            },
+            {
+              "start": 61202.20000000112,
+              "duration": 72
+            },
+            {
+              "start": 61673.90000000037,
+              "duration": 154
+            },
+            {
+              "start": 62235.5,
+              "duration": 76
+            },
+            {
+              "start": 62721.60000000149,
+              "duration": 149
+            },
+            {
+              "start": 63235.5,
+              "duration": 60
+            },
+            {
+              "start": 63687.40000000037,
+              "duration": 148
+            },
+            {
+              "start": 64235.40000000037,
+              "duration": 64
+            },
+            {
+              "start": 64704,
+              "duration": 155
+            },
+            {
+              "start": 65202.40000000037,
+              "duration": 67
+            },
+            {
+              "start": 65670.5,
+              "duration": 151
+            },
+            {
+              "start": 66218.70000000112,
+              "duration": 63
+            },
+            {
+              "start": 66687.20000000112,
+              "duration": 152
+            },
+            {
+              "start": 67268.60000000149,
+              "duration": 79
+            },
+            {
+              "start": 67754.60000000149,
+              "duration": 144
+            },
+            {
+              "start": 68335.60000000149,
+              "duration": 59
+            },
+            {
+              "start": 68853.70000000112,
+              "duration": 144
+            },
+            {
+              "start": 69368.5,
+              "duration": 62
+            },
+            {
+              "start": 69837.10000000149,
+              "duration": 149
+            },
+            {
+              "start": 70335.10000000149,
+              "duration": 60
+            },
+            {
+              "start": 70788.60000000149,
+              "duration": 157
+            },
+            {
+              "start": 71485.30000000075,
+              "duration": 116
+            },
+            {
+              "start": 72003.80000000075,
+              "duration": 148
+            },
+            {
+              "start": 72535.30000000075,
+              "duration": 69
+            },
+            {
+              "start": 73003.70000000112,
+              "duration": 152
+            },
+            {
+              "start": 73601.80000000075,
+              "duration": 79
+            },
+            {
+              "start": 74087.30000000075,
+              "duration": 152
+            },
+            {
+              "start": 74668.30000000075,
+              "duration": 59
+            },
+            {
+              "start": 75120.20000000112,
+              "duration": 151
+            },
+            {
+              "start": 75685,
+              "duration": 59
+            },
+            {
+              "start": 76170.10000000149,
+              "duration": 157
+            },
+            {
+              "start": 76701.60000000149,
+              "duration": 133
+            },
+            {
+              "start": 77236.90000000037,
+              "duration": 227
+            },
+            {
+              "start": 77463.90000000037,
+              "duration": 52
+            },
+            {
+              "start": 77834.80000000075,
+              "duration": 101
+            },
+            {
+              "start": 78336.70000000112,
+              "duration": 170
+            },
+            {
+              "start": 78851.5,
+              "duration": 60
+            },
+            {
+              "start": 79303.30000000075,
+              "duration": 157
+            },
+            {
+              "start": 79818.10000000149,
+              "duration": 58
+            },
+            {
+              "start": 80270.40000000037,
+              "duration": 166
+            },
+            {
+              "start": 80801.5,
+              "duration": 66
+            },
+            {
+              "start": 81287.10000000149,
+              "duration": 180
+            },
+            {
+              "start": 81818,
+              "duration": 59
+            },
+            {
+              "start": 82270.20000000112,
+              "duration": 165
+            },
+            {
+              "start": 82801.70000000112,
+              "duration": 62
+            },
+            {
+              "start": 83269.70000000112,
+              "duration": 168
+            },
+            {
+              "start": 83801.30000000075,
+              "duration": 61
+            },
+            {
+              "start": 84256.60000000149,
+              "duration": 173
+            },
+            {
+              "start": 84834.60000000149,
+              "duration": 62
+            },
+            {
+              "start": 85286.80000000075,
+              "duration": 174
+            },
+            {
+              "start": 85817.80000000075,
+              "duration": 63
+            },
+            {
+              "start": 86269.70000000112,
+              "duration": 172
+            },
+            {
+              "start": 86834.5,
+              "duration": 65
+            },
+            {
+              "start": 87303.10000000149,
+              "duration": 177
+            },
+            {
+              "start": 87834.40000000037,
+              "duration": 64
+            },
+            {
+              "start": 88303,
+              "duration": 174
+            },
+            {
+              "start": 88834.40000000037,
+              "duration": 62
+            },
+            {
+              "start": 89303.30000000075,
+              "duration": 175
+            },
+            {
+              "start": 89834.40000000037,
+              "duration": 61
+            },
+            {
+              "start": 90303.10000000149,
+              "duration": 176
+            },
+            {
+              "start": 90834.40000000037,
+              "duration": 65
+            },
+            {
+              "start": 91303.10000000149,
+              "duration": 228
+            },
+            {
+              "start": 92000.90000000037,
+              "duration": 66
+            },
+            {
+              "start": 92469.60000000149,
+              "duration": 198
+            },
+            {
+              "start": 93017.60000000149,
+              "duration": 64
+            },
+            {
+              "start": 93486.60000000149,
+              "duration": 199
+            },
+            {
+              "start": 94067.5,
+              "duration": 63
+            },
+            {
+              "start": 94536.40000000037,
+              "duration": 189
+            },
+            {
+              "start": 95100.90000000037,
+              "duration": 73
+            },
+            {
+              "start": 95603.10000000149,
+              "duration": 266
+            },
+            {
+              "start": 96459.10000000149,
+              "duration": 80
+            },
+            {
+              "start": 96986.60000000149,
+              "duration": 197
+            },
+            {
+              "start": 97550.70000000112,
+              "duration": 81
+            },
+            {
+              "start": 98053,
+              "duration": 195
+            },
+            {
+              "start": 98617.60000000149,
+              "duration": 61
+            },
+            {
+              "start": 99086.20000000112,
+              "duration": 222
+            },
+            {
+              "start": 99700.70000000112,
+              "duration": 65
+            },
+            {
+              "start": 100169.40000000037,
+              "duration": 194
+            },
+            {
+              "start": 100734,
+              "duration": 74
+            },
+            {
+              "start": 101202.80000000075,
+              "duration": 196
+            },
+            {
+              "start": 101767.20000000112,
+              "duration": 135
+            },
+            {
+              "start": 102302.40000000037,
+              "duration": 226
+            },
+            {
+              "start": 105818.5,
+              "duration": 71
+            },
+            {
+              "start": 105889.90000000037,
+              "duration": 120
+            },
+            {
+              "start": 106010.5,
+              "duration": 61
+            },
+            {
+              "start": 106071.80000000075,
+              "duration": 114
+            },
+            {
+              "start": 106186.80000000075,
+              "duration": 66
+            },
+            {
+              "start": 106253.20000000112,
+              "duration": 60
+            },
+            {
+              "start": 106435.10000000149,
+              "duration": 102
+            },
+            {
+              "start": 106542.60000000149,
+              "duration": 102
+            },
+            {
+              "start": 106654.70000000112,
+              "duration": 1118
+            },
+            {
+              "start": 107773.10000000149,
+              "duration": 99
+            },
+            {
+              "start": 107872.60000000149,
+              "duration": 129
+            },
+            {
+              "start": 108002.20000000112,
+              "duration": 79
+            },
+            {
+              "start": 108081.70000000112,
+              "duration": 1062
+            },
+            {
+              "start": 109144.70000000112,
+              "duration": 96
+            },
+            {
+              "start": 109241,
+              "duration": 129
+            },
+            {
+              "start": 109370.20000000112,
+              "duration": 66
+            },
+            {
+              "start": 109436.5,
+              "duration": 995
+            },
+            {
+              "start": 110432.5,
+              "duration": 111
+            },
+            {
+              "start": 110544,
+              "duration": 118
+            },
+            {
+              "start": 110662.5,
+              "duration": 65
+            },
+            {
+              "start": 110728.40000000037,
+              "duration": 1148
+            },
+            {
+              "start": 111876.5,
+              "duration": 101
+            },
+            {
+              "start": 111978.40000000037,
+              "duration": 120
+            },
+            {
+              "start": 112098.5,
+              "duration": 63
+            },
+            {
+              "start": 112162.5,
+              "duration": 1002
+            },
+            {
+              "start": 113164.5,
+              "duration": 101
+            },
+            {
+              "start": 113265.90000000037,
+              "duration": 117
+            },
+            {
+              "start": 113383,
+              "duration": 64
+            },
+            {
+              "start": 113447.10000000149,
+              "duration": 1023
+            },
+            {
+              "start": 114470.90000000037,
+              "duration": 107
+            },
+            {
+              "start": 114578.60000000149,
+              "duration": 124
+            },
+            {
+              "start": 114702.80000000075,
+              "duration": 67
+            },
+            {
+              "start": 114770.20000000112,
+              "duration": 1274
+            },
+            {
+              "start": 116044.5,
+              "duration": 130
+            },
+            {
+              "start": 116174.80000000075,
+              "duration": 127
+            },
+            {
+              "start": 116302.60000000149,
+              "duration": 87
+            },
+            {
+              "start": 116389.60000000149,
+              "duration": 1020
+            },
+            {
+              "start": 117410.10000000149,
+              "duration": 101
+            },
+            {
+              "start": 117512,
+              "duration": 136
+            },
+            {
+              "start": 117649.10000000149,
+              "duration": 71
+            },
+            {
+              "start": 117720.20000000112,
+              "duration": 1027
+            },
+            {
+              "start": 118748.10000000149,
+              "duration": 100
+            },
+            {
+              "start": 118848.80000000075,
+              "duration": 131
+            },
+            {
+              "start": 118980.30000000075,
+              "duration": 73
+            },
+            {
+              "start": 119053.70000000112,
+              "duration": 1184
+            },
+            {
+              "start": 120238,
+              "duration": 99
+            },
+            {
+              "start": 120337.20000000112,
+              "duration": 125
+            },
+            {
+              "start": 120462.70000000112,
+              "duration": 93
+            },
+            {
+              "start": 120555.80000000075,
+              "duration": 1621
+            },
+            {
+              "start": 122177,
+              "duration": 107
+            },
+            {
+              "start": 122284.5,
+              "duration": 136
+            },
+            {
+              "start": 122421.40000000037,
+              "duration": 64
+            },
+            {
+              "start": 122485.70000000112,
+              "duration": 1293
+            },
+            {
+              "start": 123781.10000000149,
+              "duration": 132
+            },
+            {
+              "start": 123914,
+              "duration": 169
+            },
+            {
+              "start": 124084.10000000149,
+              "duration": 86
+            },
+            {
+              "start": 124170.60000000149,
+              "duration": 3624
+            },
+            {
+              "start": 127795.20000000112,
+              "duration": 253
+            },
+            {
+              "start": 128050.40000000037,
+              "duration": 302
+            },
+            {
+              "start": 128353,
+              "duration": 217
+            },
+            {
+              "start": 128570.90000000037,
+              "duration": 1448
+            },
+            {
+              "start": 130019.80000000075,
+              "duration": 102
+            },
+            {
+              "start": 130122.20000000112,
+              "duration": 125
+            },
+            {
+              "start": 130247.80000000075,
+              "duration": 71
+            },
+            {
+              "start": 130319.30000000075,
+              "duration": 1079
+            },
+            {
+              "start": 131398.90000000037,
+              "duration": 100
+            },
+            {
+              "start": 131499.30000000075,
+              "duration": 122
+            },
+            {
+              "start": 131621.6000000015,
+              "duration": 68
+            },
+            {
+              "start": 131690.5,
+              "duration": 1026
+            },
+            {
+              "start": 132716.6000000015,
+              "duration": 112
+            },
+            {
+              "start": 132828.90000000037,
+              "duration": 134
+            },
+            {
+              "start": 132963.40000000037,
+              "duration": 71
+            },
+            {
+              "start": 133034.90000000037,
+              "duration": 1063
+            },
+            {
+              "start": 134098.70000000112,
+              "duration": 115
+            },
+            {
+              "start": 134214.5,
+              "duration": 158
+            },
+            {
+              "start": 134373.1000000015,
+              "duration": 70
+            },
+            {
+              "start": 134481.5,
+              "duration": 78
+            },
+            {
+              "start": 134559.80000000075,
+              "duration": 71
+            },
+            {
+              "start": 134636.30000000075,
+              "duration": 65
+            },
+            {
+              "start": 134731.30000000075,
+              "duration": 74
+            },
+            {
+              "start": 136544.80000000075,
+              "duration": 748
+            },
+            {
+              "start": 137293.20000000112,
+              "duration": 177
+            },
+            {
+              "start": 137471,
+              "duration": 119
+            },
+            {
+              "start": 137632.30000000075,
+              "duration": 119
+            },
+            {
+              "start": 137753.40000000037,
+              "duration": 351
+            }
+          ],
+          "mutations": []
+        },
+        "status": [
+          {
+            "state": "working",
+            "text": "Typesetting on your device…"
+          }
+        ]
+      },
+      "sourcePreserved": true
+    },
+    {
+      "name": "small-after-long-render",
+      "workspace": "render",
+      "mode": "source",
+      "long": true,
+      "cache": true,
+      "characters": 493967,
+      "errors": [],
+      "before": {
+        "counts": {
+          "collectCommandUsage": 4,
+          "tokenizeLatex": 4,
+          "syntax.draw": 17,
+          "publishPaint": 17,
+          "gutters.draw": 10
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 988066,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2216.0999999996275,
+            "end": 16418.300000000745
+          },
+          {
+            "name": "document",
+            "start": 16754.900000000373,
+            "end": 18245.900000000373
+          },
+          {
+            "name": "fragmentImages",
+            "start": 18246.099999999627,
+            "size": 1,
+            "end": 18676.099999999627
+          }
+        ],
+        "tasks": [
+          {
+            "start": 369.7000000011176,
+            "duration": 278
+          },
+          {
+            "start": 648.9000000003725,
+            "duration": 248
+          },
+          {
+            "start": 932.8000000007451,
+            "duration": 263
+          },
+          {
+            "start": 1254.5,
+            "duration": 213
+          },
+          {
+            "start": 1635.9000000003725,
+            "duration": 596
+          },
+          {
+            "start": 10961.400000000373,
+            "duration": 100
+          },
+          {
+            "start": 16425.599999999627,
+            "duration": 80
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 645.9000000003725
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 766.4000000003725
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 766.4000000003725
+          },
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 16505.400000000373
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 16508.5
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 16508.5
+          },
+          {
+            "name": "class",
+            "value": "source-editor",
+            "time": 16515.5
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "collectCommandUsage": 4,
+          "tokenizeLatex": 4,
+          "syntax.draw": 17,
+          "publishPaint": 17,
+          "gutters.draw": 10
+        },
+        "bytes": {
+          "collectCommandUsage": 0,
+          "tokenizeLatex": 988066,
+          "syntax.draw": 0,
+          "publishPaint": 0,
+          "gutters.draw": 0
+        },
+        "compiles": [
+          {
+            "name": "document",
+            "start": 2216.0999999996275,
+            "end": 16418.300000000745
+          },
+          {
+            "name": "document",
+            "start": 16754.900000000373,
+            "end": 18245.900000000373
+          },
+          {
+            "name": "fragmentImages",
+            "start": 18246.099999999627,
+            "size": 1,
+            "end": 18676.099999999627
+          }
+        ],
+        "tasks": [
+          {
+            "start": 369.7000000011176,
+            "duration": 278
+          },
+          {
+            "start": 648.9000000003725,
+            "duration": 248
+          },
+          {
+            "start": 932.8000000007451,
+            "duration": 263
+          },
+          {
+            "start": 1254.5,
+            "duration": 213
+          },
+          {
+            "start": 1635.9000000003725,
+            "duration": 596
+          },
+          {
+            "start": 10961.400000000373,
+            "duration": 100
+          },
+          {
+            "start": 16425.599999999627,
+            "duration": 80
+          }
+        ],
+        "mutations": [
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 645.9000000003725
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 766.4000000003725
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 766.4000000003725
+          },
+          {
+            "name": "hidden",
+            "value": null,
+            "time": 16505.400000000373
+          },
+          {
+            "name": "class",
+            "value": "source-editor has-syntax-colors",
+            "time": 16508.5
+          },
+          {
+            "name": "style",
+            "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+            "time": 16508.5
+          },
+          {
+            "name": "class",
+            "value": "source-editor",
+            "time": 16515.5
+          }
+        ]
+      },
+      "idleCounts": {
+        "collectCommandUsage": 0,
+        "tokenizeLatex": 0,
+        "syntax.draw": 0,
+        "publishPaint": 0,
+        "gutters.draw": 0
+      },
+      "idleMutations": 0,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-id=source-editor]').first()\u001b[22m\n\u001b[2m    - locator resolved to <textarea spellcheck=\"false\" class=\"source-editor\" data-id=\"source-editor\" aria-label=\"LaTeX source\" id=\"editor-source-editor\" placeholder=\"Paste a complete LaTeX document here, including its document class, preamble, and document environment.\"></textarea>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tools/profile-editor-lag-v31.mjs:79:16",
+      "failedState": {
+        "clock": 51827.90000000037,
+        "instrumentation": {
+          "counts": {
+            "collectCommandUsage": 4,
+            "tokenizeLatex": 4,
+            "syntax.draw": 17,
+            "publishPaint": 17,
+            "gutters.draw": 10
+          },
+          "bytes": {
+            "collectCommandUsage": 0,
+            "tokenizeLatex": 988066,
+            "syntax.draw": 0,
+            "publishPaint": 0,
+            "gutters.draw": 0
+          },
+          "compiles": [
+            {
+              "name": "document",
+              "start": 2216.0999999996275,
+              "end": 16418.300000000745
+            },
+            {
+              "name": "document",
+              "start": 16754.900000000373,
+              "end": 18245.900000000373
+            },
+            {
+              "name": "fragmentImages",
+              "start": 18246.099999999627,
+              "size": 1,
+              "end": 18676.099999999627
+            }
+          ],
+          "tasks": [
+            {
+              "start": 369.7000000011176,
+              "duration": 278
+            },
+            {
+              "start": 648.9000000003725,
+              "duration": 248
+            },
+            {
+              "start": 932.8000000007451,
+              "duration": 263
+            },
+            {
+              "start": 1254.5,
+              "duration": 213
+            },
+            {
+              "start": 1635.9000000003725,
+              "duration": 596
+            },
+            {
+              "start": 10961.400000000373,
+              "duration": 100
+            },
+            {
+              "start": 16425.599999999627,
+              "duration": 80
+            }
+          ],
+          "mutations": [
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 645.9000000003725
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 766.4000000003725
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 766.4000000003725
+            },
+            {
+              "name": "hidden",
+              "value": null,
+              "time": 16505.400000000373
+            },
+            {
+              "name": "class",
+              "value": "source-editor has-syntax-colors",
+              "time": 16508.5
+            },
+            {
+              "name": "style",
+              "value": "--editor-native-caret: var(--editor-source-ink,var(--ink,#385247));",
+              "time": 16508.5
+            },
+            {
+              "name": "class",
+              "value": "source-editor",
+              "time": 16515.5
+            }
+          ]
+        },
+        "status": [
+          {
+            "state": "ready",
+            "text": "PDFLaTeX · up to date"
+          },
+          {
+            "state": "ready",
+            "text": "PDFLaTeX · up to date"
+          }
+        ],
+        "liveImages": 0
+      }
+    }
+  ],
+  "measurementNotes": [
+    "The initial cold-load phase overlapped a separate command correctness job for approximately40seconds and must not be treated as a controlled cold-load timing.",
+    "The settled long Live typing CPU profile began after the competing command job had ended.",
+    "The cached-mode case hit a harness locator error: its unqualified textarea selector chose the hidden cached Render pane. This is not an application failure; the tool now selects the visible editor and the case must be rerun."
+  ]
+}

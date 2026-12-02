@@ -1,0 +1,234 @@
+{
+  "result": "PASS",
+  "checksPassed": 18,
+  "checksFailed": 0,
+  "realTeX": true,
+  "pageErrors": [],
+  "externalRequests": [],
+  "scope": "Actual production workspace/controller, exact supplied notes, nested embedded theorem, local PDFLaTeX/PDF.js, two independent panes, observed source selection and scroll geometry.",
+  "fixtures": {
+    "outer": {
+      "length": 7653,
+      "sha256": "d0110ce240382aad80cb6e8c85d3749fc0cf274e3c82c3c6a5abd3e69fa6b2d9"
+    },
+    "embedded": {
+      "length": 200,
+      "sha256": "5f3e8fa289b107d2bb89dea77d549aa1468e343d402341baad73cf510a00010e"
+    }
+  },
+  "sourceScrollComparisons": [
+    {
+      "name": "Scrolled Live to Source has one scroll owner without a reset",
+      "baseline": {
+        "outerTop": 4039,
+        "outerClientHeight": 660,
+        "outerScrollHeight": 4699,
+        "sourceRelativeTop": -4039,
+        "sourceClientHeight": 660,
+        "sourceScrollHeight": 6183,
+        "sourceScrollTop": 0,
+        "blankExtent": 4039
+      },
+      "candidate": {
+        "outerTop": 0,
+        "outerClientHeight": 660,
+        "outerScrollHeight": 660,
+        "sourceRelativeTop": 0,
+        "sourceClientHeight": 660,
+        "sourceScrollHeight": 6183,
+        "sourceScrollTop": 0,
+        "blankExtent": 0
+      }
+    },
+    {
+      "name": "Find and Commands can shrink a scrolled Source editor without double bars",
+      "baseline": {
+        "outerTop": 4039,
+        "outerClientHeight": 488,
+        "outerScrollHeight": 4527,
+        "sourceRelativeTop": -4039,
+        "sourceClientHeight": 488,
+        "sourceScrollHeight": 6183,
+        "sourceScrollTop": 0,
+        "blankExtent": 4038.890625
+      },
+      "candidate": {
+        "outerTop": 0,
+        "outerClientHeight": 488,
+        "outerScrollHeight": 488,
+        "sourceRelativeTop": 0,
+        "sourceClientHeight": 488,
+        "sourceScrollHeight": 6183,
+        "sourceScrollTop": 600,
+        "blankExtent": 0
+      }
+    },
+    {
+      "name": "Narrow window and pane zoom keep Source in its bounded viewport",
+      "baseline": {
+        "outerTop": 4039,
+        "outerClientHeight": 186,
+        "outerScrollHeight": 4225,
+        "sourceRelativeTop": -4039,
+        "sourceClientHeight": 200,
+        "sourceScrollHeight": 8269,
+        "sourceScrollTop": 0,
+        "blankExtent": 4025
+      },
+      "candidate": {
+        "outerTop": 0,
+        "outerClientHeight": 186,
+        "outerScrollHeight": 186,
+        "sourceRelativeTop": 0,
+        "sourceClientHeight": 186,
+        "sourceScrollHeight": 8269,
+        "sourceScrollTop": 888,
+        "blankExtent": 0
+      }
+    }
+  ],
+  "clicks": [
+    {
+      "name": "Definition after the first equation reveals its clicked glyph",
+      "expected": 401,
+      "actual": {
+        "start": 401,
+        "end": 401
+      },
+      "caretVisible": true,
+      "caretEditable": true,
+      "targetHitsRenderedWidget": true,
+      "targetInsideVisibleClientBox": true
+    },
+    {
+      "name": "Nested second proof remains editable at the clicked glyph",
+      "expected": 2051,
+      "actual": {
+        "start": 2051,
+        "end": 2051
+      },
+      "caretVisible": true,
+      "caretEditable": true,
+      "targetHitsRenderedWidget": true,
+      "targetInsideVisibleClientBox": true
+    },
+    {
+      "name": "Host prose immediately before the embedded theorem",
+      "expected": 5650,
+      "actual": {
+        "start": 5650,
+        "end": 5650
+      },
+      "caretVisible": true,
+      "caretEditable": true,
+      "targetHitsRenderedWidget": true,
+      "targetInsideVisibleClientBox": true
+    },
+    {
+      "name": "Host prose immediately after the embedded theorem",
+      "expected": 5790,
+      "actual": {
+        "start": 5790,
+        "end": 5790
+      },
+      "caretVisible": true,
+      "caretEditable": true,
+      "targetHitsRenderedWidget": true,
+      "targetInsideVisibleClientBox": true
+    },
+    {
+      "name": "Last nested proof sentence reveals its exact source",
+      "expected": 7448,
+      "actual": {
+        "start": 7448,
+        "end": 7448
+      },
+      "caretVisible": true,
+      "caretEditable": true,
+      "targetHitsRenderedWidget": true,
+      "targetInsideVisibleClientBox": true
+    },
+    {
+      "name": "Rendered click stays exact with Find and Commands open at narrow zoom",
+      "expected": 7140,
+      "actual": {
+        "start": 7140,
+        "end": 7140
+      },
+      "caretVisible": true,
+      "caretEditable": true,
+      "targetHitsRenderedWidget": true,
+      "targetInsideVisibleClientBox": true
+    }
+  ],
+  "focusoutContexts": [
+    {
+      "name": "Leaving source at offset 5650 keeps the pre-embed reading context visible",
+      "x": 187.3528678598302,
+      "y": 573.5034482999313,
+      "viewport": {
+        "top": 297,
+        "bottom": 956.609375,
+        "left": 17,
+        "right": 800.8125
+      },
+      "noSetupScrollAfterBlur": true
+    },
+    {
+      "name": "Leaving the revealed late proof keeps its rendered context visible",
+      "x": 173.49632361874035,
+      "y": 632.6989006673389,
+      "viewport": {
+        "top": 297,
+        "bottom": 956.609375,
+        "left": 17,
+        "right": 800.8125
+      },
+      "noSetupScrollAfterBlur": true
+    },
+    {
+      "name": "Leaving a revealed proof in a short viewport preserves the reading context",
+      "x": 244.50493511780107,
+      "y": 594.1532555521771,
+      "viewport": {
+        "top": 521,
+        "bottom": 706.609375,
+        "left": 17,
+        "right": 555.359375
+      },
+      "noSetupScrollAfterBlur": true
+    }
+  ],
+  "peerPDF": {
+    "noteId": "outer",
+    "mode": "pdf",
+    "initialScrollTop": 1100,
+    "finalScrollTop": 1100,
+    "preservedEveryOperation": true,
+    "bytes": 157671,
+    "pages": 6,
+    "initialSHA256": "47ac470a7965e683c74091b3953b7313719bac2d57b4428a4bbf2d766a6419cf",
+    "finalSHA256": "47ac470a7965e683c74091b3953b7313719bac2d57b4428a4bbf2d766a6419cf"
+  },
+  "compiler": {
+    "engineJobs": 24,
+    "engineFailures": 0,
+    "successfulDocumentResults": 5,
+    "successfulFragmentBatches": 9
+  },
+  "recordedAssetsStillMatch": true,
+  "assetSHA256": {
+    "style.css": "9f18aefe05358b25e16b2f650812b64540f08d904fd5f44cb59c5b36952c1c6e",
+    "editor-gutters.css": "4de06b03d72bc26d0d0cbbed43f803a01720fceb65d065b087bd66af76d9f635",
+    "typesetter.mjs": "81c63d488f126421914209ef9d15058d191a1be34f5409262cd3a0d702dd50ac",
+    "editor.mjs": "7462393aee8fed6e6e45b9074bd07d224c65858d518aea31609d0bc012e376be",
+    "fragment-cursor.mjs": "28513e2e84780e7e1a57f69cff812756ef2f3a4e0ef6893c4c2649725ac3d30a",
+    "embed-live.mjs": "2272dcde1017996e8e64d5dd6c92802bb1edaa66791dad7b435ee1dec43b1bc1",
+    "workspace.mjs": "bca317e3bf3b6b7878be0035c3712f564c63368f39dd09ffdbbbd644c13ca48a",
+    "app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6",
+    "editor-gutters.mjs": "3826f906e064674e1a2b6af67c5adf6eb9631fe502bae9565671cdf1dad29b03"
+  },
+  "harnessSHA256": "09656fd3856d95dda7539b20d2dd3c01ffea5e62f8c0382479a3f5faa9e50e41",
+  "invalidEarlierSetup": "The initial candidate narrow pointer was x562.96 outside editor right555.36. Its two narrow rows were invalid test setup, not product failures. The baseline had the same invalid narrow click; its remaining 8 failures are valid product reproductions. Evidence and correction are retained in ../v32-workspace-navigation-initial-candidate/setup-correction.json.",
+  "productionEditsByThisTask": []
+}

@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "name": "Settings opens the current note history without adding editor clutter",
+      "ok": true
+    },
+    {
+      "name": "Restoring a note updates its editor and preserves unrelated notes",
+      "ok": true
+    },
+    {
+      "name": "Named checkpoints entered through Settings persist through application reload",
+      "ok": true
+    },
+    {
+      "name": "A Beamer frame opens the whole deck history and restore updates the frame session",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "scope": "Full app in Chromium; actual filesystem VaultStore; local Native bridge; no native Windows execution"
+}

@@ -1,0 +1,451 @@
+/* ==========================================================================
+   AxiomaTeX Theme-Native Combobox & Virtualized Dropdown Styles (craft-select)
+   100% theme-derived tokens (zero hardcoded hex colors, zero transition: all).
+   ========================================================================== */
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .cs-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  height: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  padding: 0 7px 0 8px;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: var(--craft-r-sm, 5px);
+  color: var(--ink);
+  font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+  font-size: calc(10.5px * var(--ui-scale, 1));
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  min-width: 0;
+  transition:
+    background-color var(--craft-fast, 130ms) var(--craft-ease, ease),
+    border-color var(--craft-fast, 130ms) var(--craft-ease, ease),
+    color var(--craft-fast, 130ms) var(--craft-ease, ease);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .cs-trigger.pane-type-select {
+  flex: none;
+  width: auto;
+  min-width: 68px;
+  max-width: 112px;
+  color: var(--muted);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .cs-trigger.pane-note-select {
+  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .cs-trigger:hover:not(:disabled):not([aria-expanded="true"]) {
+  background-color: var(--craft-hover-wash);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .cs-trigger[aria-expanded="true"] {
+  background-color: var(--craft-hover-accent);
+  border-color: color-mix(in srgb, var(--teal) 26%, transparent);
+  color: var(--teal);
+}
+
+html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .cs-trigger:focus-visible {
+  outline: 2px solid var(--craft-focus-ring);
+  outline-offset: 1px;
+}
+
+.cs-trigger-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-trigger-chevron {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  opacity: 0.78;
+  transition:
+    transform var(--craft-fast, 130ms) var(--craft-ease, ease),
+    color var(--craft-fast, 130ms) var(--craft-ease, ease),
+    opacity var(--craft-fast, 130ms) var(--craft-ease, ease);
+}
+
+.cs-trigger:hover .cs-trigger-chevron,
+.cs-trigger[aria-expanded="true"] .cs-trigger-chevron {
+  opacity: 1;
+}
+
+.cs-trigger[aria-expanded="true"] .cs-trigger-chevron {
+  color: var(--teal);
+  transform: rotate(180deg);
+}
+
+/* Top-Layer Floating Popover Surface */
+.cs-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 10060;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--craft-border);
+  border-radius: var(--craft-r-lg, 10px);
+  box-shadow: var(--craft-shadow-float);
+  font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+  font-size: calc(12px * var(--ui-scale, 1));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cs-popover[hidden] {
+  display: none !important;
+}
+
+.cs-popover:popover-open {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-popover[data-open="true"] {
+    animation: cs-popover-in var(--craft-fast, 130ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  }
+}
+
+@keyframes cs-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sticky Search Header (Searchable Vault Note / Document / Drawing Lists) */
+.cs-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin: 0 0 4px;
+  background: var(--craft-surface-bar);
+  border: 1px solid var(--craft-hairline);
+  border-radius: calc(var(--craft-r-lg, 10px) - 4px);
+  flex: none;
+}
+
+.cs-search-wrap:focus-within {
+  border-color: color-mix(in srgb, var(--teal) 38%, var(--craft-border));
+  background: var(--paper);
+}
+
+.cs-search-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+.cs-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  line-height: 1.4;
+  padding: 3px 0;
+  outline: none;
+}
+
+/* Override generic :focus-visible outline inside the unified .cs-search-wrap pill & listbox viewport */
+html:root body .cs-popover .cs-search-input:focus,
+html:root body .cs-popover .cs-search-input:focus-visible,
+html:root body .cs-popover .cs-viewport:focus,
+html:root body .cs-popover .cs-viewport:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.cs-search-input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.cs-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cs-search-clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--craft-surface-recessed);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cs-search-clear:hover {
+  background: var(--craft-hover-wash);
+  color: var(--ink);
+}
+
+.cs-search-count {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--craft-surface-recessed);
+  color: var(--muted);
+  font-size: calc(10px * var(--ui-scale, 1));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Optional Pinned Top Action (e.g. "+ New figure") */
+.cs-pinned-wrap {
+  flex: none;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--craft-hairline);
+}
+
+.cs-pinned-option {
+  position: static;
+  width: 100%;
+  height: calc(30px * var(--ui-scale, 1));
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* Virtualized Scrollable Listbox Viewport */
+.cs-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 32px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  outline: none;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.cs-spacer {
+  position: relative;
+  width: 100%;
+}
+
+/* Concentric Option Row (10px outer - 4px pad = 6px inner radius) */
+.cs-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: calc(var(--craft-r-lg, 10px) - 4px);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: calc(12px * var(--ui-scale, 1));
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--craft-fast, 130ms) var(--craft-ease, ease),
+    color var(--craft-fast, 130ms) var(--craft-ease, ease);
+}
+
+.cs-spacer > .cs-option {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.cs-pinned-option:hover,
+.cs-pinned-option:focus-visible {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+.cs-option.is-active {
+  background-color: var(--craft-hover-wash);
+  color: var(--ink);
+}
+
+.cs-option.is-selected {
+  background-color: var(--craft-hover-accent);
+  color: var(--teal);
+}
+
+.cs-option.is-selected.is-active {
+  background-color: var(--craft-active-accent);
+  color: var(--teal);
+}
+
+.cs-option-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.cs-option.is-active .cs-option-icon,
+.cs-option.is-selected .cs-option-icon {
+  color: var(--teal);
+}
+
+.cs-option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-match {
+  background: transparent;
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--teal) 42%, transparent);
+  text-underline-offset: 2px;
+}
+
+.cs-option-badge {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--craft-surface-recessed);
+  color: var(--muted);
+  font-size: calc(9.5px * var(--ui-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cs-option.is-selected .cs-option-badge {
+  background: color-mix(in srgb, var(--teal) 14%, transparent);
+  color: var(--teal);
+}
+
+.cs-option-check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--craft-fast, 130ms) var(--craft-ease, ease),
+    transform var(--craft-fast, 130ms) var(--craft-ease, ease);
+}
+
+.cs-option.is-selected .cs-option-check {
+  opacity: 1;
+  transform: none;
+}
+
+.cs-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  text-align: center;
+}
+
+.cs-empty[hidden] {
+  display: none !important;
+}
+
+/* Compact Footer (Tabular Count + Optional Full-Text Search Action) */
+.cs-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 5px 7px 2px;
+  border-top: 1px solid var(--craft-hairline);
+  font-size: calc(10.5px * var(--ui-scale, 1));
+  color: var(--muted);
+}
+
+.cs-footer-status {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-footer-action {
+  border: 0;
+  border-radius: var(--craft-r-xs, 4px);
+  background: transparent;
+  color: var(--teal);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  padding: 2px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--craft-fast, 130ms) var(--craft-ease, ease);
+}
+
+.cs-footer-action:hover,
+.cs-footer-action:focus-visible {
+  background: var(--craft-hover-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-popover,
+  .cs-trigger,
+  .cs-trigger-chevron,
+  .cs-option,
+  .cs-option-check,
+  .cs-footer-action {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}

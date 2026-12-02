@@ -1,0 +1,13 @@
+Current embedded content
+
+A
+
+B
+Theorem 1. FIRST THEOREM BODY
+
+C
+Theorem 2. SECOND THEOREM BODY
+
+1
+
+

@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "sourceSVGUnchanged": true,
+  "desktopPNG": [
+    512,
+    512
+  ],
+  "headerAssetMatchesDesktop": true,
+  "ico": [
+    {
+      "width": 16,
+      "height": 16,
+      "bits": 32,
+      "bytes": 627,
+      "payload": "PNG"
+    },
+    {
+      "width": 24,
+      "height": 24,
+      "bits": 32,
+      "bytes": 1044,
+      "payload": "PNG"
+    },
+    {
+      "width": 32,
+      "height": 32,
+      "bits": 32,
+      "bytes": 1405,
+      "payload": "PNG"
+    },
+    {
+      "width": 48,
+      "height": 48,
+      "bits": 32,
+      "bytes": 2303,
+      "payload": "PNG"
+    },
+    {
+      "width": 64,
+      "height": 64,
+      "bits": 32,
+      "bytes": 3220,
+      "payload": "PNG"
+    },
+    {
+      "width": 128,
+      "height": 128,
+      "bits": 32,
+      "bytes": 6432,
+      "payload": "PNG"
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bits": 32,
+      "bytes": 12664,
+      "payload": "PNG"
+    }
+  ],
+  "sourceSHA256": "23e7365cc6685d6c56fdb02f76e772c005d975ca34682a9ca5b5077cd7e26633",
+  "applicationHeader": {
+    "tag": "IMG",
+    "source": "brand-icon.png",
+    "width": 29,
+    "height": 29,
+    "naturalWidth": 512,
+    "background": "rgba(0, 0, 0, 0)",
+    "radius": "0px",
+    "title": "AxiomaTeX",
+    "favicon": "brand-icon.png"
+  },
+  "browserErrors": []
+}

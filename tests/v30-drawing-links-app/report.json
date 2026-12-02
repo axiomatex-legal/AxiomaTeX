@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "scope": "Actual full application and offline PDFLaTeX/PDF.js; real filesystem VaultStore; explicit local Native bridge and managed PDF read fixture; no Windows dialog execution",
+  "checks": [
+    {
+      "name": "Draw + captures a normal note macro context and persists a real mathematical label",
+      "passed": true,
+      "drawingId": "00b45e2f-caf2-4193-92da-a00dfcdc78fc",
+      "context": {
+        "noteId": "origin",
+        "frameId": null
+      }
+    },
+    {
+      "name": "Linked mathematical labels use the existing ordinary-note and Annotation Note routes",
+      "passed": true
+    },
+    {
+      "name": "Beamer, traditional Render and managed PDF targets open through their actual workspace controllers",
+      "passed": true
+    },
+    {
+      "name": "Renaming and deleting a linked note preserve identity and never redirect to a same-titled replacement",
+      "passed": true
+    },
+    {
+      "name": "Editing the actual origin note refreshes a cached label while relinking preserves its math context",
+      "passed": true
+    },
+    {
+      "name": "Origin contexts for Annotation Notes, Render documents and a selected Beamer frame compile their own macros",
+      "passed": true
+    },
+    {
+      "name": "Workspace SVG and PDF export keep verified vector math and the drawing record survives reload",
+      "passed": true
+    },
+    {
+      "name": "Backup import remaps colliding target/context IDs and Beamer frame references after note restoration",
+      "passed": true,
+      "importedDrawingId": "e5400ba1-2676-407b-8c72-a01ca12ecf6f",
+      "originId": "2bd79089-5cb1-4a76-acfc-f4c62602f35f",
+      "targetId": "fb990b47-4420-45ac-b288-9f378d447e4d"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "nativeExports": [
+    {
+      "name": "exportFile",
+      "args": [
+        "Drawing.svg",
+        "image/svg+xml",
+        13984,
+        "34712ba9-133a-4e22-bbd9-a2a5c5dbacca"
+      ]
+    },
+    {
+      "name": "exportFile",
+      "args": [
+        "Drawing.pdf",
+        "application/pdf",
+        47524,
+        "34712ba9-133a-4e22-bbd9-a2a5c5dbacca"
+      ]
+    }
+  ]
+}

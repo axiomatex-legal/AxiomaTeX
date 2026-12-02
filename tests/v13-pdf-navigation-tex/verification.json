@@ -1,0 +1,44 @@
+[
+  {
+    "name": "repeated-alias",
+    "ok": true,
+    "sourceRegions": 15,
+    "locatedWords": 14,
+    "ms": 1655
+  },
+  {
+    "name": "math-and-headings",
+    "ok": true,
+    "sourceRegions": 39,
+    "locatedWords": 35,
+    "ms": 983
+  },
+  {
+    "name": "macros-verbatim",
+    "ok": true,
+    "sourceRegions": 11,
+    "locatedWords": 7,
+    "ms": 891
+  },
+  {
+    "name": "full-document",
+    "ok": true,
+    "sourceRegions": 19,
+    "locatedWords": 19,
+    "ms": 273
+  },
+  {
+    "name": "spacing-landscape",
+    "ok": true,
+    "sourceRegions": 12,
+    "locatedWords": 11,
+    "ms": 922
+  },
+  {
+    "name": "hyphenated-page-boundary",
+    "ok": true,
+    "sourceRegions": 510,
+    "locatedWords": 510,
+    "ms": 884
+  }
+]

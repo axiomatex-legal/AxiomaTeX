@@ -1,0 +1,8 @@
+{"ok":true,"moduleURL":"file:///tmp/axiom-windows-isolated-doasrj8a/payload-extracted/resources/app.asar/app/src/main/assets/active-resources.mjs","resources":9,"electron":"44.2.0","windowsExecutionPerformed":false}
+[6:1003/190417.467295:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[6:1003/190417.515408:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[6:1003/190417.515417:ERROR:net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+[6:1003/190417.515551:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[6:1003/190417.515575:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[6:1003/190417.516366:ERROR:device/udev_linux/udev_watcher.cc:51] Failed to initialize a udev monitor.
+[6:1003/190417.517642:ERROR:content/browser/zygote_host/zygote_host_impl_linux.cc:300] Failed to adjust OOM score of renderer with pid 32: No such file or directory (2)

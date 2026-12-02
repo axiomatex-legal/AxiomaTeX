@@ -1,0 +1,56 @@
+PHASE Initial production compilation
+PHASE Definition after the first equation reveals its clicked glyph
+PASS Definition after the first equation reveals its clicked glyph
+PHASE Nested second proof remains editable at the clicked glyph
+PASS Nested second proof remains editable at the clicked glyph
+PHASE Host prose immediately before the embedded theorem
+PASS Host prose immediately before the embedded theorem
+PHASE Leaving source at offset 5650 keeps the pre-embed reading context visible
+PASS Leaving source at offset 5650 keeps the pre-embed reading context visible
+PHASE Host prose immediately after the embedded theorem
+PASS Host prose immediately after the embedded theorem
+PHASE Last nested proof sentence reveals its exact source
+PASS Last nested proof sentence reveals its exact source
+PHASE Leaving the revealed late proof keeps its rendered context visible
+PASS Leaving the revealed late proof keeps its rendered context visible
+PHASE Scrolled Live to Source has one scroll owner without a reset
+PASS Scrolled Live to Source has one scroll owner without a reset
+PHASE Ordinary Source wheel scrolls textarea and leaves the PDF peer untouched
+PASS Ordinary Source wheel scrolls textarea and leaves the PDF peer untouched
+PHASE Find and Commands can shrink a scrolled Source editor without double bars
+PASS Find and Commands can shrink a scrolled Source editor without double bars
+PHASE Narrow window and pane zoom keep Source in its bounded viewport
+PASS Narrow window and pane zoom keep Source in its bounded viewport
+PHASE Source to Live after constrained layout has no blank scroll tail
+PASS Source to Live after constrained layout has no blank scroll tail
+PHASE Rendered click stays exact with Find and Commands open at narrow zoom
+FAIL Rendered click stays exact with Find and Commands open at narrow zoom: AssertionError [ERR_ASSERTION]: The clicked printed glyph reveals its exact source character
++ actual - expected
+
+  {
++   end: 7653,
++   start: 7653
+-   end: 7175,
+-   start: 7175
+  }
+
+    at probe (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:135:365)
+    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:129:130)
+    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:172:19
+PHASE Leaving a revealed proof in a short viewport preserves the reading context
+FAIL Leaving a revealed proof in a short viewport preserves the reading context: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(row.rendered.x>=vp.left&&row.rendered.x<=vp.right)
+
+    at blurContext (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:136:417)
+    at async check (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:129:130)
+    at async file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tools/test-workspace-navigation-v32.mjs:173:19
+PHASE Minimize and restore preserve the active selection and peer PDF reading position
+PASS Minimize and restore preserve the active selection and peer PDF reading position
+PHASE Switching to a short note releases the old extent without manual scrolling
+PASS Switching to a short note releases the old extent without manual scrolling
+PHASE Ordinary Live wheel moves current content without changing the PDF peer
+PASS Ordinary Live wheel moves current content without changing the PDF peer
+PHASE Final compiled PDF remains available and exact source survives all navigation
+PASS Final compiled PDF remains available and exact source survives all navigation
+{"ok":false,"checks":18,"failed":["Rendered click stays exact with Find and Commands open at narrow zoom","Leaving a revealed proof in a short viewport preserves the reading context"],"errors":0,"geometryOnly":false,"output":"/workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/v32-workspace-navigation"}

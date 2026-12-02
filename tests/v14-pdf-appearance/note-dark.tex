@@ -1,0 +1,58 @@
+\documentclass[12pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=215.9mm,paperheight=279.4mm,top=17mm,right=19mm,bottom=23mm,left=21mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.6}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=215.9mm\pdfpageheight=279.4mm\linespread{1.6}\normalsize}
+% Axiom PDF appearance (also applied to exported PDF)
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\familydefault}{\rmdefault}
+\RequirePackage{xcolor}
+\makeatletter
+\AtBeginDocument{\pagecolor[HTML]{222827}\color[HTML]{FFFFFF}\global\let\default@color\current@color}
+\makeatother
+\begin{document}
+\begin{center}{\Large\bfseries Measured reading}\end{center}
+\typeout{AXIOM-BASELINE:\the\baselineskip}
+\typeout{AXIOM-TEXTWIDTH:\the\textwidth}
+First measured line.\\
+Second measured line.\\
+Third measured line.
+
+\textbf{A bold statement.} \textit{An italic argument.}
+\[E=\frac{1}{2}m\dot q^{2}+\frac{1}{2}kq^2.\]
+\begin{theorem}Every convergent sequence is bounded.\end{theorem}
+\begin{proof}Use a finite initial segment and the definition of convergence.\end{proof}
+\newpage
+The second page keeps its colors and page number.
+\end{document}

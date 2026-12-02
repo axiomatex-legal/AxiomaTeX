@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "name": "math-and-local-preamble",
+      "ok": true,
+      "pages": 1,
+      "bytes": 39454,
+      "pageFrames": [
+        "frame-6bc4c8e622bde4c0-0"
+      ],
+      "issues": []
+    },
+    {
+      "name": "nested-include",
+      "ok": true,
+      "pages": 1,
+      "bytes": 22271,
+      "pageFrames": [
+        "frame-acd9955b62e85a63-0"
+      ],
+      "issues": []
+    },
+    {
+      "name": "embedded-verbatim-fragile",
+      "ok": true,
+      "pages": 1,
+      "bytes": 33232,
+      "pageFrames": [
+        "frame-4f65fd3f29936387-0"
+      ],
+      "issues": []
+    },
+    {
+      "name": "contained-figure-and-table",
+      "ok": true,
+      "pages": 1,
+      "bytes": 32970,
+      "pageFrames": [
+        "frame-c8c6c9d6ca52e2ce-0"
+      ],
+      "issues": []
+    },
+    {
+      "name": "managed-pdf-page",
+      "ok": true,
+      "pages": 1,
+      "bytes": 22266,
+      "pageFrames": [
+        "frame-f3c67866f526eb2c-0"
+      ],
+      "issues": []
+    },
+    {
+      "name": "pending-choice-placeholder",
+      "ok": true,
+      "pages": 1,
+      "bytes": 31684,
+      "pageFrames": [
+        "frame-65b7fc757eacc2d9-0"
+      ],
+      "issues": [
+        {
+          "code": "pending-choice",
+          "message": "Choose PDF inclusion for “Proof”.",
+          "severity": "pending",
+          "start": 146,
+          "end": 156,
+          "ownerNoteId": "deck",
+          "hostStart": 146,
+          "hostEnd": 156,
+          "target": "proof"
+        }
+      ]
+    },
+    {
+      "name": "offline-only",
+      "ok": true,
+      "network": 0
+    }
+  ],
+  "network": 0
+}

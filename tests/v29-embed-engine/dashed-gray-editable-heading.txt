@@ -1,0 +1,17 @@
+Current embedded content
+Host before, with an inherited sans-serif font.
+
+Editable heading & evidence_1
+Inherited prose and x2 + y 2 = z 2 .
+
+An embedded footnote1 stays readable.
+
+Host after, with its original color.
+
+1
+
+A complete local footnote.
+
+1
+
+

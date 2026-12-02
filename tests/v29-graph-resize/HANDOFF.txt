@@ -1,0 +1,96 @@
+AxiomaTeX 1.18 graph shipping handoff
+====================================
+
+Implementation
+--------------
+The existing GraphView factory, methods, callbacks, SVG node groups, edge lines,
+IDs, accessibility labels, keyboard/pointer delegation, graph positions, numerical
+layout and routing are retained. At 4,000 or more nodes, shape/label coordinates
+are placed directly in the shared SVG world instead of adding an independent
+transform to every node group. PDF outlines/folds and annotation diamonds use
+equivalent rounded coordinates. Below 4,000 nodes the existing relative geometry
+is used; both threshold crossings retain existing node groups and screen positions.
+Halos use fill-opacity with their existing alpha values and fade duration, avoiding
+whole-element opacity effects. Unchanged visibility refreshes avoid redundant
+SVG viewBox writes and refits; real resizes and hidden-to-shown transitions retain
+the original behavior. No nodes/edges are omitted, sampled, replaced with a canvas,
+or hidden to achieve the shipping result.
+
+Why this change
+---------------
+An unchanged 10,000-node graph delayed editor paint for several seconds even
+though input handlers were brief and graph setData/layout jobs did not rerun.
+Chromium timelines identified native Layerize/compositing and document Layout
+costs. Node transforms and opacity effects were concrete contributors. The final
+geometry path reduces those costs while retaining the full graph and interactions.
+
+Final measurement (without detailed timeline tracing or CSS probe overrides)
+----------------------------------------------------------------------------
+Notes   Mode     Input handler p95   Input-to-paint p95   Earlier paint p95
+1,000   Source           3.19 ms              17.99 ms              19.55 ms
+1,000   Live             6.95 ms              20.94 ms              29.53 ms
+10,000  Source           7.50 ms              36.72 ms           8,581.83 ms
+10,000  Live             9.43 ms              37.68 ms           9,296.79 ms
+
+At 10,000 notes all 10,000 SVG node groups and 30,000 SVG edge lines remain
+present and visible. Source, native filesystem persistence, caret, focus, scroll,
+node identity and graph positions pass every gate. Ordinary typing caused zero
+graph geometry mutations and zero graph physics frames. Full application reloads
+preserved the saved source. The final fullapp report has 6/6 correctness cases.
+
+Timing definitions and limits
+----------------------------
+The 62,830.620095 ms (62.8 s) startup field means navigation until ALL 10,000-node
+graph layout jobs have settled AND the initial PDF compile is ready. It does not
+measure first editor usability. Native vault seeding (2,115.84 ms) is excluded.
+The comparable earlier settled/compiled metric was 52.1 s; this measure did not
+improve. Direct shape updates trade more drawing work during settling for less
+steady-state compositing work. The 1,000-note settled/compiled time was 3.08 s.
+
+The editor is not deliberately disabled during graph settling. The graph advances
+through requestAnimationFrame with a 6 ms JavaScript work budget, and handlers
+remain registered. Initial SVG creation is synchronous, however, and native
+layout/compositing is outside that JS budget. This benchmark starts typing after
+settling; first editor usability and smooth 10,000-note typing during the entire
+settling interval were not separately measured.
+
+Input-to-paint begins at input-event capture and ends after an animation frame
+and timer. It excludes pre-dispatch queue delay. The harness requests 82 characters
+at 45 ms spacing, loads the real app/editors/graph/PDFLaTeX, and writes a real
+native VaultStore through a local synchronous HTTP bridge. It is a Chromium/Linux
+measurement, not a Windows Electron IPC or hardware measurement.
+
+Isolated synchronous bridge save stalls remain: 10,000-note Source/Live heartbeat
+maxima were 560.27/472.20 ms; filesystem save p95 was 168.05/137.39 ms. The corresponding
+whole typing durations were 8.31/6.52 s. Paint p95 improvement must not be described
+as an equivalent speedup of the entire application or the removal of every stall.
+
+Validation and evidence
+-----------------------
+- Existing Node graph tests: 7/7 passed.
+- Original Chromium graph behavior checks: 8/8 passed, including PDF multi-hop
+  focus, clear/Escape/background, keyboard and assistive activation, keyed updates,
+  drag/pan/wheel/pinch/fit, delete/missing actions, hidden/resume/destroy and
+  reduced motion.
+- New Chromium regression checks: 9/9 passed, including 500 unchanged visibility
+  refreshes with zero SVG geometry mutations, actual resize/hide/show behavior,
+  halo alpha, 5,000-node completeness, keyboard/missing/PDF focus, drag/pan/zoom/delete,
+  and both threshold crossings with retained ordinary/PDF/annotation groups and
+  matching screen positions.
+- Owned graph/tool files passed git diff --check.
+
+Primary reports (paths relative to the source root):
+  tests/v29-fullapp-performance-final/report.json
+  tests/v29-graph-resize/report.json
+  tests/v27-graph/behavior-report.json
+Earlier comparison:
+  tests/v29-fullapp-performance/report.json
+Final screenshots and CPU profiles accompany the final fullapp report. Diagnostic
+v29-fullapp-graph-* directories contain supporting probe/timeline evidence.
+
+Production change: app/src/main/assets/graph.mjs
+Regression tools: tools/test-graph-resize-v29.mjs,
+                  tools/test-fullapp-performance-v27.mjs
+Future node shapes must support both relative and direct geometry in _drawNode;
+callers should use the existing world positions/model API rather than assuming
+that every large-graph node group has its own SVG transform.

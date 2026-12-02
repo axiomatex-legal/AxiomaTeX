@@ -1,0 +1,140 @@
+[
+  {
+    "case": "normal",
+    "pageCount": 8,
+    "pages": [
+      {
+        "widthPdfPoints": 49.106998443603516,
+        "heightPdfPoints": 18.430999755859375,
+        "inkMarginsPixelsAt2x": [
+          5,
+          5,
+          6,
+          12
+        ]
+      },
+      {
+        "widthPdfPoints": 226.0800018310547,
+        "heightPdfPoints": 36.64500045776367,
+        "inkMarginsPixelsAt2x": [
+          258,
+          4,
+          6,
+          17
+        ]
+      },
+      {
+        "widthPdfPoints": 241.10899353027344,
+        "heightPdfPoints": 67.9280014038086,
+        "inkMarginsPixelsAt2x": [
+          228,
+          24,
+          6,
+          27
+        ]
+      },
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 48.91600036621094,
+        "inkMarginsPixelsAt2x": [
+          5,
+          23,
+          4,
+          24
+        ]
+      },
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 46.92399978637695,
+        "inkMarginsPixelsAt2x": [
+          4,
+          20,
+          5,
+          22
+        ]
+      },
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 34.47100067138672,
+        "inkMarginsPixelsAt2x": [
+          5,
+          22,
+          116,
+          24
+        ]
+      },
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 53.79899978637695,
+        "inkMarginsPixelsAt2x": [
+          4,
+          24,
+          369,
+          24
+        ]
+      },
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 22.183000564575195,
+        "inkMarginsPixelsAt2x": [
+          5,
+          13,
+          324,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "case": "wide-after-retry",
+    "pageCount": 2,
+    "pages": [
+      {
+        "widthPdfPoints": 1260.4169921875,
+        "heightPdfPoints": 18.90999984741211,
+        "inkMarginsPixelsAt2x": [
+          4,
+          3,
+          4,
+          17
+        ]
+      },
+      {
+        "widthPdfPoints": 1579.5970458984375,
+        "heightPdfPoints": 39.35200119018555,
+        "inkMarginsPixelsAt2x": [
+          17,
+          25,
+          5,
+          35
+        ]
+      }
+    ]
+  },
+  {
+    "case": "explicit-tags",
+    "pageCount": 2,
+    "pages": [
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 23.52199935913086,
+        "inkMarginsPixelsAt2x": [
+          308,
+          3,
+          7,
+          18
+        ]
+      },
+      {
+        "widthPdfPoints": 352.677001953125,
+        "heightPdfPoints": 56.7869987487793,
+        "inkMarginsPixelsAt2x": [
+          325,
+          24,
+          7,
+          36
+        ]
+      }
+    ]
+  }
+]

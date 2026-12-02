@@ -1,0 +1,170 @@
+{
+  "checks": [
+    {
+      "name": "adjacent-font-groups physical forward/inverse positions",
+      "ok": true,
+      "forward": 11,
+      "inverse": 11
+    },
+    {
+      "name": "nested-fonts-and-punctuation physical forward/inverse positions",
+      "ok": true,
+      "forward": 203,
+      "inverse": 203
+    },
+    {
+      "name": "tiny-fonts physical forward/inverse positions",
+      "ok": true,
+      "forward": 20,
+      "inverse": 20
+    },
+    {
+      "name": "grouped-environments physical forward/inverse positions",
+      "ok": true,
+      "forward": 17,
+      "inverse": 17
+    },
+    {
+      "name": "literal-path-group physical forward/inverse positions",
+      "ok": true,
+      "forward": 9,
+      "inverse": 9
+    },
+    {
+      "name": "footnotes physical forward/inverse positions",
+      "ok": true,
+      "forward": 13,
+      "inverse": 13
+    },
+    {
+      "name": "footnote-group physical forward/inverse positions",
+      "ok": true,
+      "forward": 13,
+      "inverse": 13
+    },
+    {
+      "name": "Unknown unbraced macro that consumes instrumentation is declined; original PDF remains available",
+      "ok": true
+    }
+  ],
+  "results": [
+    {
+      "name": "adjacent-font-groups",
+      "fontBoundaryWraps": 0,
+      "footnoteSelection": null,
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 11,
+      "inverse": 11,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "nested-fonts-and-punctuation",
+      "fontBoundaryWraps": 2,
+      "footnoteSelection": null,
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 203,
+      "inverse": 203,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "tiny-fonts",
+      "fontBoundaryWraps": 1,
+      "footnoteSelection": null,
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 20,
+      "inverse": 20,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "grouped-environments",
+      "fontBoundaryWraps": 0,
+      "footnoteSelection": null,
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 17,
+      "inverse": 17,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "literal-path-group",
+      "fontBoundaryWraps": 0,
+      "footnoteSelection": null,
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 9,
+      "inverse": 9,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "footnotes",
+      "fontBoundaryWraps": 0,
+      "footnoteSelection": {
+        "start": 0,
+        "end": 101,
+        "source": "Read ordinary prose\\footnote{The \\textit{footnote} has text.} after the marker and another paragraph.",
+        "exact": false,
+        "kind": "selection"
+      },
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 13,
+      "inverse": 13,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "footnote-group",
+      "fontBoundaryWraps": 0,
+      "footnoteSelection": {
+        "start": 0,
+        "end": 102,
+        "source": "Read ordinary prose\\footnote{The \\textit{footnote} has text.}{after} the marker and another paragraph.",
+        "exact": false,
+        "kind": "selection"
+      },
+      "generatedSelectionRejected": true,
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 13,
+      "inverse": 13,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "macro-safety",
+      "status": 0,
+      "pdf": true,
+      "mapped": false,
+      "reason": "Source-position markers changed the text layout. This PDF retains its original typesetting."
+    }
+  ],
+  "errors": []
+}

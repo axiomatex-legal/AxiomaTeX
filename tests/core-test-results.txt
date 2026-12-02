@@ -1,0 +1,45 @@
+✔ mixed inline/display delimiter forms preserve every UTF-16 source offset (2.188577ms)
+✔ escaped dollars and escaped backslashes follow TeX tokenization (0.227717ms)
+✔ adjacent inline formulas do not become one display block (0.148549ms)
+✔ comments never open or close math and commented braces are ignored (0.185985ms)
+✔ escaped percent is visible TeX and does not begin a comment (0.201057ms)
+✔ commented end cannot terminate an environment (0.482384ms)
+✔ nested environment stack accepts matching starred and unstarred names (0.206065ms)
+✔ crossed environment endings remain incomplete (0.254796ms)
+✔ end without begin and star mismatch are rejected (0.197312ms)
+✔ environment directives permit whitespace and comments before their argument (0.230621ms)
+✔ all unfinished delimiter types stay raw and stop compilation (0.212925ms)
+✔ wrong math endings and a lone dollar inside display math are rejected (0.150563ms)
+✔ math cannot remain open across an environment closure (0.10835ms)
+✔ math can be nested legally inside a text command in display math (0.205905ms)
+✔ open fraction braces, unmatched braces, and crossing groups block compilation (0.170833ms)
+✔ verb and verb-star are opaque for math, comments, braces, and links (0.538907ms)
+✔ verb cannot extend past a newline or end without its delimiter (0.118686ms)
+✔ verbatim content ignores all TeX except its own raw closing delimiter (0.230441ms)
+✔ wiki links are extracted in prose and prose environments with aliases (0.163762ms)
+✔ wiki links in math, math environments, comments, and commands are excluded (0.251221ms)
+✔ environment optional titles do not create prose wiki links (0.149441ms)
+✔ macro optional/multiple arguments and nested braces do not create links (0.129711ms)
+✔ wiki links immediately following a prose command remain links (0.102301ms)
+✔ incomplete, empty, multiline, nested, or interrupted wiki links are ignored (0.185905ms)
+✔ wiki rewriting escapes aliases and preserves non-link source exactly (0.31115ms)
+✔ renaming changes matching prose targets while preserving aliases and spacing (0.612566ms)
+✔ batch renaming prevents import collisions from cascading (0.167337ms)
+✔ batch renaming retains aliases and whitespace while excluding non-prose (0.171453ms)
+✔ batch renaming normalizes case and Unicode and chooses first duplicate target (0.174037ms)
+✔ document class detection uses literal command tokens in active source (0.488463ms)
+✔ graph resolves title case, deduplicates directed edges, and creates missing nodes (0.272062ms)
+✔ graph uses the first duplicate title deterministically and retains self-links (0.218683ms)
+✔ makeDocument supplies A5 Latin Modern, supported font size, and a safe title (0.302197ms)
+✔ makeDocument preserves full documents except prose wiki syntax (0.205133ms)
+✔ extra preamble is inserted before document start only for fragment documents (0.16897ms)
+✔ a commented or verbatim documentclass does not disable wrapping (0.223931ms)
+✔ empty inputs and malformed begin directives are handled without throwing (0.278151ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.761253

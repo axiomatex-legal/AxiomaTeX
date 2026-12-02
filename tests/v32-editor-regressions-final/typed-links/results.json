@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "name": "source: typing [[ pairs once, offers current-vault targets and restores the native caret on Escape",
+      "ok": true
+    },
+    {
+      "name": "source: a complete typed empty placeholder opens without duplicate closers and saves an independent alias",
+      "ok": true
+    },
+    {
+      "name": "source: Create new linked note creates and links explicitly in the captured vault",
+      "ok": true
+    },
+    {
+      "name": "source: ![[ uses the embed chooser, never the ordinary link chooser",
+      "ok": true
+    },
+    {
+      "name": "source: import and paste stay quiet; clicking an imported empty placeholder activates it",
+      "ok": true
+    },
+    {
+      "name": "source: comments, math, verbatim, legacy Markdown and composition never open a chooser",
+      "ok": true
+    },
+    {
+      "name": "source: stale note, frame, vault and source snapshots cannot be overwritten",
+      "ok": true
+    },
+    {
+      "name": "live: typing [[ pairs once, offers current-vault targets and restores the native caret on Escape",
+      "ok": true
+    },
+    {
+      "name": "live: a complete typed empty placeholder opens without duplicate closers and saves an independent alias",
+      "ok": true
+    },
+    {
+      "name": "live: Create new linked note creates and links explicitly in the captured vault",
+      "ok": true
+    },
+    {
+      "name": "live: ![[ uses the embed chooser, never the ordinary link chooser",
+      "ok": true
+    },
+    {
+      "name": "live: import and paste stay quiet; clicking an imported empty placeholder activates it",
+      "ok": true
+    },
+    {
+      "name": "live: comments, math, verbatim, legacy Markdown and composition never open a chooser",
+      "ok": true
+    },
+    {
+      "name": "live: stale note, frame, vault and source snapshots cannot be overwritten",
+      "ok": true
+    },
+    {
+      "name": "Deferred creation rejects a changed frame before creating a note",
+      "ok": true
+    },
+    {
+      "name": "Existing imported links remain clickable and an anchored link preserves its target selector",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

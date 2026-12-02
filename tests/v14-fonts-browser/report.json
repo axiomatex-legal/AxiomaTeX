@@ -1,0 +1,128 @@
+{
+  "checks": [
+    "Manager opens with a compact empty-font list.",
+    "All 23 catalog families load real bundled browser font faces.",
+    "Import registers a native-stored TrueType font and updates available fonts.",
+    "Direct-link download action installs an OpenType fixture. Network is explicitly mocked.",
+    "Paid-font vendor action uses the fixed native website capability.",
+    "Imported fonts survive page/app UI reload."
+  ],
+  "faces": [
+    {
+      "id": "latin-modern",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "latin-modern-sans",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "latin-modern-mono",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-termes",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-pagella",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-schola",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-bonum",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-heros",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-adventor",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-cursor",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "tex-gyre-chorus",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "nimbus-roman",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "nimbus-sans",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "nimbus-sans-narrow",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "nimbus-mono",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "urw-palladio",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "urw-bookman",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "urw-schoolbook",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "urw-gothic",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "urw-chancery",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "dejavu-serif",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "dejavu-sans",
+      "count": 1,
+      "loaded": true
+    },
+    {
+      "id": "dejavu-mono",
+      "count": 1,
+      "loaded": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,39 @@
+{
+  "engine": "Headless Chromium, actual SVG DOM and layout; 3 links per note; no native Windows measurement",
+  "checks": [
+    {
+      "name": "PDF pointer activation opens once and emphasizes annotations plus three- and four-hop concepts",
+      "ok": true
+    },
+    {
+      "name": "Clear button, Escape and background click all restore the full graph; keyboard preserves open action",
+      "ok": true
+    },
+    {
+      "name": "Keyed title/selection updates preserve elements, keyboard focus, positions and the existing layout job",
+      "ok": true
+    },
+    {
+      "name": "Pointer dragging pins only the moved note; pan, wheel zoom, pinch and fit remain available",
+      "ok": true
+    },
+    {
+      "name": "Assistive activation, delete mode, and missing-note actions retain their behavior",
+      "ok": true
+    },
+    {
+      "name": "Removed nodes and focused PDF deletion clear stale graph state without resetting retained positions",
+      "ok": true
+    },
+    {
+      "name": "Hidden graphs cancel frame work and resume without spawning workers; destruction releases maps and DOM",
+      "ok": true
+    },
+    {
+      "name": "Reduced motion computes in bounded frames and reveals only the settled layout",
+      "ok": true
+    }
+  ],
+  "metrics": [],
+  "errors": []
+}

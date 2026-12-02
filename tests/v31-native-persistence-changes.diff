@@ -1,0 +1,521 @@
+--- 1.19/desktop/vault-store.cjs
++++ 1.20/desktop/vault-store.cjs
+@@ -45,23 +45,29 @@
+   return {path:file.path,bytes};
+ }
+ 
++function validVaultRaw(raw){return typeof raw==='string'&&raw.length<=MAX_VAULT_CHARACTERS&&Buffer.byteLength(raw,'utf8')<=MAX_VAULT;}
++function validVaultShape(data,validatedSources) {
++  if(!data||data.schemaVersion!==1||!Array.isArray(data.notes)||data.notes.length>MAX_NOTES)return false;
++  const ids=new Set();
++  return data.notes.every(note=>{
++    if(!note||typeof note.id!=='string'||!note.id||note.id.length>240||ids.has(note.id)||
++      ['__proto__','prototype','constructor'].includes(note.id)||typeof note.title!=='string'||note.title.length>2000||
++      typeof note.source!=='string'||(validatedSources?.get(note.id)!==note.source&&!validSource(note.source)))return false;
++    ids.add(note.id);return true;
++  });
++}
+ function validVaultData(data, serialized) {
+   try {
+     if (!data || data.schemaVersion !== 1 || !Array.isArray(data.notes) || data.notes.length > MAX_NOTES) return false;
+     const raw = serialized === undefined ? JSON.stringify(data) : serialized;
+-    if (typeof raw !== 'string' || raw.length > MAX_VAULT_CHARACTERS || Buffer.byteLength(raw, 'utf8') > MAX_VAULT) return false;
+-    const ids = new Set();
+-    return data.notes.every(note => {
+-      if (!note || typeof note.id !== 'string' || !note.id || note.id.length > 240 || ids.has(note.id) ||
+-          ['__proto__', 'prototype', 'constructor'].includes(note.id) || typeof note.title !== 'string' || note.title.length > 2000 ||
+-          !validSource(note.source)) return false;
+-      ids.add(note.id); return true;
+-    });
++    return validVaultRaw(raw)&&validVaultShape(data);
+   } catch { return false; }
+ }
+-function parseVault(raw) {
+-  if (typeof raw !== 'string' || raw.length > MAX_VAULT_CHARACTERS || Buffer.byteLength(raw, 'utf8') > MAX_VAULT) return null;
+-  try { const data = JSON.parse(raw); return validVaultData(data, raw) ? data : null; }
++function parseVault(raw,validatedSources) {
++  // Prove the encoded envelope budget before parsing; shape validation must
++  // not repeat that same full UTF-8 scan within this internal invocation.
++  if (!validVaultRaw(raw)) return null;
++  try { const data = JSON.parse(raw); return validVaultShape(data,validatedSources) ? data : null; }
+   catch { return null; }
+ }
+ function validJSON(raw) { return !!parseVault(raw); }
+@@ -190,14 +196,14 @@
+   activate(entry) {
+     const root = fs.realpathSync(entry.path);
+     if (!fs.statSync(root).isDirectory()) throw new Error('Choose a folder for the vault.');
+-    const old = this.active ? {active: this.active, token: this.token, state: this.state, recovery: this.recoveryRequired, virgin: this.virginLegacy, stateHash: this.stateHash, legacyHash: this.legacyHash, diskFiles: this.diskFiles, validStateBytes: this.validStateBytes, validLegacyBytes: this.validLegacyBytes} : null;
++    const old = this.active ? {active: this.active, token: this.token, state: this.state, recovery: this.recoveryRequired, virgin: this.virginLegacy, stateHash: this.stateHash, legacyHash: this.legacyHash, diskFiles: this.diskFiles, validStateBytes: this.validStateBytes, validLegacyBytes: this.validLegacyBytes, committedRaw:this.committedRaw,validatedSources:this.validatedSources} : null;
+     try {
+       this.active = {...entry, path: root, legacy: !!entry.legacy}; this.pendingDeletion = null;
+       this.token = randomUUID(); this.lastError = ''; this.recoveryRequired = false;
+       this.loadState();
+       try{this.pdfs?.activate();}catch(error){this.lastError='PDF copies need attention: '+error.message;}
+     } catch (error) {
+-      if (old) { this.active = old.active; this.token = old.token; this.state = old.state; this.recoveryRequired = old.recovery; this.virginLegacy = old.virgin; this.stateHash = old.stateHash; this.legacyHash = old.legacyHash; this.diskFiles = old.diskFiles; this.validStateBytes = old.validStateBytes; this.validLegacyBytes = old.validLegacyBytes; }
++      if (old) { this.active = old.active; this.token = old.token; this.state = old.state; this.recoveryRequired = old.recovery; this.virginLegacy = old.virgin; this.stateHash = old.stateHash; this.legacyHash = old.legacyHash; this.diskFiles = old.diskFiles; this.validStateBytes = old.validStateBytes; this.validLegacyBytes = old.validLegacyBytes; this.committedRaw=old.committedRaw; this.validatedSources=old.validatedSources; }
+       throw error;
+     }
+   }
+@@ -237,6 +243,8 @@
+     const root = this.active.path;
+     this.state = {schemaVersion: 1, data: emptyVault(), files: {}, ignored: []};
+     this.virginLegacy = false;
++    this.committedRaw = null;
++    this.validatedSources = null;
+     this.diskFiles = new Map(); this.validStateBytes = null; this.validLegacyBytes = null;
+     this.stateHash = this.diskHash('.axiom/state.json', 2 * MAX_VAULT);
+     this.legacyHash = this.active.legacy ? this.diskHash('vault.json') : null;
+@@ -274,7 +282,10 @@
+       if (!legacyLoaded && legacyExists && !loaded) this.recoveryRequired = true;
+       this.virginLegacy = !legacyExists && !loaded;
+     } else if (existed && !loaded) this.recoveryRequired = true;
+-    if (!this.recoveryRequired) this.scan();
++    if (!this.recoveryRequired) {
++      this.scan();
++      this.validatedSources=new Map(this.state.data.notes.map(note=>[note.id,note.source]));
++    }
+   }
+ 
+   diskHash(relative, limit = MAX_VAULT) {
+@@ -351,36 +362,79 @@
+   }
+ 
+   save(raw, token) {
++    this.saveRevision=(this.saveRevision||0)+1;
++    const transaction=this.saveTransaction(raw,token);
++    for(;;){const step=transaction.next();if(step.done)return step.value;}
++  }
++
++  async saveAsync(raw,token,{isCurrent=()=>true,yieldControl=()=>new Promise(resolve=>setImmediate(resolve))}={}){
++    const state=this.state,root=this.active.path,activeToken=this.token,revision=this.saveRevision=(this.saveRevision||0)+1;
++    const current=()=>isCurrent()&&this.state===state&&this.active.path===root&&this.token===activeToken&&this.saveRevision===revision;
++    const superseded=()=>({ok:false,superseded:true,error:'The vault or editor session changed. This save was superseded.'});
++    const transaction=this.saveTransaction(raw,token);
++    try{
++      for(;;){
++        if(!current()){transaction.return();return superseded();}
++        this.assertToken(token);
++        const step=transaction.next();
++        if(step.done)return {ok:step.value,error:step.value?'':this.lastError};
++        await yieldControl();
++      }
++    }catch(error){
++      transaction.return();
++      if(!current())return superseded();
++      this.committedRaw=null;this.validatedSources=null;this.lastError=error.message||'The vault could not be saved.';
++      return {ok:false,error:this.lastError};
++    }
++  }
++
++  // Both entry points consume the same transaction. Yields separate only
++  // local/read-only preparation; the final currency check and every history,
++  // backup, source and metadata mutation run in one uninterrupted step.
++  *saveTransaction(raw, token) {
+     try {
+       this.assertToken(token);
+       if (this.recoveryRequired) throw new Error('Restore a valid backup before saving this vault.');
+-      const data = parseVault(raw);
++      // Only a successful transaction in this exact active session establishes
++      // this shortcut. Reload/import still performs its first complete commit.
++      const unchanged = typeof raw==='string' && raw===this.committedRaw;
++      const data = unchanged ? this.state.data : parseVault(raw,this.validatedSources);
+       if (!data) throw new Error('The notes are invalid or exceed the vault size limit (10,000 notes, 24 million text characters, 32 MiB encoded; each note supports 2,000,000 characters and 10,000 logical lines).');
+       // Renderer JSON.stringify output is already well formed. Preserve rare
+       // literal lone-surrogate JSON inputs through the same escaping that the
+       // original envelope serializer provided before reusing their raw bytes.
+-      const persistedRaw = raw.isWellFormed() ? raw : JSON.stringify(data);
++      const persistedRaw = unchanged || raw.isWellFormed() ? raw : JSON.stringify(data);
+       if (persistedRaw !== raw && (persistedRaw.length > MAX_VAULT_CHARACTERS || Buffer.byteLength(persistedRaw, 'utf8') > MAX_VAULT)) throw new Error('The encoded notes exceed the vault size limit. Split them into separate vaults before saving.');
+-      if (this.diskHash('.axiom/state.json', 2 * MAX_VAULT) !== this.stateHash ||
+-          (this.active.legacy && this.diskHash('vault.json') !== this.legacyHash)) throw new Error('The vault changed in another application. Use Reload vault before saving.');
++      const root = this.active.path;
++      const verifyCurrency=()=>{
++        this.assertToken(token);
++        if(this.diskHash('.axiom/state.json',2*MAX_VAULT)!==this.stateHash||
++          (this.active.legacy&&this.diskHash('vault.json')!==this.legacyHash))throw Error('The vault changed in another application. Use Reload vault before saving.');
++        this.pdfs?.validateVaultData(data,token);
++        for(const file of Object.values(this.state.files)){
++          if(file.missing){containedPath(root,file.path);continue;}
++          if(this.diskRecord(file.path,MAX_NOTE,{rootVerified:true}).hash!==file.hash)throw Error('A note changed outside Axiom. Use Reload vault to load those changes before saving.');
++        }
++        this.assertToken(token);
++      };
++      yield;
++      if (unchanged) {
++        verifyCurrency();
++        // All ordinary currency, ownership and containment checks above remain
++        // mandatory. A no-op keeps the last real backup/recovery revision and
++        // does not fsync identical whole-vault snapshots again.
++        this.lastError='';
++        try{this.pdfs?.onVaultSaved(this.state.data,this.state.data);}catch(error){this.lastError='PDF copy needs attention: '+error.message;}
++        return true;
++      }
+       // Source text is immutable; only file records that change are copied.
+-      // Cloning the complete old vault duplicated every source on each keypress.
+-      const next = {...this.state, files: {...this.state.files}, ignored: [...this.state.ignored]}, root = this.active.path;
++      // Unchanged currency checks need no transaction copies or note maps.
++      const next = {...this.state, files: {...this.state.files}, ignored: [...this.state.ignored]};
+       if (this.state.retiredManaged) next.retiredManaged = {...this.state.retiredManaged};
+-      this.pdfs?.validateVaultData(data,token);
+       const previousNotes = new Map(this.state.data.notes.map(note => [note.id, note]));
+       const selectedIds = new Set(data.notes.map(note => note.id));
+       const plans = [], reserved = new Set(), ignored = new Set(next.ignored);
+       const ignore = relative => { if (!ignored.has(relative)) { ignored.add(relative); next.ignored.push(relative); } };
+-      // Check every known file before touching any note. A stale in-memory view
+-      // must never overwrite a source that was edited in another application.
+-      for (const file of Object.values(this.state.files)) {
+-        if (file.missing) { containedPath(root, file.path); continue; }
+-        if (this.diskRecord(file.path, MAX_NOTE, {rootVerified: true}).hash !== file.hash) throw new Error('A note changed outside Axiom. Use Reload vault to load those changes before saving.');
+-      }
+-      // The common root was verified before and after the read-only batch;
+-      // every individual parent and every write still receives containment checks.
+-      this.assertToken(token);
+       for (const [id, file] of Object.entries(next.files)) {
+         if (!selectedIds.has(id)) {
+           ignore(file.path);
+@@ -407,6 +461,30 @@
+           plans.push({path: file.path, source: note.source, prior: prior.source, id: note.id}); next.files[note.id] = {...file, hash: hash(note.source)};
+         }
+       }
++      next.data = data;
++      // Prepare immutable metadata bytes before the final currency check.
++      // After the following pause, nothing yields during currency checks or
++      // mutation, including history checkpoint creation.
++      const envelope = JSON.stringify({...next, data: undefined});
++      const stateBytes = Buffer.from(envelope.slice(0, -1) + ',"data":' + persistedRaw + '}');
++      const expectedStateHash=hash(stateBytes),expectedLegacyHash=this.active.legacy?hash(persistedRaw):null;
++      yield;
++      verifyCurrency();
++      // Allocation happened before the pause. Preserve a file that appeared
++      // since then, including case variants on case-sensitive test systems.
++      const destinationNames=new Map();
++      for(const plan of plans)if(plan.prior===null){
++        const checked=checkedPath(root,plan.path,{rootVerified:true,readStat:true});
++        if(checked.stat)throw Error('A note destination changed while saving. Reload the vault before saving again.');
++        const parent=path.dirname(checked.file);
++        if(!destinationNames.has(parent)){
++          let names=[];try{names=fs.readdirSync(parent);}catch(error){if(error.code!=='ENOENT')throw error;}
++          destinationNames.set(parent,new Set(names.map(name=>name.toLowerCase())));
++        }
++        const name=path.basename(checked.file).toLowerCase(),names=destinationNames.get(parent);
++        if(names.has(name))throw Error('A note destination changed while saving. Reload the vault before saving again.');
++        names.add(name);
++      }
+       try{
+         const captured=this.history?.captureChanges({previous:this.state.data,next:data,vaultToken:token});if(captured?.captured>0)this.historyWarning='';
+       }catch(error){
+@@ -414,7 +492,6 @@
+         if(removing)throw Error('The recovery checkpoint could not be saved. Nothing was deleted. '+error.message);
+         this.historyWarning='Your note is saved, but version history needs attention: '+error.message;
+       }
+-      next.data = data;
+       // The previous complete metadata snapshot retains every previous source,
+       // and each rewritten managed .tex also keeps its last text backup.
+       if (this.validStateBytes) atomicWrite(root, '.axiom/state.backup.json', this.validStateBytes);
+@@ -422,27 +499,26 @@
+         if (plan.prior !== null) atomicWrite(root, '.axiom/backups/' + hash(plan.id).slice(0, 24) + '.tex', plan.prior);
+         atomicWrite(root, plan.path, plan.source);
+       }
+-      // raw is already parsed, bounded and validated. Reusing it avoids walking
+-      // every unchanged note a second time just to serialize the disk envelope.
+-      const envelope = JSON.stringify({...next, data: undefined});
+-      const stateBytes = Buffer.from(envelope.slice(0, -1) + ',"data":' + persistedRaw + '}');
+       atomicWrite(root, '.axiom/state.json', stateBytes);
+       const committedStateHash = this.diskHash('.axiom/state.json', 2 * MAX_VAULT);
+-      if (committedStateHash !== hash(stateBytes)) throw new Error('The vault metadata changed while saving. Reload it before saving again.');
++      if (committedStateHash !== expectedStateHash) throw new Error('The vault metadata changed while saving. Reload it before saving again.');
+       this.stateHash = committedStateHash;
+       this.validStateBytes = this.diskFiles.get('.axiom/state.json').bytes;
+       if (this.active.legacy) {
+         if (this.validLegacyBytes) atomicWrite(root, 'vault.backup.json', this.validLegacyBytes);
+         atomicWrite(root, 'vault.json', persistedRaw);
+         const committedLegacyHash = this.diskHash('vault.json');
+-        if (committedLegacyHash !== hash(persistedRaw)) throw new Error('The legacy vault changed while saving. Reload it before saving again.');
++        if (committedLegacyHash !== expectedLegacyHash) throw new Error('The legacy vault changed while saving. Reload it before saving again.');
+         this.legacyHash = committedLegacyHash;
+         this.validLegacyBytes = this.diskFiles.get('vault.json').bytes;
+       }
+-      const priorData=this.state.data;this.state = next; this.virginLegacy = false; this.lastError = '';
++      const priorData=this.state.data;this.state = next; this.virginLegacy = false; this.lastError = '';this.committedRaw=persistedRaw;
++      // Publish only fully validated, successfully committed immutable strings.
++      // The cache is bounded to this revision's notes and never trusts edits.
++      this.validatedSources=new Map(data.notes.map(note=>[note.id,note.source]));
+       try{this.pdfs?.onVaultSaved(priorData,data);}catch(error){this.lastError='PDF copy needs attention: '+error.message;}
+       return true;
+-    } catch (error) { this.lastError = error.message; return false; }
++    } catch (error) { this.committedRaw=null;this.validatedSources=null;this.lastError = error.message; return false; }
+   }
+ 
+   importAttachment({vaultToken, name, base64}) {
+--- 1.19/desktop/vault-save-gate.cjs
++++ 1.20/desktop/vault-save-gate.cjs
+@@ -0,0 +1,47 @@
++'use strict';
++const {randomUUID}=require('node:crypto');
++
++/** One gate per authorized renderer. Both paths use the same VaultStore
++ * transaction; invoke may yield during read-only preparation, while final
++ * currency checks and atomic writes remain uninterrupted. A newer failed
++ * barrier still supersedes older queued autosaves. */
++class VaultSaveGate {
++  constructor(store){this.store=store;this.session=null;this.sequence=0;}
++  begin(){this.session=randomUUID();this.sequence=0;return this.session;}
++  barrier({vaultToken,session,sequence}={}){
++    const reply={vaultToken,session,sequence};
++    if(session!==this.session||!session)return {...reply,ok:false,superseded:true,error:'The editor session changed. This save was superseded.'};
++    if(!Number.isSafeInteger(sequence)||sequence<1||typeof vaultToken!=='string')return {...reply,ok:false,error:'Invalid vault save request.'};
++    try{
++      this.store.assertToken(vaultToken);
++      if(sequence<=this.sequence)return {...reply,ok:false,superseded:true,error:'A newer save already superseded this request.'};
++      this.sequence=sequence;
++      return {...reply,ok:true};
++    }catch(error){return {...reply,ok:false,error:error.message||'The vault could not be saved.'};}
++  }
++  save(request={}){
++    const reply=this.barrier(request);if(!reply.ok)return reply;
++    const {raw,vaultToken}=request;
++    if(typeof raw!=='string')return {...reply,ok:false,error:'Invalid vault save request.'};
++    try{
++      const ok=this.store.save(raw,vaultToken),info=this.store.info();
++      return {...reply,ok,error:ok?'':info.lastError||'Could not save this vault.',historyWarning:info.historyWarning||''};
++    }catch(error){return {...reply,ok:false,error:error.message||'The vault could not be saved.'};}
++  }
++  async saveAsync(request={}){
++    const reply=this.barrier(request);if(!reply.ok)return reply;
++    const {raw,vaultToken,session,sequence}=request;
++    if(typeof raw!=='string')return {...reply,ok:false,error:'Invalid vault save request.'};
++    const isCurrent=()=>this.session===session&&this.sequence===sequence;
++    try{
++      const result=await this.store.saveAsync(raw,vaultToken,{isCurrent});
++      if(!isCurrent())return {...reply,ok:false,superseded:true,error:'A newer editor session or save superseded this request.'};
++      if(result.superseded)return {...reply,...result};
++      const info=this.store.info();return {...reply,...result,error:result.ok?'':result.error||info.lastError||'Could not save this vault.',historyWarning:info.historyWarning||''};
++    }catch(error){
++      if(!isCurrent())return {...reply,ok:false,superseded:true,error:'A newer editor session or save superseded this request.'};
++      return {...reply,ok:false,error:error.message||'The vault could not be saved.'};
++    }
++  }
++}
++module.exports={VaultSaveGate};
+--- 1.19/desktop/main.cjs
++++ 1.20/desktop/main.cjs
+@@ -4,6 +4,7 @@
+ const path = require('node:path');
+ const {pathToFileURL} = require('node:url');
+ const {VaultStore} = require('./vault-store.cjs');
++const {VaultSaveGate} = require('./vault-save-gate.cjs');
+ const {MathpixService} = require('./mathpix.cjs');
+ const {identifyImage, MAX_IMAGE_BYTES} = require('./image-data.cjs');
+ const {TexPackageManager} = require('./tex-packages.cjs');
+@@ -34,13 +35,23 @@
+ function readVault() { return vaultStore.read(); }
+ function saveVault(raw, token = vaultStore.info().token) { return vaultStore.save(raw, token); }
+ function installBridge() {
++  const saves=new VaultSaveGate(vaultStore);
++  ipcMain.on('axiom:save-session',event=>{event.returnValue=allowedSender(event)?saves.begin():null;});
+   ipcMain.on('axiom:read',event=>{event.returnValue=allowedSender(event)?readVault():'';});
+-  ipcMain.on('axiom:save',(event,raw,token)=>{event.returnValue=allowedSender(event)&&typeof token==='string'&&saveVault(raw,token);});
++  ipcMain.on('axiom:save',(event,raw,token,order)=>{
++    if(!allowedSender(event)){event.returnValue=false;return;}
++    const result=saves.save({raw,vaultToken:token,...order});if(!result.ok&&result.error)vaultStore.lastError=result.error;event.returnValue=result.ok;
++  });
++  ipcMain.on('axiom:save-barrier',(event,token,order)=>{
++    if(!allowedSender(event)){event.returnValue=false;return;}
++    const result=saves.barrier({vaultToken:token,...order});if(!result.ok&&result.error)vaultStore.lastError=result.error;event.returnValue=result.ok;
++  });
+   ipcMain.on('axiom:vault-info',event=>{event.returnValue=allowedSender(event)?vaultStore.info():null;});
+   const handle=(channel,operation)=>ipcMain.handle(channel,async(event,payload)=>{
+     if(!allowedSender(event))return {ok:false,error:'Request rejected.'};
+     try{return await operation(payload);}catch(error){return {ok:false,error:error.message||'The operation could not be completed.'};}
+   });
++  handle('axiom:save-async',payload=>saves.saveAsync(payload));
+   handle('axiom:vault-list',()=>vaultStore.list());
+   handle('axiom:notes-search',payload=>vaultStore.searchNotes(payload));
+   for(const [channel,method] of [['list','list'],['read','read'],['catalog','catalog'],['checkpoint','checkpoint'],['remove','remove'],['settings','settings'],['prepare-restore','prepareRestore'],['backup','backup'],['import-backup','importBackup']])handle('axiom:history-'+channel,payload=>{const result=vaultStore.history[method](payload);if(result?.ok&&['checkpoint','prepareRestore'].includes(method))vaultStore.historyWarning='';return result;});
+--- 1.19/desktop/preload.cjs
++++ 1.20/desktop/preload.cjs
+@@ -1,11 +1,18 @@
+ 'use strict';
+ const {contextBridge,ipcRenderer}=require('electron');
+ let imported=()=>{},exported=()=>{},vaultToken=null;
++let saveSession=null,saveSequence=0;
++const saveOrder=()=>{
++  if(!saveSession){saveSession=ipcRenderer.sendSync('axiom:save-session');saveSequence=0;}
++  return {session:saveSession,sequence:++saveSequence};
++};
+ const rememberVault=result=>{if(result?.ok&&result.vault?.token)vaultToken=result.vault.token;return result;};
+ // Expose only narrow note/file operations. The page never receives Node or IPC.
+ contextBridge.exposeInMainWorld('Native',{
+-  readVault:()=>{const info=ipcRenderer.sendSync('axiom:vault-info');vaultToken=info?.token||null;return ipcRenderer.sendSync('axiom:read');},
+-  saveVault:(raw,token=vaultToken)=>ipcRenderer.sendSync('axiom:save',String(raw),token),
++  readVault:()=>{if(!saveSession)saveOrder();const info=ipcRenderer.sendSync('axiom:vault-info');vaultToken=info?.token||null;return ipcRenderer.sendSync('axiom:read');},
++  saveVault:(raw,token=vaultToken)=>ipcRenderer.sendSync('axiom:save',String(raw),token,saveOrder()),
++  saveVaultAsync:(raw,token=vaultToken)=>ipcRenderer.invoke('axiom:save-async',{raw:String(raw),vaultToken:token,...saveOrder()}),
++  supersedeVaultSaves:(token=vaultToken)=>ipcRenderer.sendSync('axiom:save-barrier',token,saveOrder()),
+   vaultInfo:()=>ipcRenderer.sendSync('axiom:vault-info'),
+   listVaults:()=>ipcRenderer.invoke('axiom:vault-list'),
+   searchNotes:payload=>ipcRenderer.invoke('axiom:notes-search',payload),
+--- 1.19/app/src/main/assets/vault-store.mjs
++++ 1.20/app/src/main/assets/vault-store.mjs
+@@ -22,6 +22,19 @@
+   let s='';for(let i=0;i<bytes.length;i+=24576)s+=String.fromCharCode(...bytes.subarray(i,i+24576));return btoa(s);
+ }
+ 
++// Source strings are captured separately. Every other persisted field,
++// including unknown nested metadata and note order, still participates.
++function sourceFreeMetadata(vault){
++  const {savedAt,notes,...metadata}=vault;
++  return JSON.stringify({...metadata,notes:notes.map(note=>{const {source,...rest}=note;return rest;})});
++}
++function matchesSaveInput(vault,sources,metadata){
++  // A newer source normally differs before its earlier native save returns.
++  // Reject that stale acknowledgement without serializing the entire vault.
++  if(!Array.isArray(vault.notes)||vault.notes.length!==sources.size||vault.notes.some(note=>!note||typeof note.source!=='string'||!sources.has(note.id)||sources.get(note.id)!==note.source))return false;
++  try{return sourceFreeMetadata(vault)===metadata;}catch{return false;}
++}
++
+ export class VaultStore {
+   constructor(native=window.Native) {
+     this.native=native;this.listeners=new Set();this.attachments=new Map();this.error='';this.blocked=false;
+@@ -32,6 +45,10 @@
+     this.setRaw(raw,!raw&&this.info.legacy);
+   }
+   setRaw(raw,samples=false) {
++    this.cancelAutosaves();
++    // Loading/reloading is not a committed save in this renderer session.
++    // Imports and normalization must still reach the first real transaction.
++    this.savedContent=null;this.savedRaw=null;this.savedTimestamp=null;
+     let value;
+     if(raw)try {value=JSON.parse(raw);if(!validVault(value))throw Error('The vault needs recovery. Open a backup before editing.');}
+       catch(error){this.blocked=true;this.error=error.message;}
+@@ -65,17 +82,35 @@
+     this.serializedSources=sources;this.serializedSourceLengths=lengths;
+   }
+   subscribe(listener){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
+-  notify(origin){for(const listener of this.listeners)listener({origin,store:this});}
++  notify(origin,detail={}){for(const listener of this.listeners)listener({origin,store:this,...detail});}
+   save(origin) {
++    // Explicit commands/flush remain synchronous barriers and supersede every
++    // older pending acknowledgement or not-yet-dispatched typing save.
++    const pendingAutosave=!!this.autosaveRunning;this.cancelAutosaves();
++    if(pendingAutosave&&this.native?.supersedeVaultSaves){
++      try{if(!this.native.supersedeVaultSaves(this.info.token)){this.error=this.native.vaultInfo?.()?.lastError||'The pending save could not be superseded.';return false;}}
++      catch(error){this.error=error.message||'The pending save could not be superseded.';return false;}
++    }
+     if(this.blocked)return false;
+     if(this.current.notes.length>MAX_NOTES){this.error='The vault exceeds the 10,000-note limit. Move some notes to another vault.';return false;}
+-    for(const note of this.current.notes){const error=sourceLimitError(note.source);if(error){this.error=error;return false;}}
++    for(const note of this.current.notes){
++      // Sources are immutable strings. A last-successful exact value already
++      // passed the same limits; edited/new values still receive a full check.
++      if(typeof note.source==='string'&&this.serializedSources?.get(note.id)===note.source)continue;
++      const error=sourceLimitError(note.source);if(error){this.error=error;return false;}
++    }
+     const priorTracking=this.current.settings.assumptionTracking;
+     const restoreTracking=()=>{if(priorTracking===undefined)delete this.current.settings.assumptionTracking;else this.current.settings.assumptionTracking=priorTracking;};
+-    let raw;
++    let raw,content,timestamp;
+     try{
+       if(priorTracking)this.current.settings.assumptionTracking=reconcileAssumptionTracking(this.current,this.assumptionTargets);
+-      this.current.savedAt=now();raw=JSON.stringify(this.current);
++      // Compare every persisted field, including nested and unknown metadata.
++      // Only the application-owned save timestamp is excluded. Put that field
++      // back in the complete envelope without serializing all sources twice.
++      const {savedAt,...candidate}=this.current;content=JSON.stringify(candidate);
++      const unchanged=this.savedContent!==null&&content===this.savedContent;
++      timestamp=unchanged?this.savedTimestamp:now();
++      raw=unchanged?this.savedRaw:content.slice(0,-1)+',"savedAt":'+JSON.stringify(timestamp)+'}';
+     }catch(error){restoreTracking();this.error=error.message;return false;}
+     if(raw.length>MAX_VAULT){restoreTracking();this.error='The vault exceeds the 24 million text character limit. Move some notes to another vault.';return false;}
+     let ok=false;
+@@ -86,8 +121,86 @@
+       if(!ok)this.error=this.native?.vaultInfo?.().lastError||'Could not save this vault. Export a backup before switching.';
+       else {this.error='';this.historyWarning=this.native?.vaultInfo?.().historyWarning||'';}
+     }catch(error){this.error=error.message;}
+-    if(ok){this.rememberSerialized(raw);this.assumptionTargets=this.current.settings.assumptionTracking?captureAssumptionTargets(this.current):new Map();}else restoreTracking();
+-    this.notify(origin);return ok;
++    if(ok){this.current.savedAt=timestamp;this.savedContent=content;this.savedRaw=raw;this.savedTimestamp=timestamp;this.rememberSerialized(raw);this.assumptionTargets=this.current.settings.assumptionTracking?captureAssumptionTargets(this.current):new Map();}else restoreTracking();
++    this.notify(origin,{saved:ok,savedCurrent:ok});return ok;
++  }
++  cancelAutosaves(){
++    this.autosaveEpoch=(this.autosaveEpoch||0)+1;
++    if(this.autosaveRunning){
++      const job=this.autosaveRunning;this.autosaveRunning=null;job.cancel?.();
++      for(const resolve of job.waiters)resolve({ok:false,current:false,superseded:true});job.waiters=[];
++    }
++    if(this.autosaveQueued){for(const resolve of this.autosaveQueued.waiters)resolve({ok:false,current:false,superseded:true});this.autosaveQueued=null;}
++  }
++  /** Scheduled typing only. Explicit save/flush/backup keep their synchronous
++   * contract. At most one immutable snapshot and one coalesced successor exist. */
++  autosave(origin){
++    if(!this.native?.saveVaultAsync){const ok=this.save(origin);return Promise.resolve({ok,current:true,error:this.error,historyWarning:this.historyWarning||''});}
++    return new Promise(resolve=>{
++      if(this.autosaveRunning){
++        this.autosaveQueued ||= {origin,epoch:this.autosaveEpoch,waiters:[]};
++        this.autosaveQueued.origin=origin;this.autosaveQueued.waiters.push(resolve);return;
++      }
++      const job={origin,epoch:this.autosaveEpoch,waiters:[resolve]};this.autosaveRunning=job;void this.runAutosave(job);
++    });
++  }
++  async runAutosave(job){
++    const vault=this.current,token=this.info.token;
++    const currentSession=()=>job.epoch===this.autosaveEpoch&&this.current===vault&&this.info.token===token;
++    const superseded=()=>({ok:false,current:false,superseded:true});
++    let outcome;
++    try{
++      if(this.blocked)throw Error(this.error||'Recover this vault before saving.');
++      if(vault.notes.length>MAX_NOTES)throw Error('The vault exceeds the 10,000-note limit. Move some notes to another vault.');
++      const sources=new Map(),lengths=new Map();
++      for(const note of vault.notes){
++        const unchanged=typeof note.source==='string'&&this.serializedSources?.get(note.id)===note.source;
++        if(!unchanged){const error=sourceLimitError(note.source);if(error)throw Error(error);}
++        sources.set(note.id,note.source);lengths.set(note.id,unchanged?this.serializedSourceLengths.get(note.id):JSON.stringify(note.source).length);
++      }
++      const {savedAt,...input}=vault,inputContent=JSON.stringify(input),inputMetadata=sourceFreeMetadata(vault),priorTracking=vault.settings.assumptionTracking;
++      const trackingSignature=JSON.stringify(priorTracking);
++      const tracking=priorTracking?reconcileAssumptionTracking(vault,this.assumptionTargets):priorTracking;
++      const candidate=priorTracking?{...input,settings:{...input.settings,assumptionTracking:tracking}}:input;
++      const content=priorTracking?JSON.stringify(candidate):inputContent,unchanged=this.savedContent!==null&&content===this.savedContent;
++      const timestamp=unchanged?this.savedTimestamp:now(),raw=unchanged?this.savedRaw:content.slice(0,-1)+',"savedAt":'+JSON.stringify(timestamp)+'}';
++      if(raw.length>MAX_VAULT)throw Error('The vault exceeds the 24 million text character limit. Move some notes to another vault.');
++      const targets=tracking?captureAssumptionTargets(candidate):new Map();
++      // Capture maps above, before yielding. Reading current notes after this
++      // acknowledgement would incorrectly bless a newer, unsaved source.
++      const cancellation=new Promise(resolve=>{job.cancel=()=>resolve({superseded:true});});
++      const result=await Promise.race([this.native.saveVaultAsync(raw,token),cancellation]);job.cancel=null;
++      if(!currentSession()||result?.superseded){outcome=superseded();}
++      else{
++        const current=matchesSaveInput(vault,sources,inputMetadata);
++        if(!result?.ok){this.error=result?.error||'Could not save this vault. Export a backup before switching.';outcome={ok:false,current,error:this.error};}
++        else{
++          this.savedContent=content;this.savedRaw=raw;this.savedTimestamp=timestamp;vault.savedAt=timestamp;
++          this.serializedLength=raw.length;this.serializedSources=sources;this.serializedSourceLengths=lengths;
++          // A newer typing revision may still use the old anchors. Rebase from
++          // the acknowledged candidate, without replacing independently edited
++          // tracking metadata. Its targets describe the anchors now in memory.
++          if(JSON.stringify(vault.settings.assumptionTracking)===trackingSignature){
++            if(tracking){
++              vault.settings.assumptionTracking=current?tracking:reconcileAssumptionTracking({...vault,settings:{...vault.settings,assumptionTracking:tracking}},targets);
++              this.assumptionTargets=current?targets:captureAssumptionTargets(vault);
++            }else this.assumptionTargets=new Map();
++          }
++          this.error='';this.historyWarning=result.historyWarning||'';
++          outcome={ok:true,current,historyWarning:this.historyWarning};
++        }
++        this.notify(job.origin,{saved:!!outcome.ok,savedCurrent:!!outcome.ok&&outcome.current});
++      }
++    }catch(error){
++      if(!currentSession())outcome=superseded();
++      else{this.error=error.message||'Could not save this vault.';outcome={ok:false,current:false,error:this.error};this.notify(job.origin,{saved:false,savedCurrent:false});}
++    }finally{
++      for(const resolve of job.waiters)resolve(outcome||superseded());
++      if(this.autosaveRunning===job){
++        this.autosaveRunning=null;const next=this.autosaveQueued;this.autosaveQueued=null;
++        if(next){if(next.epoch===this.autosaveEpoch){this.autosaveRunning=next;void this.runAutosave(next);}else for(const resolve of next.waiters)resolve(superseded());}
++      }
++    }
+   }
+   replace(result) {
+     if(!result?.ok)throw Error(result?.error||'The vault could not be opened.');

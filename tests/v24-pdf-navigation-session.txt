@@ -1,0 +1,8 @@
+PASS PDF double-click routes to Source peer without changing either pane mode
+PASS Resize keeps the visible PDF navigable while actual source edits remain guarded
+PASS PDF double-click routes exact repeated word to Live peer and leaves PDF open
+PASS When Source and Live peers coexist, double-click prefers Live
+PASS Double-click restores a minimized matching Source peer
+PASS With only a different-note peer, PDF changes its own pane to Live
+PASS Beamer double-click uses the correct repeated occurrence and preserves Source mode
+PASS Beamer double-click adds an editor when only a slides pane is open

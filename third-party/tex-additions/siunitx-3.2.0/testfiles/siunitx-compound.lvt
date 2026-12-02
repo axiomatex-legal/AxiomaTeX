@@ -1,0 +1,436 @@
+\documentclass{article}
+
+\input{regression-test}
+
+\usepackage[enable-debug,check-declarations]{expl3}
+
+\ExplSyntaxOn
+\debug_on:n { deprecation }
+\ExplSyntaxOff
+
+\RequirePackage{siunitx}
+
+\begin{document}
+
+\START
+
+\ExplSyntaxOn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\OMIT
+
+% Set up math fonts
+\hbox_set:Nn \l_tmpa_box { $ \mathrm { a } \mathsf { b } \mathtt{ c } \mathbf { d } $ }
+
+\cs_set_protected:Npn \test:n #1
+  {
+    \hbox_set:Nn \l_tmpa_box
+      {
+        \siunitx_number_list:nn {#1}
+        \siunitx_number_product:n {#1}
+      }
+    \box_show:N \l_tmpa_box
+  }
+\cs_set_protected:Npn \test:nn #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box
+      { \siunitx_number_range:nn {#1} {#2} }
+    \box_show:N \l_tmpa_box
+  }
+\TIMO
+
+\TEST { Lists~and~products~of~numbers }
+  {
+    \test:n { { 1 } }
+    \test:n { { 1 } { 2 } }
+    \test:n { { 1 } { 2 } { 3 } }
+    \test:n { { 1e10 } }
+    \test:n { { 1e10 } { 2 } }
+    \test:n { { 1e10 } { 2e10 } { 3e9 } }
+  }
+
+\TEST { Ranges~of~numbers }
+  {
+    \test:nn { 1 } { 2 }
+    \test:nn { 1e2 } { 2e2 }
+  }
+
+\OMIT
+\cs_set_protected:Npn \test:n #1
+  {
+    \hbox_set:Nn \l_tmpa_box
+      {
+        \siunitx_quantity_list:nn {#1} { \metre }
+        \siunitx_quantity_product:nn {#1} { \metre }
+      }
+    \box_show:N \l_tmpa_box
+  }
+\cs_set_protected:Npn \test:nn #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box
+      { \siunitx_quantity_range:nnn {#1} {#2} { \metre } }
+    \box_show:N \l_tmpa_box
+  }
+\TIMO
+
+\TEST { Lists~and~products~of~quantities }
+  {
+    \test:n { { 1 } }
+    \test:n { { 1 } { 2 } }
+    \test:n { { 1 } { 2 } { 3 } }
+    \test:n { { 1e10 } }
+    \test:n { { 1e10 } { 2 } }
+    \test:n { { 1e10 } { 2e10 } { 3e9 } }
+  }
+
+\TEST { Ranges~of~quantities }
+  {
+    \test:nn { 1 } { 2 }
+    \test:nn { 1e2 } { 2e2 }
+  }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\TEST { Missing~values }
+  {
+    \test:n { { } }
+    \test:n { { 1 } { } }
+    \test:n { { } { 2 } }
+    \test:n { { } { 2 } { 3 } }
+    \test:n { { } { 2 } { } { 4 } }
+  }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\OMIT
+\cs_set_protected:Npn \test:nn #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box
+      {
+        \str_if_eq:nnTF {#1} { list }
+          { \siunitx_number_list:nn {#2} }
+          {
+            \str_if_eq:nnTF {#1} { product }
+              { \siunitx_number_product:n {#2} }
+              {
+                \str_if_eq:nnTF {#1} { compound }
+                  { \siunitx_compound_number:n {#2} }
+                  { \siunitx_number_range:nn {#1} {#2} }
+              }
+          }
+      }
+    \box_show:N \l_tmpa_box
+  }
+\TIMO
+
+\TEST
+  {
+    Option~settings~"list-final-separator",~
+    "list-pair-separator"~and~"list-separator"
+  }
+  {
+    \test:nn { list } { { 1 } }
+    \test:nn { list } { { 1 } { 2 } }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { list-final-separator = END }
+    \test:nn { list } { { 1 } }
+    \test:nn { list } { { 1 } { 2 } }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { list-pair-separator = PAIR }
+    \test:nn { list } { { 1 } }
+    \test:nn { list } { { 1 } { 2 } }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { list-separator = SEP }
+    \test:nn { list } { { 1 } }
+    \test:nn { list } { { 1 } { 2 } }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+  }
+
+\TEST
+  {
+    Option~settings~"compound-final-separator",~
+    "compound-pair-separator"~and~"compound-separator"
+  }
+  {
+    \test:nn { compound } { { 1 } }
+    \test:nn { compound } { { 1 } { 2 } }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { compound-final-separator = END }
+    \test:nn { compound } { { 1 } }
+    \test:nn { compound } { { 1 } { 2 } }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { compound-pair-separator = PAIR }
+    \test:nn { compound } { { 1 } }
+    \test:nn { compound } { { 1 } { 2 } }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { compound-separator = SEP }
+    \test:nn { compound } { { 1 } }
+    \test:nn { compound } { { 1 } { 2 } }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+  }
+
+\TEST { Option~setting~"compound-exponents" }
+  {
+    \test:nn { compound } { { 1e2 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { compound } { { 1e2 } { 2e3 } { 3e1 } }
+    \keys_set:nn { siunitx } { compound-exponents = combine }
+    \test:nn { compound } { { 1e2 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { compound } { { 1e2 } { 2e3 } { 3e1 } }
+    \keys_set:nn { siunitx } { compound-exponents = combine-bracket }
+    \test:nn { compound } { { 1e2 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { compound } { { 1e2 } { 2e3 } { 3e1 } }
+  }
+
+\TEST { Option~setting~"list-exponents" }
+  {
+    \test:nn { list } { { 1e2 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { list } { { 1e2 } { 2e3 } { 3e1 } }
+    \keys_set:nn { siunitx } { list-exponents = combine }
+    \test:nn { list } { { 1e2 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { list } { { 1e2 } { 2e3 } { 3e1 } }
+    \keys_set:nn { siunitx } { list-exponents = combine-bracket }
+    \test:nn { list } { { 1e2 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { list } { { 1e2 } { 2e3 } { 3e1 } }
+  }
+
+\TEST { Option~setting~"product-exponents" }
+  {
+    \test:nn { product } { { 1e2 } }
+    \test:nn { product } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { product } { { 1e2 } { 2e3 } { 3e1 } }
+    \keys_set:nn { siunitx } { product-exponents = combine }
+    \test:nn { product } { { 1e2 } }
+    \test:nn { product } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { product } { { 1e2 } { 2e3 } { 3e1 } }
+    \keys_set:nn { siunitx } { product-exponents = combine-bracket }
+    \test:nn { product } { { 1e2 } }
+    \test:nn { product } { { 1e2 } { 2e2 } { 3e2 } }
+    \test:nn { product } { { 1e2 } { 2e3 } { 3e1 } }
+  }
+
+\TEST { Option~setting~"product-mode" }
+  {
+    \test:nn { product } { { 1 } }
+    \test:nn { product } { { 1 } { 2 } }
+    \test:nn { product } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { product-mode = phrase }
+    \test:nn { product } { { 1 } }
+    \test:nn { product } { { 1 } { 2 } }
+    \test:nn { product } { { 1 } { 2 } { 3 } }
+  }
+
+\TEST { Option~setting~"product-symbol" }
+  {
+    \test:nn { product } { { 1 } }
+    \test:nn { product } { { 1 } { 2 } }
+    \test:nn { product } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { product-symbol = X }
+    \test:nn { product } { { 1 } }
+    \test:nn { product } { { 1 } { 2 } }
+    \test:nn { product } { { 1 } { 2 } { 3 } }
+  }
+
+\TEST { Option~setting~"product-phrase" }
+  {
+    \OMIT
+    \keys_set:nn { siunitx } { product-mode = phrase }
+    \TIMO
+    \test:nn { product } { { 1 } }
+    \test:nn { product } { { 1 } { 2 } }
+    \test:nn { product } { { 1 } { 2 } { 3 } }
+    \keys_set:nn { siunitx } { product-phrase = PROD }
+    \test:nn { product } { { 1 } }
+    \test:nn { product } { { 1 } { 2 } }
+    \test:nn { product } { { 1 } { 2 } { 3 } }
+  }
+
+\TEST { Option~setting~"range-exponents" }
+  {
+    \test:nn { 1e2 } { 2e2 }
+    \test:nn { 1e2 } { 2e3 }
+    \test:nn { 1e2 } { 2e1 }
+    \keys_set:nn { siunitx } { range-exponents = combine }
+    \test:nn { 1e2 } { 2e2 }
+    \test:nn { 1e2 } { 2e3 }
+    \test:nn { 1e2 } { 2e1 }
+    \keys_set:nn { siunitx } { range-exponents = combine-bracket }
+    \test:nn { 1e2 } { 2e2 }
+    \test:nn { 1e2 } { 2e3 }
+    \test:nn { 1e2 } { 2e1 }
+  }
+
+\TEST { Option~setting~"range-phrase" }
+  {
+    \test:nn { 1 } { 2 }
+    \keys_set:nn { siunitx } { range-phrase = -- }
+    \test:nn { 1 } { 2 }
+  }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\OMIT
+\cs_set_protected:Npn \test:nn #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box
+      {
+        \str_if_eq:nnTF {#1} { list }
+          { \siunitx_quantity_list:nn {#2} { \metre } }
+          {
+            \str_if_eq:nnTF {#1} { product }
+              { \siunitx_quantity_product:nn {#2} { \metre } }
+              {
+                \str_if_eq:nnTF {#1} { compound }
+                  { \siunitx_compound_quantity:nn {#2} { \metre } }
+                  { \siunitx_quantity_range:nnn {#1} {#2} { \metre } }
+              }
+          }
+      }
+    \box_show:N \l_tmpa_box
+  }
+\TIMO
+\TEST { Option~setting~"compound-units" }
+  {
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { compound-units = bracket }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { compound-units = bracket-power }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { compound-units = power }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { compound-units = repeat }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { compound-units = single }
+    \test:nn { compound } { { 1 } { 2 } { 3 } }
+    \test:nn { compound } { { 1e2 } { 2e2 } { 3e2 } }
+  }
+
+\TEST { Option~setting~"list-units" }
+  {
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { list-units = bracket }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { list-units = repeat }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { list-units = single }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+  }
+
+\TEST { Option~setting~"product-units" }
+  {
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { product-units = bracket }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { product-units = bracket-power }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { product-units = power }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { product-units = repeat }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+    \keys_set:nn { siunitx } { product-units = single }
+    \test:nn { list } { { 1 } { 2 } { 3 } }
+    \test:nn { list } { { 1e2 } { 2e2 } { 3e2 } }
+  }
+
+\TEST { Option~setting~"range-units" }
+  {
+    \test:nn { 1 } { 2 }
+    \test:nn { 1e2 } { 2e2 }
+    \keys_set:nn { siunitx } { range-units = bracket }
+    \test:nn { 1 } { 2 }
+    \test:nn { 1e2 } { 2e2 }
+    \keys_set:nn { siunitx } { range-units = repeat }
+    \test:nn { 1 } { 2 }
+    \test:nn { 1e2 } { 2e2 }
+    \keys_set:nn { siunitx } { range-units = single }
+    \test:nn { 1 } { 2 }
+    \test:nn { 1e2 } { 2e2 }
+  }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\OMIT
+\cs_set_protected:Npn \test:nn #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box
+      {
+        \siunitx_compound_quantity:nn {#1} {#2}
+      }
+    \box_show:N \l_tmpa_box
+  }
+\TIMO
+
+\TEST { Option~settings~"parse-numbers~=~false" }
+  {
+    \keys_set:nn { siunitx } { parse-numbers = false }
+    \test:nn { { 1 } } { \metre }
+    \test:nn { { 1 } { 2 } } { \metre }
+    \test:nn { { 1 } { 2 } { 3 } } { \metre }
+  }
+
+\TEST { Option~settings~"prefix-mode"~and~"compound-units" }
+  {
+    \keys_set:nn { siunitx } { prefix-mode = combine-exponent }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \metre }
+    \keys_set:nn { siunitx } { compound-units = bracket }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \metre }
+    \keys_set:nn { siunitx } { compound-units = bracket-power }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \metre }
+    \keys_set:nn { siunitx } { compound-units = power }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \metre }
+    \keys_set:nn { siunitx } { compound-units = repeat }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \metre }
+    \keys_set:nn { siunitx } { compound-units = single }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \metre }
+    \keys_set:nn { siunitx } { prefix-mode = extract-exponent }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \kilo \metre }
+    \keys_set:nn { siunitx } { compound-units = bracket }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \kilo \metre }
+    \keys_set:nn { siunitx } { compound-units = bracket-power }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \kilo \metre }
+    \keys_set:nn { siunitx } { compound-units = power }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \kilo \metre }
+    \keys_set:nn { siunitx } { compound-units = repeat }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \kilo \metre }
+    \keys_set:nn { siunitx } { compound-units = single }
+    \test:nn { { 1e2 } { 2e2 } { 3e2 } } { \kilo \metre }
+  }
+
+\TEST { Option~setting~"uncertainty-mode~=~separate" } 
+  {
+    \test:nn { { 5.4(3) } { 7.8(2) } } { \metre }
+    \test:nn { { 5.4(3)e1 } { 7.8(2)e2 } } { \metre }
+    \keys_set:nn { siunitx } { uncertainty-mode = separate }
+    \test:nn { { 5.4(3) } { 7.8(2) } } { \metre }
+    \test:nn { { 5.4(3)e1 } { 7.8(2)e2 } } { \metre }
+  }
+
+\TEST { Option~settings~"mode"~and~"output-decimal-marker }
+  {
+    \keys_set:nn { siunitx } { mode = text , output-decimal-marker = { , } }
+    \test:nn { { 1.23 } } { \metre }
+    \test:nn { { 1.23 } { 4.56 } } { \metre }
+    \test:nn { { 1.23 } { 4.56 } { 7.89 } } { \metre }
+  }
+
+\END

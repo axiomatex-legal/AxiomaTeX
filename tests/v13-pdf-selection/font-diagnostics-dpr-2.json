@@ -1,0 +1,43 @@
+{
+  "item": {
+    "str": "ALPHA establishes a careful argument with clear reasoning",
+    "dir": "ltr",
+    "width": 352.0029224355801,
+    "height": 13.9477,
+    "transform": [
+      13.7105891,
+      0,
+      0,
+      13.9477,
+      33.51,
+      503.571
+    ],
+    "fontName": "g_d3_f2",
+    "hasEOL": true
+  },
+  "contentStyle": {
+    "fontFamily": "sans-serif",
+    "ascent": 0.689,
+    "descent": -0.194,
+    "vertical": false
+  },
+  "fontKeys": [
+    "compiledGlyphs",
+    "_inspectFont",
+    "attached"
+  ],
+  "font": {
+    "name": "CLZJGT+LMRoman12-Regular",
+    "loadedName": "g_d3_f2",
+    "fallbackName": "sans-serif",
+    "mimetype": "font/opentype"
+  },
+  "span": {
+    "text": "ALPHA establishes a careful argument with clear reasoning",
+    "inlineStyle": "left: 7.99%; top: 13.51%; --font-height: 13.95px; font-family: g_d3_f2; --scale-x: 0.9852179880725614;",
+    "font": "25.4375px / 25.4375px g_d3_f2",
+    "fontFamily": "g_d3_f2",
+    "fontSize": "25.4375px",
+    "transform": "matrix(0.985218, 0, 0, 1, 0, 0)"
+  }
+}

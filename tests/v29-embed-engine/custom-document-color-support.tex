@@ -1,0 +1,26 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+
+\usepackage{xcolor}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=210mm,paperheight=297mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.12}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=210mm\pdfpageheight=297mm\linespread{1.12}\normalsize}
+\begin{document}
+
+\par\begingroup
+\begin{quote}
+\csname @ifundefined\endcsname{color}{}{\color[gray]{0.30}}
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\nobreak\smallskip{\raggedright\noindent \underline{Custom}\par}\nobreak\smallskip
+
+CUSTOM DOCUMENT BODY
+\par\smallskip
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\end{quote}
+\endgroup\par
+
+\end{document}

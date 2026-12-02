@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "browser": "151.0.7922.34",
+  "mathRenderer": "explicit deterministic adapter fixture; dedicated TeX suites validate actual rendering",
+  "nativeBridge": "explicit local stub",
+  "checks": [
+    "Opening a legacy drawing migrates its local representation without emitting any save.",
+    "Layer controls create and rename a layer, then Undo restores its complete prior state.",
+    "Erasers affect only their own layer and hidden layers stay saved but disappear from the canvas.",
+    "Locked layers reject painting and remain visible; unlocking restores drawing.",
+    "Multiple objects group, move and change layers as one editable selection.",
+    "Grid snapping is exact, Alt bypasses it, and pen strokes retain raw sampled coordinates.",
+    "Existing Shift constraints and new arrow/axes tools remain ordinary grouped geometry.",
+    "Math Apply commits once, preserves an independent origin context, and opens the selected note by ID.",
+    "Math sizing stays proportional and an exported note remains a static PNG insertion.",
+    "All export choices preserve vault identity and pass only the captured ready math artifacts.",
+    "A vault switch while output is preparing prevents the late export from invoking Native.",
+    "A delayed math preview cannot save into a replaced drawing, and rejected commits roll back.",
+    "A grouped math label can be edited independently with Alt-click without breaking its group.",
+    "Sixty-four sparse layers use one bounded scratch canvas and preserve independent erasing across repeated paints.",
+    "The expanded toolbar and layer controls fit a narrow drawing pane without horizontal clipping."
+  ],
+  "pageErrors": [],
+  "externalRequests": []
+}

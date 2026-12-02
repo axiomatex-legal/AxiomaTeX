@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath}
+\title{Imported document}
+
+
+
+\newwrite\AxiomNavInternalFile
+\immediate\openout\AxiomNavInternalFile=\jobname.axmap
+\newcount\AxiomNavInternalPage
+\AddToHook{shipout/before}{\global\advance\AxiomNavInternalPage by 1}
+\protected\def\AxiomNavInternalMark#1#2{\pdfsavepos\write\AxiomNavInternalFile{#1,#2,\the\AxiomNavInternalPage,\the\pdflastxpos,\the\pdflastypos}}
+
+\begin{document}
+\maketitle
+\section{Imported\AxiomNavInternalMark{0}{1} heading\AxiomNavInternalMark{1}{1}}
+First\AxiomNavInternalMark{2}{1} repeated\AxiomNavInternalMark{3}{1} word.\AxiomNavInternalMark{4}{1}\footnote{A\AxiomNavInternalMark{5}{1} footnote\AxiomNavInternalMark{6}{1} with\AxiomNavInternalMark{7}{1} a\AxiomNavInternalMark{8}{1} repeated\AxiomNavInternalMark{9}{1} word.\AxiomNavInternalMark{10}{1}}
+\newpage\pagenumbering{roman}
+Second\AxiomNavInternalMark{11}{1} repeated\AxiomNavInternalMark{12}{1} word\AxiomNavInternalMark{13}{1} is\AxiomNavInternalMark{14}{1} on\AxiomNavInternalMark{15}{1} another\AxiomNavInternalMark{16}{1} physical\AxiomNavInternalMark{17}{1} page.\AxiomNavInternalMark{18}{1}
+\end{document}

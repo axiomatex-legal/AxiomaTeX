@@ -1,0 +1,72 @@
+[
+  {
+    "name": "downloaded-csquotes",
+    "status": 0,
+    "expected": 0,
+    "bytes": 27987,
+    "ms": 842
+  },
+  {
+    "name": "downloaded-tikz",
+    "status": 0,
+    "expected": 0,
+    "bytes": 18011,
+    "ms": 797
+  },
+  {
+    "name": "bundled-siunitx",
+    "status": 0,
+    "expected": 0,
+    "bytes": 36047,
+    "ms": 286
+  },
+  {
+    "name": "downloaded-hyperref",
+    "status": 0,
+    "expected": 0,
+    "bytes": 37400,
+    "ms": 669
+  },
+  {
+    "name": "hyperref-source-navigation",
+    "status": 0,
+    "expected": 0,
+    "bytes": 37405,
+    "ms": 670
+  },
+  {
+    "name": "hyperref-live-fragment",
+    "status": 0,
+    "expected": 0,
+    "bytes": 70821,
+    "ms": 840
+  },
+  {
+    "name": "resource-isolation",
+    "status": 1,
+    "expected": 1,
+    "bytes": 0,
+    "ms": 34
+  },
+  {
+    "name": "recovery",
+    "status": 0,
+    "expected": 0,
+    "bytes": 27987,
+    "ms": 527
+  },
+  {
+    "name": "immutable-builtins",
+    "status": 0,
+    "expected": 0,
+    "bytes": 17694,
+    "ms": 102
+  },
+  {
+    "name": "format-rejection",
+    "status": -254,
+    "expected": -254,
+    "bytes": 0,
+    "ms": 1
+  }
+]

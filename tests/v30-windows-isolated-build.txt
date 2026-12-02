@@ -1,0 +1,14 @@
+Checked cached electron-v44.2.0-win32-x64.zip: 158199548 bytes
+Checked cached nsis-bundle-3.12.tar.gz: 4337619 bytes
+Checked cached 7zip.deb: 1846156 bytes
+Building the frozen production source and build inputs in /tmp/axiom-windows-isolated-0a19y3wu
+{
+  "installer": "/tmp/axiomatex-119-release/AxiomaTeX-Setup-1.19.0-x64.exe",
+  "bytes": 151210154,
+  "sha256": "ac242ab92a6ed6e19bbd6f0e8e4d48b3e770918ca98823f1d2fd9041217c44e4",
+  "matchedProductionFiles": 1311,
+  "matchedBuildInputs": 40,
+  "matchedInstallerPayloadFiles": 104,
+  "isolatedBuildDirectory": "/tmp/axiom-windows-isolated-0a19y3wu",
+  "windowsExecutionPerformed": false
+}

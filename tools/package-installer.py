@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Put the verified Windows EXE and concise install/use instructions in a ZIP."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import zipfile
+
+project = Path(__file__).resolve().parents[1]
+version = json.loads((project / 'package.json').read_text())['version']
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--installer', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+installer = args.installer.resolve()
+expected_name = f'AxiomaTeX-Setup-{version}-x64.exe'
+if installer.name != expected_name:
+    raise RuntimeError('The installer filename does not match the current source version')
+with installer.open('rb') as stream:
+    if stream.read(2) != b'MZ':
+        raise RuntimeError('This is not a Windows executable')
+    stream.seek(0)
+    checksum = hashlib.file_digest(stream, 'sha256').hexdigest()
+report = json.loads((project / 'tests/windows-package-verification.json').read_text())
+if checksum != report['installer']['sha256']:
+    raise RuntimeError('The installer does not match the extracted-package verification report')
+instructions = f'''AXIOMATEX {version} FOR WINDOWS (OFFICIAL BUILD — GNU AGPL-3.0)
+
+Copyright (c) 2026 Juan Samuel A. Ordonio (SertackerTex).
+Source code is licensed under GNU AGPL-3.0 (see LICENSE and
+https://github.com/axiomatex-legal/AxiomaTeX). The AxiomaTeX and SertackerTex
+names, logos, and icons are exclusive trademarks of Juan Samuel A. Ordonio
+governed by TRADEMARKS.md and BRANDING-LICENSE.txt (AGPL-3.0 Section 7(b)-(e)).
+
+The Windows installer EXE is inside this ZIP.
+
+1. Save this ZIP to your Windows computer.
+2. Right-click the ZIP and choose Extract All.
+3. Close any running AxiomaTeX window.
+4. Open the extracted folder and run {expected_name}.
+5. Follow the installer, then open AxiomaTeX from Start or your desktop.
+
+Requires Windows 10 or Windows 11, 64-bit x64. Installs for your Windows user.
+For an update, use the same Windows account. Existing vaults and notes stay in
+their current locations. The in-app backup command creates a portable copy.
+
+Microsoft Store installations are signed automatically by Microsoft Store. For
+direct standalone .exe builds prior to Authenticode signing, verify SHA256SUMS.txt
+before running if Windows SmartScreen prompts for confirmation.
+
+HIGHLIGHTS IN {version}
+
+* Strict per-note and per-presentation package & custom command isolation:
+  packages and macros defined in one note never leak into or break other notes.
+* Multi-file Render workspace with nested folders, \\input /
+  \\include subdirectory support, MAIN root document compilation, figures/
+  aliases, Type 1 Computer Modern Super T1 fonts, and fast paired compilation.
+* Built-in LaTeX Suite automatic and Tab-triggered snippet hotkeys, automatic
+  parenthesis pairing '(' -> ')', and current-note-scoped \\eqref / \\ref
+  completion.
+* "Open Image" multi-format local image viewer pane, granular ![[...]] note
+  embeds, direct in-place Figure Studio editing, and unified toolbar button
+  styling across all modes and themes.
+* Per-note multi-compiler selection under LaTeX -> Compiler: default offline
+  PDFLaTeX, optional XeLaTeX (TL 2026) and LuaLaTeX (TL 2026) via bundled
+  BusyTeX WebAssembly with a one-time SHA-512-verified TeX Live 2026 data pack,
+  strictly offline experimental TeXyoN with near-instant live PDF preview as
+  you type, and per-note Auto compile control.
+* Rendered Live text click-caret mapping and Live/Source scrolling repairs.
+
+Read docs/ENHANCEMENTS-GUIDE.md, docs/RELEASE-1.21.md, SUPPORT.md,
+PRIVACY-POLICY.md, TRADEMARKS.md, LICENSE, and EULA.md for complete usage,
+privacy, trademark, and GNU AGPL-3.0 license terms.
+'''
+destination = args.output.resolve()
+destination.parent.mkdir(parents=True, exist_ok=True)
+included_docs = (
+    'README.md',
+    'VALIDATION.md',
+    'READING-PRESETS.md',
+    'LICENSE',
+    'TRADEMARKS.md',
+    'BRANDING-LICENSE.txt',
+    'EULA.md',
+    'PRIVACY-POLICY.md',
+    'SUPPORT.md',
+    'docs/ENHANCEMENTS-GUIDE.md',
+    'docs/RELEASE-1.21.md',
+    'docs/RELEASE-1.20.md',
+    'docs/RELEASE-1.19.md',
+    'docs/MARKDOWN-COMPATIBILITY-1.18.md',
+)
+with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_STORED) as archive:
+    archive.write(installer, installer.name)
+    archive.writestr('READ-ME-FIRST.txt', instructions)
+    archive.writestr('SHA256SUMS.txt', f'{checksum}  {installer.name}\n')
+    for name in included_docs:
+        archive.write(project / name, name)
+with zipfile.ZipFile(destination) as archive:
+    if archive.namelist() != [installer.name, 'READ-ME-FIRST.txt', 'SHA256SUMS.txt', *included_docs] or archive.testzip():
+        raise RuntimeError('Installer ZIP validation failed')
+    with archive.open(installer.name) as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != checksum:
+            raise RuntimeError('The EXE inside the ZIP differs from the verified installer')
+with destination.open('rb') as stream:
+    zip_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+print(json.dumps({'path': str(destination), 'bytes': destination.stat().st_size,
+                  'sha256': zip_hash, 'contains': installer.name, 'installerSha256': checksum}, indent=2))

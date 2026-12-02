@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "source": "/workspace/scratch/506e895f2fdd/baseline/AxiomaTeX-Source-1.18.0",
+  "scope": "Actual application/controllers and PDFLaTeX/PDF.js, real filesystem VaultStore, explicit local Native bridge; deterministic network fixture except optional separately verified official relsize cache.",
+  "checks": [
+    {
+      "name": "Malformed comma-separated package input is rejected without modifying saved source or preamble",
+      "passed": true
+    },
+    {
+      "name": "amsmath and hyperref compile from verified bundled resources without network",
+      "passed": true
+    },
+    {
+      "name": "A missing package reports offline installation failure and preserves the typed declaration",
+      "passed": true
+    },
+    {
+      "name": "Retry installs a checksum-verified package plus its dependency and the actual compiler resolves both",
+      "passed": true
+    },
+    {
+      "name": "Restart reloads names and verified package cache entirely offline",
+      "passed": true
+    },
+    {
+      "name": "The exact amsmath, hyperref, relsize example loads cached official relsize and compiles its commands",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "offline": true
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "offline": true
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.xz",
+      "offline": true
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.sha512",
+      "offline": true
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "offline": true
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "offline": true
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "offline": true
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "offline": true
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "offline": false
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "offline": false
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+      "offline": false
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+      "offline": false
+    }
+  ],
+  "nativePackageCalls": [
+    {
+      "name": "ensurePackages",
+      "args": [
+        []
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "args": [
+        [
+          "amsmath"
+        ]
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "args": [
+        [
+          "amsmath",
+          "axiomtest"
+        ]
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "args": [
+        [
+          "amsmath",
+          "axiomtest"
+        ]
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "args": [
+        [
+          "amsmath",
+          "axiomtest"
+        ]
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "args": [
+        [
+          "amsmath",
+          "relsize"
+        ]
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": []
+}

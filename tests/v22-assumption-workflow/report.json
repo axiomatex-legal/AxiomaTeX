@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Track a selected hypothesis without changing LaTeX source",
+      "ok": true
+    },
+    {
+      "name": "Explicitly link a proof passage from a different note",
+      "ok": true
+    },
+    {
+      "name": "Hypothesis changes display before/after and mark linked content for review",
+      "ok": true
+    },
+    {
+      "name": "A stale review cannot acknowledge a newer hypothesis or overwrite it",
+      "ok": true
+    },
+    {
+      "name": "Failed tracking saves roll back and retain the form for a successful retry",
+      "ok": true
+    },
+    {
+      "name": "A missing hypothesis is explicitly relinked and its dependencies require review",
+      "ok": true
+    },
+    {
+      "name": "Link and navigate an entire Beamer frame without copying its source into metadata",
+      "ok": true
+    },
+    {
+      "name": "A changed whole slide cannot be marked reviewed from a stale panel",
+      "ok": true
+    },
+    {
+      "name": "Persisted records survive reload and the dialog fits a narrow pane-sized viewport",
+      "ok": true
+    },
+    {
+      "name": "Closing or switching vault while opening is pending cancels the late dialog",
+      "ok": true
+    },
+    {
+      "name": "Closing a pending mutation preserves previous tracking metadata",
+      "ok": true
+    },
+    {
+      "name": "The integrated application renders tracking in the active dark theme",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

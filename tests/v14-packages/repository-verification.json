@@ -1,0 +1,8 @@
+{
+  "release": "TeX Live 2023 tlnet-final",
+  "catalogueBytes": 19353989,
+  "sha512": "2d308c409eaffb3baa5c61340384d921569d281774fa9189712d652ebd07706b8aeca3f92e919f23686cbcd5d33c47cfe22c5b19b739e0e9a3bff58477968d09",
+  "retrievedFrom": "https://texlive.texjp.org/2023/tlnet/",
+  "verifiedOn": "2026-09-19",
+  "matchesPreviousIndependentChemnitzAndJapanVerification": true
+}

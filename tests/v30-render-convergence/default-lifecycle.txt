@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "kind": "worker-created",
+      "worker": 1
+    },
+    {
+      "kind": "request",
+      "worker": 1,
+      "command": "axiom-init"
+    },
+    {
+      "kind": "request",
+      "worker": 1,
+      "command": "axiom-compile"
+    },
+    {
+      "kind": "worker-terminated",
+      "worker": 1
+    },
+    {
+      "kind": "owner-destroyed",
+      "disposed": true
+    }
+  ],
+  "disposed": true,
+  "workerStillAlive": false,
+  "resultStatuses": [
+    -254,
+    -254
+  ],
+  "queuedPDFBytes": 0
+}

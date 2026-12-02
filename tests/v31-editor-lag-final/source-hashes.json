@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-10-04T06:27:19.960004+00:00",
+  "files": {
+    "app/src/main/assets/editor.mjs": "767b892e7659704d165113a65bf6a859e4a9548d0e3fff9359c4dbf8c4693814",
+    "app/src/main/assets/live-dom-offset.mjs": "6d465c4e679be82d41f414b174e3ea9164a3930ffcbae5f162d27000dc70c74f",
+    "app/src/main/assets/editor-tools.mjs": "ecdca0ba2a330b2b82226b73ab21a9b5a73665bdc41a8a0f539b702149b7e65c",
+    "app/src/main/assets/core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+    "app/src/main/assets/live-source.mjs": "b63819cd67c7a42f64a0a014d4b8f7683a61cc3cd4064c19ba0e77451f626ae8",
+    "app/src/main/assets/app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6",
+    "app/src/main/assets/workspace.mjs": "6c70734f68dccc663579b387fc4b62090c04a8cc2e2cb1c0cdef71a8e15d4b43",
+    "tools/profile-editor-lag-v31.mjs": "01d68e68db9054ea57ecdd70dd4eef2aa8dc420d6899df4ad107d6ee0816d029"
+  },
+  "behavioralOverrides": false
+}

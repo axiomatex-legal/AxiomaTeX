@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Vault menu imports a folder with linked nested notes, callouts, images, and preserved originals",
+    "Original Markdown can be downloaded byte-for-byte after conversion",
+    "Converted Markdown renders as a real PDF with offline hyperref and editable source-backed callouts",
+    "Dropping .md creates a note immediately and exposes conversion diagnostics",
+    "The existing Note settings import route also converts .md and shows the import report"
+  ],
+  "errors": [],
+  "failures": [],
+  "noteCount": 5,
+  "packageRequests": [
+    []
+  ],
+  "exportCount": 1
+}

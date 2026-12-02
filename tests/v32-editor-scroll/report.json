@@ -1,0 +1,853 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.21.0",
+  "baseline": false,
+  "fixture": "outer-measure.tex",
+  "checks": [
+    {
+      "name": "Scrolled Live to Source releases obsolete outer range without a reset",
+      "live": {
+        "mode": "live",
+        "outerTop": 6791,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 9125,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "auto",
+        "liveHeight": 9125.203125,
+        "liveBottom": 2334.203125,
+        "sourceTop": -21,
+        "sourceHeight": 0,
+        "sourceScrollHeight": 0,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 158,
+            "top": -48.71875
+          },
+          {
+            "line": 159,
+            "top": -14.078125
+          },
+          {
+            "line": 160,
+            "top": 124.484375
+          },
+          {
+            "line": 161,
+            "top": 159.125
+          },
+          {
+            "line": 162,
+            "top": 193.765625
+          },
+          {
+            "line": 163,
+            "top": 228.40625
+          },
+          {
+            "line": 164,
+            "top": 263.046875
+          },
+          {
+            "line": 165,
+            "top": 401.609375
+          },
+          {
+            "line": 166,
+            "top": 436.25
+          }
+        ]
+      },
+      "source": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 6576,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 24
+          },
+          {
+            "line": 2,
+            "top": 50.25
+          },
+          {
+            "line": 3,
+            "top": 76.5
+          },
+          {
+            "line": 4,
+            "top": 102.75
+          },
+          {
+            "line": 5,
+            "top": 155.25
+          },
+          {
+            "line": 6,
+            "top": 181.5
+          },
+          {
+            "line": 7,
+            "top": 260.25
+          },
+          {
+            "line": 8,
+            "top": 286.5
+          },
+          {
+            "line": 9,
+            "top": 312.75
+          },
+          {
+            "line": 10,
+            "top": 339
+          },
+          {
+            "line": 11,
+            "top": 365.25
+          },
+          {
+            "line": 12,
+            "top": 444
+          }
+        ]
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "name": "Live contraction releases blank tail when the viewport was near the old end",
+      "before": {
+        "mode": "live",
+        "outerTop": 7836,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 9125,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "auto",
+        "liveHeight": 9125.203125,
+        "liveBottom": 1289.203125,
+        "sourceTop": -21,
+        "sourceHeight": 0,
+        "sourceScrollHeight": 0,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 177,
+            "top": -54.5
+          },
+          {
+            "line": 178,
+            "top": -19.859375
+          },
+          {
+            "line": 179,
+            "top": 49.421875
+          },
+          {
+            "line": 180,
+            "top": 84.0625
+          },
+          {
+            "line": 181,
+            "top": 118.703125
+          },
+          {
+            "line": 182,
+            "top": 153.34375
+          },
+          {
+            "line": 183,
+            "top": 187.984375
+          },
+          {
+            "line": 184,
+            "top": 222.625
+          },
+          {
+            "line": 185,
+            "top": 291.90625
+          },
+          {
+            "line": 186,
+            "top": 361.1875
+          },
+          {
+            "line": 187,
+            "top": 395.828125
+          },
+          {
+            "line": 188,
+            "top": 430.46875
+          }
+        ]
+      },
+      "after": {
+        "mode": "live",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "auto",
+        "liveHeight": 418,
+        "liveBottom": 418,
+        "sourceTop": -21,
+        "sourceHeight": 0,
+        "sourceScrollHeight": 0,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 22
+          }
+        ]
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "name": "Short Source viewport has one native scroll owner",
+      "geometry": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 118,
+        "outerScrollHeight": 118,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 118,
+        "sourceScrollHeight": 6393,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 23
+          },
+          {
+            "line": 2,
+            "top": 49.25
+          },
+          {
+            "line": 3,
+            "top": 75.5
+          },
+          {
+            "line": 4,
+            "top": 101.75
+          }
+        ]
+      },
+      "end": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 118,
+        "outerScrollHeight": 118,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 118,
+        "sourceScrollHeight": 6393,
+        "sourceScrollTop": 6275,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 202,
+            "top": -30.75
+          },
+          {
+            "line": 203,
+            "top": -4.5
+          },
+          {
+            "line": 204,
+            "top": 21.75
+          },
+          {
+            "line": 205,
+            "top": 48
+          },
+          {
+            "line": 206,
+            "top": 74.25
+          }
+        ]
+      },
+      "afterWheel": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 118,
+        "outerScrollHeight": 118,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 118,
+        "sourceScrollHeight": 6393,
+        "sourceScrollTop": 6275,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 202,
+            "top": -30.75
+          },
+          {
+            "line": 203,
+            "top": -4.5
+          },
+          {
+            "line": 204,
+            "top": 21.75
+          },
+          {
+            "line": 205,
+            "top": 48
+          },
+          {
+            "line": 206,
+            "top": 74.25
+          }
+        ]
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "name": "Source gutter and syntax align across wrapping, zoom, horizontal scroll, and sidebar layout",
+      "wrapped": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 498,
+        "outerScrollWidth": 498,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 418,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 24
+          },
+          {
+            "line": 2,
+            "top": 281.25
+          },
+          {
+            "line": 3,
+            "top": 318
+          },
+          {
+            "line": 4,
+            "top": 354.75
+          }
+        ]
+      },
+      "sidebar": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 274,
+        "outerScrollWidth": 274,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 738,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 24
+          }
+        ]
+      },
+      "stacked": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 379,
+        "outerScrollHeight": 379,
+        "outerWidth": 498,
+        "outerScrollWidth": 498,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 379,
+        "sourceScrollHeight": 408,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host language-stacked",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 24
+          },
+          {
+            "line": 2,
+            "top": 281.25
+          },
+          {
+            "line": 3,
+            "top": 318
+          },
+          {
+            "line": 4,
+            "top": 354.75
+          }
+        ]
+      },
+      "horizontal": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 498,
+        "outerScrollWidth": 498,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 418,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host language-stacked",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 24
+          },
+          {
+            "line": 2,
+            "top": 60.75
+          }
+        ],
+        "innerLeft": 160,
+        "syntaxTop": 0,
+        "syntaxHeight": 418
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "name": "Source navigation and hidden restore preserve native selection and scroll",
+      "reveal": {
+        "shown": true,
+        "offset": 7624,
+        "selection": [
+          7624,
+          7628
+        ]
+      },
+      "visible": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 6393,
+        "sourceScrollTop": 5897,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 190,
+            "top": -20.25
+          },
+          {
+            "line": 191,
+            "top": 58.5
+          },
+          {
+            "line": 192,
+            "top": 84.75
+          },
+          {
+            "line": 193,
+            "top": 111
+          },
+          {
+            "line": 194,
+            "top": 137.25
+          },
+          {
+            "line": 195,
+            "top": 163.5
+          },
+          {
+            "line": 196,
+            "top": 189.75
+          },
+          {
+            "line": 197,
+            "top": 216
+          },
+          {
+            "line": 198,
+            "top": 242.25
+          },
+          {
+            "line": 199,
+            "top": 268.5
+          },
+          {
+            "line": 200,
+            "top": 294.75
+          },
+          {
+            "line": 201,
+            "top": 321
+          },
+          {
+            "line": 202,
+            "top": 347.25
+          },
+          {
+            "line": 203,
+            "top": 373.5
+          },
+          {
+            "line": 204,
+            "top": 399.75
+          },
+          {
+            "line": 205,
+            "top": 426
+          }
+        ]
+      },
+      "restored": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 6393,
+        "sourceScrollTop": 5897,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 190,
+            "top": -20.25
+          },
+          {
+            "line": 191,
+            "top": 58.5
+          },
+          {
+            "line": 192,
+            "top": 84.75
+          },
+          {
+            "line": 193,
+            "top": 111
+          },
+          {
+            "line": 194,
+            "top": 137.25
+          },
+          {
+            "line": 195,
+            "top": 163.5
+          },
+          {
+            "line": 196,
+            "top": 189.75
+          },
+          {
+            "line": 197,
+            "top": 216
+          },
+          {
+            "line": 198,
+            "top": 242.25
+          },
+          {
+            "line": 199,
+            "top": 268.5
+          },
+          {
+            "line": 200,
+            "top": 294.75
+          },
+          {
+            "line": 201,
+            "top": 321
+          },
+          {
+            "line": 202,
+            "top": 347.25
+          },
+          {
+            "line": 203,
+            "top": 373.5
+          },
+          {
+            "line": 204,
+            "top": 399.75
+          },
+          {
+            "line": 205,
+            "top": 426
+          }
+        ]
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "name": "Fallback and detached gutter hosts align at borders and clean up on reparenting",
+      "created": {
+        "attached": false,
+        "overlayCount": 1
+      },
+      "attached": {
+        "sibling": true,
+        "top": 3,
+        "left": 3,
+        "clientTop": 3,
+        "clientLeft": 3,
+        "railWidth": 44,
+        "paddingLeft": 56,
+        "outerHeight": 134,
+        "outerScrollHeight": 134
+      },
+      "reparented": {
+        "oldClass": false,
+        "newClass": true,
+        "sibling": true
+      },
+      "destroyed": {
+        "oldClass": false,
+        "newClass": false,
+        "overlayCount": 1,
+        "mirrorCount": 1
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "name": "Hidden panes, empty content, and PDF preserve independent geometry",
+      "hidden": {
+        "mode": "live",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 0,
+        "outerScrollHeight": 0,
+        "outerWidth": 0,
+        "outerScrollWidth": 0,
+        "outerOverflow": "auto",
+        "liveHeight": 0,
+        "liveBottom": 0,
+        "sourceTop": 0,
+        "sourceHeight": 0,
+        "sourceScrollHeight": 0,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": true,
+        "labels": [
+          {
+            "line": 1,
+            "top": 0
+          },
+          {
+            "line": 2,
+            "top": 0
+          },
+          {
+            "line": 3,
+            "top": 0
+          },
+          {
+            "line": 4,
+            "top": 0
+          },
+          {
+            "line": 5,
+            "top": 0
+          },
+          {
+            "line": 6,
+            "top": 0
+          },
+          {
+            "line": 7,
+            "top": 0
+          },
+          {
+            "line": 8,
+            "top": 0
+          },
+          {
+            "line": 9,
+            "top": 0
+          },
+          {
+            "line": 10,
+            "top": 0
+          }
+        ]
+      },
+      "empty": {
+        "mode": "live",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "auto",
+        "liveHeight": 418,
+        "liveBottom": 418,
+        "sourceTop": -21,
+        "sourceHeight": 0,
+        "sourceScrollHeight": 0,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 20
+          }
+        ]
+      },
+      "pdf": {
+        "mode": "pdf",
+        "outerTop": 1000,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 5030,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "auto",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": -21,
+        "sourceHeight": 0,
+        "sourceScrollHeight": 0,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": true,
+        "labels": [
+          {
+            "line": 1,
+            "top": -21
+          }
+        ]
+      },
+      "source": {
+        "mode": "source",
+        "outerTop": 0,
+        "outerLeft": 0,
+        "outerHeight": 418,
+        "outerScrollHeight": 418,
+        "outerWidth": 698,
+        "outerScrollWidth": 698,
+        "outerOverflow": "clip",
+        "liveHeight": 0,
+        "liveBottom": -21,
+        "sourceTop": 0,
+        "sourceHeight": 418,
+        "sourceScrollHeight": 418,
+        "sourceScrollTop": 0,
+        "overlayParent": "language-editor-layout editor-gutter-host",
+        "overlayTop": 0,
+        "overlayHidden": false,
+        "labels": [
+          {
+            "line": 1,
+            "top": 23
+          }
+        ]
+      },
+      "passed": true,
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

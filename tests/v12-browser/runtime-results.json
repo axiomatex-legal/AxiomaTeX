@@ -1,0 +1,311 @@
+{
+  "browser": "149.0.7827.0",
+  "platform": "linux",
+  "execution": "Chromium browser, actual bundled offline PDFLaTeX; filesystem-backed Native and OCR stubs. No Windows/Electron or real OCR network execution.",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "checks": [
+    {
+      "name": "startup and real offline PDFLaTeX",
+      "ok": true,
+      "ms": 1186,
+      "state": "ready",
+      "label": "PDFLaTeX · up to date",
+      "log": "",
+      "bytes": 86401
+    },
+    {
+      "name": "modular pane replacement, third pane, and graph restoration",
+      "ok": true,
+      "ms": 4735,
+      "panes": 3,
+      "uniqueDOMIds": true,
+      "graphButtonAvoidedDuplicate": true
+    },
+    {
+      "name": "same-note synchronization with independent modes and notes",
+      "ok": true,
+      "ms": 4462,
+      "sourceAndLiveEditsShared": true,
+      "independentModes": [
+        "source",
+        "pdf"
+      ],
+      "differentNoteUnaffected": true
+    },
+    {
+      "name": "Undo in one pane preserves a newer edit from another pane",
+      "ok": true,
+      "ms": 1624,
+      "newerSharedEditPreserved": true
+    },
+    {
+      "name": "horizontal drag and keyboard pane resize",
+      "ok": true,
+      "ms": 318,
+      "before": 492.03125,
+      "afterDrag": 566.390625,
+      "afterArrow": 541.859375,
+      "homeWidths": [
+        428.5,
+        428.515625
+      ]
+    },
+    {
+      "name": "independent source, live, graph, and PDF zoom with reset",
+      "ok": true,
+      "ms": 1367,
+      "sourcePx": [
+        15,
+        16.5
+      ],
+      "livePx": [
+        21,
+        23.1
+      ],
+      "pdfWidths": [
+        393,
+        432.296875,
+        393
+      ],
+      "graphScale": [
+        1.5,
+        1.6500000000000001,
+        1.5
+      ]
+    },
+    {
+      "name": "clickable definition, theorem, align-star, and equation snippets",
+      "ok": true,
+      "ms": 3000,
+      "environments": [
+        "definition",
+        "theorem",
+        "align*",
+        "equation"
+      ],
+      "actualPDFBytes": 96580
+    },
+    {
+      "name": "opaque compact Source hover updates and Escape dismissal",
+      "ok": true,
+      "ms": 5140,
+      "background": "rgb(255, 255, 255)",
+      "opacity": "1",
+      "width": 116,
+      "height": 92.171875,
+      "top": 430.890625,
+      "bottom": 523.0625,
+      "caret": {
+        "top": 532.0693969726562,
+        "bottom": 552.0459594726562
+      }
+    },
+    {
+      "name": "Live equation click exposes editable source with hover",
+      "ok": true,
+      "ms": 3657,
+      "liveSourceRetained": true,
+      "opaque": true,
+      "escapeDismissed": true
+    },
+    {
+      "name": "PDF line-spacing controls change exported typesetting",
+      "ok": true,
+      "ms": 2813,
+      "lineDistancesPDFPt": [
+        14.347000000000008,
+        28.691999999999993
+      ],
+      "ratio": 1.9998605980344306,
+      "exportMatchesPreview": true
+    },
+    {
+      "name": "line-spacing range, pending export, and note persistence",
+      "ok": true,
+      "ms": 2199,
+      "invalidNotApplied": true,
+      "pendingExportSpacing": 1.5,
+      "settingsPersistedAcrossNotes": true
+    },
+    {
+      "name": "Live PNG upload prompts for choice and caption, saves a centered figure",
+      "ok": true,
+      "ms": 2321,
+      "attachment": "attachments/1788854360876-icon.png",
+      "sourceInsertionBetweenParagraphs": true,
+      "ocrCalls": 0
+    },
+    {
+      "name": "Live JPEG paste, source roundtrip, embedded PDF images and captions",
+      "ok": true,
+      "ms": 2127,
+      "attachments": [
+        "attachments/1788854360876-icon.png",
+        "attachments/1788854362490-pasted-experiment.jpg"
+      ],
+      "embeddedImages": [
+        {
+          "page": 1,
+          "pageWidth": 612,
+          "rect": [
+            81.76699829101562,
+            128.50115966796875,
+            530.23486328125,
+            576.968994140625
+          ],
+          "center": 306.0009307861328
+        },
+        {
+          "page": 2,
+          "pageWidth": 612,
+          "rect": [
+            76.51599884033203,
+            232.08197021484375,
+            535.485595703125,
+            518.93798828125
+          ],
+          "center": 306.0007972717285
+        }
+      ],
+      "centeredWithinPDF": true
+    },
+    {
+      "name": "backup contains source, PDF spacing, and original attachment bytes",
+      "ok": true,
+      "ms": 280,
+      "notes": 2,
+      "attachments": 2,
+      "lineSpacing": 2
+    },
+    {
+      "name": "workspace layout and zoom persist separately in each vault",
+      "ok": true,
+      "ms": 4660,
+      "personalPanes": 3,
+      "researchPanes": 2,
+      "researchNotes": 2,
+      "noteSourcePreserved": true,
+      "layoutRestored": true
+    },
+    {
+      "name": "reload restores notes, modular workspace, zoom, and attachments",
+      "ok": true,
+      "ms": 1413,
+      "notesUnchanged": true,
+      "attachmentsRecompiled": true,
+      "noExternalRequests": true
+    },
+    {
+      "name": "stacked layout remains resizable and returns to side-by-side",
+      "ok": true,
+      "ms": 270,
+      "orientations": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    {
+      "name": "replacing a pane during PDFLaTeX startup leaves no stale worker UI",
+      "ok": true,
+      "ms": 615,
+      "startupHeld": true,
+      "replacementStayedGraph": true,
+      "noPageErrors": true,
+      "routeCancellation": ""
+    },
+    {
+      "name": "closing an importing pane rejects a late attachment result",
+      "ok": true,
+      "ms": 1343,
+      "lateImportDiscarded": true,
+      "noteCountUnchanged": true,
+      "replacementUntouched": true
+    },
+    {
+      "name": "graph-only workspace reports failed saves and permits explicit backup and discard",
+      "ok": true,
+      "ms": 1817,
+      "graphOnlyFlushReturnedFalse": true,
+      "unsavedTextIncludedInBackup": true,
+      "discardExplicit": true,
+      "savedSourceRestored": true,
+      "failedWriteAttempts": 7
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "requests": [],
+  "servedAssetSHA256": {
+    "/index.html": "8667e3eaf7af5fec9cf7671a683cf4eef853d3bf80a20149fe7dfa69f0e3628a",
+    "/style.css": "bcd43bf33b7131a8126044be8631551eca4c381e4483876d67fa225beb0edb64",
+    "/workspace.css": "38325a9e2d45be2a43118bd302da67c866c9079a120c51b6e63a36855eeec37c",
+    "/equation-preview.css": "d73728d9c5660f8d7258ebd43730affc55859a08520198e84917591ba69dce5e",
+    "/image-workflow.css": "b2f339820ccea5aa21e3ef21455c11700345cd9a0b2ac5b48c9d86a0244ca8c8",
+    "/workspace.mjs": "ecb524aa37dcdc4b040b52d8f495f8057ae43ee7580c52c411d3d5a61bde172d",
+    "/app.mjs": "6f74668334139f12749282bc6330091822f2de9f79f16078aeb7afc492d52fd6",
+    "/vault-store.mjs": "cecc67aeadbdb5e1af97060ef5f89299c2147d085b63ea7088fe44197df96623",
+    "/graph.mjs": "25e938c3cd11560ce58ccaef1a9d14d388f62255a509209a72107280458bb61d",
+    "/core.mjs": "171a09681a073063aa078476d02792ce1355018829d4e2d5626cc82e2b868249",
+    "/editor.mjs": "94a979e218260e1ac3443dae8b8510f7ac7fe9f009969f7e38a2668913d848b5",
+    "/typesetter.mjs": "0d9575cd77a8036c643d35921155123b88fa9fd7de77d36882c8053be6b4e66b",
+    "/live-source.mjs": "73660d7d1782391f1c806e8037015087cb9aeecea54420bcb78ce4b1e2a5d67c",
+    "/equation-preview.mjs": "981ef5ca341feef278ab67bd0dcfee00d4fe86309b263ff58b3883f138ffc69b",
+    "/layout.mjs": "9df1f855069b247d5b488242ae207ff960f5ef9c090e3f3b58a82467d6319aa1",
+    "/image-workflow.mjs": "5b0d9e8d44c9815bfba2fd33b400a77abf5006ee6cf137dda596c119cfb9754b",
+    "/sample-notes.mjs": "cca4d3ea5b5014b3f2a7a6c6b95908db58b46a4f680f1a21079a7313bf917ce0",
+    "/tex/engine.mjs": "41acc279624efdd5d2c0ec5dc97e3a2fa58f0369e1ddc86eecc1dd1eeba7c111",
+    "/tex/attachments.mjs": "76bedce6f4863810c1db8f0ae422bc6c813503b607eec7544b16ff9e08637537",
+    "/tex/swiftlatexpdftex.js": "85ffe65f305d4376f2418da5c666bb7211b04674f70aa2b93374941f8516d484",
+    "/vendor/pdf.mjs": "d4b840a3238bf6fbebe3dec7a7665757dad60fe014d657351a3f1f067a3df924",
+    "/vendor/pdf.worker.mjs": "499da1f7f1c6c24be898b556638d2ffec999b2ad234c796508e3d7c7025c28cb"
+  },
+  "exports": [
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Mechanics.pdf",
+      "filename": "Mechanics.pdf",
+      "mime": "application/pdf",
+      "bytes": 47282
+    },
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Mechanics.pdf",
+      "filename": "Mechanics.pdf",
+      "mime": "application/pdf",
+      "bytes": 47277
+    },
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Mechanics.tex",
+      "filename": "Mechanics.tex",
+      "mime": "application/x-tex",
+      "bytes": 2071
+    },
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Mechanics.pdf",
+      "filename": "Mechanics.pdf",
+      "mime": "application/pdf",
+      "bytes": 47277
+    },
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Mechanics.pdf",
+      "filename": "Mechanics.pdf",
+      "mime": "application/pdf",
+      "bytes": 66395
+    },
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Axiom-vault-backup-2026-09-08.json",
+      "filename": "Axiom-vault-backup-2026-09-08.json",
+      "mime": "application/json",
+      "bytes": 26116
+    },
+    {
+      "file": "/workspace/scratch/d43877f79430/work-v12/Axiom-Notes-Source-1.1.0/tests/v12-browser/exports/Axiom-vault-backup-2026-09-08.json",
+      "filename": "Axiom-vault-backup-2026-09-08.json",
+      "mime": "application/json",
+      "bytes": 26154
+    }
+  ],
+  "ocrCalls": [],
+  "rejectedWrites": []
+}

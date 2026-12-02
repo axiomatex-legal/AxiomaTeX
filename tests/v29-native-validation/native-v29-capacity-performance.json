@@ -1,0 +1,47 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.18.0",
+  "noteSourceCharacters": 1600,
+  "saveSamples": 7,
+  "cases": [],
+  "atCapacity": {
+    "registeredCustomVaults": 1000,
+    "notesPerVault": 10,
+    "activeVaultNotes": 10,
+    "expectedRemoteNotes": 9990,
+    "setupMilliseconds": 5117.93,
+    "cold": {
+      "milliseconds": 1119.98,
+      "eventLoopTicks": 947,
+      "total": 9990,
+      "returned": 50,
+      "skipped": 0,
+      "scope": {
+        "registeredVaults": 1000,
+        "searchedVaults": 1000,
+        "skippedVaults": 0,
+        "indexedNotes": 9990,
+        "indexedCharacters": 16063920,
+        "maxCharacters": 50000000,
+        "maxNotes": 100000
+      }
+    },
+    "warm": {
+      "milliseconds": 201.31,
+      "eventLoopTicks": 173,
+      "total": 9990,
+      "returned": 50,
+      "skipped": 0,
+      "scope": {
+        "registeredVaults": 1000,
+        "searchedVaults": 1000,
+        "skippedVaults": 0,
+        "indexedNotes": 9990,
+        "indexedCharacters": 16063920,
+        "maxCharacters": 50000000,
+        "maxNotes": 100000
+      }
+    }
+  }
+}

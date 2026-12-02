@@ -1,0 +1,69 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,xcolor,graphicx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newbox\AxiomBox
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+
+\usepackage{relsize}
+\newcommand{\eps}{\varepsilon}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem*{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\newtheorem*{lemma}{Lemma}}{}
+\@ifundefined{proposition}{\newtheorem*{proposition}{Proposition}}{}
+\@ifundefined{corollary}{\newtheorem*{corollary}{Corollary}}{}
+\@ifundefined{claim}{\newtheorem*{claim}{Claim}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\newtheorem*{definition}{Definition}}{}
+\@ifundefined{example}{\newtheorem*{example}{Example}}{}
+\@ifundefined{exercise}{\newtheorem*{exercise}{Exercise}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\newtheorem*{remark}{Remark}}{}
+\theoremstyle{plain}
+\makeatother
+% Live previews box each fragment. Keep figures and captions in that box instead
+% of asking TeX to float them to another page. Full PDFs retain normal floats.
+\makeatletter
+% Imported report/book headings can also be read in the article-based Live
+% preview. A real document still uses its own class and numbering on export.
+\@ifundefined{chapter}{\newcommand{\chapter}{\section}}{}
+\renewenvironment{figure}[1][]{\par\def\@captype{figure}\centering}{\par}
+\renewenvironment{figure*}[1][]{\par\def\@captype{figure}\centering}{\par}
+\renewenvironment{table}[1][]{\par\def\@captype{table}}{\par}
+\renewenvironment{table*}[1][]{\par\def\@captype{table}}{\par}
+\renewcommand{\fnum@figure}{\figurename}
+\renewcommand{\fnum@table}{\tablename}
+\makeatother
+\setlength{\textheight}{480pt}
+\begin{document}
+\pdfhorigin=0pt\pdfvorigin=0pt
+
+\typeout{AXIOM-FRAGMENT-0}
+
+\setbox\AxiomBox=\vbox{\color[HTML]{000000}\hsize=418.75pt\linewidth=418.75pt\textwidth=418.75pt\linespread{1.365517}\selectfont\raggedright\emergencystretch=2em\parskip=.6\baselineskip\noindent
+\begin{definition}Definition here is repeated.\end{definition}
+\par}
+\typeout{AXIOM-SIZE-0:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\typeout{AXIOM-FRAGMENT-1}
+
+\setbox\AxiomBox=\vbox{\color[HTML]{000000}\hsize=418.75pt\linewidth=418.75pt\textwidth=418.75pt\linespread{1.365517}\selectfont\raggedright\emergencystretch=2em\parskip=.6\baselineskip\noindent
+\begin{theorem}Proof.
+\begin{proof}[Proof]Proof ends.\end{proof}
+\end{theorem}
+\par}
+\typeout{AXIOM-SIZE-1:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\end{document}

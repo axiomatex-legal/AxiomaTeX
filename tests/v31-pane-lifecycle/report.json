@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "scope": "Production workspace/controller and VaultStore lifecycle with a controlled Native async bridge; TeX load suspended.",
+  "checks": [
+    {
+      "name": "an older autosave acknowledgement cannot mark a newer typing revision Saved",
+      "ok": true
+    },
+    {
+      "name": "failed scheduled save stays unsaved and explicit flush retries synchronously",
+      "ok": true
+    },
+    {
+      "name": "restoring a minimized Live pane commits genuinely dirty hidden DOM",
+      "ok": true
+    },
+    {
+      "name": "restoring deferred but unchanged Live DOM retains the newer sibling source",
+      "ok": true
+    },
+    {
+      "name": "unchanged minimize and restore preserve the existing Live text nodes and source selection",
+      "ok": true
+    },
+    {
+      "name": "composition text survives minimize and restore before its final composition event",
+      "ok": true
+    },
+    {
+      "name": "a cached Live mode never serializes its unchanged old DOM over an external revision",
+      "ok": true
+    },
+    {
+      "name": "Beamer typing stages the real deck immediately and scheduled acknowledgement updates its label",
+      "ok": true
+    },
+    {
+      "name": "closing or explicitly flushing supersedes pending acknowledgements without reverting source",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

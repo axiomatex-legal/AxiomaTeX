@@ -1,0 +1,960 @@
+{
+  "status": 0,
+  "log": "This is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/extarticle.cls\nDocument Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class\n(/tex/size12.clo) (/tex/exscale.sty)) (/tex/fontenc.sty) (/tex/inputenc.sty)\n(/tex/lmodern.sty) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/keyval.sty) (/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty)\n(/tex/cancel.sty) (/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty)\n(/tex/tensor.sty) (/tex/stmaryrd.sty) (/tex/xcolor.sty (/tex/color.cfg)\n(/tex/pdftex.def) (/tex/mathcolor.ltx)) (/tex/graphicx.sty (/tex/graphics.sty\n(/tex/trig.sty) (/tex/graphics.cfg))) (/tex/microtype.sty (/tex/etoolbox.sty)\n(/tex/microtype-pdftex.def) (/tex/microtype.cfg)) (/tex/geometry.sty\n(/tex/ifvtex.sty (/tex/iftex.sty))) (/tex/t1lmr.fd) (/tex/l3backend-pdftex.def)\n (main.aux) (/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n) (/tex/mt-cmr.cfg)\n*geometry* driver: auto-detecting\n*geometry* detected driver: pdftex\nAXIOM-BASELINE:23.04007pt\nAXIOM-TEXTWIDTH:500.48396pt\n(/tex/ot1lmr.fd) (/tex/omllmm.fd) (/tex/omslmsy.fd) (/tex/omxlmex.fd)\n(/tex/umsa.fd) (/tex/mt-msa.cfg) (/tex/umsb.fd) (/tex/mt-msb.cfg)\n(/tex/uesint.fd) (/tex/Ustmry.fd) [1{/tex/pdftex.map}] [2] (main.aux) ){/tex/lm\n-rm.enc}{/tex/lm-mathit.enc}{/tex/lm-ec.enc}</tex/lmbx12.pfb></tex/lmmi12.pfb><\n/tex/lmr12.pfb></tex/lmr8.pfb></tex/lmri12.pfb>\nOutput written on main.pdf (2 pages, 97796 bytes).\nTranscript written on main.log.\n",
+  "source": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=215.9mm,paperheight=279.4mm,top=17mm,right=19mm,bottom=23mm,left=21mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.6}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=215.9mm\\pdfpageheight=279.4mm\\linespread{1.6}\\normalsize}\n% Axiom PDF appearance (also applied to exported PDF)\n\\usepackage{lmodern}\n\\renewcommand{\\rmdefault}{lmr}\n\\renewcommand{\\sfdefault}{lmss}\n\\renewcommand{\\ttdefault}{lmtt}\n\\renewcommand{\\familydefault}{\\rmdefault}\n\\RequirePackage{xcolor}\n\\makeatletter\n\\AtBeginDocument{\\pagecolor[HTML]{222827}\\color[HTML]{FFFFFF}\\global\\let\\default@color\\current@color}\n\\makeatother\n\\begin{document}\n\\begin{center}{\\Large\\bfseries Measured reading}\\end{center}\n\\typeout{AXIOM-BASELINE:\\the\\baselineskip}\n\\typeout{AXIOM-TEXTWIDTH:\\the\\textwidth}\nFirst measured line.\\\\\nSecond measured line.\\\\\nThird measured line.\n\n\\textbf{A bold statement.} \\textit{An italic argument.}\n\\[E=\\frac{1}{2}m\\dot q^{2}+\\frac{1}{2}kq^2.\\]\n\\begin{theorem}Every convergent sequence is bounded.\\end{theorem}\n\\begin{proof}Use a finite initial segment and the definition of convergence.\\end{proof}\n\\newpage\nThe second page keeps its colors and page number.\n\\end{document}\n",
+  "navigation": true,
+  "pages": [
+    {
+      "natural": {
+        "width": 612,
+        "height": 792
+      },
+      "items": [
+        {
+          "str": "Measured reading",
+          "transform": [
+            17.2154,
+            0,
+            0,
+            17.2154,
+            232.969,
+            731.856
+          ],
+          "width": 151.72964944,
+          "height": 17.2154,
+          "ink": {
+            "black": 0,
+            "white": 1280,
+            "rect": {
+              "left": 465,
+              "top": 82,
+              "width": 306,
+              "height": 51
+            }
+          }
+        },
+        {
+          "str": "",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.52799999999999,
+            688.343
+          ],
+          "width": 0,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 119,
+              "top": 181,
+              "width": 2,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "First measured line.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.52799999999999,
+            688.343
+          ],
+          "width": 102.0734976,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 232,
+            "rect": {
+              "left": 119,
+              "top": 181,
+              "width": 207,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "Second measured line.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.52799999999999,
+            665.389
+          ],
+          "width": 113.21813503999999,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 257,
+            "rect": {
+              "left": 119,
+              "top": 226,
+              "width": 229,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "Third measured line.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.105999999999995,
+            642.4350000000001
+          ],
+          "width": 106.72646143999998,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 261,
+            "rect": {
+              "left": 118,
+              "top": 272,
+              "width": 216,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.01599999999999,
+            611.874
+          ],
+          "width": 0,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 1,
+            "rect": {
+              "left": 118,
+              "top": 333,
+              "width": 2,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "A bold statement.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.01599999999999,
+            611.874
+          ],
+          "width": 106.75037183999999,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 495,
+            "rect": {
+              "left": 118,
+              "top": 333,
+              "width": 216,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": " ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            165.76637183999995,
+            611.874
+          ],
+          "width": 5.203628160000022,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 331,
+              "top": 333,
+              "width": 13,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "An italic argument.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            170.96999999999997,
+            611.874
+          ],
+          "width": 99.39911936000001,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 173,
+            "rect": {
+              "left": 341,
+              "top": 333,
+              "width": 201,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            260.48299999999995,
+            576.965
+          ],
+          "width": 0,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 520,
+              "top": 403,
+              "width": 2,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "E",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            260.48299999999995,
+            576.965
+          ],
+          "width": 8.665128959999999,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 24,
+            "rect": {
+              "left": 520,
+              "top": 403,
+              "width": 20,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": " ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            269.14812895999995,
+            576.965
+          ],
+          "width": 4.021871040000008,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 1,
+            "rect": {
+              "left": 538,
+              "top": 403,
+              "width": 11,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "= ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            273.16999999999996,
+            576.965
+          ],
+          "width": 13.622,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 546,
+              "top": 403,
+              "width": 30,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "1",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            286.792,
+            585.053
+          ],
+          "width": 5.85326592,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 3,
+            "rect": {
+              "left": 573,
+              "top": 387,
+              "width": 14,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "2",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            286.792,
+            568.765
+          ],
+          "width": 5.85326592,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 17,
+            "rect": {
+              "left": 573,
+              "top": 420,
+              "width": 14,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "m",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            293.84,
+            576.965
+          ],
+          "width": 10.239628799999998,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 22,
+            "rect": {
+              "left": 587,
+              "top": 403,
+              "width": 23,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": " ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            304.07962879999997,
+            576.965
+          ],
+          "width": 2.1593712000000096,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 8,
+            "rect": {
+              "left": 608,
+              "top": 403,
+              "width": 7,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "˙",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            306.239,
+            576.965
+          ],
+          "width": 3.2518143999999998,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 9,
+            "rect": {
+              "left": 612,
+              "top": 403,
+              "width": 9,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "q",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            304.08,
+            576.965
+          ],
+          "width": 5.18975232,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 14,
+            "rect": {
+              "left": 608,
+              "top": 403,
+              "width": 13,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "2",
+          "transform": [
+            7.9701,
+            0,
+            0,
+            7.9701,
+            309.69899999999996,
+            581.9010000000001
+          ],
+          "width": 4.23451413,
+          "height": 7.9701,
+          "ink": {
+            "black": 0,
+            "white": 8,
+            "rect": {
+              "left": 619,
+              "top": 402,
+              "width": 11,
+              "height": 25
+            }
+          }
+        },
+        {
+          "str": " ",
+          "transform": [
+            7.9701,
+            0,
+            0,
+            7.9701,
+            313.93351412999993,
+            581.9010000000001
+          ],
+          "width": 3.1544858700000304,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 627,
+              "top": 402,
+              "width": 9,
+              "height": 25
+            }
+          }
+        },
+        {
+          "str": "+ ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            317.08799999999997,
+            576.965
+          ],
+          "width": 12.95699999999998,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 634,
+              "top": 403,
+              "width": 28,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "1",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            330.04499999999996,
+            585.053
+          ],
+          "width": 5.85326592,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 3,
+            "rect": {
+              "left": 660,
+              "top": 387,
+              "width": 14,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "2",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            330.045,
+            568.765
+          ],
+          "width": 5.85326592,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 17,
+            "rect": {
+              "left": 660,
+              "top": 420,
+              "width": 14,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "kq",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            337.093,
+            576.965
+          ],
+          "width": 11.685012480000008,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 30,
+            "rect": {
+              "left": 674,
+              "top": 403,
+              "width": 26,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "2",
+          "transform": [
+            7.9701,
+            0,
+            0,
+            7.9701,
+            349.202,
+            581.9010000000001
+          ],
+          "width": 4.23451413,
+          "height": 7.9701,
+          "ink": {
+            "black": 0,
+            "white": 8,
+            "rect": {
+              "left": 698,
+              "top": 402,
+              "width": 11,
+              "height": 25
+            }
+          }
+        },
+        {
+          "str": ".",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            353.934,
+            576.965
+          ],
+          "width": 3.2518143999999998,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 1,
+            "rect": {
+              "left": 707,
+              "top": 403,
+              "width": 9,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.057000000000016,
+            542.056
+          ],
+          "width": 0,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 1,
+            "rect": {
+              "left": 118,
+              "top": 473,
+              "width": 2,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "Theorem 1.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.057000000000016,
+            542.056
+          ],
+          "width": 67.5050368,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 317,
+            "rect": {
+              "left": 118,
+              "top": 473,
+              "width": 138,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": " ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            126.56203680000003,
+            542.056
+          ],
+          "width": 4.984963199999996,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 253,
+              "top": 473,
+              "width": 12,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "Every convergent sequence is bounded.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            131.54700000000003,
+            542.056
+          ],
+          "width": 195.32883968000007,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 331,
+            "rect": {
+              "left": 263,
+              "top": 473,
+              "width": 393,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "Proof.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.52800000000002,
+            502.52900000000005
+          ],
+          "width": 30.795399680000006,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 71,
+            "rect": {
+              "left": 119,
+              "top": 552,
+              "width": 64,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": " ",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            90.32339968000004,
+            502.52900000000005
+          ],
+          "width": 5.852600319999979,
+          "height": 0,
+          "ink": {
+            "black": 0,
+            "white": 0,
+            "rect": {
+              "left": 180,
+              "top": 552,
+              "width": 14,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "Use a finite initial segment and the definition of convergence.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            96.17600000000002,
+            502.52900000000005
+          ],
+          "width": 313.58728704000015,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 693,
+            "rect": {
+              "left": 192,
+              "top": 552,
+              "width": 630,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "1",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            305.908,
+            35.309
+          ],
+          "width": 5.85326592,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 3,
+            "rect": {
+              "left": 611,
+              "top": 1487,
+              "width": 14,
+              "height": 36
+            }
+          }
+        }
+      ],
+      "pixels": {
+        "width": 1224,
+        "height": 1584,
+        "black": 0,
+        "white": 4284,
+        "paperPixels": 1921161,
+        "opaque": 1938816,
+        "other": 17655,
+        "bounds": {
+          "x0": 118,
+          "y0": 96,
+          "x1": 1115,
+          "y1": 1512
+        },
+        "corners": [
+          [
+            34,
+            40,
+            39,
+            255
+          ],
+          [
+            34,
+            40,
+            39,
+            255
+          ],
+          [
+            34,
+            40,
+            39,
+            255
+          ],
+          [
+            34,
+            40,
+            39,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "natural": {
+        "width": 612,
+        "height": 792
+      },
+      "items": [
+        {
+          "str": "The second page keeps its colors and page number.",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            59.106,
+            731.856
+          ],
+          "width": 262.01972736000005,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 538,
+            "rect": {
+              "left": 118,
+              "top": 93,
+              "width": 527,
+              "height": 36
+            }
+          }
+        },
+        {
+          "str": "2",
+          "transform": [
+            11.9552,
+            0,
+            0,
+            11.9552,
+            305.908,
+            35.30899999999997
+          ],
+          "width": 5.85326592,
+          "height": 11.9552,
+          "ink": {
+            "black": 0,
+            "white": 17,
+            "rect": {
+              "left": 611,
+              "top": 1487,
+              "width": 14,
+              "height": 36
+            }
+          }
+        }
+      ],
+      "pixels": {
+        "width": 1224,
+        "height": 1584,
+        "black": 0,
+        "white": 555,
+        "paperPixels": 1935666,
+        "opaque": 1938816,
+        "other": 3150,
+        "bounds": {
+          "x0": 118,
+          "y0": 103,
+          "x1": 640,
+          "y1": 1512
+        },
+        "corners": [
+          [
+            34,
+            40,
+            39,
+            255
+          ],
+          [
+            34,
+            40,
+            39,
+            255
+          ],
+          [
+            34,
+            40,
+            39,
+            255
+          ],
+          [
+            34,
+            40,
+            39,
+            255
+          ]
+        ]
+      }
+    }
+  ],
+  "sha256": "4b3e15791ab79e223a08eb9688ded6a98530e007013d4ecf17641d1c57ce7154",
+  "pdfBytes": 97796,
+  "exportedText": "Measured reading\nFirst measured line.\nSecond measured line.\nThird measured line.\nA bold statement. An italic argument.\n1\n1\nE = mq̇ 2 + kq 2 .\n2\n2\nTheorem 1. Every convergent sequence is bounded.\nProof. Use a finite initial segment and the definition of convergence.\n\n1\n\n\fThe second page keeps its colors and page number.\n\n2\n\n\f"
+}

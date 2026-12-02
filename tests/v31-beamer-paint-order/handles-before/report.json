@@ -1,0 +1,14 @@
+{
+  "hashes": {
+    "beamer-preview.mjs": "9d7da1cfd7bb7646f9646528d98ad23feb312279948855ec43079ef1c0d278a2"
+  },
+  "errors": [],
+  "checks": [],
+  "initial": {
+    "width": 637,
+    "paints": 1
+  },
+  "rasterCancellation": false,
+  "layerCancellation": false,
+  "ok": true
+}

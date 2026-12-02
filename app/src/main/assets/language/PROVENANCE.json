@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "dictionary": "Princeton WordNet 3.0",
+  "terms": 147306,
+  "senses": 117659,
+  "locales": [
+    "en-US",
+    "en-GB"
+  ],
+  "spelling": "SCOWL 2020.12.07; British -ise spelling",
+  "upstream": [
+    {
+      "name": "wordnet-full.tar.gz",
+      "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz",
+      "sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52"
+    },
+    {
+      "name": "en.tgz",
+      "url": "https://registry.npmjs.org/dictionary-en/-/dictionary-en-4.0.0.tgz",
+      "sha256": "160cba5e6c0230d43d70b0c929e498566ff2c3c4bcf840318d98ce28e31ee756"
+    },
+    {
+      "name": "en-gb.tgz",
+      "url": "https://registry.npmjs.org/dictionary-en-gb/-/dictionary-en-gb-3.0.0.tgz",
+      "sha256": "67b3ac7f78c31408927b9e4e4f55bbd6a338ae6596a5c09bd937e471694fa218"
+    },
+    {
+      "name": "nspell.tgz",
+      "url": "https://registry.npmjs.org/nspell/-/nspell-2.1.5.tgz",
+      "sha256": "ac75b5de50e9766b2d99e8b0cab63fa12d4dbe91b04853ec051aa13502ceafc5"
+    },
+    {
+      "name": "is-buffer.tgz",
+      "url": "https://registry.npmjs.org/is-buffer/-/is-buffer-2.0.5.tgz",
+      "sha256": "2cde04866539c2397671a21d79773d4b95e3a7ae6573ee106c1cd437950fc05e"
+    }
+  ],
+  "files": [
+    {
+      "path": "en-US.aff",
+      "bytes": 3086,
+      "sha256": "8ae1f19d4840d957728ad90555d5a8dff6cc5c046279c95ff0c00fc0a0136c7b",
+      "source": "en.tgz:package/index.aff"
+    },
+    {
+      "path": "en-US.dic",
+      "bytes": 551751,
+      "sha256": "ada566fe76d221ea1c614af8b722c67562af74aad7ffe5e585d7d1fa9fb5d2b5",
+      "source": "en.tgz:package/index.dic; one spelling alias omitted by tools/language_terminology_v29.py",
+      "upstreamProjection": {
+        "bytes": 551762,
+        "sha256": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647",
+        "source": "en.tgz:package/index.dic"
+      }
+    },
+    {
+      "path": "licenses/en-US.txt",
+      "bytes": 15731,
+      "sha256": "2a7e8d8ae9e8facc84818546ae2a8d83aec5e9c80a675ff789acd1c338b53b3d",
+      "source": "en.tgz:package/license"
+    },
+    {
+      "path": "en-GB.aff",
+      "bytes": 3086,
+      "sha256": "8ae1f19d4840d957728ad90555d5a8dff6cc5c046279c95ff0c00fc0a0136c7b",
+      "source": "en-gb.tgz:package/index.aff"
+    },
+    {
+      "path": "en-GB.dic",
+      "bytes": 552095,
+      "sha256": "6c1393517e0f0e5e16afb25f005972ff6a5aae5453e432dc78be40da9ca64edb",
+      "source": "en-gb.tgz:package/index.dic; one spelling alias omitted by tools/language_terminology_v29.py",
+      "upstreamProjection": {
+        "bytes": 552106,
+        "sha256": "869fe17ba4ee4b5401c60a666ee2d6a3dcc237f460b7294435df1cc6a799aa57",
+        "source": "en-gb.tgz:package/index.dic"
+      }
+    },
+    {
+      "path": "licenses/en-GB.txt",
+      "bytes": 15739,
+      "sha256": "81b644347b40804c25811267efbea024a30b2bb1642fefa9c9c50f7b0bbcb67f",
+      "source": "en-gb.tgz:package/license"
+    },
+    {
+      "path": "licenses/WordNet-3.0.txt",
+      "bytes": 1625,
+      "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f",
+      "source": "WordNet-3.0/LICENSE"
+    },
+    {
+      "path": "dictionary/a.json",
+      "bytes": 1788310,
+      "sha256": "e5eee369585ceef45c00f74e3780bc461681c0e0e0c229f499ea27152c6cca97",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/b.json",
+      "bytes": 1599454,
+      "sha256": "e43733a4446662a0e3012405719b2d21da946161cc0789e3a72c791eb2c0d172",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/c.json",
+      "bytes": 2676155,
+      "sha256": "f6c21e7a169f8e87b26b46ab1f0f979c2f37f2c9dbaf40bbfc0c2d7bf74bfeb2",
+      "source": "WordNet 3.0 index/data; indexed projection with local terminology normalization for n08291582 via tools/language_terminology_v29.py",
+      "upstreamProjection": {
+        "bytes": 2676144,
+        "sha256": "adbc349a2f55117d11de341d7fd3e7b4e483f204bd78d441ca1a20f276426d63",
+        "source": "WordNet 3.0 index/data; lossless indexed projection"
+      }
+    },
+    {
+      "path": "dictionary/d.json",
+      "bytes": 1362198,
+      "sha256": "31e830f55a0cf778ee5282f5503f886dc6ca9615f144fc20f12e85f2658569b9",
+      "source": "WordNet 3.0 index/data; indexed projection with local terminology normalization for n14880960 via tools/language_terminology_v29.py",
+      "upstreamProjection": {
+        "bytes": 1361986,
+        "sha256": "088bbfddbe82362cc14e40aa7b13b2ea52098259dd645a4e811280201d9d296a",
+        "source": "WordNet 3.0 index/data; lossless indexed projection"
+      }
+    },
+    {
+      "path": "dictionary/e.json",
+      "bytes": 1022258,
+      "sha256": "a4c5426716a1490e971e520fd07601011bcbdcdd332db572123828b23d16e667",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/f.json",
+      "bytes": 1330789,
+      "sha256": "a55affe0ac08a192ca3695c0511807db7c3fa6187d21a8bef9845e6869b60085",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/g.json",
+      "bytes": 1439900,
+      "sha256": "a8534f507d20857e29ab941ff0f55a11f57fdc5fc7f3413d0f2ba197732f1b35",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/h.json",
+      "bytes": 1058151,
+      "sha256": "f0f282e9ab7a39ee46cb8d3cd64236eb70d50c84a509b3205539357d4cfc900a",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/i.json",
+      "bytes": 906359,
+      "sha256": "0f8072decd6d36969d4fe90fd6572c69aec2daac136e97024b65805726058ed4",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/j.json",
+      "bytes": 319276,
+      "sha256": "65a6bb2e682ea126bbb0a0857962de575b4c13daad7b0de1743d7cf3572ed4c1",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/k.json",
+      "bytes": 283220,
+      "sha256": "137541bfd5054de43660b5efc1ec63a9a25837f3f10a97d5ed7a570d324bf374",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/l.json",
+      "bytes": 1035231,
+      "sha256": "294f061f3e442929d76f0132dff3dc71e322b6fffbd351baaec5a5a500fb3f23",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/m.json",
+      "bytes": 1429190,
+      "sha256": "f1bbbb83b4bd3b79c3081f13130e9ed1c691b1862b81d29fa14fa2ef91cbfa43",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/n.json",
+      "bytes": 611656,
+      "sha256": "d010d9c5cb983f0d1af6244d098c889ffc0f34a6610c141b18e1bbce92a9a16e",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/o.json",
+      "bytes": 685663,
+      "sha256": "2be3b654153eeeae619d6f5ef405f4f8aa24da8283d132c980e1dd9857f0c747",
+      "source": "WordNet 3.0 index/data; indexed projection with local terminology normalization for n14880960 via tools/language_terminology_v29.py",
+      "upstreamProjection": {
+        "bytes": 685853,
+        "sha256": "ab5e8ed0c5a7c4f0bca745baacb4a2fbc60362ea766b0c9e9dcf0923a34f835c",
+        "source": "WordNet 3.0 index/data; lossless indexed projection"
+      }
+    },
+    {
+      "path": "dictionary/other.json",
+      "bytes": 47315,
+      "sha256": "98e36a356f262f21972724da401b088168f751e6d351b655f663d2df7f44dee7",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/p.json",
+      "bytes": 2125560,
+      "sha256": "6f4fa565132590cbba2c9dd849c9f751675840da0f1bc385369a00a4a7c2fed3",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/q.json",
+      "bytes": 121362,
+      "sha256": "596df36f617f70d0521fcd4fedba6b5ad7ab441332e1359ff348fac511f34cb9",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/r.json",
+      "bytes": 1289918,
+      "sha256": "42ce968259d09eb5b7bf7d79c3709a38a5e7c4a6e1a0ad80282c798eedb36f66",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/s.json",
+      "bytes": 3030671,
+      "sha256": "6580a5abbd2c55d14c61ca5f6e93861717f8f55091f90bdb0ca84950954d6435",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/t.json",
+      "bytes": 1405716,
+      "sha256": "ba458faaca4d7061240aaed660304adcd50ba69d6d4565763d5aabe0c9509773",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/u.json",
+      "bytes": 572826,
+      "sha256": "a10e95a783c7239040bf02c09dc8e1d87a8920a79c96c6b3b4d05197f9161aa8",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/v.json",
+      "bytes": 437017,
+      "sha256": "3d81d4b026ee9bdede2a7d6b70a42ebc4a4c4cb7eff7106b1ac86c7accbb58f6",
+      "source": "WordNet 3.0 index/data; indexed projection with local terminology normalization for a01355746 via tools/language_terminology_v29.py",
+      "upstreamProjection": {
+        "bytes": 437025,
+        "sha256": "39d8e7565b13fd552c495b8ed972ddc2ed33a1951d5dd53ad6b490d45650ec91",
+        "source": "WordNet 3.0 index/data; lossless indexed projection"
+      }
+    },
+    {
+      "path": "dictionary/w.json",
+      "bytes": 758197,
+      "sha256": "a0db9e377bdec62e1145358f42a6418be2283fe13b196b54d41b4da517dfa7b1",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/x.json",
+      "bytes": 30450,
+      "sha256": "7d7fc19fa26426fb420ad0fc5ab494f0dd05d3c190a85c897dd9d77913826278",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/y.json",
+      "bytes": 95302,
+      "sha256": "217b41e528714acd7430848154aef103b09cb524586959e75f869d80ba9a3064",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/z.json",
+      "bytes": 64890,
+      "sha256": "d2271bf559994d1cebb54cc4a46d77b3fcfcd6e18ca64e0d460321a40f830eda",
+      "source": "WordNet 3.0 index/data; lossless indexed projection"
+    },
+    {
+      "path": "dictionary/exceptions.json",
+      "bytes": 135137,
+      "sha256": "baff6547798fbbc5c1c2e34df884e18c7b5588568b62ed6c9fe2541f86a34416",
+      "source": "WordNet 3.0 *.exc; merged POS lookup"
+    },
+    {
+      "path": "licenses/nspell.txt",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "source": "nspell.tgz:package/license"
+    },
+    {
+      "path": "licenses/is-buffer.txt",
+      "bytes": 1081,
+      "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac",
+      "source": "is-buffer.tgz:package/LICENSE"
+    },
+    {
+      "path": "nspell.mjs",
+      "bytes": 30498,
+      "sha256": "165379f7a6fbe67e85c35b824d7fa3f190b1863751eecb41223a137232452fe4",
+      "source": "Unmodified nspell 2.1.5 and is-buffer 2.0.5 sources in static ESM wrappers"
+    }
+  ],
+  "localModifications": [
+    {
+      "id": "local-language-terminology-v29",
+      "tool": "tools/language_terminology_v29.py",
+      "description": "Use a descriptive geological headword, retain its original definition and sense identity, adapt two illustrative gloss occurrences, and omit one upstream spelling alias in each locale.",
+      "dictionary": {
+        "synset": "n14880960",
+        "headword": "dark volcanic glass",
+        "illustrativeGlossSynsets": [
+          "n08291582",
+          "a01355746"
+        ],
+        "indexedTermCountPreserved": true,
+        "senseIdsPreserved": true
+      },
+      "spelling": {
+        "locales": [
+          "en-US",
+          "en-GB"
+        ],
+        "omittedAliasesPerLocale": 1
+      },
+      "licenses": "All original copyright and license notices are retained unchanged."
+    }
+  ]
+}

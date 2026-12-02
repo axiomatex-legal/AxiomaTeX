@@ -1,0 +1,976 @@
+{
+  "checks": [
+    {
+      "name": "first highlight creates immutable original and annotated vault copy",
+      "ok": true
+    },
+    {
+      "name": "Annotation Note opens full feature editor and graph keeps distinct mandatory PDF origin",
+      "ok": true
+    },
+    {
+      "name": "full LaTeX annotation edits save, appear in search and retain recoverable history",
+      "ok": true
+    },
+    {
+      "name": "closing PDF preserves Annotation Note and opening its origin restores the PDF",
+      "ok": true
+    },
+    {
+      "name": "mode switching and app reload retain local PDF and Annotation Note provenance",
+      "ok": true
+    },
+    {
+      "name": "typeset annotated PDF export preserves highlights, exact LaTeX and rendered appendix",
+      "ok": true
+    },
+    {
+      "name": "reimporting exported annotated PDF restores editable notes against its exact original",
+      "ok": true
+    },
+    {
+      "name": "unfinished LaTeX keeps saved comments and offers explicit source-only PDF export",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "apiCalls": [
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "readVault",
+      "keys": []
+    },
+    {
+      "name": "listFonts",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "chooseLocalPDF",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "inspectPDFDocument",
+      "keys": [
+        "base64",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "ensurePDFDocument",
+      "keys": [
+        "documentId",
+        "name",
+        "base64",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "flushPDFDocuments",
+      "keys": [
+        "documentId",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "flushPDFDocuments",
+      "keys": [
+        "documentId",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "readPDFDocument",
+      "keys": [
+        "documentId",
+        "variant",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "keys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "readVault",
+      "keys": []
+    },
+    {
+      "name": "listFonts",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "readPDFDocument",
+      "keys": [
+        "documentId",
+        "variant",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "ensurePackages",
+      "keys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "readPDFDocument",
+      "keys": [
+        "documentId",
+        "variant",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "backupProjectFiles",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "exportAnnotatedPDF",
+      "keys": [
+        "filename",
+        "base64",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "inspectPDFDocument",
+      "keys": [
+        "base64",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "ensurePDFDocument",
+      "keys": [
+        "documentId",
+        "name",
+        "base64",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "readPDFDocument",
+      "keys": [
+        "documentId",
+        "variant",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "readPDFDocument",
+      "keys": [
+        "documentId",
+        "variant",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "pdfDocumentStatus",
+      "keys": [
+        "vaultToken",
+        "documentId"
+      ]
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "projectFileResources",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "readPDFDocument",
+      "keys": [
+        "documentId",
+        "variant",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "backupProjectFiles",
+      "keys": [
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "exportAnnotatedPDF",
+      "keys": [
+        "filename",
+        "base64",
+        "vaultToken"
+      ]
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    },
+    {
+      "name": "saveVault",
+      "keys": []
+    },
+    {
+      "name": "vaultInfo",
+      "keys": []
+    }
+  ],
+  "exports": [
+    {
+      "filename": "Source paper-annotated.pdf",
+      "mime": "application/pdf",
+      "bytes": 95219,
+      "file": "/workspace/scratch/d43877f79430/work-v27/AxiomaTeX-Source-1.16.0/tests/v26-pdf-workspace/export-0.pdf"
+    },
+    {
+      "filename": "Source paper-annotated.pdf",
+      "mime": "application/pdf",
+      "bytes": 5670,
+      "file": "/workspace/scratch/d43877f79430/work-v27/AxiomaTeX-Source-1.16.0/tests/v26-pdf-workspace/export-1.pdf"
+    }
+  ],
+  "engine": "Chromium, actual PDF.js/PDFLaTeX and filesystem VaultStore/PDFStore; local HTTP Native bridge; no native Windows execution"
+}

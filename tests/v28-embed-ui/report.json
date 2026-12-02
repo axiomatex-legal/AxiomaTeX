@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "No default consent, cancellation retains placeholder and exact caret",
+      "ok": true
+    },
+    {
+      "name": "Search, heading and alias insert exact Source with explicit opt-out",
+      "ok": true
+    },
+    {
+      "name": "Existing directive is edited once and explicit inclusion persists",
+      "ok": true
+    },
+    {
+      "name": "Imported references start pending and do not infer a choice",
+      "ok": true
+    },
+    {
+      "name": "Missing files give an actionable message and never insert unresolved content",
+      "ok": true
+    },
+    {
+      "name": "Changed note, frame, vault and source cannot be overwritten",
+      "ok": true
+    },
+    {
+      "name": "Managed PDF page choice is represented exactly in Source",
+      "ok": true
+    },
+    {
+      "name": "File import preselects the new target but never inserts source or assumes PDF inclusion",
+      "ok": true
+    },
+    {
+      "name": "Readonly atomic card uses theme colors and scales a wide diagram inside a narrow pane",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

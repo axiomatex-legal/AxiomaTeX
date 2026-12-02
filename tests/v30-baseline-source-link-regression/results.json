@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "Closed links paint on typing without a typesetter response",
+      "ok": true,
+      "typesetterResponses": 0
+    },
+    {
+      "name": "Plain and aliased links use exact callback targets and source offsets",
+      "ok": true
+    },
+    {
+      "name": "Keyboard links follow with Enter and edit with Alt+Enter",
+      "ok": true
+    },
+    {
+      "name": "Range selection and clipboard preserve source across atom labels",
+      "ok": true
+    },
+    {
+      "name": "Programmatic source navigation reveals an alias at its exact range",
+      "ok": true
+    },
+    {
+      "name": "Replacement wraps a selected range and retains inner selection",
+      "ok": true
+    },
+    {
+      "name": "failure",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '[[A|label]] $+1x$ [[B]]'\n- '[[A|label]] $x+1$ [[B]]'\n                ^\n\n    at file:///workspace/scratch/506e895f2fdd/baseline/AxiomaTeX-Source-1.18.0/tools/test-editor-links-v13.mjs:86:49\n    at async check (file:///workspace/scratch/506e895f2fdd/baseline/AxiomaTeX-Source-1.18.0/tools/test-editor-links-v13.mjs:28:42)\n    at async file:///workspace/scratch/506e895f2fdd/baseline/AxiomaTeX-Source-1.18.0/tools/test-editor-links-v13.mjs:80:3"
+    }
+  ],
+  "errors": []
+}

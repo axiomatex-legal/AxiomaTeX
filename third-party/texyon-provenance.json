@@ -1,0 +1,129 @@
+{
+  "package": "@texyon/wasm",
+  "version": "0.2.1",
+  "sourceUrl": "https://registry.npmjs.org/@texyon/wasm/-/wasm-0.2.1.tgz",
+  "repository": "https://github.com/texyon-org/texyon",
+  "tarballBytes": 17190607,
+  "tarballSha256": "6369902acde8f7a2595c0ac3c94b5f1b703f601f9559849506c9270ebb20be31",
+  "tarballSha512": "e37c140bb4d2bd3a5bc37f61df6830d7d2f7da717f0cace96e9b50a18b0acf44f32c36dbe4b5d121e647679236c5aa658a64f682de438cb3d47235435a07243a",
+  "runtimeFiles": {
+    "app/src/main/assets/tex/texyon/index.js": {
+      "bytes": 10512,
+      "sha256": "08e38d80758cd1d6dff0401b2859fbc7ebfb294d84efccdc5a1852dcf6001e68",
+      "sha512": "0fa3a6e64170e7ed6e5ced7022747575813ca24b71a4e86445174b7aacdb74c4405efab27d253b3ccf778f20778f3305da0192595db136b85fcba6d18347b50d"
+    },
+    "app/src/main/assets/tex/texyon/splice.js": {
+      "bytes": 1749,
+      "sha256": "21b98bb11e6cd4d126115fe3b5bc1d59c2fca13bc8830f404787dc8374192b74",
+      "sha512": "c3937cef7852418687a403b4893be779f1847ae996629269a194bf08c90ea0f821f2771d5328732ea6a93b168d2478f3222cb82c8bb74afd7eda0b6c7d030b7b"
+    },
+    "app/src/main/assets/tex/texyon/worker.js": {
+      "bytes": 39140,
+      "sha256": "d347a7451c18501ed59dddb8253f22d93043ed97f12a498b8098a367900b24e6",
+      "sha512": "fc44974f655bf66102f5da4c80c8ee86f4b99a30df8100087a19fb614a9a26cbc28d9c127dceec188d0cbcfe9c688b1c67dd6dd668b6f98e837e7036e35125e7"
+    },
+    "app/src/main/assets/tex/texyon/texyon_wasm.wasm": {
+      "bytes": 17457554,
+      "sha256": "2a4286df6e0115c0427d22664c9e3dcff67d4a63aa1a50314abbf7bdfac1421f",
+      "sha512": "db3c1388a9d05a5466e637325f976ae0a2e419cf551b26119b927b2b1567e0038f0b639df344b6a8da2021c0c47bc3d30660be2bc4ab98ccf80df0f1f26e326a"
+    },
+    "app/src/main/assets/tex/texyon/texyon-pack.tar.gz": {
+      "bytes": 10617522,
+      "sha256": "10a91d72233d47007a7fd286c86334d23ce900084d2694890ff50a1485cfdd57",
+      "sha512": "ed10276a0f50ddbd18ca05262cbe17c81e25742dc7fc87cce7f03cdea4fb497121558821fb67d835355edfabb62030f7c81f2ae214cb2a5c214440df3e73fab6"
+    }
+  },
+  "noticeFiles": {
+    "third-party/texyon/LICENSE": {
+      "bytes": 1304,
+      "sha256": "42699df5a50c84a9af9400a1b77cdec3f9be1a68f8fff48e07c8bf29a4fa01a6",
+      "sha512": "c169c6169fb53282f5fa89b56808bbe1edca37221dc0dd8a0e8493de8f7c0ebe3286d01288f61c55d11cdf551235fa211f2ca3e736c7ede8a06ad1656625a413"
+    },
+    "third-party/texyon/THIRD_PARTY_NOTICES.md": {
+      "bytes": 5060,
+      "sha256": "29a947d550aad203b5e302d59a27526215be9ee5e8a67e0a810d579a4ce6f5d8",
+      "sha512": "bd14b96524722d76845bbb6decdfc70e4d0221c683c669bdd8985fe898996de864c76c8509a97a878a9e7b14d94987efb62c5439ece87d242324871bdbda066c"
+    },
+    "third-party/texyon/licenses/AGPL-3.0.txt": {
+      "bytes": 34520,
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "sha512": "a0a86214ea153fb07ff35ceec0848dd1703eae22de036a825efc8394e50f65e3044832f3b49cf7e45a39edc470bdf738abc36a3a78ca7df3a6e73c14eaef94a8"
+    },
+    "third-party/texyon/licenses/GPL-2.0.txt": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "sha512": "aee80b1f9f7f4a8a00dcf6e6ce6c41988dcaedc4de19d9d04460cbfb05d99829ffe8f9d038468eabbfba4d65b38e8dbef5ecf5eb8a1b891d9839cda6c48ee957"
+    },
+    "third-party/texyon/licenses/LGPL-2.1.txt": {
+      "bytes": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "sha512": "1bca76c9f2f559a7851c278650125cd4f44a7ae4a96ceee6a6ba81d34d28fe7d6125c5ee459fef729b6a2a0eba3075c0841c8a156b3a26f66194f77f7d49151c"
+    }
+  },
+  "builtinPackageCount": 63,
+  "builtinPackages": [
+    "amsbsy",
+    "amsfonts",
+    "amsgen",
+    "amsmath",
+    "amsopn",
+    "amssymb",
+    "amstext",
+    "amsthm",
+    "article",
+    "atbegshi",
+    "atbegshi-ltx",
+    "atveryend",
+    "atveryend-ltx",
+    "bigintcalc",
+    "bitset",
+    "book",
+    "booktabs",
+    "caption",
+    "caption3",
+    "enumitem",
+    "etoolbox",
+    "fontenc",
+    "geometry",
+    "gettitlestring",
+    "graphics",
+    "graphicx",
+    "hycolor",
+    "hyperref",
+    "iftex",
+    "ifvtex",
+    "infwarerr",
+    "intcalc",
+    "keyval",
+    "kvdefinekeys",
+    "kvoptions",
+    "kvsetkeys",
+    "listings",
+    "lmodern",
+    "lstmisc",
+    "lstpatch",
+    "ltxcmds",
+    "multicol",
+    "nameref",
+    "pdfescape",
+    "pdftexcmds",
+    "pgf",
+    "pgfcomp-version-0-65",
+    "pgfcomp-version-1-18",
+    "pgfcore",
+    "pgffor",
+    "pgfkeys",
+    "pgfmath",
+    "pgfrcs",
+    "pgfsys",
+    "refcount",
+    "report",
+    "rerunfilecheck",
+    "stringenc",
+    "tikz",
+    "trig",
+    "uniquecounter",
+    "url",
+    "xcolor"
+  ]
+}

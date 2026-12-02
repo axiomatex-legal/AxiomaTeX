@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "contents page numbers converge to their actual printed body pages",
+      "ok": true
+    },
+    {
+      "name": "editing before headings refreshes every contents and body marker to the new source IDs",
+      "ok": true
+    },
+    {
+      "name": "removing a label cannot preserve a stale reference from a prior successful compile",
+      "ok": true
+    },
+    {
+      "name": "same-length local style changes invalidate cached auxiliary state",
+      "ok": true
+    },
+    {
+      "name": "preamble changes and vault identity changes invalidate warm auxiliary state",
+      "ok": true
+    },
+    {
+      "name": "unknown package-generated auxiliary extensions use the isolated multipass fallback",
+      "ok": true
+    },
+    {
+      "name": "BibTeX citations converge, reuse their exact bibliography and invalidate changed bytes",
+      "ok": true
+    },
+    {
+      "name": "a nonconverging authored auxiliary program reaches a bounded explicit warning",
+      "ok": true
+    },
+    {
+      "name": "an ordinary one-pass fragment retains the explicit complete-note auxiliary seed",
+      "ok": true
+    },
+    {
+      "name": "restart releases worker-local auxiliary state and the following document recovers",
+      "ok": true
+    }
+  ],
+  "metrics": [
+    {
+      "name": "contents-cold",
+      "status": 0,
+      "passes": 3,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 1221.257177
+    },
+    {
+      "name": "contents-warm",
+      "status": 0,
+      "passes": 1,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 348.059788
+    },
+    {
+      "name": "contents-navigation",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 751.3326870000001
+    },
+    {
+      "name": "contents-navigation-warm",
+      "status": 0,
+      "passes": 1,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 387.8442250000003
+    },
+    {
+      "name": "contents-edited-plain",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 693.8083910000005
+    },
+    {
+      "name": "contents-edited-navigation",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 768.6739740000003
+    },
+    {
+      "name": "contents-fresh-navigation",
+      "status": 0,
+      "passes": 3,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 1114.6286460000001
+    },
+    {
+      "name": "label-initial",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 120.20470800000021
+    },
+    {
+      "name": "label-removed",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 105.07873700000073
+    },
+    {
+      "name": "style-initial",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 105.99767100000008
+    },
+    {
+      "name": "style-changed",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 100.82363900000018
+    },
+    {
+      "name": "scope-first",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 97.55937399999948
+    },
+    {
+      "name": "scope-preamble",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 95.4781210000001
+    },
+    {
+      "name": "scope-vault",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 98.11567899999955
+    },
+    {
+      "name": "unknown-cold",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": null,
+      "compileMs": 99.79649400000017
+    },
+    {
+      "name": "unknown-warm",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": null,
+      "compileMs": 94.89782299999933
+    },
+    {
+      "name": "bib-cold",
+      "status": 0,
+      "passes": 3,
+      "bibliographyRuns": 1,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 161.16085399999974
+    },
+    {
+      "name": "bib-warm",
+      "status": 0,
+      "passes": 1,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 51.80477200000041
+    },
+    {
+      "name": "bib-bytes",
+      "status": 0,
+      "passes": 3,
+      "bibliographyRuns": 1,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 157.87895000000026
+    },
+    {
+      "name": "bib-citation",
+      "status": 0,
+      "passes": 3,
+      "bibliographyRuns": 1,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 158.31791500000054
+    },
+    {
+      "name": "bib-missing",
+      "status": 2,
+      "passes": 1,
+      "bibliographyRuns": 1,
+      "reusedAuxiliary": false,
+      "converged": null,
+      "compileMs": 55.942081000000144
+    },
+    {
+      "name": "bib-recovery",
+      "status": 0,
+      "passes": 3,
+      "bibliographyRuns": 1,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 161.81244500000048
+    },
+    {
+      "name": "unsettled",
+      "status": 0,
+      "passes": 6,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": false,
+      "compileMs": 310.8519809999998
+    },
+    {
+      "name": "restart-initial",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 104.03967999999986
+    },
+    {
+      "name": "restart-warm",
+      "status": 0,
+      "passes": 1,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": true,
+      "converged": true,
+      "compileMs": 50.49128099999871
+    },
+    {
+      "name": "restart-final",
+      "status": 0,
+      "passes": 2,
+      "bibliographyRuns": 0,
+      "reusedAuxiliary": false,
+      "converged": true,
+      "compileMs": 268.3277510000007
+    }
+  ]
+}

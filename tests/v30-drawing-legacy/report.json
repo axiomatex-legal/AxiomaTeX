@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "browser": "151.0.7922.34",
+  "nativeBridge": "explicit local stub",
+  "externalRequests": [],
+  "checks": [
+    "Pen paints real pixels; the eraser restores transparent alpha; undo and redo restore exact compositing.",
+    "Shapes retain fill, move without a bitmap background, and resize from corner handles.",
+    "The serialized project restores the identical PNG.",
+    "Text can be placed and edited as an object.",
+    "Flood fill colors a bounded region while surrounding transparent pixels remain transparent.",
+    "Canvas dimensions, optional white background, and undoable clear work independently of artwork.",
+    "Export and insertion use the same transparent PNG bytes; insertion explicitly saves in the current vault with centered source, chosen width, and escaped caption.",
+    "Placed figures resize through an exact source replacement without rewriting the attachment or caption; a vault switch rejects stale edits."
+  ],
+  "pageErrors": []
+}

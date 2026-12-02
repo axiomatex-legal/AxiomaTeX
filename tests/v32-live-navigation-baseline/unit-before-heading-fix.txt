@@ -1,0 +1,35 @@
+✔ A nested embed keeps exact host glyph offsets before and after expansion (3.778401ms)
+✔ Generated embedded glyphs point only to the containing note reference (0.247698ms)
+✔ Map remapping retains ordinary maps and rejects missing or invalid provenance (0.325523ms)
+✖ Generated theorem heading cannot consume the same source word in its body (2.940017ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.33365
+
+✖ failing tests:
+
+test at tests/live-navigation-v32.test.mjs:53:1
+✖ Generated theorem heading cannot consume the same source word in its body (2.940017ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  28 !== 18
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/506e895f2fdd/axiomatex-1.21.0/tests/live-navigation-v32.test.mjs:59:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 28,
+    expected: 18,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

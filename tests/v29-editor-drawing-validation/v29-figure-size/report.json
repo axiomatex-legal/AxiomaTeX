@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "A note containing only inline figure examples has no Figure size action",
+      "ok": true
+    },
+    {
+      "name": "Figure size lists only actual figures and edits the selected occurrence without rewriting examples",
+      "ok": true
+    },
+    {
+      "name": "Changed note, frame, vault or source cannot apply a captured Figure size edit",
+      "ok": true
+    },
+    {
+      "name": "Rejected source transaction keeps the current source and the editable size draft",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

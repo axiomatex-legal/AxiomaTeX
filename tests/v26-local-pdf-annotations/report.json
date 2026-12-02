@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "name": "real mouse selection saves original-space highlight without losing selection on toolbar click",
+      "ok": true
+    },
+    {
+      "name": "Annotation Note uses the same anchor, opens full editor callback and stays accessible independently",
+      "ok": true
+    },
+    {
+      "name": "recolor and remove highlight retain Annotation Note and anchor",
+      "ok": true
+    },
+    {
+      "name": "selection across pages survives virtualization and stores both pages",
+      "ok": true
+    },
+    {
+      "name": "cropped, rotated pages keep true PDF coordinates through zoom and resize",
+      "ok": true
+    },
+    {
+      "name": "arbitrarily rotated text produces rotated quadrilaterals rather than axis-aligned rectangles",
+      "ok": true
+    },
+    {
+      "name": "180 and 270 degree page rotations preserve visible text alignment",
+      "ok": true
+    },
+    {
+      "name": "reopening persisted PDF restores notes, ink and annotation navigation",
+      "ok": true
+    },
+    {
+      "name": "compact controls never overlap or exceed narrow pane width",
+      "ok": true
+    },
+    {
+      "name": "export defaults to typeset notes and offers source comments fallback",
+      "ok": true
+    },
+    {
+      "name": "cancelled native export is not reported as a successful download",
+      "ok": true
+    },
+    {
+      "name": "failed save keeps selection and data unchanged for retry",
+      "ok": true
+    },
+    {
+      "name": "obsolete async annotation cannot open a note or change replacement PDF view",
+      "ok": true
+    },
+    {
+      "name": "destroy during async request leaves no stale UI or unhandled errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "/",
+    "/style.css",
+    "/pdf-navigation.css",
+    "/local-pdf-viewer.css",
+    "/local-pdf-viewer.mjs",
+    "/pdf-highlights.mjs",
+    "/local-pdf-selection.mjs",
+    "/fixture/research.pdf",
+    "/vendor/pdf.mjs",
+    "/vendor/pdf.worker.mjs",
+    "/vendor/standard_fonts/LiberationSans-Regular.ttf",
+    "/",
+    "/style.css",
+    "/pdf-navigation.css",
+    "/local-pdf-viewer.css",
+    "/local-pdf-viewer.mjs",
+    "/pdf-highlights.mjs",
+    "/local-pdf-selection.mjs",
+    "/fixture/research.pdf",
+    "/vendor/pdf.mjs",
+    "/vendor/pdf.worker.mjs",
+    "/vendor/standard_fonts/LiberationSans-Regular.ttf",
+    "/fixture/research.pdf",
+    "/vendor/pdf.worker.mjs",
+    "/vendor/standard_fonts/LiberationSans-Regular.ttf"
+  ]
+}

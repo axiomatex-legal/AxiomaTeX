@@ -1,0 +1,63 @@
+AxiomaTeX 1.18.0 — drawing, Live embed editing, editor atoms, and Figure size
+
+Implemented in /workspace/scratch/506e895f2fdd/axiomatex-1.18.0 only. The original reviewed 1.17.0 source tree was not edited. No changes were needed in app.mjs, workspace.mjs, core.mjs, package.json, or global CSS.
+
+Drawing output
+- Added DRAWING_EXPORT_PADDING (12), drawingPixelBounds(ImageData,{padding}), and renderDrawingExport(context,project,{crop,padding}) in drawing-model.mjs.
+- Export renders onto a separate transparent canvas, determines inclusive bounds from final alpha, adds a 12-pixel margin bounded by the editable canvas, then restores the requested white background. White ink, antialiased edges, erasure, shapes/text, clipping, and fills are covered. Blank/fully erased output stays full size.
+- drawing-panel.mjs exposes exportPNG(options), with exportPNG({crop:false}) preserving full-canvas output. Its existing default export and insertion use the checked-by-default Crop PNG to drawing control. No project schema or coordinate mutation occurs. Insertion keeps the existing callback payload fields but width/height now describe the actual cropped PNG; project stays a detached complete editable project.
+- Existing synchronous onChange/save rejection, rollback, undo/redo, and Image+ insertion contracts remain unchanged. Drawing-specific CSS only adds output-control spacing.
+
+Live embed editing and AXT-09
+- Browser reproduction against untouched 1.17.0 showed that Control+End after an embed-only note loses the caret; Enter after a final embed can act before it, and native typing after an unrendered terminal newline can consume/reposition that newline.
+- editor.mjs now supplies source-neutral BR line boxes at otherwise uneditable embed/line boundaries. The data-live-placeholder attribute contributes zero UTF-16 source units. Leading/adjacent embed boundaries and final line breaks remain reachable with native keyboard navigation. The existing source mutation, selection, undo, callback, and preamble projection paths are retained.
+- editor-tools.mjs recognizes data-embed-source atoms and zero-length placeholders. editor-gutters.mjs consumes complete embed reference lengths and ignores placeholder line boxes. Rendered labels/buttons and embedded contents no longer shift source syntax/find/gutter offsets.
+- The marker is a derived editor DOM detail. Any future independent DOM-source walker must ignore data-live-placeholder, as these three current consumers do.
+
+Figure size / AXT-11
+- image-workflow.mjs adds a local scanner for verb, Verb, lstinline, and mintinline forms, including optional arguments, minted language groups, delimiter bodies, balanced braced bodies, stars, and incomplete delimiter lines.
+- Figure size still returns exact source ranges and uses its existing captured-context host transaction. Literal examples and macro/comment/verbatim material stay unchanged. No core parser, public Figure size API, or error-shape changes were introduced.
+
+Changed production files
+app/src/main/assets/drawing-model.mjs
+app/src/main/assets/drawing-panel.mjs
+app/src/main/assets/drawing-panel.css
+app/src/main/assets/editor.mjs
+app/src/main/assets/editor-tools.mjs
+app/src/main/assets/editor-gutters.mjs
+app/src/main/assets/image-workflow.mjs
+
+Added regression files
+tests/drawing-crop-v29.test.mjs
+tests/figure-literals-v29.test.mjs
+tools/test-drawing-crop-v29.mjs
+tools/test-live-embeds-v29.mjs
+tools/test-figure-size-v29.mjs
+
+Adjusted existing drawing fixtures
+tools/test-drawing-v27.mjs: existing coordinate/pixel tests explicitly request crop:false; evidence output can be redirected.
+tools/test-drawing-app-v27.mjs: evidence output can be redirected.
+
+Executed verification
+- Node image-workflow, figure-literals-v29, editor-tools-v27, editor-assist-v21: 29/29 passed.
+- Node drawing model/backup/crop: 19/19 passed (drawing subagent).
+- New Live embed production-module browser fixture: 8/8 passed; the same fixture intentionally fails against the original 1.17.0 assets, proving the baseline caret defect.
+- New Figure size dialog browser fixture: 4/4 passed, including stale identity and rejected transaction preservation.
+- New real-canvas drawing crop fixture: 9/9 passed.
+- Existing drawing browser fixture: 8/8 passed.
+- Full app/real VaultStore/offline PDFLaTeX drawing fixture: 10/10 passed. Native received a 604 x 220 PNG from an unchanged 960 x 640 drawing project.
+- Existing editor-tools browser fixture: 20/20 passed.
+- Existing full app/real PDFLaTeX callout fixture: 11/11 passed, including Source/Live Replace All, nested identity, undo/reload, malformed delimiters, and exact deliberate spacing.
+- Changed-file whitespace and JavaScript syntax checks passed. Browser fixtures reported no page errors. Narrow drawing controls and Live editor output screenshots were visually inspected.
+
+Evidence directories, all under analysis/
+v29-drawing-crop
+v29-drawing-regression
+v29-drawing-app
+v29-live-embeds
+v29-live-embeds-baseline (expected failure on original assets)
+v29-figure-size
+v29-editor-tools-regression
+v29-callouts-regression
+
+No OS-native Windows UI behavior is claimed by these browser and Linux filesystem checks. Parent owns the final combined suite, source limits, Render mode, packaging, and release validation.

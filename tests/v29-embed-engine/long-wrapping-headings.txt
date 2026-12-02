@@ -1,0 +1,35 @@
+Current embedded content
+
+A carefully chosen editable heading A carefully chosen editable heading A carefully chosen
+editable heading A carefully chosen editable heading A carefully chosen editable heading A
+carefully chosen editable heading A carefully chosen editable heading A carefully chosen
+editable heading
+Inherited prose and x2 + y 2 = z 2 .
+
+An embedded footnote1 stays readable.
+
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWW
+Inherited prose and x2 + y 2 = z 2 .
+
+1
+2
+
+An embedded footnote2 stays readable.
+
+A complete local footnote.
+A complete local footnote.
+
+1
+
+

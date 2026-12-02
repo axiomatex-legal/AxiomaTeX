@@ -1,0 +1,19 @@
+                 Explicit export choices
+
+Export before.
+
+
+      Embedded: Whole source
+
+     WHOLEINCLUDEDTHETA.
+
+
+
+
+Export after.
+
+
+
+
+                               1
+

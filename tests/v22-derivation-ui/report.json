@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Research menu opens derivation workflow with safe block boundaries and no source mutation",
+      "ok": true
+    },
+    {
+      "name": "Actual PDFLaTeX preview gates creation and produces an editable progressive presentation",
+      "ok": true
+    },
+    {
+      "name": "Linked source edits report an update and preserve presentation-only text on reviewed refresh",
+      "ok": true
+    },
+    {
+      "name": "Manual changes inside generated content require explicit conflict review",
+      "ok": true
+    },
+    {
+      "name": "Pin and unpin are persistent and source navigation returns to the original note",
+      "ok": true
+    },
+    {
+      "name": "Saved links survive reload and the compact workflow fits a narrow viewport",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

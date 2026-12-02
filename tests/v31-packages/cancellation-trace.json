@@ -1,0 +1,148 @@
+{
+  "purpose": "Deterministic reproduction of a legitimate archive loser cancellation after six catalogue cancellations; only test fixture timing is controlled.",
+  "productionChanged": false,
+  "control": "The first fourth-mirror archive response is held until an archive hedge starts. All fixture bytes are unchanged.",
+  "ok": true,
+  "downloaded": [
+    "axiom-test-dep",
+    "axiom-test-owner"
+  ],
+  "errors": [],
+  "aggregateAborts": 7,
+  "catalogueAborts": 6,
+  "archiveAborts": 1,
+  "events": [
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "mirror": 0,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 0,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.xz",
+      "mirror": 1,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 1,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "mirror": 2,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 2,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "mirror": 3,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "mirror": 3,
+      "phase": "catalogue",
+      "kind": "response"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 3,
+      "phase": "catalogue",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 3,
+      "phase": "catalogue",
+      "kind": "response"
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "mirror": 0,
+      "phase": "catalogue",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 0,
+      "phase": "catalogue",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.xz",
+      "mirror": 1,
+      "phase": "catalogue",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://texlive.texjp.org/2023/tlnet/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 1,
+      "phase": "catalogue",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.xz",
+      "mirror": 2,
+      "phase": "catalogue",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://ftp.tug.org/historic/systems/texlive/2023/tlnet-final/tlpkg/texlive.tlpdb.sha512",
+      "mirror": 2,
+      "phase": "catalogue",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+      "mirror": 3,
+      "phase": "archive",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+      "mirror": 0,
+      "phase": "archive",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+      "mirror": 3,
+      "phase": "archive",
+      "kind": "response"
+    },
+    {
+      "url": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-dep.tar.xz",
+      "mirror": 0,
+      "phase": "archive",
+      "kind": "aborted"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+      "mirror": 3,
+      "phase": "archive",
+      "kind": "started"
+    },
+    {
+      "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2023/tlnet-final/archive/axiom-test-owner.tar.xz",
+      "mirror": 3,
+      "phase": "archive",
+      "kind": "response"
+    }
+  ]
+}

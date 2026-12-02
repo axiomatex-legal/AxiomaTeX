@@ -1,0 +1,417 @@
+Lebesgue Outer Measure
+All sets considered here are subsets of R.
+Definition 1 (Lebesgue Outer Measure). Let A ⊆ R. The (Lebesgue)
+outer measure of A, denoted m∗ (A), is given by
+m (A) = inf
+∗
+
+( ∞
+X
+
+ℓ(Ik ) A ⊆
+
+k=1
+
+∞
+[
+
+)
+
+Ik
+
+k=1
+
+|
+
+{z
+
+}
+
+⋆A
+
+where ℓ(Ik ) is the length of Ik defined by
+ℓ(Ik ) =
+
+
+|b − a| ,
+
+if Ik is bounded with endpoints a and b
+
+∞,
+
+otherwise.
+
+Note that Ik is an open bounded interval.
+Note:
+1. {Ik }∞
+k=1 is an open cover of A.
+2. For any A ⊆ R, m∗ (A) ≥ 0.
+Some properties of Outer Measure:
+1. m∗ (∅) = 0.
+Proof. (WTS: Show that ∀ε > 0, we have 0 ≤ m∗ (∅) < ε).
+(Recall: If a ≥ 0 and ∀ε > 0, 0 ≤ a < ε, then a = 0.)
+Let ε > 0. For any k ∈ N, take
+ε
+ε
+Ik = − k+2 , k+2 .
+2
+2
+
+
+
+
+1
+
+Then ℓ(Ik ) =
+∅⊂
+
+ε
+2k+1
+
+∞
+[
+
+Ik
+
+. Note that
+∞
+X
+
+and
+
+k=1
+
+ℓ(Ik ) =
+
+k=1
+
+∞
+X
+
+ε
+
+k=1
+
+2k+1
+
+ε
+= .
+2
+
+ε
+This means that ∈ ⋆∅ . Since inf ⋆∅ is a lower bound of ⋆∅ .
+2
+Then we have
+ε
+<ε
+2
+m∗ (∅) < ε.
+
+inf ⋆∅ ≤
+
+Hence, we have shown that m∗ (∅) = 0.
+
+2. Let A ⊆ B. Then, m∗ (A) ≤ m∗ (B). This is the monotocity
+property of outer measure.
+Proof. Note that any open cover of B is an open cover of A.
+Thus,
+⋆B ⊆ ⋆A .
+Hence, the infimum of ⋆B is greater than or equal to the infimum
+of ⋆A . Hence, we have
+m∗ (A) ≤ m∗ (B).
+
+3. For any A ⊂ R, ⋆A is nonempty since {Ik = (−k, k)}∞
+k=1 is an
+open cover of A.
+Examples:
+
+2
+
+1. Any countable set has outer measure zero.
+Proof. Let A be a countable set.
+Case 1: A is countably infinite.
+Let A = {ak | k ∈ N}. We again show that ∀ε > 0, we have
+0 ≤ m∗ (A) < ε.
+Take the following
+ε
+
+
+
+Ik = ak −
+
+2k+2
+
+, ak +
+
+ε
+
+
+
+for all k ∈ N.
+
+2k+2
+
+Note that for all k ∈ N, ak ∈ Ik and so, we have
+A=
+
+∞
+[
+
+{ak } ⊆
+
+k=1
+
+∞
+[
+
+Ik
+
+k=1
+
+and by following the previous arguments, we have
+∞
+X
+
+ε
+ℓ(Ik ) = .
+2
+k=1
+Similar to the proof of m∗ (∅) = 0, we also get
+m∗ (A) = 0
+
+for all countable A.
+
+Case 2: A is finite.
+Consider A ∪ N. from the monoticity of outer measure m∗ and
+the previous case, we know that
+0 ≤ m∗ (A) ≤ m∗ (A ∪ N) = 0.
+Hence, we have shown that m∗ (A) = 0.
+
+2. The outer measure of an interval is its length.
+3
+
+Proof. Let I be an interval.
+Case 1: Let I be a closed and bounded interval, say
+I = [a, b], a < b.
+We need to show that m∗ (I) = b − a.
+Let as first show that m∗ (I) ≤ b − a. Let ε > 0. Construct
+ε
+ε
+I1 = a − , b +
+4
+4
+
+
+
+
+
+
+and
+
+ε
+
+ε
+
+Ik = − k+2 , k+2 , k ≥ 2.
+2
+2
+
+So I ⊆ I1 , and hence, we have
+I⊆
+
+∞
+[
+
+Ik .
+
+k=1
+
+Moreover, we have
+∞
+X
+
+ℓ(Ik ) = ℓ(I1 ) +
+
+∞
+X
+
+ℓ(Ik )
+
+k=2
+
+k=1
+
+∞
+X
+ε
+ε
+ε
+= b+
+− a−
++
+k+1
+4
+4
+k=2 2
+ε ε
+=b−a+ +
+2 4
+3ε
+=b−a+ .
+4
+
+
+
+Then b − a +
+
+
+
+
+
+
+
+3ε
+∈ ⋆I . Hence, we have for all ε > 0,
+4
+3ε
+4
+3ε
+∗
+m (I) ≤ b − a +
+4
+
+inf ⋆I ≤ b − a +
+
+Taking the limit as ε → 0, we obtain
+m∗ (I) ≤ b − a.
+4
+
+
+
+Now, it remains to show that m∗ (I) ≥ b − a. One way is to show
+that b − a is a lower bound of ⋆I . (Note that m∗ (I) = inf ⋆I )
+That is, we show that for all r ∈ ⋆I , r ≥ b − a.
+Let r ∈ ⋆I . So, there exists an {Ik }, a collection of nonempty
+open bounded interavls, such that
+I⊆
+
+∞
+[
+
+and
+
+Ik
+
+r=
+
+k=1
+
+∞
+X
+
+ℓ(Ik )
+
+k=1
+
+Recall the following:
+
+Heine-Borel Theorem and compact sets
+Theorem 2 (Heine-Borel Theorem). A subset of Rn
+is compact if and only if it is closed and bounded.
+Note that K is compact if every open cover has a finite
+subcover
+
+Hence, I is compact and this implies that {Ik }∞
+k=1 has a finite
+subcover. Let us denote this finite subcover by {Ik }N
+k=1 . That is,
+I = [a, b] ⊆
+
+N
+[
+
+Ik
+
+k=1
+
+Observe that a ∈ I ⊆
+
+N
+[
+
+Ik . Thus, there exists an interval in
+
+k=1
+
+{Ik }N
+k=1 , which we will denote by (a1 , b1 ) such that
+a ∈ (a1 , b1 )
+
+or
+
+5
+
+a1 < a < b 1
+
+If b ≤ b1 , then b − a ≤ b1 − a1 . Since (a1 , b1 ) is one of the Ik′ s,
+we have
+(a1 , b1 ) = ℓ ((a1 , b1 ))
+≤
+
+∞
+X
+
+ℓ(Ik )
+
+k=1
+
+= r.
+If b > b1 , then a < b1 < b or simply, b1 ∈ I. Then, there exists
+(a2 , b2 ) ∈ {Ik }N
+k=1 \ {(a1 , b1 )} such that
+b1 ∈ (a2 , b2 )
+
+=⇒
+
+a2 < b1 < b2 .
+
+If b ≤ b2 , then we have
+b − a ≤ b 2 − a1
+= (b2 − a2 ) + (a2 − b1 ) +(b1 − a1 )
+|
+
+{z
+
+}
+
+<0
+
+≤ ℓ ((a2 , b2 )) + ℓ ((a1 , b1 ))
+≤
+
+∞
+X
+
+ℓ(Ik )
+
+k=1
+
+= r.
+If b > b2 , we will continue the process until it terminates. It
+should terminate since {Ik }N
+k=1 is a finite collection and there
+should exists (am , bm ) ∈ {Ik }N
+k=1 such that
+b ∈ (am , bm )
+
+=⇒
+
+am < b < b m .
+
+This process gives us the following:
+• a1 < a =⇒ −a1 > −a.
+• an+1 < bn , ∀n ∈ {1, 2, . . . , m − 1}
+
+6
+
+

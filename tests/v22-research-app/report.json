@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Supplied logo and compact Research button load in both duplicate note editors",
+      "ok": true
+    },
+    {
+      "name": "A mouse selection becomes a tracked hypothesis without changing the note",
+      "ok": true
+    },
+    {
+      "name": "Notation merge requires a real compiled preview and synchronizes existing duplicate panes",
+      "ok": true
+    },
+    {
+      "name": "A Live selection retains its source range when Research takes focus",
+      "ok": true
+    },
+    {
+      "name": "Create actual linked Beamer slides from a selected note, retaining the note",
+      "ok": true
+    },
+    {
+      "name": "Live edits keep generated replay boundaries hidden and preserve their exact source markers",
+      "ok": true
+    },
+    {
+      "name": "Whole Beamer slides link to hypotheses and navigate back to their exact frame",
+      "ok": true
+    },
+    {
+      "name": "Editing a tracked hypothesis marks dependencies and every Research button for review",
+      "ok": true
+    },
+    {
+      "name": "Linked derivation notices source changes while preserving its approved deck",
+      "ok": true
+    },
+    {
+      "name": "Research dialogs follow Dark 1 and fit a narrow viewport",
+      "ok": true
+    },
+    {
+      "name": "Research links persist across a real app reload",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

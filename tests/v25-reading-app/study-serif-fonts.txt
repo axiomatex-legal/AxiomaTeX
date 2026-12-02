@@ -1,0 +1,11 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+BZKVAR+TeXGyreSchola-Bold            Type 1            Custom           yes yes yes      4  0
+QMHXHI+TeXGyreSchola-Regular         Type 1            Custom           yes yes yes      5  0
+RXEDQT+LMMathItalic12-Regular        Type 1            Custom           yes yes yes      6  0
+XIENWN+LMRoman12-Regular             Type 1            Custom           yes yes yes      7  0
+MAONRQ+LMRoman8-Regular              Type 1            Custom           yes yes yes      8  0
+YWDAJV+TeXGyreSchola-Italic          Type 1            Custom           yes yes yes      9  0
+KZMWTR+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     10  0
+BJTQLX+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     11  0
+ZJYOPT+esint10                       Type 1            Builtin          yes yes yes     12  0

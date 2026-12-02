@@ -1,0 +1,45 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "lines": 4,
+  "characters": 73,
+  "runs": [],
+  "errors": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "A real native bulk insertion preserves the complete 8,977-line document in one host transaction",
+      "ok": true,
+      "dispatchMs": 4028.0840309999994,
+      "characters": 498431,
+      "lines": 8977
+    },
+    {
+      "name": "App Source undo and redo restore the entire bulk edit exactly",
+      "ok": true
+    },
+    {
+      "name": "Actual clipboard paste replaces the selected range, normalizes CRLF, and keeps the precise caret",
+      "ok": true
+    },
+    {
+      "name": "Replacing a selected range by paste is one undoable edit",
+      "ok": true
+    },
+    {
+      "name": "A bulk insertion exceeding the 10,000-line limit retains the previous source and history",
+      "ok": true
+    },
+    {
+      "name": "A short CR-only clipboard paste uses the same bulk transaction and normalizes line endings",
+      "ok": true
+    },
+    {
+      "name": "Composition, read-only fields, cancelled input, and default preamble binders retain native behavior",
+      "ok": true
+    },
+    {
+      "name": "No JavaScript error or external resource is introduced",
+      "ok": true
+    }
+  ]
+}

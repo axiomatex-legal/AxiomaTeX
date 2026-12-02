@@ -1,0 +1,5 @@
+PASS the twenty-page authored PDF opens with a bounded initial selectable-page cache
+PASS source navigation requests an offscreen page and highlights its exact authored word
+PASS real PDF mouse selection creates a saved highlight on an offscreen page
+PASS evicted highlight pages reload through the saved chooser without duplicate overlays or wrong source routing
+PASS a failed peer edit retains readable unseen pages of the accepted PDF and rejects their stale source navigation

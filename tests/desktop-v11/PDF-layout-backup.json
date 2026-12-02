@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "savedAt": "2026-09-05T17:34:13.772Z",
+  "activeId": "dfd9fe15-e867-434e-a490-b21e1659a7f0",
+  "settings": {
+    "fontSize": 21,
+    "preamble": ""
+  },
+  "notes": [
+    {
+      "id": "action",
+      "title": "The principle of least action",
+      "source": "How does nature choose a path?\n\nIn classical mechanics, we describe motion through the action $S[q]$. The physical path makes the action stationary:\n\n$$S[q]=\\int_{t_0}^{t_1}L(q,\\dot q,t)\\,dt,\\qquad \\delta S=0.$$\n\nHere, $L=T-V$ is the Lagrangian: kinetic energy minus potential energy. Stationary does not necessarily mean a minimum.\n\n\\begin{align}\n\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\n-\\frac{\\partial L}{\\partial q}&=0.\n\\end{align}\n\nThis is the Euler--Lagrange equation. It turns a statement about a whole path into a local equation of motion.\n\nFollow the idea into [[Euler-Lagrange equation]], [[Harmonic oscillator]], and [[Noether's theorem]].\n\nTry adding a formula of your own. Close its delimiters, pause, and watch it typeset. Tap any equation to edit its source.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "euler",
+      "title": "Euler-Lagrange equation",
+      "source": "Start with [[The principle of least action]]. For a smooth variation $q_\\varepsilon=q+\\varepsilon\\eta$ with fixed endpoints, integration by parts gives\n\n\\begin{align*}\n\\delta S&=\\int_{t_0}^{t_1}\\left(\\frac{\\partial L}{\\partial q}\\eta+\\frac{\\partial L}{\\partial\\dot q}\\dot\\eta\\right)dt\\\\\n&=\\int_{t_0}^{t_1}\\left(\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\eta\\,dt.\n\\end{align*}\n\nBecause this holds for every admissible variation, the term multiplying the variation must vanish. See [[Harmonic oscillator]] for an example.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "oscillator",
+      "title": "Harmonic oscillator",
+      "source": "A mass on a spring is a useful first example of [[Euler-Lagrange equation]]. Its Lagrangian is\n\n$$L=\\frac12 m\\dot q^2-\\frac12 kq^2.$$\n\nThe equation of motion and its angular frequency are\n\n\\begin{align*}\nm\\ddot q+kq&=0, & \\omega&=\\sqrt{k/m}.\n\\end{align*}\n\nThe total [[Energy]] is constant when the system is isolated.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "noether",
+      "title": "Noether's theorem",
+      "source": "A continuous symmetry of the action leads to a conserved quantity, under the hypotheses of Noether's theorem.\n\nTime-translation symmetry gives conservation of [[Energy]]. Spatial translation symmetry gives conservation of momentum.\n\nFor a time-independent Lagrangian,\n\n$$E=\\sum_i\\dot q_i\\frac{\\partial L}{\\partial\\dot q_i}-L.$$\n\nThis connects [[Symmetry]] with [[The principle of least action]].",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "energy",
+      "title": "Energy",
+      "source": "For the [[Harmonic oscillator]],\n\n$$E=\\frac12 m\\dot q^2+\\frac12 kq^2.$$\n\nDifferentiating along a solution gives\n\n$$\\frac{dE}{dt}=\\dot q\\,(m\\ddot q+kq)=0.$$\n\nThe broader reason comes from [[Noether's theorem]] and time-translation [[Symmetry]].",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "symmetry",
+      "title": "Symmetry",
+      "source": "A symmetry is a transformation that preserves the relevant structure of a system.\n\nFor an isolated mechanical system, shifting the origin of time leaves the laws unchanged. [[Noether's theorem]] connects that invariance to a conserved quantity.\n\nThe language of [[The principle of least action]] makes these connections especially clear.",
+      "updatedAt": "2026-09-05T17:32:30.180Z"
+    },
+    {
+      "id": "2e25d9e9-d056-4130-81c6-9685d3024630",
+      "title": "Verification note",
+      "source": "Persisted [[Energy]] and $p=mv$.",
+      "updatedAt": "2026-09-05T17:32:55.206Z"
+    },
+    {
+      "id": "df1c4bc0-ac9f-406a-a72d-20965f6fb212",
+      "title": "Imported-check",
+      "source": "Work in $\\R^3$.",
+      "preamble": "\\newcommand{\\R}{\\mathbb{R}}",
+      "updatedAt": "2026-09-05T17:33:10.336Z"
+    },
+    {
+      "id": "macro-import-check",
+      "title": "Macro import check",
+      "source": "Work in $\\R^3$.",
+      "preamble": "\\newcommand{\\R}{\\mathbb{R}}",
+      "updatedAt": "2026-09-05T17:33:14.123Z"
+    },
+    {
+      "id": "1f2a741c-c10b-4b34-9686-5df5a6762b46",
+      "title": "Live background verification",
+      "source": "For the harmonic oscillator,\n\n$$E=\\frac12 m\\dot q^2+\\frac12 kq^2.$$\n\nAn intentional white or colored box still has its chosen color:\n\n$$\\colorbox{white}{$x^2$}\\qquad\\colorbox{yellow}{$y^2$}$$",
+      "updatedAt": "2026-09-05T17:33:16.603Z"
+    },
+    {
+      "id": "30a0523e-1f28-40d0-95d3-3d9e67032648",
+      "title": "Mathematics and physics verification",
+      "source": "Maxwell's equation is $\\bm{\\nabla}\\cdot\\bm E=\\rho/\\varepsilon_0$.\n\n\\[\\begin{aligned}\\dot q&=p/m\\\\\\dot p&=-kq\\end{aligned}\\]\n\n\\begin{gather}a=b+c\\\\d=e+f\\end{gather}\n\n\\begin{multline}x_1+x_2+x_3+x_4\\\\=y_1+y_2+y_3+y_4\\end{multline}\n\n\\begin{alignat}{2}a&=b,&\\qquad c&=d\\\\x&=y,&z&=w\\end{alignat}\n\n$$f(x)=\\begin{cases}x^2&x\\geq0\\\\-x&x<0\\end{cases}$$\n\n$$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$$\n\n\\[\\begin{array}{cc}1&0\\\\0&1\\end{array}\\]\n\n\\[\\braket{\\psi|\\phi}+\\cancel{x}+\\slashed{p}+\\tensor{T}{^a_b}+\\oiint_S f\\,dS+\\llbracket x\\rrbracket\\]",
+      "updatedAt": "2026-09-05T17:33:21.130Z",
+      "preamble": "\\usepackage[thicklines]{cancel}\n\\usepackage[fleqn]{amsmath}"
+    },
+    {
+      "id": "2445e1db-e6e4-44a4-bbde-21e0e2fd9761",
+      "title": "Physics package verification",
+      "source": "Derivatives $\\dv[2]{x}{t}+\\pdv{f}{x}$.\n\n\\[\\grad\\phi+\\curl\\vb A+\\div\\vb E\\]\n\n\\[\\comm{A}{B}+\\acomm{A}{B}+\\mel{\\phi}{A}{\\psi}\\]\n\n$$\\mqty(1&2\\\\3&4)$$\n\nThe speed is $\\SI{2.5}{\\metre\\per\\second}$ and parentheses use $\\qty(\\frac{a}{b})$.",
+      "updatedAt": "2026-09-05T17:33:26.028Z",
+      "preamble": "\\usepackage{physics,siunitx}"
+    },
+    {
+      "id": "1ac6559e-d45b-4de7-a61f-66ea67ac1bc8",
+      "title": "Macro context verification",
+      "source": "\\newcommand{\\AxiomSymbol}{R}\n\\newenvironment{axiomclaim}{\\begin{quote}\\itshape}{\\end{quote}}\nFirst $\\AxiomSymbol$.\n\n\\renewcommand{\\AxiomSymbol}{Q}\nSecond $\\AxiomSymbol$.\n\n\\begin{axiomclaim}The spectrum is $\\AxiomSpectrum(A)$.\\end{axiomclaim}",
+      "updatedAt": "2026-09-05T17:33:36.609Z",
+      "preamble": "\\DeclareMathOperator{\\AxiomSpectrum}{Spec}"
+    },
+    {
+      "id": "1dc76e3d-f16c-4512-826b-f6b018bf1bbc",
+      "title": "Full document verification",
+      "source": "\\documentclass[11pt,letterpaper]{article}\n\\usepackage{amsmath,amssymb,amsthm}\n\\usepackage[margin=19mm]{geometry}\n\\newcommand{\\AxiomZ}{\\mathbb{Z}}\n\\DeclareMathOperator{\\AxiomNorm}{Norm}\n\\newtheorem{axiomresult}{Result}\n\\begin{document}\nWork in $\\AxiomZ;\\ \\AxiomNorm(x)$.\n\\begin{equation}\\label{eq:mass}E=mc^2\\end{equation}\nThe numbered equation is $\\eqref{eq:mass}$.\n\\begin{axiomresult}If $x=0$, then $x^2=0$.\\end{axiomresult}\n\\end{document}",
+      "updatedAt": "2026-09-05T17:33:40.987Z"
+    },
+    {
+      "id": "dfd9fe15-e867-434e-a490-b21e1659a7f0",
+      "title": "PDF layout verification",
+      "source": "\\noindent\\makebox[\\linewidth][l]{AxiomLeftMarker\\hfill AxiomRightMarker}\n\nBodyfontsizeprobe. The equation $E=mc^2$ uses the same selected base size.",
+      "updatedAt": "2026-09-05T17:33:53.435Z",
+      "pdfSettings": {
+        "paper": "letter",
+        "fontSize": 10,
+        "orientation": "landscape",
+        "margins": {
+          "top": 15,
+          "right": 16,
+          "bottom": 17,
+          "left": 18
+        }
+      }
+    },
+    {
+      "id": "477b86cd-6f33-4255-89d7-051dcd1bee01",
+      "title": "Full document layout verification",
+      "source": "\\documentclass[11pt,letterpaper]{article}\n\\usepackage[margin=19mm]{geometry}\n\\pagestyle{empty}\n\\begin{document}\n\\noindent\\makebox[\\linewidth][l]{TopLeftMarker\\hfill TopRightMarker}\\par\n\\vfill\n\\noindent\\makebox[\\linewidth][l]{BottomLeftMarker\\hfill BottomRightMarker}\n\\end{document}",
+      "updatedAt": "2026-09-05T17:34:01.199Z"
+    }
+  ]
+}

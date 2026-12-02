@@ -1,0 +1,35 @@
+[
+  {
+    "case": "note-light",
+    "bodyGeometryUnchanged": true,
+    "watermarkOpacity": 0.19,
+    "centered": true,
+    "pgfTransparencyPreserved": true
+  },
+  {
+    "case": "note-dark",
+    "bodyGeometryUnchanged": true,
+    "watermarkOpacity": 0.19,
+    "centered": true,
+    "pgfTransparencyPreserved": true
+  },
+  {
+    "case": "beamer-light",
+    "bodyGeometryUnchanged": true,
+    "watermarkOpacity": 0.19,
+    "centered": true,
+    "pgfTransparencyPreserved": true
+  },
+  {
+    "case": "beamer-dark",
+    "bodyGeometryUnchanged": true,
+    "watermarkOpacity": 0.19,
+    "centered": true,
+    "pgfTransparencyPreserved": true
+  },
+  {
+    "case": "author-and-first-page",
+    "authorTextCorrect": true,
+    "onlyFirstPageWatermarked": true
+  }
+]

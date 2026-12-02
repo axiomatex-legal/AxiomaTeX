@@ -1,0 +1,36 @@
+[
+  {
+    "width": 248,
+    "height": 70,
+    "transparent": 15881,
+    "ink": 485,
+    "white": 0,
+    "yellow": 0,
+    "paper": "rgb(255, 254, 250)",
+    "css": "rgba(0, 0, 0, 0)",
+    "wrapperCSS": "rgba(0, 0, 0, 0)",
+    "composed": [
+      255,
+      254,
+      250,
+      255
+    ]
+  },
+  {
+    "width": 155,
+    "height": 55,
+    "transparent": 4835,
+    "ink": 1962,
+    "white": 1459,
+    "yellow": 1636,
+    "paper": "rgb(255, 254, 250)",
+    "css": "rgba(0, 0, 0, 0)",
+    "wrapperCSS": "rgba(0, 0, 0, 0)",
+    "composed": [
+      255,
+      254,
+      250,
+      255
+    ]
+  }
+]

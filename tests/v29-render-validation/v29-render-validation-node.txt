@@ -1,0 +1,47 @@
+✔ Beamer embed expansion preserves host source and frame navigation offsets after included and omitted notes (75.052912ms)
+✔ Embedded literal code enables fragile only in compiled output and diagnostics target the host reference (15.028891ms)
+✔ Deck signatures follow embedded source, nested dependencies, missing-target creation and per-note mode (7.937953ms)
+✔ Compiled Beamer preamble applies deletions locally, retains extra context, excludes generated code and resumes explicitly (11.955862ms)
+✔ Failed or stale Beamer context applies do not discard original deck/extra preamble/mode (5.103676ms)
+✔ Frame edits preserve local mode and cannot republish local definitions into shared defaults (4.884723ms)
+✔ Beamer source export expands included notes but leaves the vault source intact (4.647737ms)
+✔ Unchosen, missing and nested embeds block source export and identify the editable host slide (4.690315ms)
+✔ Original deck line survives stripped identity, added preamble, map macros and package options (35.407624ms)
+✔ Extra preamble errors use its original lines instead of generated compiler offsets (13.411408ms)
+✔ A genuine input line within a frame maps to the body line, with wrappers excluded (10.482079ms)
+✔ Buffered end-of-frame, generated code, and external input never pretend to be an exact body line (7.441167ms)
+✔ Incomplete math preflight selects its actual body line without running the engine (7.086883ms)
+✔ Live previews strip exact watermark blocks but preserve edited and custom preambles (2.032991ms)
+✔ Renderer and native source limits agree on UTF-16 capacity and logical line semantics (1.300736ms)
+✔ Exactly 10,000 LF/CRLF/CR lines are accepted with or without a final terminator (46.722647ms)
+✔ A terminal line break closes a line while an additional blank line counts against the cap (8.28017ms)
+✔ Character capacity uses UTF-16 units, with exact ASCII and non-BMP boundaries (51.39168ms)
+✔ Non-text input is rejected and line count cannot bypass the character cap (10.094716ms)
+✔ Highlight ranges are source-exact, ordered and opaque in comments/verbatim (1.597325ms)
+✔ Literal, case and whole-word searches use Unicode source offsets (2.693348ms)
+✔ Regex captures, zero-width Unicode matches and invalid expressions stay bounded (1.396798ms)
+✔ Replace all is a single exact plan, counts every match beyond UI limit (46.098042ms)
+✔ Completion includes prose commands and user-defined commands ranked by local use (10.211098ms)
+✔ Environment names complete through an existing auto-paired brace (0.544036ms)
+✔ Completion cannot turn comments, verbatim or an escaped slash into edits (0.439822ms)
+✔ Large source tokenization and command indexing do not rewrite source (67.745964ms)
+✔ Vault frequency updates are keyed, incremental, and cannot double-count panes (0.623593ms)
+✔ All document navigation paths reject a numeric catcode argument but preserve longer commands (59.614966ms)
+✔ Render owns the complete document without class, layout, fonts, shared or identity overrides (4.583416ms)
+✔ Deliberate wiki projection is the only change to otherwise exact raw source (1.316259ms)
+✔ Empty, bare and unfinished source are never wrapped or repaired into another document (5.732588ms)
+✔ False document openings inside comments and macro replacements do not authorize dependency insertion or navigation (0.509504ms)
+✔ Explicit embed-only dependencies are inserted at the real preamble boundary without replacing authored context (1.744363ms)
+✔ Navigation retains its plain document authority and exact UTF-16 source entries (2.498399ms)
+✔ Unsafe or unavailable navigation keeps an identical valid plain path without instrumentation (4.379434ms)
+✔ Navigation opaque ranges and explicit dependencies do not create entries in generated or excluded content (1.332222ms)
+✔ Diagnostics map LF and CRLF compiler lines back to unchanged source after dependency insertion (2.375427ms)
+✔ Traditional Beamer Render navigation keeps full-source offsets without rewriting author frames (4.493963ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.000064

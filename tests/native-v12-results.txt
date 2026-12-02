@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: no request occurs without credentials, explicit per-image consent and current vault
+ok 1 - no request occurs without credentials, explicit per-image consent and current vault
+  ---
+  duration_ms: 4.520055
+  type: 'test'
+  ...
+# Subtest: recognition sends only the selected image with privacy metadata and returns editable math
+ok 2 - recognition sends only the selected image with privacy metadata and returns editable math
+  ---
+  duration_ms: 2.140822
+  type: 'test'
+  ...
+# Subtest: mixed prose/math is distinguished from a single equation for review
+ok 3 - mixed prose/math is distinguished from a single equation for review
+  ---
+  duration_ms: 1.034523
+  type: 'test'
+  ...
+# Subtest: session-only keys are never written to disk when encryption is unavailable
+ok 4 - session-only keys are never written to disk when encryption is unavailable
+  ---
+  duration_ms: 1.081683
+  type: 'test'
+  ...
+# Subtest: remembered credentials are encrypted and clearing removes the saved credentials
+ok 5 - remembered credentials are encrypted and clearing removes the saved credentials
+  ---
+  duration_ms: 3.383461
+  type: 'test'
+  ...
+# Subtest: Linux basic_text is not accepted as secure credential storage
+ok 6 - Linux basic_text is not accepted as secure credential storage
+  ---
+  duration_ms: 1.448183
+  type: 'test'
+  ...
+# Subtest: a vault switch during recognition rejects the delayed result
+ok 7 - a vault switch during recognition rejects the delayed result
+  ---
+  duration_ms: 1.005279
+  type: 'test'
+  ...
+# Subtest: oversized or mismatched images are rejected before network activity
+ok 8 - oversized or mismatched images are rejected before network activity
+  ---
+  duration_ms: 1.857925
+  type: 'test'
+  ...
+# Subtest: provider errors do not echo request secrets into the UI
+ok 9 - provider errors do not echo request secrets into the UI
+  ---
+  duration_ms: 1.595038
+  type: 'test'
+  ...
+# Subtest: legacy vault upgrades in place and retains the old JSON backup and editable .tex
+ok 10 - legacy vault upgrades in place and retains the old JSON backup and editable .tex
+  ---
+  duration_ms: 25.156488
+  type: 'test'
+  ...
+# Subtest: opening a folder reads existing tex and md without modifying originals
+ok 11 - opening a folder reads existing tex and md without modifying originals
+  ---
+  duration_ms: 6.388545
+  type: 'test'
+  ...
+# Subtest: new notes get unique safe editable filenames and existing files are preserved
+ok 12 - new notes get unique safe editable filenames and existing files are preserved
+  ---
+  duration_ms: 3.214593
+  type: 'test'
+  ...
+# Subtest: tokens invalidate stale saves even after switching back to the same vault
+ok 13 - tokens invalidate stale saves even after switching back to the same vault
+  ---
+  duration_ms: 7.197541
+  type: 'test'
+  ...
+# Subtest: external edits stop stale saves; reload brings changes in and rotates token
+ok 14 - external edits stop stale saves; reload brings changes in and rotates token
+  ---
+  duration_ms: 3.351455
+  type: 'test'
+  ...
+# Subtest: another profile cannot silently overwrite vault metadata
+ok 15 - another profile cannot silently overwrite vault metadata
+  ---
+  duration_ms: 5.049925
+  type: 'test'
+  ...
+# Subtest: removing a note preserves its disk file and does not reimport it on reload
+ok 16 - removing a note preserves its disk file and does not reimport it on reload
+  ---
+  duration_ms: 3.409876
+  type: 'test'
+  ...
+# Subtest: attachments are created on demand, unique, byte-preserving and vault-bound
+ok 17 - attachments are created on demand, unique, byte-preserving and vault-bound
+  ---
+  duration_ms: 4.950088
+  type: 'test'
+  ...
+# Subtest: attachment reads reject traversal, symbolic links and disguised non-images
+ok 18 - attachment reads reject traversal, symbolic links and disguised non-images
+  ---
+  duration_ms: 2.809366
+  type: 'test'
+  ...
+# Subtest: a linked attachments directory cannot redirect imported files
+ok 19 - a linked attachments directory cannot redirect imported files
+  ---
+  duration_ms: 1.179035
+  type: 'test'
+  ...
+# Subtest: backup recovery keeps the valid backup when the current metadata is corrupt
+ok 20 - backup recovery keeps the valid backup when the current metadata is corrupt
+  ---
+  duration_ms: 3.770451
+  type: 'test'
+  ...
+# Subtest: missing managed files recover under a new name, preserving note text
+ok 21 - missing managed files recover under a new name, preserving note text
+  ---
+  duration_ms: 2.796918
+  type: 'test'
+  ...
+# Subtest: invalid duplicate IDs cannot replace any valid saved note
+ok 22 - invalid duplicate IDs cannot replace any valid saved note
+  ---
+  duration_ms: 1.872847
+  type: 'test'
+  ...
+# Subtest: exported tex copies referenced images and renames collisions without overwriting
+ok 23 - exported tex copies referenced images and renames collisions without overwriting
+  ---
+  duration_ms: 6.095636
+  type: 'test'
+  ...
+# Subtest: export cannot follow a linked attachment destination or modify a prior tex on failure
+ok 24 - export cannot follow a linked attachment destination or modify a prior tex on failure
+  ---
+  duration_ms: 1.527549
+  type: 'test'
+  ...
+# Subtest: an oversized imported source fails with an actionable message before switching vaults
+ok 25 - an oversized imported source fails with an actionable message before switching vaults
+  ---
+  duration_ms: 4.48319
+  type: 'test'
+  ...
+# Subtest: existing attachment names with internal dots remain readable and exportable
+ok 26 - existing attachment names with internal dots remain readable and exportable
+  ---
+  duration_ms: 1.451597
+  type: 'test'
+  ...
+# Subtest: legacy recovery prefers the latest v1.2 snapshot over an older rolling JSON backup
+ok 27 - legacy recovery prefers the latest v1.2 snapshot over an older rolling JSON backup
+  ---
+  duration_ms: 10.20899
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221.987131

@@ -1,0 +1,9 @@
+/* Shared tools stay out of the writing surface in both workspace modes. */
+.note-footer{gap:10px;flex-wrap:wrap;min-height:36px;height:auto;padding-block:7px}
+.note-footer .compile-status{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.note-footer .editor-position{margin-left:auto;font-size:11px}
+[data-view-kind="beamer-frame"] .note-heading[hidden],
+[data-view-kind="beamer-frame"] [hidden]{display:none!important}
+.pdf-highlight-tools:empty{display:none}
+.brand strong{letter-spacing:-.045em}
+@media(max-width:650px){.brand-sub{display:none}.note-footer{gap:6px}.note-footer [data-id="word-count"]{font-size:10px}}

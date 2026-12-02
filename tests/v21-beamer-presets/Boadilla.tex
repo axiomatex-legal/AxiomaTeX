@@ -1,0 +1,65 @@
+\PassOptionsToPackage{T1}{fontenc}
+\PassOptionsToPackage{utf8}{inputenc}
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx}
+\title{A research presentation}
+\author{A. Researcher}
+\date{}
+% AXIOMATEX BEAMER SETTINGS BEGIN
+% settings: {"aspectRatio":"169","fontSize":11,"theme":"Boadilla","themeStyle":"classic","fontFamily":"lm-sans","accentColor":"#3333b3","paperColor":"#ffffff","textColorMode":"auto","textColor":"#000000","margin":8,"showPageNumbers":true,"followAppearance":false}
+\usetheme{Boadilla}
+\usefonttheme{professionalfonts}
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{AxiomaTeXAccent}{HTML}{3333b3}
+\definecolor{AxiomaTeXPaper}{HTML}{ffffff}
+\definecolor{AxiomaTeXInk}{HTML}{000000}
+\setbeamercolor{normal text}{fg=AxiomaTeXInk,bg=AxiomaTeXPaper}
+\setbeamercolor{background canvas}{bg=AxiomaTeXPaper}
+\setbeamercolor{structure}{fg=AxiomaTeXAccent}
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+% AXIOMATEX BEAMER SETTINGS END
+\newcommand{\Energy}{E=mc^2}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\subtitle{An editable title page}
+\institute{Mathematics and physics}
+
+\IfFileExists{sansmathaccent.map}{\pdfmapfile{+sansmathaccent.map}}{}
+
+% AXIOMATEX DOCUMENT IDENTITY BEGIN
+% AXIOMATEX DOCUMENT IDENTITY: %7B%22version%22%3A1%2C%22identity%22%3A%7B%22author%22%3A%7B%22enabled%22%3Afalse%2C%22showAuthor%22%3Atrue%2C%22names%22%3A%22%22%2C%22affiliation%22%3A%22%22%2C%22date%22%3A%22%22%2C%22showTitle%22%3Atrue%2C%22align%22%3A%22center%22%2C%22titleFont%22%3A%22document%22%2C%22titleSize%22%3A18%2C%22titleBold%22%3Atrue%2C%22titleItalic%22%3Afalse%2C%22authorFont%22%3A%22document%22%2C%22authorSize%22%3A12%2C%22authorBold%22%3Afalse%2C%22authorItalic%22%3Afalse%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23000000%22%7D%2C%22watermark%22%3A%7B%22enabled%22%3Afalse%2C%22text%22%3A%22Draft%22%2C%22colorMode%22%3A%22auto%22%2C%22color%22%3A%22%23777777%22%2C%22opacity%22%3A0.12%2C%22fontSize%22%3A54%2C%22angle%22%3A35%2C%22pages%22%3A%22all%22%2C%22fontFamily%22%3A%22sans%22%7D%7D%2C%22title%22%3A%22%22%2C%22paperColor%22%3A%22%23ffffff%22%2C%22includeAuthor%22%3Afalse%7D
+\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]
+\RemoveFromHook{shipout/foreground}[axiomatex-watermark]
+% AXIOMATEX DOCUMENT IDENTITY END
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+\relax % AXIOMATEX FRAME BODY frame-97e7a691-edd0-4067-a512-20acf8a2d724
+
+  \titlepage
+% AXIOMATEX FRAME END frame-97e7a691-edd0-4067-a512-20acf8a2d724
+\end{frame}
+
+\begin{frame}{Energy $E=mc^2$}
+\relax % AXIOMATEX FRAME BODY frame-b60760d7-bfb5-4357-9c25-0c0b2810feb5
+A compact result with editable mathematics.
+\begin{block}{Conservation}
+  The energy satisfies $\Energy$.
+\end{block}
+\begin{itemize}
+  \item Clear structure for a research talk.
+  \item All slide content stays editable.
+\end{itemize}
+% AXIOMATEX FRAME END frame-b60760d7-bfb5-4357-9c25-0c0b2810feb5
+\end{frame}
+
+\end{document}

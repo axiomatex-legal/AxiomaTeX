@@ -1,0 +1,22 @@
+{
+  "package": "pdf-lib",
+  "version": "1.17.1",
+  "source": "https://registry.npmjs.org/pdf-lib/-/pdf-lib-1.17.1.tgz",
+  "metadataSource": "https://registry.npmjs.org/pdf-lib/1.17.1",
+  "integrity": "sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==",
+  "tarballSha256": "a7cc1eaf12e41e612a7be581162a63b18118aefc01e90f6a1f35347b1f324a1c",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "pdf-lib.mjs",
+      "bytes": 523417,
+      "sha256": "72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969"
+    },
+    {
+      "path": "PDF-LIB-LICENSE.md",
+      "bytes": 1070,
+      "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb"
+    }
+  ],
+  "purpose": "Read existing PDF structure and write real Highlight annotations without rasterizing text."
+}

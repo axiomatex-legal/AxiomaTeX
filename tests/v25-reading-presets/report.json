@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "scope": "Appearance dialog, persistent typography, fixed native evidence dispatch and real bundled PDFLaTeX PDFs and Live fragments; no native Windows execution",
+  "checks": [
+    {
+      "name": "Original presets remain compact; four reading presets have their own tab",
+      "ok": true
+    },
+    {
+      "name": "study-serif applies, compiles matching PDF prose and keeps mathematical fonts",
+      "ok": true
+    },
+    {
+      "name": "study-sans applies, compiles matching PDF prose and keeps mathematical fonts",
+      "ok": true
+    },
+    {
+      "name": "study-large applies, compiles matching PDF prose and keeps mathematical fonts",
+      "ok": true
+    },
+    {
+      "name": "study-evening applies, compiles matching PDF prose and keeps mathematical fonts",
+      "ok": true
+    },
+    {
+      "name": "Live override remains editable and survives a saved named theme",
+      "ok": true
+    },
+    {
+      "name": "Evidence links request only their six fixed native IDs",
+      "ok": true
+    },
+    {
+      "name": "Reading cards and expanded evidence fit narrow windows at large UI size",
+      "ok": true
+    },
+    {
+      "name": "Default restores original typography and the requested Dirac quote",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

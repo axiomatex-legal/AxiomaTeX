@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "scope": "Actual full workspace/controllers and localStorage vault, real bundled PDFLaTeX/PDF.js; no native Windows dialog execution",
+  "checks": [
+    {
+      "name": "Actual Commands save preserves the source creator before renewal and compiles the document",
+      "passed": true
+    },
+    {
+      "name": "Duplicate Live and PDF panes show the renewed source with real mathematical/text fragments and PDF canvases",
+      "passed": true
+    },
+    {
+      "name": "Renewal persists through the real local vault save and application reload",
+      "passed": true
+    },
+    {
+      "name": "Annotation Note renewal inherits the established command and keeps its PDF origin",
+      "passed": true
+    },
+    {
+      "name": "Beamer frame command renewal persists in that frame and compiles in actual slide and Live controllers",
+      "passed": true
+    },
+    {
+      "name": "The actual Beamer theorem builder saves a sibling of the standard lemma counter and refreshes the current slide PDF",
+      "passed": true
+    },
+    {
+      "name": "Render retains its complete traditional source and receives no simplified shared commands",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "external": []
+}

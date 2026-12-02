@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Three nested levels render with independent typography and real LaTeX titles",
+      "ok": true
+    },
+    {
+      "name": "A child Edit and fold act only on that child",
+      "ok": true
+    },
+    {
+      "name": "Repeated Enter and ordinary native typing before a callout retain every exact anchor",
+      "ok": true
+    },
+    {
+      "name": "Clicking the middle of rendered prose selects that measured source glyph",
+      "ok": true
+    },
+    {
+      "name": "Repainting a focused selection cannot teleport the scrolled viewport",
+      "ok": true
+    },
+    {
+      "name": "Depth-independent source selection offers the next nested environment",
+      "ok": true
+    },
+    {
+      "name": "Saving separate edits around nested children in the parent dialog preserves all cards",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

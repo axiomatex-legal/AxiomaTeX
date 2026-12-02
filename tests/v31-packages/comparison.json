@@ -1,0 +1,29 @@
+{
+  "scope": "Functional package workflow, not browser timing benchmarks",
+  "versions": [
+    {
+      "version": "1.18",
+      "passed": true,
+      "checks": 6,
+      "pageErrors": [],
+      "externalRequests": [],
+      "pdfRasterSHA256": "442fc33b62d684edd5aabce592eb41abfd18951352476b8e6bda045d26bfc916"
+    },
+    {
+      "version": "1.19",
+      "passed": true,
+      "checks": 6,
+      "pageErrors": [],
+      "externalRequests": [],
+      "pdfRasterSHA256": "442fc33b62d684edd5aabce592eb41abfd18951352476b8e6bda045d26bfc916"
+    },
+    {
+      "version": "1.20",
+      "passed": true,
+      "checks": 6,
+      "pageErrors": [],
+      "externalRequests": [],
+      "pdfRasterSHA256": "442fc33b62d684edd5aabce592eb41abfd18951352476b8e6bda045d26bfc916"
+    }
+  ]
+}

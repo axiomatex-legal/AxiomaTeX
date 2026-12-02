@@ -1,0 +1,326 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+  "lines": 8977,
+  "characters": 498431,
+  "runs": [
+    {
+      "name": "cold-open",
+      "startMs": 140.6000000005588,
+      "firstPageMs": 7059.399999999441,
+      "readyMs": 10609.399999999441,
+      "clock": 10753.700000000186,
+      "instrumentation": {
+        "started": 140.6000000005588,
+        "documents": [
+          {
+            "start": 2844.2000000001863,
+            "plainReady": 6523.100000000559,
+            "end": 10590.900000000373,
+            "ok": true,
+            "navigation": true,
+            "pdfBytes": 432509
+          },
+          {
+            "start": 3533.2000000001863,
+            "plainReady": 6680.600000000559,
+            "end": 10397.100000000559,
+            "ok": true,
+            "navigation": true,
+            "pdfBytes": 432509
+          }
+        ],
+        "fragments": [],
+        "longTasks": [
+          {
+            "start": 340.90000000037253,
+            "duration": 651
+          },
+          {
+            "start": 992,
+            "duration": 247
+          },
+          {
+            "start": 1269.7999999998137,
+            "duration": 273
+          },
+          {
+            "start": 1605.2999999998137,
+            "duration": 263
+          },
+          {
+            "start": 2258.2999999998137,
+            "duration": 592
+          },
+          {
+            "start": 2852.9000000003725,
+            "duration": 687
+          },
+          {
+            "start": 6522.799999999814,
+            "duration": 96
+          },
+          {
+            "start": 6808.299999999814,
+            "duration": 179
+          },
+          {
+            "start": 6989.4000000003725,
+            "duration": 201
+          },
+          {
+            "start": 10590.900000000373,
+            "duration": 145
+          }
+        ]
+      },
+      "statuses": [
+        {
+          "state": "ready",
+          "text": "PDFLaTeX · up to date"
+        },
+        {
+          "state": "ready",
+          "text": "PDFLaTeX · up to date"
+        }
+      ],
+      "pages": 168,
+      "canvases": 3,
+      "liveImages": 0,
+      "memory": {
+        "used": 116000000,
+        "total": 188000000
+      },
+      "error": ""
+    },
+    {
+      "name": "body-edit",
+      "startMs": 13224.400000000373,
+      "firstPageMs": 10020.099999999627,
+      "readyMs": 13479.200000000186,
+      "clock": 26705.10000000056,
+      "instrumentation": {
+        "started": 140.6000000005588,
+        "documents": [
+          {
+            "start": 2844.2000000001863,
+            "plainReady": 6523.100000000559,
+            "end": 10590.900000000373,
+            "ok": true,
+            "navigation": true,
+            "pdfBytes": 432509
+          },
+          {
+            "start": 3533.2000000001863,
+            "plainReady": 6680.600000000559,
+            "end": 10397.100000000559,
+            "ok": true,
+            "navigation": true,
+            "pdfBytes": 432509
+          },
+          {
+            "start": 21141.10000000056,
+            "plainReady": 22228.200000000186,
+            "end": 26034.799999999814,
+            "ok": true,
+            "navigation": true,
+            "pdfBytes": 432566
+          },
+          {
+            "start": 21914.900000000373,
+            "plainReady": 22979.700000000186,
+            "end": 26685.200000000186,
+            "ok": true,
+            "navigation": true,
+            "pdfBytes": 432566
+          }
+        ],
+        "fragments": [],
+        "longTasks": [
+          {
+            "start": 340.90000000037253,
+            "duration": 651
+          },
+          {
+            "start": 992,
+            "duration": 247
+          },
+          {
+            "start": 1269.7999999998137,
+            "duration": 273
+          },
+          {
+            "start": 1605.2999999998137,
+            "duration": 263
+          },
+          {
+            "start": 2258.2999999998137,
+            "duration": 592
+          },
+          {
+            "start": 2852.9000000003725,
+            "duration": 687
+          },
+          {
+            "start": 6522.799999999814,
+            "duration": 96
+          },
+          {
+            "start": 6808.299999999814,
+            "duration": 179
+          },
+          {
+            "start": 6989.4000000003725,
+            "duration": 201
+          },
+          {
+            "start": 10590.900000000373,
+            "duration": 145
+          },
+          {
+            "start": 13239.700000000186,
+            "duration": 2336
+          },
+          {
+            "start": 15575.700000000186,
+            "duration": 4982
+          },
+          {
+            "start": 20558.5,
+            "duration": 749
+          },
+          {
+            "start": 21385.799999999814,
+            "duration": 95
+          },
+          {
+            "start": 21519,
+            "duration": 407
+          },
+          {
+            "start": 22228.10000000056,
+            "duration": 91
+          },
+          {
+            "start": 22524.299999999814,
+            "duration": 215
+          },
+          {
+            "start": 22740.60000000056,
+            "duration": 235
+          },
+          {
+            "start": 22993.10000000056,
+            "duration": 245
+          },
+          {
+            "start": 26034.700000000186,
+            "duration": 121
+          }
+        ]
+      },
+      "statuses": [
+        {
+          "state": "ready",
+          "text": "PDFLaTeX · up to date"
+        },
+        {
+          "state": "ready",
+          "text": "PDFLaTeX · up to date"
+        }
+      ],
+      "pages": 168,
+      "canvases": 3,
+      "liveImages": 0,
+      "memory": {
+        "used": 116000000,
+        "total": 188000000
+      },
+      "error": ""
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "editorState": {
+    "hidden": false,
+    "readOnly": false,
+    "disabled": false,
+    "rect": {
+      "x": 17,
+      "y": 329,
+      "width": 688.5,
+      "height": 567.609375
+    },
+    "css": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "contentVisibility": "visible"
+    },
+    "ancestors": [
+      {
+        "name": "TEXTAREA",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "block"
+      },
+      {
+        "name": "DIV",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "block"
+      },
+      {
+        "name": "DIV",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "flex"
+      },
+      {
+        "name": "SECTION",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "flex"
+      },
+      {
+        "name": "DIV",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "flex"
+      },
+      {
+        "name": "SECTION",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "flex"
+      },
+      {
+        "name": "MAIN",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "flex"
+      },
+      {
+        "name": "BODY",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "flex"
+      },
+      {
+        "name": "HTML",
+        "hidden": false,
+        "inert": false,
+        "visibility": "visible",
+        "display": "block"
+      }
+    ]
+  },
+  "editDispatchMs": 8724.599999999627
+}

@@ -1,0 +1,36 @@
+{
+  "capturedAtUTC": "2026-10-04T06:51:44.829707+00:00",
+  "scope": "Captured after final three-pair native keyboard series; production persistence and app integration were frozen throughout all six runs. Package/version metadata may be changed afterward by release packaging.",
+  "files": [
+    {
+      "path": "desktop/vault-store.cjs",
+      "bytes": 51222,
+      "sha256": "64e85271be442ef12906ac1ea6f94d2bf84a1559abe01b84d5480ec2a1bd55ea"
+    },
+    {
+      "path": "desktop/vault-save-gate.cjs",
+      "bytes": 2806,
+      "sha256": "3cee353a49b46c4516e630bdced5086cf2264b882bd3ad679d5df91d944d1967"
+    },
+    {
+      "path": "desktop/main.cjs",
+      "bytes": 22611,
+      "sha256": "6c4e5e21cb5860b21867bf2881e6c4cd0398d05c7f40216d82ebd1961225ce4f"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "bytes": 5467,
+      "sha256": "c26b5e02ff4adf49bb54d232dbe48ef68e4ed8873fdca5dd4fbf4ea0fc44ba63"
+    },
+    {
+      "path": "app/src/main/assets/vault-store.mjs",
+      "bytes": 15695,
+      "sha256": "1c8821358bf875097e202ff9dcafec08a0a0a4432edb52acd36f040f4a4592e2"
+    },
+    {
+      "path": "app/src/main/assets/app.mjs",
+      "bytes": 112124,
+      "sha256": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+Dynamic content
+Host before.
+Embedded: Imported / ^quote
+
+first quoted paragraph
+second quoted paragraph
+
+Embedded: Imported / ^item
+
+first selected item
+
+Embedded: Nested
+
+Nested content with
+Embedded: Formula
+
+A local value is 42. Shared value is 7. A formula x ∈ R. An embedded footnote1 .
+
+Embedded: Formula
+
+A local value is 42. Shared value is 7. A formula x ∈ R. An embedded footnote2 .
+
+Embedded: Secret
+
+PDF inclusion has not been chosen.
+
+1
+2
+
+Footnote remains readable.
+Footnote remains readable.
+
+1
+
+Embedded: diagram.png
+
+2
+
+Embedded: Managed PDF / page 2
+
+Managed second page.
+
+2
+
+Host after.
+
+3
+
+

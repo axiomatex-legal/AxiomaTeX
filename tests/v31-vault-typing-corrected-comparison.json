@@ -1,0 +1,693 @@
+{
+  "metricDefinitions": {
+    "firstToLastInputMs": "Elapsed time between first and last actual dispatched input event. Unlike the driver completion duration, this excludes trailing keyboard delay/roundtrip that can be blocked by a save after the final input.",
+    "rendererPrepareMaxMs": "Maximum wall time inside the renderer store save/autosave call before it returns. For async autosave this includes candidate preparation, synchronous invoke argument serialization/transfer and any synchronous callbacks; it is not pure JSON time. The old sync save also includes waiting for the native transaction.",
+    "nativeWallMaxMs": "Maximum native save/saveAsync wall time, excluding Electron argument encoding; async time includes cooperative yields.",
+    "nativeSliceMaxMs": "Maximum uninterrupted shared-generator step, including final all-file currency checking and atomic mutation; the baseline has no generator so this equals its maximum synchronous native transaction time.",
+    "inputMaxMs": "Maximum interval between actual dispatched native keyboard input events during 62 characters at a nominal 55 ms delay.",
+    "inputP95Ms": "95th percentile of actual keyboard input-event intervals within each run; medians/ranges summarize the three run-level values."
+  },
+  "scope": "Three alternating, independent paired runs against read-only 1.19 and final 1.20 production main/preload; native keyboard input and actual atomic filesystem saves on Linux Electron. No Windows execution. Input interarrival measures real dispatched input; renderer heartbeat alone is not input latency. Native wall time includes cooperative yields, while nativeSliceMaxMs measures the longest uninterrupted transaction segment. Source SHA-256 checks cover the active renderer/disk source and every disk note source in order.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "before": {
+        "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+        "samples": [
+          {
+            "pair": 1,
+            "file": "v31-vault-typing-corrected-before-1.json",
+            "typingMs": 4294.46,
+            "firstToLastInputMs": 4217.88,
+            "inputMaxMs": 309.43,
+            "inputP95Ms": 71.28,
+            "heartbeatMaxMs": 324.63,
+            "heartbeatP95Ms": 27.81,
+            "rendererPrepareMaxMs": 289.59,
+            "nativeWallMaxMs": 204.58,
+            "nativeSliceMaxMs": 204.58,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+              "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+            }
+          },
+          {
+            "pair": 2,
+            "file": "v31-vault-typing-corrected-before-2.json",
+            "typingMs": 4739.8,
+            "firstToLastInputMs": 4663.98,
+            "inputMaxMs": 371.63,
+            "inputP95Ms": 77.49,
+            "heartbeatMaxMs": 349.19,
+            "heartbeatP95Ms": 29.1,
+            "rendererPrepareMaxMs": 333.23,
+            "nativeWallMaxMs": 206.86,
+            "nativeSliceMaxMs": 206.86,
+            "nativeSaveCount": 3,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+              "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+            }
+          },
+          {
+            "pair": 3,
+            "file": "v31-vault-typing-corrected-before-3.json",
+            "typingMs": 4923.47,
+            "firstToLastInputMs": 4845.85,
+            "inputMaxMs": 420.95,
+            "inputP95Ms": 107.47,
+            "heartbeatMaxMs": 366.23,
+            "heartbeatP95Ms": 31.26,
+            "rendererPrepareMaxMs": 358.1,
+            "nativeWallMaxMs": 227.05,
+            "nativeSliceMaxMs": 227.05,
+            "nativeSaveCount": 3,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+              "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+            }
+          }
+        ],
+        "metrics": {
+          "typingMs": {
+            "samples": [
+              4294.46,
+              4739.8,
+              4923.47
+            ],
+            "median": 4739.8,
+            "min": 4294.46,
+            "max": 4923.47
+          },
+          "firstToLastInputMs": {
+            "samples": [
+              4217.88,
+              4663.98,
+              4845.85
+            ],
+            "median": 4663.98,
+            "min": 4217.88,
+            "max": 4845.85
+          },
+          "inputMaxMs": {
+            "samples": [
+              309.43,
+              371.63,
+              420.95
+            ],
+            "median": 371.63,
+            "min": 309.43,
+            "max": 420.95
+          },
+          "inputP95Ms": {
+            "samples": [
+              71.28,
+              77.49,
+              107.47
+            ],
+            "median": 77.49,
+            "min": 71.28,
+            "max": 107.47
+          },
+          "heartbeatMaxMs": {
+            "samples": [
+              324.63,
+              349.19,
+              366.23
+            ],
+            "median": 349.19,
+            "min": 324.63,
+            "max": 366.23
+          },
+          "heartbeatP95Ms": {
+            "samples": [
+              27.81,
+              29.1,
+              31.26
+            ],
+            "median": 29.1,
+            "min": 27.81,
+            "max": 31.26
+          },
+          "rendererPrepareMaxMs": {
+            "samples": [
+              289.59,
+              333.23,
+              358.1
+            ],
+            "median": 333.23,
+            "min": 289.59,
+            "max": 358.1
+          },
+          "nativeWallMaxMs": {
+            "samples": [
+              204.58,
+              206.86,
+              227.05
+            ],
+            "median": 206.86,
+            "min": 204.58,
+            "max": 227.05
+          },
+          "nativeSliceMaxMs": {
+            "samples": [
+              204.58,
+              206.86,
+              227.05
+            ],
+            "median": 206.86,
+            "min": 204.58,
+            "max": 227.05
+          }
+        }
+      },
+      "after": {
+        "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+        "samples": [
+          {
+            "pair": 1,
+            "file": "v31-vault-typing-corrected-after-1.json",
+            "typingMs": 4653.22,
+            "firstToLastInputMs": 4575.68,
+            "inputMaxMs": 236.75,
+            "inputP95Ms": 181.94,
+            "heartbeatMaxMs": 92.08,
+            "heartbeatP95Ms": 28.25,
+            "rendererPrepareMaxMs": 70.31,
+            "nativeWallMaxMs": 249.94,
+            "nativeSliceMaxMs": 141.21,
+            "nativeSaveCount": 3,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+              "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+            }
+          },
+          {
+            "pair": 2,
+            "file": "v31-vault-typing-corrected-after-2.json",
+            "typingMs": 4341.08,
+            "firstToLastInputMs": 4143.2,
+            "inputMaxMs": 217.72,
+            "inputP95Ms": 68.73,
+            "heartbeatMaxMs": 95,
+            "heartbeatP95Ms": 25.39,
+            "rendererPrepareMaxMs": 87.73,
+            "nativeWallMaxMs": 220.02,
+            "nativeSliceMaxMs": 111.03,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+              "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+            }
+          },
+          {
+            "pair": 3,
+            "file": "v31-vault-typing-corrected-after-3.json",
+            "typingMs": 4890.28,
+            "firstToLastInputMs": 4803.63,
+            "inputMaxMs": 355.99,
+            "inputP95Ms": 194.18,
+            "heartbeatMaxMs": 224.98,
+            "heartbeatP95Ms": 26.99,
+            "rendererPrepareMaxMs": 219.44,
+            "nativeWallMaxMs": 313.29,
+            "nativeSliceMaxMs": 175.42,
+            "nativeSaveCount": 3,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+              "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+            }
+          }
+        ],
+        "metrics": {
+          "typingMs": {
+            "samples": [
+              4653.22,
+              4341.08,
+              4890.28
+            ],
+            "median": 4653.22,
+            "min": 4341.08,
+            "max": 4890.28
+          },
+          "firstToLastInputMs": {
+            "samples": [
+              4575.68,
+              4143.2,
+              4803.63
+            ],
+            "median": 4575.68,
+            "min": 4143.2,
+            "max": 4803.63
+          },
+          "inputMaxMs": {
+            "samples": [
+              236.75,
+              217.72,
+              355.99
+            ],
+            "median": 236.75,
+            "min": 217.72,
+            "max": 355.99
+          },
+          "inputP95Ms": {
+            "samples": [
+              181.94,
+              68.73,
+              194.18
+            ],
+            "median": 181.94,
+            "min": 68.73,
+            "max": 194.18
+          },
+          "heartbeatMaxMs": {
+            "samples": [
+              92.08,
+              95,
+              224.98
+            ],
+            "median": 95,
+            "min": 92.08,
+            "max": 224.98
+          },
+          "heartbeatP95Ms": {
+            "samples": [
+              28.25,
+              25.39,
+              26.99
+            ],
+            "median": 26.99,
+            "min": 25.39,
+            "max": 28.25
+          },
+          "rendererPrepareMaxMs": {
+            "samples": [
+              70.31,
+              87.73,
+              219.44
+            ],
+            "median": 87.73,
+            "min": 70.31,
+            "max": 219.44
+          },
+          "nativeWallMaxMs": {
+            "samples": [
+              249.94,
+              220.02,
+              313.29
+            ],
+            "median": 249.94,
+            "min": 220.02,
+            "max": 313.29
+          },
+          "nativeSliceMaxMs": {
+            "samples": [
+              141.21,
+              111.03,
+              175.42
+            ],
+            "median": 141.21,
+            "min": 111.03,
+            "max": 175.42
+          }
+        }
+      },
+      "medianChangePercent": {
+        "typingMs": -1.83,
+        "firstToLastInputMs": -1.89,
+        "inputMaxMs": -36.29,
+        "inputP95Ms": 134.79,
+        "heartbeatMaxMs": -72.79,
+        "heartbeatP95Ms": -7.25,
+        "rendererPrepareMaxMs": -73.67,
+        "nativeWallMaxMs": 20.83,
+        "nativeSliceMaxMs": -31.74
+      }
+    },
+    {
+      "name": "eight-long",
+      "before": {
+        "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.19.0",
+        "samples": [
+          {
+            "pair": 1,
+            "file": "v31-vault-typing-corrected-before-1.json",
+            "typingMs": 3841.68,
+            "firstToLastInputMs": 3768.09,
+            "inputMaxMs": 103.35,
+            "inputP95Ms": 73.26,
+            "heartbeatMaxMs": 156.27,
+            "heartbeatP95Ms": 26.87,
+            "rendererPrepareMaxMs": 150.94,
+            "nativeWallMaxMs": 72.02,
+            "nativeSliceMaxMs": 72.02,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+              "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+            }
+          },
+          {
+            "pair": 2,
+            "file": "v31-vault-typing-corrected-before-2.json",
+            "typingMs": 4125.69,
+            "firstToLastInputMs": 4057.27,
+            "inputMaxMs": 269.48,
+            "inputP95Ms": 65.27,
+            "heartbeatMaxMs": 212.97,
+            "heartbeatP95Ms": 27.13,
+            "rendererPrepareMaxMs": 190.67,
+            "nativeWallMaxMs": 119.09,
+            "nativeSliceMaxMs": 119.09,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+              "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+            }
+          },
+          {
+            "pair": 3,
+            "file": "v31-vault-typing-corrected-before-3.json",
+            "typingMs": 3836.79,
+            "firstToLastInputMs": 3767.54,
+            "inputMaxMs": 141.94,
+            "inputP95Ms": 62.44,
+            "heartbeatMaxMs": 158.44,
+            "heartbeatP95Ms": 25.73,
+            "rendererPrepareMaxMs": 122.79,
+            "nativeWallMaxMs": 61.75,
+            "nativeSliceMaxMs": 61.75,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+              "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+            }
+          }
+        ],
+        "metrics": {
+          "typingMs": {
+            "samples": [
+              3841.68,
+              4125.69,
+              3836.79
+            ],
+            "median": 3841.68,
+            "min": 3836.79,
+            "max": 4125.69
+          },
+          "firstToLastInputMs": {
+            "samples": [
+              3768.09,
+              4057.27,
+              3767.54
+            ],
+            "median": 3768.09,
+            "min": 3767.54,
+            "max": 4057.27
+          },
+          "inputMaxMs": {
+            "samples": [
+              103.35,
+              269.48,
+              141.94
+            ],
+            "median": 141.94,
+            "min": 103.35,
+            "max": 269.48
+          },
+          "inputP95Ms": {
+            "samples": [
+              73.26,
+              65.27,
+              62.44
+            ],
+            "median": 65.27,
+            "min": 62.44,
+            "max": 73.26
+          },
+          "heartbeatMaxMs": {
+            "samples": [
+              156.27,
+              212.97,
+              158.44
+            ],
+            "median": 158.44,
+            "min": 156.27,
+            "max": 212.97
+          },
+          "heartbeatP95Ms": {
+            "samples": [
+              26.87,
+              27.13,
+              25.73
+            ],
+            "median": 26.87,
+            "min": 25.73,
+            "max": 27.13
+          },
+          "rendererPrepareMaxMs": {
+            "samples": [
+              150.94,
+              190.67,
+              122.79
+            ],
+            "median": 150.94,
+            "min": 122.79,
+            "max": 190.67
+          },
+          "nativeWallMaxMs": {
+            "samples": [
+              72.02,
+              119.09,
+              61.75
+            ],
+            "median": 72.02,
+            "min": 61.75,
+            "max": 119.09
+          },
+          "nativeSliceMaxMs": {
+            "samples": [
+              72.02,
+              119.09,
+              61.75
+            ],
+            "median": 72.02,
+            "min": 61.75,
+            "max": 119.09
+          }
+        }
+      },
+      "after": {
+        "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+        "samples": [
+          {
+            "pair": 1,
+            "file": "v31-vault-typing-corrected-after-1.json",
+            "typingMs": 3786.1,
+            "firstToLastInputMs": 3716.02,
+            "inputMaxMs": 119.83,
+            "inputP95Ms": 62.11,
+            "heartbeatMaxMs": 34.16,
+            "heartbeatP95Ms": 26.33,
+            "rendererPrepareMaxMs": 30.83,
+            "nativeWallMaxMs": 59.2,
+            "nativeSliceMaxMs": 27.9,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+              "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+            }
+          },
+          {
+            "pair": 2,
+            "file": "v31-vault-typing-corrected-after-2.json",
+            "typingMs": 3788.58,
+            "firstToLastInputMs": 3717.15,
+            "inputMaxMs": 124.63,
+            "inputP95Ms": 62.8,
+            "heartbeatMaxMs": 50.67,
+            "heartbeatP95Ms": 25.15,
+            "rendererPrepareMaxMs": 45.92,
+            "nativeWallMaxMs": 73.17,
+            "nativeSliceMaxMs": 26.59,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+              "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+            }
+          },
+          {
+            "pair": 3,
+            "file": "v31-vault-typing-corrected-after-3.json",
+            "typingMs": 3930.57,
+            "firstToLastInputMs": 3857.81,
+            "inputMaxMs": 165.03,
+            "inputP95Ms": 77.57,
+            "heartbeatMaxMs": 83.79,
+            "heartbeatP95Ms": 26.93,
+            "rendererPrepareMaxMs": 76.36,
+            "nativeWallMaxMs": 76.21,
+            "nativeSliceMaxMs": 38.69,
+            "nativeSaveCount": 2,
+            "sourceHashes": {
+              "algorithm": "sha256",
+              "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+              "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+              "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+            }
+          }
+        ],
+        "metrics": {
+          "typingMs": {
+            "samples": [
+              3786.1,
+              3788.58,
+              3930.57
+            ],
+            "median": 3788.58,
+            "min": 3786.1,
+            "max": 3930.57
+          },
+          "firstToLastInputMs": {
+            "samples": [
+              3716.02,
+              3717.15,
+              3857.81
+            ],
+            "median": 3717.15,
+            "min": 3716.02,
+            "max": 3857.81
+          },
+          "inputMaxMs": {
+            "samples": [
+              119.83,
+              124.63,
+              165.03
+            ],
+            "median": 124.63,
+            "min": 119.83,
+            "max": 165.03
+          },
+          "inputP95Ms": {
+            "samples": [
+              62.11,
+              62.8,
+              77.57
+            ],
+            "median": 62.8,
+            "min": 62.11,
+            "max": 77.57
+          },
+          "heartbeatMaxMs": {
+            "samples": [
+              34.16,
+              50.67,
+              83.79
+            ],
+            "median": 50.67,
+            "min": 34.16,
+            "max": 83.79
+          },
+          "heartbeatP95Ms": {
+            "samples": [
+              26.33,
+              25.15,
+              26.93
+            ],
+            "median": 26.33,
+            "min": 25.15,
+            "max": 26.93
+          },
+          "rendererPrepareMaxMs": {
+            "samples": [
+              30.83,
+              45.92,
+              76.36
+            ],
+            "median": 45.92,
+            "min": 30.83,
+            "max": 76.36
+          },
+          "nativeWallMaxMs": {
+            "samples": [
+              59.2,
+              73.17,
+              76.21
+            ],
+            "median": 73.17,
+            "min": 59.2,
+            "max": 76.21
+          },
+          "nativeSliceMaxMs": {
+            "samples": [
+              27.9,
+              26.59,
+              38.69
+            ],
+            "median": 27.9,
+            "min": 26.59,
+            "max": 38.69
+          }
+        }
+      },
+      "medianChangePercent": {
+        "typingMs": -1.38,
+        "firstToLastInputMs": -1.35,
+        "inputMaxMs": -12.2,
+        "inputP95Ms": -3.78,
+        "heartbeatMaxMs": -68.02,
+        "heartbeatP95Ms": -2.01,
+        "rendererPrepareMaxMs": -69.58,
+        "nativeWallMaxMs": 1.6,
+        "nativeSliceMaxMs": -61.26
+      }
+    }
+  ]
+}

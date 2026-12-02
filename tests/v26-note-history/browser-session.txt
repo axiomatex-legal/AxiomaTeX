@@ -1,0 +1,6 @@
+PASS Durable automatic versions show exact added/removed LaTeX with a compact modal
+PASS Named checkpoints are persisted and remain after reopening the application
+PASS A restored copy receives a new note ID and retains exact metadata and preamble
+PASS Stale source disables restoration until refreshed
+PASS A failed source commit leaves current content unchanged and recovery history available
+PASS Restore is an explicit confirmation and can recover the original source

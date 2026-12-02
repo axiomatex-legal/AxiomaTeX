@@ -1,0 +1,8 @@
+PASS first highlight creates immutable original and annotated vault copy
+PASS Annotation Note opens full feature editor and graph keeps distinct mandatory PDF origin
+PASS full LaTeX annotation edits save, appear in search and retain recoverable history
+PASS closing PDF preserves Annotation Note and opening its origin restores the PDF
+PASS mode switching and app reload retain local PDF and Annotation Note provenance
+PASS typeset annotated PDF export preserves highlights, exact LaTeX and rendered appendix
+PASS reimporting exported annotated PDF restores editable notes against its exact original
+PASS unfinished LaTeX keeps saved comments and offers explicit source-only PDF export

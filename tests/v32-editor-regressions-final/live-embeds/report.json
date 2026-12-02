@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "name": "Enter after an embed-only document keeps its source, new line, caret and undo/redo",
+      "ok": true
+    },
+    {
+      "name": "A final embed after prose stays after that prose on Enter, including repeated newlines",
+      "ok": true
+    },
+    {
+      "name": "Enter immediately after a middle embed changes only its exact boundary",
+      "ok": true
+    },
+    {
+      "name": "Protected full-document preamble and postlude survive end navigation, Enter and typing",
+      "ok": true
+    },
+    {
+      "name": "Arrow keys cross an atomic embed without changing source or selecting its control labels",
+      "ok": true
+    },
+    {
+      "name": "Adjacent embed cards retain an editable exact-source boundary",
+      "ok": true
+    },
+    {
+      "name": "Syntax, find, and gutters retain source offsets after a multiline embed card",
+      "ok": true
+    },
+    {
+      "name": "Synthetic caret line boxes never enter copied source or create gutter line numbers",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

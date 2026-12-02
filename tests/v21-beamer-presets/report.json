@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "scope": "Real bundled PDFLaTeX, title page and math/block slide for all seven presets; portable source with numbers off",
+  "networkAttempts": 0,
+  "checks": [
+    {
+      "name": "Madrid",
+      "pages": 2,
+      "status": 0,
+      "bytes": 129900,
+      "sourcePreserved": true
+    },
+    {
+      "name": "CambridgeUS",
+      "pages": 2,
+      "status": 0,
+      "bytes": 129738,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Boadilla",
+      "pages": 2,
+      "status": 0,
+      "bytes": 128110,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Berkeley",
+      "pages": 2,
+      "status": 0,
+      "bytes": 125094,
+      "sourcePreserved": true
+    },
+    {
+      "name": "AnnArbor",
+      "pages": 2,
+      "status": 0,
+      "bytes": 129775,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Singapore",
+      "pages": 2,
+      "status": 0,
+      "bytes": 129262,
+      "sourcePreserved": true
+    },
+    {
+      "name": "Warsaw",
+      "pages": 2,
+      "status": 0,
+      "bytes": 130453,
+      "sourcePreserved": true
+    },
+    {
+      "name": "standalone-source-with-slide-numbers-off",
+      "status": 0
+    }
+  ]
+}

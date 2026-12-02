@@ -1,0 +1,11 @@
+TOKENS [
+  { type: 'inline', env: undefined, complete: true },
+  { type: 'display', env: undefined, complete: true },
+  { type: 'environment', env: 'align', complete: true },
+  { type: 'environment', env: 'theorem', complete: true },
+  { type: 'environment', env: 'proof', complete: true },
+  { type: 'environment', env: 'claim', complete: true },
+  { type: 'environment', env: 'exercise', complete: true },
+  { type: 'environment', env: 'remark', complete: true }
+]
+RESULT 0 134397

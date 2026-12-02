@@ -1,0 +1,88 @@
+{
+  "working_root": "/workspace/scratch/506e895f2fdd/axiomatex-1.18.0",
+  "owner": "native_architecture",
+  "files": [
+    {
+      "path": "desktop/document-limits.cjs",
+      "bytes": 860,
+      "sha256": "f949ad916d6399fe110ccc27267475d072f4c53c0d01091541241991a9c575b6"
+    },
+    {
+      "path": "desktop/vault-store.cjs",
+      "bytes": 46974,
+      "sha256": "94ae0390bb532f8276d0b5455ba3fa0591eb7661e639d6966f6db4fb394ff484"
+    },
+    {
+      "path": "desktop/pdf-store.cjs",
+      "bytes": 37372,
+      "sha256": "34ccad4869efbe4074012fe93eb1fb0b5ef0e839cac9a96a32fba48308a97775"
+    },
+    {
+      "path": "desktop/note-history.cjs",
+      "bytes": 34127,
+      "sha256": "ff222f9193cfc40c684730e656abec827a592ecc95bca6ec4f2ecc764f7ef43a"
+    },
+    {
+      "path": "desktop/search-index.cjs",
+      "bytes": 2877,
+      "sha256": "a8caa7d3616276059ada7d715ff9654aad3d23bc50950ab543bd536dc5b67b0c"
+    },
+    {
+      "path": "desktop/search-index-worker.cjs",
+      "bytes": 4674,
+      "sha256": "565c8c561c16a52f46936ae3dc1859bd4231ec8be9fb219233874c2e400fe973"
+    },
+    {
+      "path": "app/src/main/assets/shared-latex-core.mjs",
+      "bytes": 4123,
+      "sha256": "801afb68d776d4a5b34cea6d2517a8c8fc9032c438a1809df6440d8db14dd777"
+    },
+    {
+      "path": "tests/native-document-limits-v29.test.cjs",
+      "bytes": 4890,
+      "sha256": "8022fa93e9cc0911c6753a91cc738e10185dc6b476fdc952aa23c0f215c49316"
+    },
+    {
+      "path": "tests/native-pdf-recovery-v29.test.cjs",
+      "bytes": 8368,
+      "sha256": "69a5742334668c790bb67b037a7130982043279371b505d4edf9981308be8c57"
+    },
+    {
+      "path": "tests/native-vault-registry-v29.test.cjs",
+      "bytes": 5545,
+      "sha256": "67d41154be6449fa11bd7cc2dfb85f08488489c03817a5ead3a20b44d276e6f7"
+    },
+    {
+      "path": "tests/note-history-context-v29.test.cjs",
+      "bytes": 7021,
+      "sha256": "d2cbad6b36371d5950f2b46122f6314eadd0a4d5475659c78753e1c38bf5ab30"
+    },
+    {
+      "path": "tests/native-vault.test.cjs",
+      "bytes": 15220,
+      "sha256": "148f6fedb706acbf9bf0bda7fa338d8efa09e6c3271330fc450f74ec83be0a82"
+    },
+    {
+      "path": "tests/note-history-v26.test.cjs",
+      "bytes": 16964,
+      "sha256": "d43d86e3d3bf148919d787a4d996de9e27014d62be8c1127f98d0ea5263a2b5a"
+    },
+    {
+      "path": "tests/native-pdf-store-v26.test.cjs",
+      "bytes": 19735,
+      "sha256": "9cbea1577503b2e2624a3386ee8bdc730449bfb5be99dcd06955db09f19322dd"
+    },
+    {
+      "path": "tools/vault-benchmark-v29.cjs",
+      "bytes": 5139,
+      "sha256": "339855af366fb4820f4f32d94d6957763ea346cc3f4b590cc676f2215be59e89"
+    },
+    {
+      "path": "tools/native-snapshot-benchmark-v29.cjs",
+      "bytes": 5558,
+      "sha256": "714d5f50f65e7af676b1437c44e6e2b9032b007add9aa46a7134df16f06c1781"
+    }
+  ],
+  "original_audit_files_unchanged": true,
+  "original_audit_files_checked": 16
+}

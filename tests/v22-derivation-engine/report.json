@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "networkAttempts": 0,
+  "checks": [
+    {
+      "name": "progressive",
+      "pages": 3,
+      "correctReveals": true
+    },
+    {
+      "name": "progressive standalone export",
+      "status": 0
+    },
+    {
+      "name": "frames",
+      "pages": 3,
+      "correctReveals": true
+    },
+    {
+      "name": "frames standalone export",
+      "status": 0
+    },
+    {
+      "name": "linked update retains slide explanations and 14pt override",
+      "status": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+✔ Live preserves every character of full documents while previewing body math (14.350581ms)
+✔ Identical equations use different cached images after macro redefinition (1.715166ms)
+✔ Old note layout stays A5 while full documents retain source settings (4.542938ms)
+✔ PDF layout override is inserted at actual document boundary, outside comments and macros (2.81438ms)
+✔ Note package declarations are hoisted without moving body macro redefinitions (3.250347ms)
+✔ Margin validation prevents an empty text region and rejects non-numeric values (0.609618ms)
+✔ A commented custom theorem does not suppress the default theorem (1.822039ms)
+✔ An unfinished full-document header waits without attempting a PDF (1.983628ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 739.390669

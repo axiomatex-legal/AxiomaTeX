@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "live: Find navigation is read-only; Replace current preserves the same nested IDs",
+      "ok": true
+    },
+    {
+      "name": "live: Replace All edits both sides and all nested bodies in one undoable transaction",
+      "ok": true
+    },
+    {
+      "name": "live: Broad regex capture edits preserve children and all saved appearance metadata",
+      "ok": true
+    },
+    {
+      "name": "source: Find navigation is read-only; Replace current preserves the same nested IDs",
+      "ok": true
+    },
+    {
+      "name": "source: Replace All edits both sides and all nested bodies in one undoable transaction",
+      "ok": true
+    },
+    {
+      "name": "source: Broad regex capture edits preserve children and all saved appearance metadata",
+      "ok": true
+    },
+    {
+      "name": "A single regex match changing two adjacent card bodies preserves both card identities",
+      "ok": true
+    },
+    {
+      "name": "Saved replacement source, offsets and original IDs survive reload",
+      "ok": true
+    },
+    {
+      "name": "Malformed replacement keeps every card editable, and Undo restores the valid LaTeX",
+      "ok": true
+    },
+    {
+      "name": "Real TeX nested cards end at body padding, with exact trailing source preserved",
+      "ok": true
+    },
+    {
+      "name": "Intentional TeX spacing remains a rendered fragment after the final nested child",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

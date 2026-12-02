@@ -1,0 +1,46 @@
+AXIOMATEX BRAND ASSETS & VISUAL IDENTITY LICENSE
+Copyright (c) 2026 Juan Samuel A. Ordonio. All Rights Reserved.
+
+Owner: Juan Samuel A. Ordonio (Publisher Display Name: SertackerTex)
+Contact: jaordonioaxiomatex@gmail.com
+Trademark Policy: TRADEMARKS.md (https://axiomatex-legal.github.io/axiomatex-legal/TRADEMARKS)
+
+1. SCOPE OF COVERED BRAND ASSETS
+While the software source code of AxiomaTeX is licensed under the GNU Affero
+General Public License, version 3.0 (AGPL-3.0-only; see LICENSE), the following
+visual identity and brand assets ("Brand Assets") are proprietary trademarks
+and copyrighted visual works of Juan Samuel A. Ordonio excluded from open
+brand reuse pursuant to GNU AGPL-3.0 Section 7(e) and TRADEMARKS.md:
+  - desktop/icon.ico
+  - desktop/icon.png
+  - desktop/icon.svg
+  - desktop/appx/StoreLogo.png
+  - desktop/appx/Square44x44Logo.png
+  - desktop/appx/Square150x150Logo.png
+  - desktop/appx/Wide310x150Logo.png
+  - desktop/appx/LargeTile.png
+  - Official Microsoft Store screenshots, Box Art, Poster Art, and marketing
+    graphics published by Juan Samuel A. Ordonio / SertackerTex.
+
+2. LIMITED PERSONAL REPOSITORY & LOCAL-BUILD PERMISSION (GITHUB FORK-SAFE)
+To ensure unrestricted exercise of your GNU AGPL-3.0 source-code freedoms,
+Juan Samuel A. Ordonio grants you a limited, non-exclusive, revocable,
+non-commercial copyright permission strictly to:
+  (a) clone or fork the official AxiomaTeX source repository on GitHub (or
+      another Git host) solely for personal study, code review, or preparing
+      contributions back to the official repository; and
+  (b) compile and run the repository locally on your own personal device solely
+      for private, non-redistributed testing or personal use.
+
+3. STRICT PROHIBITION ON REDISTRIBUTED OR COMMERCIAL USE OF BRAND ASSETS
+No permission or trademark license is granted to include, bundle, display, or
+distribute any Brand Asset (or confusingly similar derivative thereof) in:
+  (a) any publicly distributed, hosted, or commercially sold binary, installer,
+      portable archive, MSIX/APPX package, or web deployment (whether modified
+      or unmodified) not officially published by Juan Samuel A. Ordonio; or
+  (b) any third-party app-store listing, website, or promotional material.
+
+Anyone redistributing a fork or unofficial build under GNU AGPL-3.0 MUST remove
+and replace all Brand Assets listed in Section 1—along with the product name,
+package identity, application ID, and NSIS upgrade GUID—before building or
+distributing binaries, as detailed in TRADEMARKS.md.

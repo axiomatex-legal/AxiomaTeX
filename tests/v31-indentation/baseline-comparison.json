@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-04T05:13:31.932Z",
+  "conclusion": "Toolbar environment insertion lacked the current line prefix in both supplied 1.18 and delivered 1.19. Typed begin-plus-Enter already preserved it. The v31 patch changes only new simple environment-wrapper insertion.",
+  "records": [
+    {
+      "version": "1.18.0",
+      "typedEnter": "\t  \\begin{equation*}\n\t    \n\t  \\end{equation*}",
+      "toolbarInsertion": "\t  \\begin{equation*}\n\n\\end{equation*}\n",
+      "hashes": {
+        "editor-assist.mjs": "9e9ddde10c92e6b331da956327cb5c9cb656cc4d3d5f65238c82eb601b519686",
+        "editor.mjs": "8b4d3012fadbf18e42ad15b4bc692074dc66fd6995e1c342de262876fd87942f",
+        "snippets.mjs": "8e3ea86bc65e0124dab0c3cc008c4508564b28199d9d9cf6d5a7b33bc4344bc4",
+        "shortcut-manager.mjs": "57d7de4abb9e7d24c60c03b53033437891d53fca979f54029b2dab291ec410d6"
+      }
+    },
+    {
+      "version": "1.19.0",
+      "typedEnter": "\t  \\begin{equation*}\n\t    \n\t  \\end{equation*}",
+      "toolbarInsertion": "\t  \\begin{equation*}\n\n\\end{equation*}\n",
+      "hashes": {
+        "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70",
+        "editor.mjs": "c611a15c77c215778ffff5ed969df508d8277d8c1db970e1206d6fcd6ecb144c",
+        "snippets.mjs": "8e3ea86bc65e0124dab0c3cc008c4508564b28199d9d9cf6d5a7b33bc4344bc4",
+        "shortcut-manager.mjs": "57d7de4abb9e7d24c60c03b53033437891d53fca979f54029b2dab291ec410d6"
+      }
+    },
+    {
+      "version": "1.20.0",
+      "typedEnter": "\t  \\begin{equation*}\n\t    \n\t  \\end{equation*}",
+      "toolbarInsertion": "\t  \\begin{equation*}\n\t  \n\t  \\end{equation*}\n\t  ",
+      "hashes": {
+        "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70",
+        "editor.mjs": "c611a15c77c215778ffff5ed969df508d8277d8c1db970e1206d6fcd6ecb144c",
+        "snippets.mjs": "d8c5e437031dd2d9ab0539d15a11473a6461b13616989a9e8d9878dd0f9cd815",
+        "shortcut-manager.mjs": "8595714e09b53b5e86ea05e073c8bf1460e7719053d9d46847c86369879b2733"
+      }
+    }
+  ]
+}

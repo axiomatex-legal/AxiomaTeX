@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="axiomatex-title axiomatex-description">
+  <title id="axiomatex-title">AxiomaTeX</title>
+  <desc id="axiomatex-description">A soft-white, typeset-inspired A on a deep mauve rounded square. Two muted-mauve nodes joined across its crossbar represent linked notes.</desc>
+  <rect width="256" height="256" rx="56" fill="#463947"/>
+  <path d="M120 53H138L185 182Q188 190 199 190V199H143V190H151Q160 190 157 182L127 92L94 182Q91 190 101 190H108V199H57V190Q73 190 78 177Z" fill="#fafafa"/>
+  <path d="M97 151H153" fill="none" stroke="#d7d0d7" stroke-width="8"/>
+  <g fill="#d7d0d7">
+    <circle cx="97" cy="151" r="10"/>
+    <circle cx="153" cy="151" r="10"/>
+  </g>
+</svg>

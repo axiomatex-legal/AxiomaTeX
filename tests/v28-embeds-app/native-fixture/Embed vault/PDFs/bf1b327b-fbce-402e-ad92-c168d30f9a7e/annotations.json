@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "revision": "e29709a4a1fe8d4b4dddbeb1a80a99849240fb81935c034e5a0b35bdaa63ab56",
+  "document": {
+    "id": "bf1b327b-fbce-402e-ad92-c168d30f9a7e",
+    "kind": "pdf",
+    "title": "Chooser source",
+    "source": "",
+    "pdfDocument": {
+      "version": 1,
+      "fileName": "Chooser source.pdf",
+      "sha256": "784f1d14257e3cde01bfeba5660c009fdb952b7e6e624e420e7eb6f68aad5a22",
+      "pageCount": 1,
+      "annotations": []
+    },
+    "updatedAt": "2026-10-03T05:28:48.850Z"
+  },
+  "notes": []
+}

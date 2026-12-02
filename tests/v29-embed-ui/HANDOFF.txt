@@ -1,0 +1,118 @@
+AxiomaTeX 1.18: embeds, Markdown import and active resource handoff
+================================================================
+
+All implementation changes are in /workspace/scratch/506e895f2fdd/axiomatex-1.18.0.
+The original 1.17.0 source/executable/installer was not changed.
+
+Implemented fixes
+-----------------
+AXT-03: createStoreEmbedResolver retains its WeakMap/index architecture but also
+compares the individual note records with the cached record identities. A history
+restore that replaces one record inside the same array refreshes the resolver
+immediately. In-place source edits still reuse the title index and recalculate
+the existing dependency signatures. Current restored source and preamble reach
+both Live expansion and PDF expansion; changing panes or restarting is unnecessary.
+
+AXT-04: new pure active-resources.mjs exports activeAttachmentPaths(source) and
+collectActiveAttachmentPaths(vaultOrNotes,{history,projectFiles}). Resource roots
+are current source/preambles/shared declarations, historical note snapshots and
+effective preambles, and project files. Render note source owns its preamble;
+its unused separate preamble field is omitted. Original Markdown and other
+dormant metadata do not become required resources. Comments, verbatim families,
+texttt, verb/Verb/lstinline/mintinline, prose labels, and external URLs are excluded.
+Real image/link commands, complete path declarations at any local scope, and
+plain path arguments to custom commands remain conservative resource roots.
+The collector never executes TeX. Portable backup now reads project sources before
+the image batches. It retains the existing native read errors and current-vault
+checks after awaits. Native-backed tests prove that the normalized dotted-name
+import backs up, while a real missing historical resource still rejects without
+changing the current source, original Markdown, or existing PNG bytes.
+
+AXT-05: every newtheorem declaration also compares against the live global
+declaration map during recursive expansion. Conflicting nested siblings/cousins
+can no longer overwrite the earlier theorem's label/counter definition. Existing
+issue codes/messages and affected-content placeholders remain in use. Identical
+theorems hoist once; ordinary local macros remain locally scoped.
+
+AXT-10: makeEmbedReference constructs its exact source and then requires one
+complete embedRanges parse with the selected PDF directive. A raw percent or
+math delimiter cannot produce a successful but unusable chooser insertion. The
+existing workflow catch keeps the dialog, current source and callback state intact.
+
+PDF appearance
+--------------
+The PDF region uses dashed leaders above and below, locally scoped 0.30 gray,
+the inherited font family/size/style, and an unboxed underlined heading. Explicit
+text aliases are headings; otherwise the current source label is used. Numeric
+image dimensions remain source metadata rather than becoming a filename heading.
+Short underlined runs plus a locally ragged heading paragraph allow long words
+and multiword headings to wrap. TeX punctuation is escaped. xcolor is added only
+when a generated region needs color and no color/xcolor package was declared.
+Local float handling, pagination, source maps, identity, and include/omit gates
+remain unchanged. The Live button is now 'Heading & PDF'; callbacks/data actions
+remain the original ones. Live continues showing the actual source identity.
+
+Markdown improvements
+---------------------
+Quoted-comma aliases/apostrophes/comments in simple YAML frontmatter; inline
+footnotes; reference-style images; angle-bracket autolinks; nested callout fold
+state and source ranges after list indentation; multiline comments without fake
+headings/links/definitions; preserved code/raw TeX definition-like lines; table
+alignment/padding and non-dropping overflow cells; safe literal percent sequences
+inside link destinations. Original source text remains exact in metadata.
+
+Both renderer and desktop import use the shared 2,000,000 UTF-16 character /
+10,000-line document contract. The native Markdown reader also respects its 8 MiB
+byte bound. Batches preflight 2,000 files / 12 million original characters before
+conversion and still validate the final aggregate vault size before commit.
+Native reference-image discovery supports encoded paths and balanced parentheses;
+note/PDF embeds no longer generate false local-image discovery warnings.
+
+Root's new Render type is preserved by portable extras and remains local during
+restored-preamble materialization. No app/workspace routing or global CSS edits
+were made by this work. Root owns the desktop/main.cjs consumer of the new helper.
+
+Verification evidence
+---------------------
+tests/v29-embed-markdown-node.txt: 125 selected original/new Node tests passed;
+the final added custom-image-macro resource test separately passed (8/8 active
+resource tests). There are now 32 new Node tests in four v29 test files.
+tests/v29-embed-ui/report.json: 3/3 real Chromium workflow checks passed, with
+screenshots proving invalid labels retain source, edited headings keep identity
+and PDF choice, and same-array record replacement refreshes Live/PDF immediately.
+tests/v29-embed-engine/report.json: 7/7 actual bundled PDFLaTeX cases passed,
+all with zero overfull horizontal boxes. Covers 14.4-point inherited sans-serif,
+0.30 gray with host color restored, 400-character headings, escaped title
+punctuation, nested conflicting/identical theorems, custom document color support,
+and a combined common Markdown document. PDFs, logs, extracted text and PNGs
+are in that directory. The three representative PNGs were visually inspected.
+
+New user-facing compatibility documentation:
+docs/MARKDOWN-COMPATIBILITY-1.18.md (generic wording; no prohibited brand).
+It distinguishes supported conversions from preserved-raw/approximate forms:
+inline tags remain literal; named repeated footnotes are separate numbers;
+numeric image pixel sizing is not reproduced; strike uses italic plus warning;
+custom HTML/plugins do not run; non-PNG/JPEG media remain references; PDF originals
+require the managed-PDF import workflow. No unverified full-format parity claim.
+
+Files changed/added
+-------------------
+app/src/main/assets/embed-model.mjs
+app/src/main/assets/embed-integration.mjs
+app/src/main/assets/embed-ui.mjs
+app/src/main/assets/active-resources.mjs (new)
+app/src/main/assets/markdown-import-core.mjs
+app/src/main/assets/markdown-import.mjs
+app/src/main/assets/vault-backup-v26.mjs
+desktop/markdown-import.cjs (subsequently authorized by root)
+tests/native-markdown-v21.test.cjs (only obsolete size boundary updated)
+tests/embed-corrections-v29.test.mjs (new)
+tests/active-resources-v29.test.mjs (new)
+tests/markdown-compatibility-v29.test.mjs (new)
+tests/native-markdown-v29.test.cjs (new)
+tools/test-embed-engine-v29.mjs (new)
+tools/test-embed-ui-v29.mjs (new, shared browser-test-runtime helper)
+docs/MARKDOWN-COMPATIBILITY-1.18.md (new)
+
+Graph performance implementation and final measurements are documented separately in
+tests/v29-graph-resize/HANDOFF.txt.

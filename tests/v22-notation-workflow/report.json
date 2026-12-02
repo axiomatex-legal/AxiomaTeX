@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Real note PDF preview precedes an exact-token insertion; source note stays unchanged",
+      "ok": true
+    },
+    {
+      "name": "Failed save rolls target source and declarations back, retaining a working retry",
+      "ok": true
+    },
+    {
+      "name": "Changed incoming note cannot apply an obsolete compiled candidate",
+      "ok": true
+    },
+    {
+      "name": "Changed target preamble and project revision each invalidate approval",
+      "ok": true
+    },
+    {
+      "name": "First native project read compiles, while later external file revisions block Apply",
+      "ok": true
+    },
+    {
+      "name": "A changed title or layout invalidates the compiled full-document preview",
+      "ok": true
+    },
+    {
+      "name": "Excerpt uses prior source declarations; replacement is an explicit option",
+      "ok": true
+    },
+    {
+      "name": "Beamer frame preview and insertion retain its frames and presentation envelope",
+      "ok": true
+    },
+    {
+      "name": "Force-closing a pending preview discards late completion and cannot apply",
+      "ok": true
+    },
+    {
+      "name": "Failed compilation preserves the log and never enables insertion",
+      "ok": true
+    },
+    {
+      "name": "Custom dark appearance reaches every modal surface and preserves readable controls",
+      "ok": true
+    },
+    {
+      "name": "Dialog uses a single column on narrow displays without horizontal overflow",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

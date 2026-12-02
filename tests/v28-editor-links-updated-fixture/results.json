@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "name": "Closed links paint on typing without a typesetter response",
+      "ok": true,
+      "typesetterResponses": 0
+    },
+    {
+      "name": "Plain and aliased links use exact callback targets and source offsets",
+      "ok": true
+    },
+    {
+      "name": "Keyboard links follow with Enter and edit with Alt+Enter",
+      "ok": true
+    },
+    {
+      "name": "Range selection and clipboard preserve source across atom labels",
+      "ok": true
+    },
+    {
+      "name": "Programmatic source navigation reveals an alias at its exact range",
+      "ok": true
+    },
+    {
+      "name": "Replacement wraps a selected range and retains inner selection",
+      "ok": true
+    },
+    {
+      "name": "Math atoms and link atoms coexist without source loss",
+      "ok": true
+    },
+    {
+      "name": "Composition text is not repainted before composition ends",
+      "ok": true
+    },
+    {
+      "name": "Reveal scroll stays within its editor viewport",
+      "ok": true
+    },
+    {
+      "name": "Focused keyboard links survive a background repaint",
+      "ok": true
+    },
+    {
+      "name": "Saving a link dialog returns typing to the inserted link end",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

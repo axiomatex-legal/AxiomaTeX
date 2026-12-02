@@ -1,0 +1,5 @@
+PASS Shared annotation compiler preserves custom packages, class, inherited preamble, image, identity and layout
+PASS PDF text highlights from Annotation Notes survive their separately compiled appendix PDFs
+PASS Compiler reports real LaTeX diagnostics and blocks changed vaults and cancelled exports
+PASS Actual background worker exports compiled notes without detaching caller bytes or blocking UI timers
+PASS Background worker cancellation terminates the job and malformed data returns an actionable error

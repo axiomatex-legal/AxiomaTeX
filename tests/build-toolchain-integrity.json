@@ -1,0 +1,39 @@
+{
+  "mode": "official-distributions",
+  "electronArchiveSha256": "4021363e3090d67a144ebedb90765cf193b0e61f300c519c83f0174502a481da",
+  "nsis": {
+    "toolset": "1.2.1",
+    "compiler": "3.12"
+  },
+  "sevenZip": "23.01+dfsg-11",
+  "downloads": {
+    "electron-v44.2.0-win32-x64.zip": {
+      "url": "https://github.com/electron/electron/releases/download/v44.2.0/electron-v44.2.0-win32-x64.zip",
+      "sha256": "4021363e3090d67a144ebedb90765cf193b0e61f300c519c83f0174502a481da",
+      "bytes": 158199548,
+      "retrievedFrom": "verified-cache"
+    },
+    "nsis-bundle-3.12.tar.gz": {
+      "url": "https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis%401.2.1/nsis-bundle-3.12.tar.gz",
+      "sha256": "56997fdefe25e7928a1a68b4583d08b240b66cf660234053b20131a74cc082f4",
+      "bytes": 4337619,
+      "retrievedFrom": "verified-cache"
+    },
+    "7zip.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/7/7zip/7zip_23.01+dfsg-11_amd64.deb",
+      "sha256": "0f79450d81e64326a862a8645ae1613890e486115101e51e41ca07d929388d87",
+      "bytes": 1846156,
+      "retrievedFrom": "verified-cache"
+    }
+  },
+  "npm": {
+    "dependencySource": "Project node_modules copied into the isolated build",
+    "packageLockSha256": "0e6c194ba867fef600fc29bbeb75ed80d9f6695bc7236bfcee1fb7127b0beb60",
+    "electronBuilder": {
+      "version": "26.15.3",
+      "integrity": "sha512-a1KM5heqS3gQCZzizXEI8RjJy3QVogULPdeSknt76uLDpBIW/HDGsMg/XgP0riP6PI9COsRvFITKKGDqA8fJxA=="
+    }
+  },
+  "windowsExecutionPerformed": true,
+  "verifiedAt": "2026-12-02T14:29:26.813Z"
+}

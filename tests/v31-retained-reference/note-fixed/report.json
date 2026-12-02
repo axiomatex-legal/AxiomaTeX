@@ -1,0 +1,110 @@
+{
+  "project": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "mode": "notes",
+  "hashes": {
+    "typesetter.mjs": "5816c5efdf23eb8b1a32cc16cdda539f58cf9ee760ccf0451e5021670c7d3281",
+    "app.mjs": "aa4d64277157db6aa439d402aa902b7a495a8c6e5fbdedfe94065d376e6d3ac6"
+  },
+  "errors": [],
+  "failed": {
+    "retained": true,
+    "documents": 4
+  },
+  "final": {
+    "states": [
+      "ready",
+      "ready"
+    ],
+    "documents": 4,
+    "fragment": {
+      "start": 8113.800000000745,
+      "labelAux": true,
+      "tokens": [
+        "\\ref{eq:retained}",
+        "\\begin{equation}\\label{eq:retained} E=mc^2\\end{equation}"
+      ],
+      "referenceText": "1",
+      "end": 8831.400000000373
+    },
+    "navigation": {
+      "count": 1,
+      "frameId": null
+    }
+  },
+  "reproduced": false,
+  "ok": true,
+  "events": {
+    "documents": [
+      {
+        "start": 1370.699999999255,
+        "status": 0,
+        "end": 4177.300000000745
+      },
+      {
+        "start": 1376.5999999996275,
+        "status": 0,
+        "end": 4100.9000000003725
+      },
+      {
+        "start": 6209.4000000003725,
+        "status": 1,
+        "end": 6550.9000000003725
+      },
+      {
+        "start": 6219.9000000003725,
+        "status": 1,
+        "end": 6518.4000000003725
+      }
+    ],
+    "fragments": [
+      {
+        "start": 4177.5,
+        "labelAux": true,
+        "tokens": [
+          "\\ref{eq:retained}",
+          "\\begin{equation}\\label{eq:retained} E=mc^2\\end{equation}"
+        ],
+        "referenceText": "1",
+        "end": 4832.9000000003725
+      },
+      {
+        "start": 6518.699999999255,
+        "labelAux": false,
+        "tokens": [
+          "\\ref{eq:retained}",
+          "\\begin{equation}\\label{eq:retained} E=mc^2\\end{equation}"
+        ],
+        "error": "This expression has an unresolved reference. Compile a complete note with a matching \\label before previewing the reference.\nThis is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/article.cls\nDocument Class: article 2023/05/17 v1.4n Standard LaTeX document class\n(/tex/size12.clo)) (/tex/fontenc.sty) (/tex/inputenc.sty) (/tex/lmodern.sty)\n(/tex/xcolor.sty (/tex/color.cfg) (/tex/pdftex.def) (/tex/mathcolor.ltx))\n(/tex/graphicx.sty (/tex/keyval.sty) (/tex/graphics.sty (/tex/trig.sty)\n(/tex/graphics.cfg))) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty) (/tex/cancel.sty)\n(/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty) (/tex/tensor.sty)\n(/tex/stmaryrd.sty) (/tex/t1lmr.fd) (/tex/l3backend-pdftex.def)\nNo file main.aux.\n(/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n)\nAXIOM-FRAGMENT-0\n\nLaTeX Warning: Reference `eq:retained' on page 1 undefined on input line 48.\n\nAXIOM-SIZE-0:12.75pt:10.14995pt:4.35004pt\n[1{/tex/pdftex.map}]\nAXIOM-FRAGMENT-1\n(/tex/ot1lmr.fd) (/tex/omllmm.fd) (/tex/omslmsy.fd) (/tex/omxlmex.fd)\n(/tex/umsa.fd) (/tex/umsb.fd) (/tex/uesint.fd) (/tex/Ustmry.fd)\nAXIOM-SIZE-1:190.3957pt:28.49037pt:0.0pt\n[1] (main.aux)\n\nLaTeX Warning: There were undefined references.\n\n\nLaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.\n\n ){/tex/lm-rm.enc}{/tex/lm-mathit.enc}{/tex/lm-ec.enc}</tex/lmbx12.pfb></tex/lm\nmi12.pfb></tex/lmr12.pfb></tex/lmr8.pfb>\nOutput written on main.pdf (2 pages, 67523 bytes).\nTranscript written on main.log.\n",
+        "end": 6712.5
+      },
+      {
+        "start": 6712.5999999996275,
+        "labelAux": false,
+        "tokens": [
+          "\\ref{eq:retained}"
+        ],
+        "error": "This expression has an unresolved reference. Compile a complete note with a matching \\label before previewing the reference.\nThis is pdfTeX, Version 3.14159265-2.6-1.40.21 (SwiftLaTeX PDFTeX 0.3.0) (preloaded format=swiftlatexpdftex)\nentering extended mode\n(main.tex\nLaTeX2e <2023-11-01> patch level 1\nL3 programming layer <2024-01-22>\n(/tex/article.cls\nDocument Class: article 2023/05/17 v1.4n Standard LaTeX document class\n(/tex/size12.clo)) (/tex/fontenc.sty) (/tex/inputenc.sty) (/tex/lmodern.sty)\n(/tex/xcolor.sty (/tex/color.cfg) (/tex/pdftex.def) (/tex/mathcolor.ltx))\n(/tex/graphicx.sty (/tex/keyval.sty) (/tex/graphics.sty (/tex/trig.sty)\n(/tex/graphics.cfg))) (/tex/amsmath.sty\nFor additional information on amsmath, use the `?' option.\n(/tex/amstext.sty (/tex/amsgen.sty)) (/tex/amsbsy.sty) (/tex/amsopn.sty))\n(/tex/amssymb.sty (/tex/amsfonts.sty)) (/tex/amsthm.sty) (/tex/mathtools.sty\n(/tex/calc.sty) (/tex/mhsetup.sty)) (/tex/bm.sty) (/tex/cancel.sty)\n(/tex/braket.sty) (/tex/slashed.sty) (/tex/esint.sty) (/tex/tensor.sty)\n(/tex/stmaryrd.sty) (/tex/t1lmr.fd) (/tex/l3backend-pdftex.def)\nNo file main.aux.\n(/tex/supp-pdf.mkii\n[Loading MPS to PDF converter (version 2006.09.02).]\n)\nAXIOM-FRAGMENT-0\n\nLaTeX Warning: Reference `eq:retained' on page 1 undefined on input line 48.\n\nAXIOM-SIZE-0:12.75pt:10.14995pt:4.35004pt\n[1{/tex/pdftex.map}] (main.aux)\n\nLaTeX Warning: There were undefined references.\n\n ){/tex/lm-ec.enc}</tex/lmbx12.pfb>\nOutput written on main.pdf (1 page, 21559 bytes).\nTranscript written on main.log.\n",
+        "end": 6915.300000000745
+      },
+      {
+        "start": 6915.300000000745,
+        "labelAux": false,
+        "tokens": [
+          "\\begin{equation}\\label{eq:retained} E=mc^2\\end{equation}"
+        ],
+        "end": 7444.699999999255
+      },
+      {
+        "start": 8113.800000000745,
+        "labelAux": true,
+        "tokens": [
+          "\\ref{eq:retained}",
+          "\\begin{equation}\\label{eq:retained} E=mc^2\\end{equation}"
+        ],
+        "referenceText": "1",
+        "end": 8831.400000000373
+      }
+    ],
+    "busy": 0
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "Full app restores colliding PDF and annotation identities without changing existing notes or originals",
+      "ok": true
+    },
+    {
+      "name": "Restored native PDF copies preserve highlights, exact editable comments and remapped PDF links",
+      "ok": true
+    },
+    {
+      "name": "Historical annotation source, attachment and mandatory PDF origin restore under the new identities",
+      "ok": true
+    },
+    {
+      "name": "Exported restored vault contains originals, all source comments, images and history",
+      "ok": true
+    },
+    {
+      "name": "Old JSON backups still import successfully",
+      "ok": true
+    },
+    {
+      "name": "Corrupt history fails preflight without adding notes or managed PDF originals",
+      "ok": true
+    },
+    {
+      "name": "Failed final vault save rolls back imported notes and discards newly staged PDF originals",
+      "ok": true
+    },
+    {
+      "name": "Reading presets retain four cards with the requested simple intro and no Evidence section",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "engine": "Actual Chromium app and filesystem VaultStore, PDFStore worker, NoteHistory. No native Windows execution."
+}

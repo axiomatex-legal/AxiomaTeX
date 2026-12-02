@@ -1,0 +1,343 @@
+{
+  "ok": true,
+  "scope": "Real bundled PDFLaTeX, embedded-font PDF.js text, bounded production preview and source mapping. Initial fixture discovery reads text/operator lists without rasterization.",
+  "checks": [
+    {
+      "name": "initial display does not rasterize the long document",
+      "ok": true,
+      "painted": [
+        1,
+        2
+      ],
+      "pages": 25
+    },
+    {
+      "name": "an explicit endpoint request awaits its direct physical neighbors",
+      "ok": true,
+      "endpoint": 7,
+      "registered": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "neighbor preparation scrolls only the requested page",
+      "ok": true,
+      "scrolls": [
+        7
+      ]
+    },
+    {
+      "name": "neighbor preparation does not recursively rasterize the document",
+      "ok": true,
+      "painted": [
+        7,
+        6,
+        8
+      ],
+      "context": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "source selection highlights both halves of the real cross-page word",
+      "ok": true,
+      "count": 2,
+      "failures": []
+    },
+    {
+      "name": "required physical word page remains registered",
+      "ok": true,
+      "page": 6
+    },
+    {
+      "name": "each real printed word part resolves to its exact source occurrence",
+      "ok": true,
+      "part": "hyphen-",
+      "page": 6,
+      "hitStart": 515,
+      "expectedStart": 515
+    },
+    {
+      "name": "required physical word page remains registered",
+      "ok": true,
+      "page": 7
+    },
+    {
+      "name": "each real printed word part resolves to its exact source occurrence",
+      "ok": true,
+      "part": "ation",
+      "page": 7,
+      "hitStart": 515,
+      "expectedStart": 515
+    },
+    {
+      "name": "at high zoom the preceding page is outside the observer margin",
+      "ok": true,
+      "previousBottom": -163.09375,
+      "rootTop": 66,
+      "height": 190
+    },
+    {
+      "name": "scroll arrival prepares direct neighbors without an explicit source request",
+      "ok": true,
+      "registered": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "an already-visible endpoint keeps exact cross-page source navigation",
+      "ok": true,
+      "count": 2,
+      "requests": 0
+    },
+    {
+      "name": "following-font source endpoints find the previous page’s exact word",
+      "ok": true,
+      "count": 1,
+      "endpoint": 10,
+      "inkPages": [
+        9
+      ]
+    },
+    {
+      "name": "required physical word page remains registered",
+      "ok": true,
+      "page": 9
+    },
+    {
+      "name": "each real printed word part resolves to its exact source occurrence",
+      "ok": true,
+      "part": "italic",
+      "page": 9,
+      "hitStart": 562,
+      "expectedStart": 562
+    },
+    {
+      "name": "successive distant navigation keeps a bounded cache and two raster jobs",
+      "ok": true,
+      "cached": 8,
+      "peakRasterJobs": 2,
+      "registered": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "failures": [],
+  "fixture": {
+    "status": 0,
+    "pages": 25,
+    "source": "\\documentclass[10pt]{article}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage[paperwidth=80mm,paperheight=50mm,textwidth=44pt,textheight=11pt,top=12mm,left=8mm,noheadfoot]{geometry}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0pt}\n\\clubpenalty=0\n\\widowpenalty=0\n\\brokenpenalty=0\n\\hyphenpenalty=0\n\\pretolerance=-1\n\\hyphenation{hy-phen-ation}\n\\begin{document}\nSome hyphenation appears naturally.\\par\n\\emph{alpha italic \\textnormal{upright} later}\\par\nSome hyphenation appears naturally.\\par\n\\emph{alpha italic \\textnormal{upright} later}\\par\nSome hyphenation appears naturally.\\par\n\\emph{alpha italic \\textnormal{upright} later}\\par\nSome hyphenation appears naturally.\\par\n\\emph{alpha italic \\textnormal{upright} later}\\par\nSome hyphenation appears naturally.\\par\n\\emph{alpha italic \\textnormal{upright} later}\\par\n\\end{document}\n",
+    "split": {
+      "entry": {
+        "id": 9,
+        "start": 515,
+        "end": 526,
+        "kind": "text",
+        "expected": "hyphenation",
+        "exact": true,
+        "endOnly": true
+      },
+      "startPage": 6,
+      "endPage": 7,
+      "parts": [
+        "hyphen-",
+        "ation"
+      ]
+    },
+    "fontBoundary": {
+      "entry": {
+        "id": 13,
+        "start": 562,
+        "end": 568,
+        "kind": "text",
+        "expected": "italic",
+        "exact": true,
+        "endOnly": true,
+        "followingFont": true
+      },
+      "inkPage": 9,
+      "endpointPage": 10
+    },
+    "cross": [
+      {
+        "entry": {
+          "id": 1,
+          "start": 424,
+          "end": 435,
+          "kind": "text",
+          "expected": "hyphenation",
+          "exact": true,
+          "endOnly": true
+        },
+        "pages": [
+          1,
+          2
+        ],
+        "end": 2
+      },
+      {
+        "entry": {
+          "id": 5,
+          "start": 471,
+          "end": 477,
+          "kind": "text",
+          "expected": "italic",
+          "exact": true,
+          "endOnly": true,
+          "followingFont": true
+        },
+        "pages": [
+          4
+        ],
+        "end": 5
+      },
+      {
+        "entry": {
+          "id": 9,
+          "start": 515,
+          "end": 526,
+          "kind": "text",
+          "expected": "hyphenation",
+          "exact": true,
+          "endOnly": true
+        },
+        "pages": [
+          6,
+          7
+        ],
+        "end": 7
+      },
+      {
+        "entry": {
+          "id": 13,
+          "start": 562,
+          "end": 568,
+          "kind": "text",
+          "expected": "italic",
+          "exact": true,
+          "endOnly": true,
+          "followingFont": true
+        },
+        "pages": [
+          9
+        ],
+        "end": 10
+      },
+      {
+        "entry": {
+          "id": 17,
+          "start": 606,
+          "end": 617,
+          "kind": "text",
+          "expected": "hyphenation",
+          "exact": true,
+          "endOnly": true
+        },
+        "pages": [
+          11,
+          12
+        ],
+        "end": 12
+      },
+      {
+        "entry": {
+          "id": 21,
+          "start": 653,
+          "end": 659,
+          "kind": "text",
+          "expected": "italic",
+          "exact": true,
+          "endOnly": true,
+          "followingFont": true
+        },
+        "pages": [
+          14
+        ],
+        "end": 15
+      },
+      {
+        "entry": {
+          "id": 25,
+          "start": 697,
+          "end": 708,
+          "kind": "text",
+          "expected": "hyphenation",
+          "exact": true,
+          "endOnly": true
+        },
+        "pages": [
+          16,
+          17
+        ],
+        "end": 17
+      },
+      {
+        "entry": {
+          "id": 29,
+          "start": 744,
+          "end": 750,
+          "kind": "text",
+          "expected": "italic",
+          "exact": true,
+          "endOnly": true,
+          "followingFont": true
+        },
+        "pages": [
+          19
+        ],
+        "end": 20
+      },
+      {
+        "entry": {
+          "id": 33,
+          "start": 788,
+          "end": 799,
+          "kind": "text",
+          "expected": "hyphenation",
+          "exact": true,
+          "endOnly": true
+        },
+        "pages": [
+          21,
+          22
+        ],
+        "end": 22
+      },
+      {
+        "entry": {
+          "id": 37,
+          "start": 835,
+          "end": 841,
+          "kind": "text",
+          "expected": "italic",
+          "exact": true,
+          "endOnly": true,
+          "followingFont": true
+        },
+        "pages": [
+          24
+        ],
+        "end": 25
+      }
+    ]
+  },
+  "errors": [],
+  "requests": []
+}

@@ -1,0 +1,209 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,xcolor,graphicx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newbox\AxiomBox
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+
+\usepackage{relsize}
+\newcommand{\eps}{\varepsilon}
+
+
+\usepackage{xcolor}
+\makeatletter
+\@ifundefined{theorem}{\newtheorem*{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\newtheorem*{lemma}{Lemma}}{}
+\@ifundefined{proposition}{\newtheorem*{proposition}{Proposition}}{}
+\@ifundefined{corollary}{\newtheorem*{corollary}{Corollary}}{}
+\@ifundefined{claim}{\newtheorem*{claim}{Claim}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\newtheorem*{definition}{Definition}}{}
+\@ifundefined{example}{\newtheorem*{example}{Example}}{}
+\@ifundefined{exercise}{\newtheorem*{exercise}{Exercise}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\newtheorem*{remark}{Remark}}{}
+\theoremstyle{plain}
+\makeatother
+% Live previews box each fragment. Keep figures and captions in that box instead
+% of asking TeX to float them to another page. Full PDFs retain normal floats.
+\makeatletter
+% Imported report/book headings can also be read in the article-based Live
+% preview. A real document still uses its own class and numbering on export.
+\@ifundefined{chapter}{\newcommand{\chapter}{\section}}{}
+\renewenvironment{figure}[1][]{\par\def\@captype{figure}\centering}{\par}
+\renewenvironment{figure*}[1][]{\par\def\@captype{figure}\centering}{\par}
+\renewenvironment{table}[1][]{\par\def\@captype{table}}{\par}
+\renewenvironment{table*}[1][]{\par\def\@captype{table}}{\par}
+\renewcommand{\fnum@figure}{\figurename}
+\renewcommand{\fnum@table}{\tablename}
+\makeatother
+\setlength{\textheight}{480pt}
+\begin{document}
+\pdfhorigin=0pt\pdfvorigin=0pt
+
+\typeout{AXIOM-FRAGMENT-0}
+
+\setbox\AxiomBox=\vbox{\color[HTML]{000000}\hsize=418.75pt\linewidth=418.75pt\textwidth=418.75pt\linespread{1.365517}\selectfont\raggedright\emergencystretch=2em\parskip=.6\baselineskip\noindent
+\begin{enumerate}
+  \item Any countable set has outer measure zero. 
+    \begin{proof}
+        Let $A$ be a countable set. 
+        
+        
+        \textbf{Case 1: $A$ is countably infinite.}
+        
+        Let $A = \{a_{k} \mid k \in \mathbb{N}\}$. We again show that $\forall \eps > 0$, we have $0 \leq m^{\ast}(A) < \eps$. 
+        
+        
+        Take the following
+          \begin{equation*}
+I_{k} = \left(a_{k} - \frac{\eps}{2^{k+2}}, a_{k} + \frac{\eps}{2^{k+2}}\right) \qquad \text{for all } k \in \mathbb{N}.
+\end{equation*}
+Note that for all $k \in \mathbb{N}$, $a_{k} \in I_{k}$ and so, we have
+\begin{equation*}
+A = \bigcup_{k=1}^{\infty} \{a_{k}\} \subseteq \bigcup_{k=1}^{\infty} I_{k}
+\end{equation*}
+and by following the previous arguments, we have
+\begin{equation*}
+\sum_{k=1}^{\infty}\ell(I_{k}) = \frac{\eps}{2}.
+\end{equation*}
+Similar to the proof of $m^{\ast}(\emptyset) = 0$, we also get 
+\begin{equation*}
+m^{\ast}(A) = 0 \qquad \text{for all countable $A$}.
+\end{equation*}
+
+
+\textbf{Case 2: $A$ is finite.}
+
+
+Consider $A \cup \mathbb{N}$. from the monoticity of outer measure $m^{\ast}$ and the previous case, we know that
+\begin{equation*}
+0 \leq m^{\ast}(A) \leq m^{\ast}(A \cup \mathbb{N}) = 0.
+\end{equation*}
+Hence, we have shown that $m^{\ast}(A) = 0$.
+
+\end{proof}
+
+  \item The outer measure of an interval is its length.
+  
+  \begin{proof}
+Let $I$ be an interval.
+
+
+\textbf{Case 1: Let $I$ be a closed and bounded interval, say $I = [a,b], a < b$.}
+
+We need to show that $m^{\ast}(I) = b-a$. 
+
+Let as first show that $m^{\ast}(I) \leq b-a$. Let $\eps > 0$. Construct
+\begin{equation*}
+I_{1} = \left(a - \frac{\eps}{4}, b + \frac{\eps}{4}\right) \qquad \text{and} \qquad I_{k} = \left(-\frac{\eps}{2^{k+2}}, \frac{\eps}{2^{k+2}}\right), k \geq 2.
+\end{equation*}
+
+So $ I \subseteq I_{1}$, and hence, we have
+\begin{equation*}
+I \subseteq \bigcup_{k=1}^{\infty}I_{k}.
+\end{equation*}
+Moreover, we have
+
+\begin{align*}
+\sum_{k=1}^{\infty}\ell(I_{k}) &= \ell(I_{1}) + \sum_{k=2}^{\infty}\ell(I_{k})\\
+&= \left(b+\frac{\eps}{4}\right) - \left(a - \frac{\eps}{4}\right) + \sum_{k=2}^\infty \frac{\eps}{2^{k+1}}\\
+&= b-a + \frac{\eps}{2} + \frac{\eps}{4}\\
+&= b-a + \frac{3\eps}{4}.
+\end{align*}
+Then $\mathlarger{b-a + \frac{3\eps}{4} \in \bigstar_{I}}$. Hence, we have for all $\eps > 0$,
+\begin{align*}
+\inf{\bigstar_{I}} &\leq b-a + \frac{3\eps}{4}\\
+m^{\ast}(I) &\leq b-a + \frac{3\eps}{4}
+\end{align*}
+Taking the limit as $\eps \rightarrow 0$, we obtain
+\begin{equation*}
+m^{\ast}(I) \leq b-a.
+\end{equation*}
+Now, it remains to show that $m^{\ast}(I) \geq b-a$. One way is to show that $b-a$ is a lower bound of $\bigstar_{I}$. (Note that $m^{\ast}(I) = \inf{\bigstar_{I}}$)
+
+That is, we show that for all $r \in \bigstar_{I}, r \geq b-a$. 
+
+
+Let $r \in \bigstar_{I}$. So, there exists an $\{I_{k}\}$, a collection of nonempty open bounded interavls, such that
+\begin{equation*}
+I \subseteq \bigcup_{k=1}^{\infty} I_{k} \qquad \text{and} \qquad r = \sum_{k=1}^{\infty}\ell(I_{k})
+\end{equation*}
+
+Recall the following: 
+
+\par\begingroup
+\begin{quote}
+\csname @ifundefined\endcsname{color}{}{\color[gray]{0.30}}
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\nobreak\smallskip{\raggedright\noindent \underline{Heine-Borel} \underline{Theorem} \underline{and} \underline{compact} \underline{sets}\par}\nobreak\smallskip
+
+\begin{theorem}[Heine-Borel Theorem]
+A subset of $\mathbb{R}^{n}$ is compact if and only if it is closed and bounded.
+\end{theorem}
+
+Note that $K$ is compact if every open cover has a finite subcover
+
+\par\smallskip
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\end{quote}
+\endgroup\par
+
+
+Hence, $I$ is compact and this implies that $\mathlarger{\{I_{k}\}_{k=1}^{\infty}}$ has a finite subcover. Let us denote this finite subcover by $\mathlarger{\{I_{k}\}_{k=1}^{N}}$. That is,
+
+\begin{equation*}
+I = [a,b] \subseteq \bigcup_{k=1}^{N}I_{k}
+\end{equation*}
+Observe that $\mathlarger{a \in I \subseteq \bigcup_{k=1}^{N}I_{k}}$. Thus, there exists an interval in $\mathlarger{\{I_{k}\}_{k=1}^{N}}$, which we will denote by $(a_{1}, b_{1})$ such that
+\begin{equation*}
+a \in (a_{1}, b_{1}) \quad \text{ or } \quad a_{1} < a < b_{1}
+\end{equation*}
+
+If $b \leq b_{1}$, then  $b-a \leq b_{1} - a_{1}$. Since $(a_{1}, b_{1})$ is one of the $I_{k}'s$, we have
+\begin{align*}
+(a_{1}, b_{1}) &= \ell\left((a_{1}, b_{1})\right)\\
+&\leq \sum_{k=1}^{\infty} \ell(I_{k})\\
+&= r.
+\end{align*}
+
+If $b > b_{1}$, then $a < b_{1} < b$ or simply, $b_{1} \in I$. Then, there exists $\mathlarger{(a_{2}, b_{2}) \in \{I_{k}\}_{k=1}^{N} \setminus \{(a_{1}, b_{1})\}}$ such that
+\begin{equation*}
+b_{1} \in (a_{2}, b_{2}) \qquad \implies \quad a_{2} < b_{1} < b_{2}.
+\end{equation*}
+
+If $b \leq b_{2}$, then we have
+\begin{align*}
+b-a &\leq b_{2} -a_{1}\\
+&= (b_{2} - a_{2}) + \underbrace{(a_{2} - b_{1})}_{\text{$< 0$}} + (b_{1} - a_{1})\\
+&\leq \ell\left((a_{2}, b_{2})\right) + \ell\left((a_{1}, b_{1})\right)\\
+&\leq \sum_{k=1}^{\infty}\ell(I_{k})\\
+&= r.
+\end{align*}
+
+If $b > b_{2}$, we will continue the process until it terminates. It should terminate since $\{I_{k}\}_{k=1}^{N}$ is a finite collection and there should exists $\mathlarger{(a_{m}, b_{m}) \in \{I_{k}\}_{k=1}^{N}}$ such that
+
+\begin{equation*}
+b \in (a_{m}, b_{m}) \qquad \implies \quad a_{m} < b < b_{m}.
+\end{equation*}
+
+This process gives us the following:
+  \begin{itemize}
+    \item $a_{1} < a \implies -a_{1} > -a$.
+    \item $a_{n+1} < b_{n}, \forall n \in \{1,2, \ldots, m-1\}$
+  \end{itemize}
+  
+
+\end{proof}
+\end{enumerate}
+\par}
+\typeout{AXIOM-SIZE-0:\the\wd\AxiomBox:\the\ht\AxiomBox:\the\dp\AxiomBox}
+\pdfpagewidth=\dimexpr\wd\AxiomBox+4pt\relax
+\pdfpageheight=\dimexpr\ht\AxiomBox+\dp\AxiomBox+4pt\relax
+\shipout\vbox{\offinterlineskip\kern2pt\hbox{\kern2pt\box\AxiomBox\kern2pt}\kern2pt}
+
+\end{document}

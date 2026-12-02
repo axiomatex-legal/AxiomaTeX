@@ -1,0 +1,97 @@
+[
+  {
+    "id": "lmodern",
+    "status": 0,
+    "pdfBytes": 97685,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nSHNNDJ+LMRoman10-Regular             Type 1            Custom           yes yes yes      4  0\nGYJVIW+LMRoman10-Bold                Type 1            Custom           yes yes yes      5  0\nUUYYSM+LMRoman10-Italic              Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nSHNNDJ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "lm-sans",
+    "status": 0,
+    "pdfBytes": 116713,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nACDGFH+LMSans10-Regular              Type 1            Custom           yes yes yes      4  0\nAMRIEW+LMSans10-Bold                 Type 1            Custom           yes yes yes      5  0\nXQCGYL+LMSans10-Oblique              Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "lm-mono",
+    "status": 0,
+    "pdfBytes": 115157,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nXBWVDB+LMMono10-Regular              Type 1            Custom           yes yes yes      4  0\nHATZMZ+LMMonoLt10-Bold               Type 1            Custom           yes yes yes      5  0\nWYUOTS+LMMono10-Italic               Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgtermes",
+    "status": 0,
+    "pdfBytes": 121604,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAFRCPT+TeXGyreTermes-Regular         Type 1            Custom           yes yes yes      4  0\nFGBLET+TeXGyreTermes-Bold            Type 1            Custom           yes yes yes      5  0\nQCOEMK+TeXGyreTermes-Italic          Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgpagella",
+    "status": 0,
+    "pdfBytes": 185424,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nTPYBAB+TeXGyrePagella-Regular        Type 1            Custom           yes yes yes      4  0\nFFYPFL+TeXGyrePagella-Bold           Type 1            Custom           yes yes yes      5  0\nFNRBNU+TeXGyrePagella-Italic         Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgschola",
+    "status": 0,
+    "pdfBytes": 116673,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFPTYUF+TeXGyreSchola-Regular         Type 1            Custom           yes yes yes      4  0\nMNPBEH+TeXGyreSchola-Bold            Type 1            Custom           yes yes yes      5  0\nGGEHXJ+TeXGyreSchola-Italic          Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgbonum",
+    "status": 0,
+    "pdfBytes": 125524,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAMNHZK+TeXGyreBonum-Regular          Type 1            Custom           yes yes yes      4  0\nZNVRQF+TeXGyreBonum-Bold             Type 1            Custom           yes yes yes      5  0\nCHKDCU+TeXGyreBonum-Italic           Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgheros",
+    "status": 0,
+    "pdfBytes": 109352,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nTFNVTB+TeXGyreHeros-Regular          Type 1            Custom           yes yes yes      4  0\nDDXVLY+TeXGyreHeros-Bold             Type 1            Custom           yes yes yes      5  0\nWKAAJU+TeXGyreHeros-Italic           Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgadventor",
+    "status": 0,
+    "pdfBytes": 146910,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nXVZYYQ+TeXGyreAdventor-Regular       Type 1            Custom           yes yes yes      4  0\nFTZITC+TeXGyreAdventor-Bold          Type 1            Custom           yes yes yes      5  0\nYMFDOM+TeXGyreAdventor-Italic        Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgcursor",
+    "status": 0,
+    "pdfBytes": 113597,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFUBWIA+TeXGyreCursor-Regular         Type 1            Custom           yes yes yes      4  0\nRYOKDR+TeXGyreCursor-Bold            Type 1            Custom           yes yes yes      5  0\nBXWRYZ+TeXGyreCursor-Italic          Type 1            Custom           yes yes yes      6  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      7  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      8  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      9  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0\n"
+  },
+  {
+    "id": "tgchorus",
+    "status": 0,
+    "pdfBytes": 73159,
+    "textSelection": true,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nUBREGC+TeXGyreChorus-MediumItalic    Type 1            Custom           yes yes yes      4  0\nAPMHZE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes      5  0\nWFUDWU+LMRoman7-Regular              Type 1            Custom           yes yes yes      6  0\nDVYFFL+LMMathItalic10-Regular        Type 1            Custom           yes yes yes      7  0\nQLBDYZ+LMRoman10-Regular             Type 1            Custom           yes yes yes      8  0\n"
+  },
+  {
+    "id": "source-override-tgtermes",
+    "status": 0,
+    "pdfBytes": 25123,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nGESNJM+TeXGyreTermes-Regular         Type 1            Custom           yes yes yes      4  0\n"
+  },
+  {
+    "id": "source-override-lmodern",
+    "status": 0,
+    "pdfBytes": 26457,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nNXXHCF+LMRoman10-Regular             Type 1            Custom           yes yes yes      4  0\n"
+  },
+  {
+    "id": "source-override-tgheros",
+    "status": 0,
+    "pdfBytes": 21018,
+    "embeddedFonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nWYWWTH+TeXGyreHeros-Regular          Type 1            Custom           yes yes yes      4  0\n"
+  }
+]

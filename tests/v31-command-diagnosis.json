@@ -1,0 +1,247 @@
+{
+  "beforeFixVersionsMatch": true,
+  "beforeFix": {
+    "118": [
+      {
+        "name": "kernel-renew",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "source-renew",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\foo undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\foo undefined."
+      },
+      {
+        "name": "shared-renew",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\foo undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\foo undefined."
+      },
+      {
+        "name": "local-chain",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "inherited-chain",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\foo undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\foo undefined."
+      },
+      {
+        "name": "theorem-share-lemma",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: No counter 'lemma' defined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: No counter 'lemma' defined."
+      },
+      {
+        "name": "renew-theorem-number",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\thetheorem undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\thetheorem undefined."
+      },
+      {
+        "name": "star-default-arguments",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "theorem-variants",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "commented-theorem",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\remark already defined.",
+        "live": 0,
+        "liveError": null
+      }
+    ],
+    "119": [
+      {
+        "name": "kernel-renew",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "source-renew",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\foo undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\foo undefined."
+      },
+      {
+        "name": "shared-renew",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\foo undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\foo undefined."
+      },
+      {
+        "name": "local-chain",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "inherited-chain",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\foo undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\foo undefined."
+      },
+      {
+        "name": "theorem-share-lemma",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: No counter 'lemma' defined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: No counter 'lemma' defined."
+      },
+      {
+        "name": "renew-theorem-number",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\thetheorem undefined.",
+        "live": -1,
+        "liveError": "! LaTeX Error: Command \\thetheorem undefined."
+      },
+      {
+        "name": "star-default-arguments",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "theorem-variants",
+        "pdf": 0,
+        "pdfError": null,
+        "live": 0,
+        "liveError": null
+      },
+      {
+        "name": "commented-theorem",
+        "pdf": 1,
+        "pdfError": "! LaTeX Error: Command \\remark already defined.",
+        "live": 0,
+        "liveError": null
+      }
+    ]
+  },
+  "productionFiles": [
+    "custom-commands.mjs",
+    "shared-latex-core.mjs",
+    "shared-latex.mjs",
+    "layout.mjs",
+    "beamer-model.mjs",
+    "beamer-typesetter.mjs"
+  ],
+  "sourceHelperHashesBeforeFix": {
+    "custom-commands.mjs": "44f225a17706169f9da4245fb589ec7e56cf3eee115bd249591b1838dff70111",
+    "shared-latex-core.mjs": "801afb68d776d4a5b34cea6d2517a8c8fc9032c438a1809df6440d8db14dd777",
+    "shared-latex.mjs": "68a9b0efc8f30c79798c59fd2593d23fdacc39dab5658c7e68b15b95f45963b2",
+    "layout.mjs": "395996e9bf4f3a63054d12dd6885c4c4042abf5e4eda2dab7d3b63e3603e0ae8"
+  },
+  "findings": [
+    "The command builder saved renewals in the extra preamble even when their establishing declaration occurred later in note source.",
+    "Local renewcommand was treated like a replacing creator and suppressed its inherited base.",
+    "Shared normalization/collection kept only one declaration per command key, dropping the creator of a valid newcommand\u2192renewcommand sequence.",
+    "Default theorem counters were installed after user preamble declarations, preventing custom siblings and numbering renewals.",
+    "Comment-separated source theorem names were not recognized by the default-environment collision guard.",
+    "Beamer class siblings share the theorem register without necessarily creating a same-named counter alias; custom theorems sharing lemma therefore failed before compilation-only prerequisites were inserted immediately after the exact class span."
+  ],
+  "compatibility": "Actual failure paths were reproduced identically on unchanged 1.18 and 1.19; working kernel-renewal and theorem/optional-argument controls passed in both.",
+  "beamerBeforeFix": [
+    {
+      "name": "deck-sibling",
+      "pdf": 1,
+      "pdfError": "! LaTeX Error: No counter 'lemma' defined.",
+      "live": -1,
+      "liveError": "! LaTeX Error: No counter 'lemma' defined."
+    },
+    {
+      "name": "extra-sibling",
+      "pdf": 1,
+      "pdfError": "! LaTeX Error: No counter 'lemma' defined.",
+      "live": -1,
+      "liveError": "! LaTeX Error: No counter 'lemma' defined."
+    },
+    {
+      "name": "own-counter",
+      "pdf": 0,
+      "pdfError": null,
+      "live": 0,
+      "liveError": null
+    }
+  ],
+  "beamerAfterFix": [
+    {
+      "name": "deck-sibling",
+      "pdf": 0,
+      "live": 0
+    },
+    {
+      "name": "extra-sibling",
+      "pdf": 0,
+      "live": 0
+    },
+    {
+      "name": "own-counter",
+      "pdf": 0,
+      "live": 0
+    },
+    {
+      "name": "author-state",
+      "pdf": 0,
+      "live": 0
+    },
+    {
+      "name": "author-notheorems",
+      "pdf": 0,
+      "live": 0
+    }
+  ],
+  "verification": {
+    "ordinaryDocumentAndLiveCases": 11,
+    "beamerDocumentAndLiveCases": 5,
+    "targetedPureTests": 101,
+    "fullApplicationGate": "passed",
+    "fullApplicationChecks": 7
+  },
+  "finalSourceSHA256": {
+    "custom-commands.mjs": "0d0350ad9a7b85fcce5906b87aafe0899300dd7f04347bfe7e7f896cb835b073",
+    "shared-latex-core.mjs": "d446ef8a7d0f3d41e70a7c96058beae7ad48103c833d535d5077911428aa0e38",
+    "shared-latex.mjs": "28ab58d19752ab30db8693f704279e32cad4d19c50c5d3718ffb9995dacaa76b",
+    "layout.mjs": "fbf6d779a03b6900cb0a5f4de11219d04e6f40451e1eb19851de867b320712da",
+    "beamer-model.mjs": "5b3575687a051d7de04bbe1edd83da2face9744cb6e6bd82cf1b1619183200bd",
+    "beamer-typesetter.mjs": "7cabe57c89c895e1b5c9b81f02997deac68841b4cdaecf46492d4474186a77a6"
+  },
+  "evidence": {
+    "baseline118": "tests/v31-command-renew-baseline118/report.json",
+    "baseline119": "tests/v31-command-renew-baseline119/report.json",
+    "beamerBaseline119": "tests/v31-command-beamer-baseline119/report.json",
+    "ordinaryFinal": "tests/v31-command-renew/report.json",
+    "beamerFinal": "tests/v31-command-beamer/report.json",
+    "fullApplicationFinal": "tests/v31-command-app/report.json",
+    "pureTestsFinal": "tests/v31-command-unit.log",
+    "scopedDiff": "tests/v31-command-changes.diff"
+  }
+}

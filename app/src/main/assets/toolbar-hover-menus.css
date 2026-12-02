@@ -1,0 +1,761 @@
+/* Unified pane chrome, smart hover-intent popovers, inline footer backlinks,
+ * and opt-in Focus mode. Inherits all 6 AxiomaTeX theme presets via existing
+ * CSS custom properties without altering LaTeX syntax highlighting colors. */
+
+/* 1. Slim global chrome & workspace padding */
+.topbar {
+  min-height: 38px;
+  padding: 4px 12px;
+  gap: 10px;
+}
+.topbar .brand strong {
+  font-size: 19px;
+  line-height: 21px;
+}
+.topbar .brand-mark {
+  width: 23px;
+  height: 23px;
+}
+.topbar .workspace-mode-switch {
+  padding: 2px;
+  gap: 2px;
+}
+.topbar .workspace-mode-switch button {
+  padding: 4px 10px;
+  font-size: calc(11.5px * var(--ui-scale, 1));
+}
+.topbar .top-actions .button {
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: calc(11.5px * var(--ui-scale, 1));
+}
+.topbar .top-actions .workspace-search-icon {
+  width: 29px;
+  min-height: 28px;
+  padding: 4px;
+}
+.modular-workspace {
+  padding: 6px 8px 6px;
+}
+.workspace-pane-toolbar {
+  min-height: 30px;
+  padding: 3px 7px;
+  gap: 4px;
+}
+.workspace-pane-toolbar button:not(.pane-drag-handle),
+.workspace-pane-toolbar select,
+.workspace-pane-toolbar .pane-options > summary {
+  height: 24px;
+  font-size: calc(10.5px * var(--ui-scale, 1));
+}
+.workspace-pane-toolbar .pane-zoom > button {
+  height: 20px;
+}
+
+/* 2. Unified Note / Render / PDF / Beamer Header Row */
+.pane-body .note-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 10px;
+  min-height: 32px;
+  flex: none;
+  min-width: 0;
+  border-bottom: 1px solid var(--craft-hairline, var(--line));
+  background: var(--paper);
+}
+.pane-body .note-header-row:has(.note-title-preview:not([hidden])) {
+  align-items: flex-start;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.pane-body .note-header-row > .note-heading {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pane-body[data-editor-mode="pdf"] .note-header-row > .note-heading {
+  display: none !important;
+}
+.pane-body .note-header-row > .note-heading input {
+  font-size: 16.5px;
+  line-height: 1.25;
+  padding: 1px 0;
+  min-height: 24px;
+  text-overflow: ellipsis;
+}
+.pane-body .note-header-row > .note-heading .note-title-preview {
+  padding: 2px 0 2px;
+  font-size: clamp(13.5px, 1.15vw, 16px);
+}
+.pane-body .note-header-row > .pane-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0;
+  flex: 0 0 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.pane-body[data-editor-mode="pdf"] .note-header-row > .pane-toolbar,
+.beamer-note-host .note-header-row > .pane-toolbar {
+  flex: 1 1 auto;
+  width: 100%;
+  justify-content: space-between;
+}
+.pane-header-menus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.pane-body .note-header-row .segmented {
+  flex: none;
+  padding: 1.5px;
+}
+.pane-body .note-header-row .segmented button {
+  height: 22px;
+  padding: 2px 9px;
+  font-size: calc(10.5px * var(--ui-scale, 1));
+}
+
+/* Beamer editor: keep Settings 1-click visible beside LaTeX ▾ without a 1-item dropdown */
+.beamer-note-host .note-header-row {
+  min-height: 30px;
+  padding: 2px 10px;
+}
+.beamer-note-host .note-header-row .note-access {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.beamer-note-host .note-header-row .note-access button {
+  height: 24px;
+  padding: 0 8px;
+  font-size: calc(11px * var(--ui-scale, 1));
+}
+.beamer-note-host [data-id="note-menu-trigger"] {
+  display: none !important;
+}
+
+/* 3. Slim Full-Access Editing Toolbar (all primary tools remain 1-click visible!) */
+.pane-body .formula-tools {
+  padding: 3px 7px;
+  gap: 3px;
+  row-gap: 3px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.pane-body .formula-tools.custom-shortcut-toolbar {
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: 2.5px;
+  padding: 3px 7px;
+}
+.pane-body .formula-tools.custom-shortcut-toolbar > .shortcut-toolbar-group {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2.5px;
+}
+.pane-body .formula-tools.custom-shortcut-toolbar .shortcut-primary {
+  gap: 2.5px;
+  min-width: 0;
+}
+.pane-body .formula-tools button,
+.pane-body .formula-tools .latex-extra-tools > summary {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 5.5px;
+}
+.pane-body .formula-tools :is([data-id="insert-image"], .formula-action-button, .callout-offer, .shortcut-more, [data-language-open], .editor-tool-buttons > button) {
+  padding: 0 6.5px;
+}
+.pane-body .formula-tools :is([data-id="undo-button"], [data-id="redo-button"]) {
+  min-width: 24px;
+  padding: 0 5px;
+}
+
+/* 4. Menu Trigger Pills & Live Status Badges */
+.axiom-menu-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--craft-border, var(--line));
+  border-radius: var(--craft-r-sm, 5px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+  font-size: calc(11px * var(--ui-scale, 1));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:root[data-theme-colors="custom"] .axiom-menu-trigger {
+  background: var(--appearance-toolbar);
+  color: var(--ink);
+  border-color: var(--craft-border, var(--line));
+}
+.axiom-menu-trigger:hover:not(:disabled),
+.axiom-menu-trigger[aria-expanded="true"] {
+  border-color: var(--craft-border-hover, color-mix(in srgb, var(--teal) 52%, var(--line)));
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal) 9%, var(--paper)));
+  color: var(--teal);
+  filter: none;
+}
+.axiom-menu-trigger:active:not(:disabled) {
+  background: var(--craft-active-accent, color-mix(in srgb, var(--teal) 14%, var(--paper)));
+}
+.axiom-menu-trigger:focus-visible {
+  outline: 2px solid var(--craft-focus-ring, var(--teal));
+  outline-offset: 1px;
+}
+.axiom-menu-trigger.axiom-tip-trigger {
+  min-width: 24px;
+  padding: 0 5px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ui-scale, 1));
+}
+.axiom-menu-trigger.axiom-pdf-compile-trigger,
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger.axiom-pdf-compile-trigger {
+  font-weight: 600;
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+  border-color: color-mix(in srgb, var(--teal) 24%, transparent);
+}
+.axiom-menu-trigger.axiom-pdf-compile-trigger:hover:not(:disabled),
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger.axiom-pdf-compile-trigger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
+  border-color: color-mix(in srgb, var(--teal) 36%, transparent);
+  color: var(--teal);
+}
+.axiom-menu-trigger.axiom-pdf-compile-trigger[data-needs-compile="true"],
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger.axiom-pdf-compile-trigger[data-needs-compile="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--appearance-accent-ink, var(--paper));
+}
+.axiom-menu-trigger.axiom-pdf-compile-trigger[data-needs-compile="true"]:hover:not(:disabled),
+html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger.axiom-pdf-compile-trigger[data-needs-compile="true"]:hover:not(:disabled) {
+  background: var(--craft-primary-hover, var(--teal));
+  border-color: var(--craft-primary-hover, var(--teal));
+  color: var(--appearance-accent-ink, var(--paper));
+}
+.axiom-menu-trigger.axiom-pdf-compile-trigger:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.axiom-menu-trigger.axiom-pdf-export-trigger {
+  font-weight: 600;
+  color: var(--teal);
+}
+.axiom-menu-trigger[data-has-badge="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex: none;
+}
+.axiom-menu-trigger[data-has-badge="true"][data-badge-tone="warn"]::after {
+  background: #c6862e;
+}
+
+/* 5. Top-Layer Floating Popover Cards (never clipped, never push content down) */
+.axiom-popover-card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 85;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--craft-border, var(--line));
+  border-radius: var(--craft-r-lg, 10px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  box-shadow: var(--craft-shadow-float, 0 1px 3px rgba(0, 0, 0, 0.08), 0 10px 26px rgba(0, 0, 0, 0.12));
+}
+.axiom-popover-card[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .axiom-popover-card[data-popover-open="true"] {
+    animation: axiom-popover-in 120ms var(--craft-ease, cubic-bezier(.2, .8, .2, 1));
+  }
+}
+@keyframes axiom-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.axiom-popover-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--craft-hairline, var(--line));
+  font-size: calc(10.5px * var(--ui-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Note / Document Action Menu Popover (Concentric: 10px outer - 4px pad = 6px items) */
+.axiom-note-popover {
+  min-width: 210px;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 4px;
+}
+.axiom-note-popover .note-access {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+.axiom-note-popover .note-access button {
+  width: 100%;
+  height: auto;
+  min-height: 29px;
+  padding: 6px 10px;
+  justify-content: flex-start;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: calc(var(--craft-r-lg, 10px) - 4px);
+  background: transparent;
+  color: var(--ink);
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  font-weight: 500;
+}
+.axiom-note-popover .note-access button:hover:not(:disabled),
+.axiom-note-popover .note-access button:focus-visible {
+  border-color: var(--craft-border-hover, color-mix(in srgb, var(--teal) 35%, var(--line)));
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal) 8%, var(--paper)));
+  color: var(--teal);
+}
+.axiom-note-popover .note-access button:active:not(:disabled) {
+  background: var(--craft-active-accent, color-mix(in srgb, var(--teal) 14%, var(--paper)));
+}
+
+/* Render source controls inside Document ▾ / Render ▾ popovers */
+.axiom-popover-card .render-source-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 2px 2px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  background: transparent;
+}
+.axiom-render-popover .render-source-tools {
+  margin-top: 0;
+  padding-top: 2px;
+  border-top: 0;
+}
+.axiom-popover-card .render-source-tools span {
+  flex: none;
+  min-width: 0;
+  padding: 2px 6px 4px;
+  font-size: calc(10.5px * var(--ui-scale, 1));
+  line-height: 1.45;
+  color: var(--muted);
+}
+.axiom-popover-card .render-source-tools button {
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 5px 10px;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 6px;
+}
+
+/* LaTeX Setup Popover hosting real [data-id="preamble-tools"] */
+.axiom-latex-popover {
+  min-width: 310px;
+  width: min(460px, calc(100vw - 16px));
+  padding: 8px 10px;
+}
+.axiom-latex-popover .preamble-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.axiom-latex-popover .preamble-tools > details > summary,
+.axiom-latex-popover .preamble-tools > .quick-sty-button,
+.axiom-latex-popover .preamble-tools > .project-files-button,
+.axiom-latex-popover .preamble-tools > .research-tools-button,
+.axiom-latex-popover .preamble-tools > .image-figure-size-button,
+.axiom-latex-popover .preamble-tools > .image-edit-drawing-button {
+  border: 1px solid var(--craft-border, var(--line));
+  border-radius: var(--craft-r-md, 6px);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 5px 9px;
+  margin: 0;
+}
+.axiom-latex-popover .preamble-tools > .research-tools-button.research-needs-review {
+  border-color: var(--craft-border-active, color-mix(in srgb, var(--teal) 55%, var(--line)));
+  color: var(--teal);
+}
+.axiom-latex-popover .preamble-tools > details[open] {
+  flex: 1 0 100%;
+  order: 2;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--craft-hairline, var(--line));
+  border-radius: var(--craft-r-md, 6px);
+  background: var(--paper);
+}
+
+/* PDF Page Layout Floating Overlay hosting real #pdf-layout-toolbar */
+.axiom-pdf-layout-popover {
+  width: min(560px, calc(100vw - 16px));
+  padding: 10px 14px;
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0 !important;
+  margin: 0;
+  max-height: none !important;
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar > details {
+  flex: none;
+  width: 100%;
+  border-bottom: 1px solid var(--craft-hairline, var(--line));
+  padding-bottom: 6px;
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar > details:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar > details[open] {
+  order: 0;
+}
+.axiom-pdf-layout-popover .pdf-layout-footer {
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--craft-hairline, var(--line));
+  justify-content: flex-end;
+}
+.axiom-pdf-layout-popover .pdf-layout-footer > span {
+  display: block;
+  flex: 1;
+  min-width: 130px;
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar .apply-layout {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--appearance-accent-ink, #fff);
+  font-weight: 600;
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar .apply-layout:hover:not(:disabled) {
+  background: var(--craft-primary-hover, var(--teal));
+  border-color: var(--craft-primary-hover, var(--teal));
+  filter: none;
+  color: var(--appearance-accent-ink, #fff);
+}
+.axiom-pdf-layout-popover .pdf-layout-toolbar .apply-layout:active:not(:disabled) {
+  background: var(--craft-primary-active, var(--teal));
+  border-color: var(--craft-primary-active, var(--teal));
+  transform: translateY(0.5px);
+}
+
+/* PDF Highlights Floating Overlay hosting real #pdf-highlight-tools */
+.axiom-pdf-highlights-popover {
+  width: min(490px, calc(100vw - 16px));
+  padding: 8px 10px;
+}
+.axiom-pdf-highlights-popover .pdf-highlight-tools {
+  display: block !important;
+}
+.axiom-pdf-highlights-popover .pdf-highlights-controls > summary {
+  display: none;
+}
+.axiom-pdf-highlights-popover .pdf-highlights-actions {
+  padding: 2px 0;
+}
+
+/* PDF Sync Tip Popover hosting real #pdf-navigation-hint */
+.axiom-tip-popover {
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 8px 10px;
+}
+.axiom-tip-popover .pdf-navigation-hint {
+  display: block !important;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent !important;
+  font-size: calc(11px * var(--ui-scale, 1));
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* 6. Unified Slim Footer + Inline Upward Backlinks Pill */
+.pane-body .note-footer {
+  min-height: 24px;
+  padding: 3px 10px;
+  gap: 8px;
+  align-items: center;
+}
+.pane-body .note-footer .compile-status {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pane-body .note-footer .editor-position {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.pane-body .note-footer [data-id="word-count"] {
+  white-space: nowrap;
+}
+.pane-body .note-footer .editor-position[hidden] + [data-id="word-count"] {
+  margin-left: auto;
+}
+.note-backlinks.note-backlinks-inline {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+.note-backlinks.note-backlinks-inline > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  padding: 1px 7px;
+  border: 1px solid var(--craft-border, color-mix(in srgb, var(--line) 85%, transparent));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 65%, var(--bg));
+  color: var(--muted);
+  font-size: calc(10px * var(--ui-scale, 1));
+  line-height: 1.35;
+  white-space: nowrap;
+  user-select: none;
+}
+.note-backlinks.note-backlinks-inline > summary::-webkit-details-marker {
+  display: none;
+}
+.note-backlinks.note-backlinks-inline > summary::after {
+  content: "▴";
+  font-size: 9px;
+  opacity: 0.78;
+}
+.note-backlinks.note-backlinks-inline[open] > summary::after {
+  content: "▾";
+}
+.note-backlinks.note-backlinks-inline > summary:hover,
+.note-backlinks.note-backlinks-inline[open] > summary {
+  border-color: var(--craft-border-hover, color-mix(in srgb, var(--teal) 52%, var(--line)));
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal) 9%, var(--paper)));
+  color: var(--teal);
+}
+.note-backlinks.note-backlinks-inline > summary > span:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+.note-backlinks.note-backlinks-inline .backlink-count {
+  margin-left: 0;
+  color: inherit;
+  opacity: 0.85;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.backlink-results.backlink-results-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 85;
+  width: min(380px, calc(100vw - 16px));
+  max-height: min(320px, 46vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  border: 1px solid var(--craft-border, var(--line));
+  border-radius: var(--craft-r-lg, 10px);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--craft-shadow-float-up, 0 -1px 3px rgba(0, 0, 0, 0.06), 0 -10px 26px rgba(0, 0, 0, 0.11));
+  font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+}
+.backlink-results.backlink-results-popover[hidden] {
+  display: none !important;
+}
+
+/* 7. Opt-In Focus Mode (Layout ▾ -> Focus mode, Alt+Shift+Z) */
+#toggle-focus-mode[aria-pressed="true"] {
+  border-color: var(--craft-border-active, var(--teal));
+  background: var(--craft-active-accent, color-mix(in srgb, var(--teal) 12%, var(--paper)));
+  color: var(--teal);
+}
+.focus-edge-trigger {
+  display: none;
+}
+body[data-focus-mode="true"] .focus-edge-trigger {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  z-index: 55;
+  background: transparent;
+}
+body[data-focus-mode="true"] .topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  transform: translateY(-102%);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: var(--craft-shadow-float, 0 1px 3px rgba(0, 0, 0, 0.08), 0 10px 26px rgba(0, 0, 0, 0.14));
+  transition: transform 160ms var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)), opacity 140ms var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+body[data-focus-mode="true"] .topbar.focus-revealed,
+body[data-focus-mode="true"] .topbar:hover,
+body[data-focus-mode="true"] .topbar:focus-within {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+body[data-focus-mode="true"] .workspace-pane-toolbar {
+  display: none;
+}
+body[data-focus-mode="true"] .modular-workspace {
+  padding: 4px 6px 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-focus-mode="true"] .topbar {
+    transition: none;
+  }
+}
+
+/* 8. Responsive Narrow Pane & Custom UI Scale Safety */
+@container (max-width: 760px) {
+  .pane-body .formula-tools.custom-shortcut-toolbar {
+    gap: 2px;
+    padding: 3px 6px;
+  }
+  .pane-body .formula-tools button,
+  .pane-body .formula-tools :is([data-id="insert-image"], .formula-action-button, .callout-offer, .shortcut-more, [data-language-open], .editor-tool-buttons > button) {
+    padding: 0 5px;
+    font-size: calc(10.5px * var(--ui-scale, 1));
+  }
+  .pane-body .formula-tools :is([data-id="undo-button"], [data-id="redo-button"]) {
+    min-width: 22px;
+    padding: 0 4px;
+  }
+}
+@container (max-width: 580px) {
+  .pane-body .formula-tools.custom-shortcut-toolbar {
+    flex-wrap: wrap;
+  }
+  .pane-body .formula-tools.custom-shortcut-toolbar > .shortcut-toolbar-group {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+}
+@container (max-width: 500px) {
+  .pane-body .note-header-row {
+    flex-wrap: wrap;
+    row-gap: 3px;
+    padding: 3px 8px;
+  }
+  .pane-body .note-header-row > .note-heading {
+    flex: 1 0 100%;
+  }
+  .pane-body .note-header-row > .pane-toolbar {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+  .axiom-menu-trigger {
+    height: 22px;
+    min-height: 22px;
+    padding: 0 6px;
+    font-size: calc(10px * var(--ui-scale, 1));
+  }
+}
+@container (max-width: 320px) {
+  .pane-header-menus {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 860px) {
+  .topbar {
+    min-height: 36px;
+    padding: 3px 12px;
+  }
+  .modular-workspace {
+    padding: 5px 7px 6px;
+  }
+  .workspace-pane-toolbar {
+    min-height: 29px;
+    padding: 2px 6px;
+  }
+  .pane-body .note-footer {
+    min-height: 24px;
+    padding: 2px 10px;
+  }
+}
+:root[data-ui-size="custom"] .topbar {
+  min-height: 38px;
+}
+:root[data-ui-size="custom"] .axiom-menu-trigger {
+  height: auto;
+  min-height: calc(24px * var(--ui-scale, 1));
+  padding: 2px 8px;
+}
+:root[data-ui-size="custom"] .pane-body .note-header-row > .note-heading input {
+  font-size: calc(16.5px * var(--ui-scale, 1));
+}

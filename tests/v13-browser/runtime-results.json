@@ -1,0 +1,273 @@
+{
+  "browser": "149.0.7827.0",
+  "platform": "linux",
+  "execution": "Chromium browser, actual bundled offline PDFLaTeX; filesystem-backed Native and OCR stubs. Clipboard content verified through DOM ClipboardEvent/DataTransfer. No Windows/Electron or real OCR network execution.",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "checks": [
+    {
+      "name": "startup uses actual offline PDFLaTeX and renders linked labels",
+      "ok": true,
+      "ms": 1815,
+      "state": "ready",
+      "label": "PDFLaTeX · up to date",
+      "log": "",
+      "bytes": 89001
+    },
+    {
+      "name": "closing wiki brackets produces an immediate clickable label",
+      "ok": true,
+      "ms": 125,
+      "renderMilliseconds": 19,
+      "sourcePreserved": true
+    },
+    {
+      "name": "link click inserts an adjacent pane and repeated click reuses it",
+      "ok": true,
+      "ms": 2084,
+      "currentPanePreserved": true,
+      "insertedBeforeGraph": true,
+      "reusedAdjacentPane": true,
+      "adjacentModeAndSelectionPreserved": true
+    },
+    {
+      "name": "right-click label editor keeps the note target independent",
+      "ok": true,
+      "ms": 172,
+      "display": "outer measure",
+      "target": "Outer measure and its properties",
+      "targetNoteUnchanged": true
+    },
+    {
+      "name": "renaming a linked target preserves aliases and graph destination",
+      "ok": true,
+      "ms": 108,
+      "aliasPreserved": true,
+      "targetRenamed": true,
+      "graphPointsToNoteId": true
+    },
+    {
+      "name": "Ctrl K wraps selected prose with a chosen target and label",
+      "ok": true,
+      "ms": 204,
+      "selectedTextPreservedAsLabel": true,
+      "target": "Outer measure: useful properties"
+    },
+    {
+      "name": "keyboard link editor and cancellation preserve exact source",
+      "ok": true,
+      "ms": 62,
+      "altEnterEdit": true,
+      "cancelPreservedSource": true
+    },
+    {
+      "name": "link editor refuses a stale note snapshot",
+      "ok": true,
+      "ms": 173,
+      "newerSourceKept": true
+    },
+    {
+      "name": "missing wiki target creates a new adjacent note without replacing current",
+      "ok": true,
+      "ms": 686,
+      "currentKept": true,
+      "newPaneAtIndex": 1,
+      "newNoteCreated": true
+    },
+    {
+      "name": "six-pane limit never overwrites an existing pane",
+      "ok": true,
+      "ms": 355,
+      "paneCount": 6,
+      "everyPanePreserved": true
+    },
+    {
+      "name": "closed proof renders clickable note labels with exact source",
+      "ok": true,
+      "ms": 3050,
+      "actualPDFLaTeXFragment": true,
+      "clickableAnnotation": true,
+      "bounds": {
+        "x": 167.765625,
+        "y": 390.25,
+        "width": 124.015625,
+        "height": 18.53125
+      }
+    },
+    {
+      "name": "live simple shortcuts wrap the selected word in exact delimiters",
+      "ok": true,
+      "ms": 946,
+      "wrappedShortcuts": [
+        "inline",
+        "display",
+        "frac",
+        "proof",
+        "equation",
+        "align-star",
+        "align",
+        "definition",
+        "theorem",
+        "lemma"
+      ]
+    },
+    {
+      "name": "live empty inline and fraction shortcuts have no placeholders",
+      "ok": true,
+      "ms": 221,
+      "emptyInline": true,
+      "emptyNumeratorAndDenominator": true,
+      "caretInsideArgument": true
+    },
+    {
+      "name": "live matrix and cases insert their own templates",
+      "ok": true,
+      "ms": 162,
+      "complexTemplatesPreserved": true,
+      "selectionNotInjectedIntoTemplates": true
+    },
+    {
+      "name": "source simple shortcuts wrap the selected word in exact delimiters",
+      "ok": true,
+      "ms": 807,
+      "wrappedShortcuts": [
+        "inline",
+        "display",
+        "frac",
+        "proof",
+        "equation",
+        "align-star",
+        "align",
+        "definition",
+        "theorem",
+        "lemma"
+      ]
+    },
+    {
+      "name": "source empty inline and fraction shortcuts have no placeholders",
+      "ok": true,
+      "ms": 166,
+      "emptyInline": true,
+      "emptyNumeratorAndDenominator": true,
+      "caretInsideArgument": true
+    },
+    {
+      "name": "source matrix and cases insert their own templates",
+      "ok": true,
+      "ms": 143,
+      "complexTemplatesPreserved": true,
+      "selectionNotInjectedIntoTemplates": true
+    },
+    {
+      "name": "Image shortcut keeps its separate workflow and leaves selected text intact",
+      "ok": true,
+      "ms": 145,
+      "separateImageDialog": true,
+      "sourceUnchangedOnCancel": true
+    },
+    {
+      "name": "keyboard-focused link shortcut retains selected prose as display text",
+      "ok": true,
+      "ms": 170,
+      "keyboardLinkInsertion": true,
+      "selectedPhraseRetained": true
+    },
+    {
+      "name": "keyboard-focused toolbar wraps the remembered Live selection",
+      "ok": true,
+      "ms": 63,
+      "keyboardActivation": true,
+      "selectionPreservedAcrossFocus": true
+    },
+    {
+      "name": "shortcuts retain multiline Unicode selections and undo redo",
+      "ok": true,
+      "ms": 111,
+      "multilineAndUnicodePreserved": true,
+      "undoRedoExact": true
+    },
+    {
+      "name": "copy and cut across a rendered label retain wiki source and undo",
+      "ok": true,
+      "ms": 110,
+      "clipboardEventUsed": true,
+      "rawWikiSyntaxCopied": true,
+      "cutUndoRestoredSource": true
+    },
+    {
+      "name": "partial rendered-label selection copies the entire link atom",
+      "ok": true,
+      "ms": 45,
+      "partialLabelExpandsToSourceAtom": true
+    },
+    {
+      "name": "wrapping a selection containing a link preserves its target and alias",
+      "ok": true,
+      "ms": 1942,
+      "selectionContainingLinkWrapped": true,
+      "proofLinkStillClickable": true
+    },
+    {
+      "name": "links in code math and comments remain source and not graph destinations",
+      "ok": true,
+      "ms": 57,
+      "onlyProseLinksInteractive": true
+    },
+    {
+      "name": "vault persistence and reload retain aliases and independent pane layout",
+      "ok": true,
+      "ms": 2958,
+      "aliasPersisted": true,
+      "paneOrderAndSourcesRestored": true
+    },
+    {
+      "name": "no runtime exceptions missing assets or external OCR requests",
+      "ok": true,
+      "ms": 50,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "missingAssets": 0,
+      "externalRequests": 0,
+      "ocrCalls": 0
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "requests": [],
+  "servedAssetSHA256": {
+    "/index.html": "f4497d171a7963679956fe1b43beb122baf27689ee94039e1939047526442e92",
+    "/style.css": "bcd43bf33b7131a8126044be8631551eca4c381e4483876d67fa225beb0edb64",
+    "/workspace.css": "38325a9e2d45be2a43118bd302da67c866c9079a120c51b6e63a36855eeec37c",
+    "/equation-preview.css": "d73728d9c5660f8d7258ebd43730affc55859a08520198e84917591ba69dce5e",
+    "/pdf-navigation.css": "19f4592fcc045880020d8b083e86e52066bb5b4fb14f2d542a79de4f80ed476b",
+    "/image-workflow.css": "b2f339820ccea5aa21e3ef21455c11700345cd9a0b2ac5b48c9d86a0244ca8c8",
+    "/wiki-links.css": "96492e68b7a845d72342030b1747be02a059a30cac829ba83f969ec2db23c0b0",
+    "/workspace.mjs": "fa941e024ff4d2d0bde668ec913f848117e89b44d1a40c1b1334b1a55ba74a43",
+    "/link-workflow.css": "2d0704c59a5fefde0ef907d4c9502d7f0ca277a79c359e7a513eb0443662ba59",
+    "/app.mjs": "472f4b48b9d41c5698659ce52d5762a399b9b5342dee5aebd8990bd238a06840",
+    "/vault-store.mjs": "cecc67aeadbdb5e1af97060ef5f89299c2147d085b63ea7088fe44197df96623",
+    "/graph.mjs": "25e938c3cd11560ce58ccaef1a9d14d388f62255a509209a72107280458bb61d",
+    "/core.mjs": "32cb15f388e8f311f6e10b9822aaa4116d91bf3a51f9ed3ea715b4504db4a95b",
+    "/editor.mjs": "1d5791e80f1881a15f8661cb12e06deb0b17b0a4a46782743653a49d3f21a112",
+    "/typesetter.mjs": "466d438fded66c60e5d342f56e4ed5daadf2b06a9d7dca64ee76a5e850a3a216",
+    "/live-source.mjs": "73660d7d1782391f1c806e8037015087cb9aeecea54420bcb78ce4b1e2a5d67c",
+    "/layout.mjs": "d88b3aded6547e5727c3f7bda93a54132e07baddfdcd456a22345c91f34c0dea",
+    "/equation-preview.mjs": "981ef5ca341feef278ab67bd0dcfee00d4fe86309b263ff58b3883f138ffc69b",
+    "/image-workflow.mjs": "5b0d9e8d44c9815bfba2fd33b400a77abf5006ee6cf137dda596c119cfb9754b",
+    "/link-workflow.mjs": "03f8b0ce619fb7d8dfc81e9b4931fe51d60f41b8a3e0213a6b6717a7908ea50b",
+    "/snippets.mjs": "80f3219bb3d27f5cd0bedbb1c6fe11e807f91d400e50a05fa500eebce9d44c23",
+    "/sample-notes.mjs": "cca4d3ea5b5014b3f2a7a6c6b95908db58b46a4f680f1a21079a7313bf917ce0",
+    "/tex/engine.mjs": "3d3693717b65e00d12e5628df6da3a1221113b64e9c4b0e278bfeea371b1e596",
+    "/pdf-navigation.mjs": "627fe12f8868642717b5058023676a8b8bfae036b2052551d9bc072ab3879544",
+    "/fragment-links.mjs": "3ffb05b2773ed76ae2417c0130d3204d95a269e517a4f208876a52ee295f0c55",
+    "/tex/attachments.mjs": "76bedce6f4863810c1db8f0ae422bc6c813503b607eec7544b16ff9e08637537",
+    "/tex/swiftlatexpdftex.js": "24a18e9688e1c3da37c7cf0e48549fec3181a171e8305b4b0e94772e54f56a36",
+    "/vendor/pdf.mjs": "d4b840a3238bf6fbebe3dec7a7665757dad60fe014d657351a3f1f067a3df924",
+    "/vendor/pdf.worker.mjs": "499da1f7f1c6c24be898b556638d2ffec999b2ad234c796508e3d7c7025c28cb"
+  },
+  "exports": [],
+  "ocrCalls": [],
+  "rejectedWrites": []
+}

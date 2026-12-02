@@ -1,0 +1,5 @@
+{
+  "previousOutput": "tests/v32-editor-regressions-final",
+  "archivedOutput": "tests/v32-editor-regressions-preliminary",
+  "note": "Original reports and summary are preserved. Map the previous output prefix in recorded report/log paths to the archived output prefix when opening this preliminary evidence."
+}

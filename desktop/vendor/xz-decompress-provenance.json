@@ -1,0 +1,9 @@
+{
+  "name": "xz-decompress",
+  "version": "0.2.3",
+  "license": "MIT",
+  "repository": "https://github.com/httptoolkit/xz-decompress",
+  "tarball": "https://registry.npmjs.org/xz-decompress/-/xz-decompress-0.2.3.tgz",
+  "integrity": "sha512-O8v6HG8T0PrKBcpyWA13GkSYWFvncwzuzcLx5A7++l3HsE3atmoetXjIxrZ/JV/nbvSZ7WS4+3XvREZuVn+rEA==",
+  "fileSHA256": "3e1c069c559e5c08e2c6a237ecb93687151725e517d36847c3d10b2b8975a93c"
+}

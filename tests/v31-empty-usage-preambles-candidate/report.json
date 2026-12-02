@@ -1,0 +1,32 @@
+{
+  "candidate": true,
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "workspaceSha256": "6c70734f68dccc663579b387fc4b62090c04a8cc2e2cb1c0cdef71a8e15d4b43",
+  "extractedBlockSha256": "bd9c3d26fa0a2185cb52c0d86e932b36081f7a8df68774ef820f9c9c7cd48029",
+  "scope": "Counted actual workspace initializer/refresh with real command index in a Node VM; no browser, compiler or timing measurements.",
+  "checks": [
+    {
+      "name": "Ten thousand empty-preamble notes seed exactly ten thousand body records",
+      "ok": true,
+      "notes": 10000,
+      "initialRecords": 10000,
+      "editedRecords": 10000
+    },
+    {
+      "name": "Nonempty local and inherited note preambles keep distinct contributions and body identity",
+      "ok": true
+    },
+    {
+      "name": "Emptying/removing preambles and deleting notes remove stale separate keys and counts",
+      "ok": true
+    },
+    {
+      "name": "A stale save notification indexes current source and a vault switch clears prior keys",
+      "ok": true
+    },
+    {
+      "name": "Beamer frame and preamble seeding remains unchanged",
+      "ok": true
+    }
+  ]
+}

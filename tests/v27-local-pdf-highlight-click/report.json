@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "first-page text renders before remaining page metadata finishes loading",
+      "ok": true
+    },
+    {
+      "name": "real PDF text renders with bounded visible-page canvases",
+      "ok": true
+    },
+    {
+      "name": "clicking a highlight opens its one linked Annotation Note",
+      "ok": true
+    },
+    {
+      "name": "native mouse dragging through a highlight selects and copies actual PDF text",
+      "ok": true
+    },
+    {
+      "name": "double-click word selection and modified clicks never open notes",
+      "ok": true
+    },
+    {
+      "name": "multiple notes at one anchor offer titled choices and keyboard activation",
+      "ok": true
+    },
+    {
+      "name": "picker dismisses with Escape, outside click and scrolling without opening a note",
+      "ok": true
+    },
+    {
+      "name": "overlapping independent anchors remain individually reachable",
+      "ok": true
+    },
+    {
+      "name": "cropped and rotated pages use persisted quads through zoom and narrow resizing",
+      "ok": true
+    },
+    {
+      "name": "an annotation spanning two pages opens from either stored segment after virtualization",
+      "ok": true
+    },
+    {
+      "name": "highlight-only passages reveal their existing Add Annotation Note action",
+      "ok": true
+    },
+    {
+      "name": "reopening restores clickable anchors and note-only dashed anchors",
+      "ok": true
+    },
+    {
+      "name": "actual source-comment export retains native highlights, original text and exact original bytes",
+      "ok": true
+    },
+    {
+      "name": "replacement or destruction cancels pending highlight clicks",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

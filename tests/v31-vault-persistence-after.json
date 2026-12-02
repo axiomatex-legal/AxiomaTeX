@@ -1,0 +1,1381 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "cases": [
+    {
+      "name": "one-short",
+      "notes": 1,
+      "characters": 1600,
+      "inactive": 0,
+      "sourceCharacters": 1600,
+      "opened": {
+        "milliseconds": 2.25,
+        "readBytes": 0,
+        "writtenBytes": 0,
+        "readFiles": 0,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.21,
+          "lstatSync": 0.17,
+          "readdirSync": 0.04
+        }
+      },
+      "initialSaveMs": 3.52,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 0.3,
+          "readBytes": 1607,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 4,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.1,
+            "lstatSync": 0.03,
+            "readFileSync": 0.03
+          },
+          "nativeMilliseconds": 0.26,
+          "rendererMilliseconds": 0.04
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 0.1,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 3,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.03,
+            "lstatSync": 0.01
+          },
+          "nativeMilliseconds": 0.07,
+          "rendererMilliseconds": 0.03
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 0.08,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 3,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.03,
+            "lstatSync": 0.01
+          },
+          "nativeMilliseconds": 0.07,
+          "rendererMilliseconds": 0.01
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 1.06,
+          "readBytes": 2088,
+          "writtenBytes": 4057,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.12,
+            "lstatSync": 0.11,
+            "writeFileSync": 0.07,
+            "fsyncSync": 0.01,
+            "readFileSync": 0.03
+          },
+          "nativeMilliseconds": 1.02,
+          "rendererMilliseconds": 0.04
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 1.01,
+          "readBytes": 2090,
+          "writtenBytes": 4178,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.16,
+            "lstatSync": 0.15,
+            "writeFileSync": 0.05,
+            "fsyncSync": 0,
+            "readFileSync": 0.06
+          },
+          "nativeMilliseconds": 0.96,
+          "rendererMilliseconds": 0.05
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 2.23,
+          "readBytes": 2088,
+          "writtenBytes": 4178,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.17,
+            "lstatSync": 0.17,
+            "writeFileSync": 0.06,
+            "fsyncSync": 0,
+            "readFileSync": 0.03
+          },
+          "nativeMilliseconds": 2.14,
+          "rendererMilliseconds": 0.09
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 2.58,
+          "readBytes": 3060,
+          "writtenBytes": 7394,
+          "readFiles": 3,
+          "fsyncCalls": 4,
+          "lstatCalls": 50,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.32,
+            "lstatSync": 0.3,
+            "readFileSync": 0.06,
+            "writeFileSync": 0.13,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 2.44,
+          "rendererMilliseconds": 0.14
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 1.73,
+          "readBytes": 4671,
+          "writtenBytes": 7402,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 51,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.19,
+            "lstatSync": 0.33,
+            "readFileSync": 0.06,
+            "writeFileSync": 0.07,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 1.69,
+          "rendererMilliseconds": 0.04
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 2.36,
+          "readBytes": 4675,
+          "writtenBytes": 7410,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 51,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.2,
+            "lstatSync": 0.43,
+            "readFileSync": 0.06,
+            "writeFileSync": 0.19,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 2.32,
+          "rendererMilliseconds": 0.04
+        }
+      ]
+    },
+    {
+      "name": "one-short-1000-inactive",
+      "notes": 1,
+      "characters": 1600,
+      "inactive": 1000,
+      "sourceCharacters": 1600,
+      "opened": {
+        "milliseconds": 3.55,
+        "readBytes": 163830,
+        "writtenBytes": 0,
+        "readFiles": 1,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.15,
+          "lstatSync": 0.11,
+          "readFileSync": 0.04,
+          "readdirSync": 0.02
+        }
+      },
+      "initialSaveMs": 0.79,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 0.11,
+          "readBytes": 1607,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 4,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.03,
+            "lstatSync": 0.02,
+            "readFileSync": 0.01
+          },
+          "nativeMilliseconds": 0.09,
+          "rendererMilliseconds": 0.02
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 0.11,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 3,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.07,
+            "lstatSync": 0.01
+          },
+          "nativeMilliseconds": 0.11,
+          "rendererMilliseconds": 0
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 0.05,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 3,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.02,
+            "lstatSync": 0.01
+          },
+          "nativeMilliseconds": 0.05,
+          "rendererMilliseconds": 0
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 0.7,
+          "readBytes": 2088,
+          "writtenBytes": 4057,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.1,
+            "lstatSync": 0.12,
+            "writeFileSync": 0.03,
+            "fsyncSync": 0,
+            "readFileSync": 0.02
+          },
+          "nativeMilliseconds": 0.68,
+          "rendererMilliseconds": 0.02
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 0.76,
+          "readBytes": 2090,
+          "writtenBytes": 4178,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.1,
+            "lstatSync": 0.17,
+            "writeFileSync": 0.02,
+            "fsyncSync": 0,
+            "readFileSync": 0.02
+          },
+          "nativeMilliseconds": 0.73,
+          "rendererMilliseconds": 0.03
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 1.37,
+          "readBytes": 2088,
+          "writtenBytes": 4178,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.71,
+            "lstatSync": 0.12,
+            "writeFileSync": 0.03,
+            "fsyncSync": 0,
+            "readFileSync": 0.05
+          },
+          "nativeMilliseconds": 1.35,
+          "rendererMilliseconds": 0.02
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 2.11,
+          "readBytes": 3060,
+          "writtenBytes": 7394,
+          "readFiles": 3,
+          "fsyncCalls": 4,
+          "lstatCalls": 50,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.26,
+            "lstatSync": 0.33,
+            "readFileSync": 0.06,
+            "writeFileSync": 0.05,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 2.08,
+          "rendererMilliseconds": 0.03
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 1.58,
+          "readBytes": 4671,
+          "writtenBytes": 7402,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 51,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.22,
+            "lstatSync": 0.3,
+            "readFileSync": 0.05,
+            "writeFileSync": 0.05,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 1.52,
+          "rendererMilliseconds": 0.06
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 1.67,
+          "readBytes": 4675,
+          "writtenBytes": 7410,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 51,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.36,
+            "lstatSync": 0.36,
+            "readFileSync": 0.06,
+            "writeFileSync": 0.05,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 1.64,
+          "rendererMilliseconds": 0.03
+        }
+      ]
+    },
+    {
+      "name": "1000-short",
+      "notes": 1000,
+      "characters": 1600,
+      "inactive": 0,
+      "sourceCharacters": 1600000,
+      "opened": {
+        "milliseconds": 0.45,
+        "readBytes": 0,
+        "writtenBytes": 0,
+        "readFiles": 0,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.09,
+          "lstatSync": 0.13,
+          "readdirSync": 0.02
+        }
+      },
+      "initialSaveMs": 185.12,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 12.65,
+          "readBytes": 1607,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 1003,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.06,
+            "lstatSync": 3.47,
+            "readFileSync": 0.03
+          },
+          "nativeMilliseconds": 8.26,
+          "rendererMilliseconds": 4.39
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 11.49,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 1002,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.08,
+            "lstatSync": 5.78
+          },
+          "nativeMilliseconds": 8.76,
+          "rendererMilliseconds": 2.73
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 8.2,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 1002,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.06,
+            "lstatSync": 2.63
+          },
+          "nativeMilliseconds": 5.54,
+          "rendererMilliseconds": 2.66
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 24.79,
+          "readBytes": 1792863,
+          "writtenBytes": 3585607,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 1019,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.2,
+            "lstatSync": 2.87,
+            "writeFileSync": 0.78,
+            "fsyncSync": 0.01,
+            "readFileSync": 1.3
+          },
+          "nativeMilliseconds": 22.43,
+          "rendererMilliseconds": 2.36
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 22.32,
+          "readBytes": 1792865,
+          "writtenBytes": 3585728,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 1019,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.21,
+            "lstatSync": 2.55,
+            "writeFileSync": 0.74,
+            "fsyncSync": 0.01,
+            "readFileSync": 0.99
+          },
+          "nativeMilliseconds": 19.39,
+          "rendererMilliseconds": 2.93
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 31.72,
+          "readBytes": 1792863,
+          "writtenBytes": 3585728,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 1019,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.35,
+            "lstatSync": 2.53,
+            "writeFileSync": 0.64,
+            "fsyncSync": 0.01,
+            "readFileSync": 0.19
+          },
+          "nativeMilliseconds": 23.8,
+          "rendererMilliseconds": 7.92
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 24.1,
+          "readBytes": 1793835,
+          "writtenBytes": 3588944,
+          "readFiles": 3,
+          "fsyncCalls": 4,
+          "lstatCalls": 1049,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.32,
+            "lstatSync": 3.28,
+            "readFileSync": 0.26,
+            "writeFileSync": 0.8,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 20.77,
+          "rendererMilliseconds": 3.33
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 20.89,
+          "readBytes": 1795446,
+          "writtenBytes": 3588952,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 1050,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.29,
+            "lstatSync": 2.7,
+            "readFileSync": 0.41,
+            "writeFileSync": 0.73,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 18.5,
+          "rendererMilliseconds": 2.39
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 22.76,
+          "readBytes": 1795450,
+          "writtenBytes": 3588960,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 1050,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.31,
+            "lstatSync": 2.81,
+            "readFileSync": 0.89,
+            "writeFileSync": 0.58,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 19.63,
+          "rendererMilliseconds": 3.13
+        }
+      ]
+    },
+    {
+      "name": "10000-short",
+      "notes": 10000,
+      "characters": 1600,
+      "inactive": 0,
+      "sourceCharacters": 16000000,
+      "opened": {
+        "milliseconds": 0.72,
+        "readBytes": 0,
+        "writtenBytes": 0,
+        "readFiles": 0,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.12,
+          "lstatSync": 0.16,
+          "readdirSync": 0.02
+        }
+      },
+      "initialSaveMs": 1629.71,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 104.03,
+          "readBytes": 1607,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 10003,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.09,
+            "lstatSync": 27.78,
+            "readFileSync": 0.05
+          },
+          "nativeMilliseconds": 59.66,
+          "rendererMilliseconds": 44.37
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 107.07,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 10002,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.56,
+            "lstatSync": 30.39
+          },
+          "nativeMilliseconds": 61.95,
+          "rendererMilliseconds": 45.12
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 92.68,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 10002,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.14,
+            "lstatSync": 31.44
+          },
+          "nativeMilliseconds": 63.23,
+          "rendererMilliseconds": 29.45
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 251.3,
+          "readBytes": 17965863,
+          "writtenBytes": 35931607,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 10019,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.3,
+            "lstatSync": 28.62,
+            "writeFileSync": 9.13,
+            "fsyncSync": 0.01,
+            "readFileSync": 4.43
+          },
+          "nativeMilliseconds": 212.13,
+          "rendererMilliseconds": 39.17
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 261.61,
+          "readBytes": 17965865,
+          "writtenBytes": 35931728,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 10019,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.36,
+            "lstatSync": 30.04,
+            "writeFileSync": 8.1,
+            "fsyncSync": 0.01,
+            "readFileSync": 10.01
+          },
+          "nativeMilliseconds": 206.44,
+          "rendererMilliseconds": 55.17
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 223.39,
+          "readBytes": 17965863,
+          "writtenBytes": 35931728,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 10019,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.37,
+            "lstatSync": 29.23,
+            "writeFileSync": 8.38,
+            "fsyncSync": 0.01,
+            "readFileSync": 3.31
+          },
+          "nativeMilliseconds": 197.16,
+          "rendererMilliseconds": 26.23
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 230.24,
+          "readBytes": 17966835,
+          "writtenBytes": 35934944,
+          "readFiles": 3,
+          "fsyncCalls": 4,
+          "lstatCalls": 10049,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.43,
+            "lstatSync": 31.41,
+            "readFileSync": 3.28,
+            "writeFileSync": 8.25,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 200.29,
+          "rendererMilliseconds": 29.95
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 239.2,
+          "readBytes": 17968446,
+          "writtenBytes": 35934952,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 10050,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.44,
+            "lstatSync": 32.18,
+            "readFileSync": 3.38,
+            "writeFileSync": 8.1,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 193.99,
+          "rendererMilliseconds": 45.21
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 218.48,
+          "readBytes": 17968450,
+          "writtenBytes": 35934960,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 10050,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.46,
+            "lstatSync": 30.86,
+            "readFileSync": 3.78,
+            "writeFileSync": 8.33,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 191.43,
+          "rendererMilliseconds": 27.05
+        }
+      ]
+    },
+    {
+      "name": "one-long",
+      "notes": 1,
+      "characters": 1000000,
+      "inactive": 0,
+      "sourceCharacters": 995528,
+      "opened": {
+        "milliseconds": 0.6,
+        "readBytes": 0,
+        "writtenBytes": 0,
+        "readFiles": 0,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.13,
+          "lstatSync": 0.17,
+          "readdirSync": 0.02
+        }
+      },
+      "initialSaveMs": 8.87,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 3.01,
+          "readBytes": 995535,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 4,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.05,
+            "lstatSync": 0.02,
+            "readFileSync": 0.14
+          },
+          "nativeMilliseconds": 0.96,
+          "rendererMilliseconds": 2.05
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 2.11,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 3,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.05,
+            "lstatSync": 0.01
+          },
+          "nativeMilliseconds": 0.08,
+          "rendererMilliseconds": 2.03
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 1.97,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 3,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.03,
+            "lstatSync": 0.01
+          },
+          "nativeMilliseconds": 0.06,
+          "rendererMilliseconds": 1.91
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 9.67,
+          "readBytes": 1000661,
+          "writtenBytes": 2001203,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.15,
+            "lstatSync": 0.15,
+            "writeFileSync": 0.4,
+            "fsyncSync": 0,
+            "readFileSync": 0.58
+          },
+          "nativeMilliseconds": 7.73,
+          "rendererMilliseconds": 1.94
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 8.58,
+          "readBytes": 1000663,
+          "writtenBytes": 2001324,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.14,
+            "lstatSync": 0.15,
+            "writeFileSync": 0.39,
+            "fsyncSync": 0,
+            "readFileSync": 0.25
+          },
+          "nativeMilliseconds": 6.78,
+          "rendererMilliseconds": 1.8
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 8.82,
+          "readBytes": 1000661,
+          "writtenBytes": 2001324,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 20,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.2,
+            "lstatSync": 0.14,
+            "writeFileSync": 0.44,
+            "fsyncSync": 0,
+            "readFileSync": 0.21
+          },
+          "nativeMilliseconds": 7.13,
+          "rendererMilliseconds": 1.69
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 20.72,
+          "readBytes": 1001639,
+          "writtenBytes": 3992396,
+          "readFiles": 3,
+          "fsyncCalls": 4,
+          "lstatCalls": 50,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.31,
+            "lstatSync": 0.34,
+            "readFileSync": 0.25,
+            "writeFileSync": 1.37,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 13.22,
+          "rendererMilliseconds": 7.5
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 22.86,
+          "readBytes": 1997178,
+          "writtenBytes": 3992404,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 51,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.29,
+            "lstatSync": 0.31,
+            "readFileSync": 0.38,
+            "writeFileSync": 1.74,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 15.13,
+          "rendererMilliseconds": 7.73
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 22.81,
+          "readBytes": 1997182,
+          "writtenBytes": 3992412,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 51,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.29,
+            "lstatSync": 0.32,
+            "readFileSync": 0.37,
+            "writeFileSync": 1.72,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 15.43,
+          "rendererMilliseconds": 7.38
+        }
+      ]
+    },
+    {
+      "name": "eight-long",
+      "notes": 8,
+      "characters": 1000000,
+      "inactive": 0,
+      "sourceCharacters": 7964224,
+      "opened": {
+        "milliseconds": 0.42,
+        "readBytes": 0,
+        "writtenBytes": 0,
+        "readFiles": 0,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.09,
+          "lstatSync": 0.17,
+          "readdirSync": 0.02
+        }
+      },
+      "initialSaveMs": 72.77,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 17.36,
+          "readBytes": 995535,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 11,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.06,
+            "lstatSync": 0.05,
+            "readFileSync": 0.15
+          },
+          "nativeMilliseconds": 1.24,
+          "rendererMilliseconds": 16.12
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 19.63,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 10,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.05,
+            "lstatSync": 0.03
+          },
+          "nativeMilliseconds": 0.15,
+          "rendererMilliseconds": 19.48
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 16.94,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 10,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.05,
+            "lstatSync": 0.03
+          },
+          "nativeMilliseconds": 0.15,
+          "rendererMilliseconds": 16.79
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 66.63,
+          "readBytes": 8003167,
+          "writtenBytes": 16006215,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 27,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.31,
+            "lstatSync": 0.27,
+            "writeFileSync": 3.5,
+            "fsyncSync": 0.01,
+            "readFileSync": 0.95
+          },
+          "nativeMilliseconds": 51.91,
+          "rendererMilliseconds": 14.72
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 78.4,
+          "readBytes": 8003169,
+          "writtenBytes": 16006336,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 27,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.54,
+            "lstatSync": 0.78,
+            "writeFileSync": 3.55,
+            "fsyncSync": 0.09,
+            "readFileSync": 1.74
+          },
+          "nativeMilliseconds": 61.8,
+          "rendererMilliseconds": 16.6
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 69.14,
+          "readBytes": 8003167,
+          "writtenBytes": 16006336,
+          "readFiles": 1,
+          "fsyncCalls": 2,
+          "lstatCalls": 27,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.45,
+            "lstatSync": 0.28,
+            "writeFileSync": 4.26,
+            "fsyncSync": 0.01,
+            "readFileSync": 1.37
+          },
+          "nativeMilliseconds": 53.73,
+          "rendererMilliseconds": 15.41
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 80.31,
+          "readBytes": 8004145,
+          "writtenBytes": 17997408,
+          "readFiles": 3,
+          "fsyncCalls": 4,
+          "lstatCalls": 57,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.49,
+            "lstatSync": 0.61,
+            "readFileSync": 1.4,
+            "writeFileSync": 6.15,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 60.27,
+          "rendererMilliseconds": 20.04
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 97.18,
+          "readBytes": 8999684,
+          "writtenBytes": 17997416,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 58,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.86,
+            "lstatSync": 0.47,
+            "readFileSync": 3.87,
+            "writeFileSync": 6.14,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 74.64,
+          "rendererMilliseconds": 22.54
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 77.14,
+          "readBytes": 8999688,
+          "writtenBytes": 17997424,
+          "readFiles": 4,
+          "fsyncCalls": 4,
+          "lstatCalls": 58,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.6,
+            "lstatSync": 0.54,
+            "readFileSync": 1.86,
+            "writeFileSync": 4.89,
+            "fsyncSync": 0.01
+          },
+          "nativeMilliseconds": 56.72,
+          "rendererMilliseconds": 20.42
+        }
+      ]
+    },
+    {
+      "name": "eight-long-legacy",
+      "notes": 8,
+      "characters": 1000000,
+      "inactive": 0,
+      "legacy": true,
+      "sourceCharacters": 7964224,
+      "opened": {
+        "milliseconds": 0.54,
+        "readBytes": 0,
+        "writtenBytes": 0,
+        "readFiles": 0,
+        "fsyncCalls": 0,
+        "lstatCalls": 8,
+        "inactiveAccesses": 0,
+        "ioMilliseconds": {
+          "realpathSync": 0.09,
+          "lstatSync": 0.16,
+          "readdirSync": 0.03
+        }
+      },
+      "initialSaveMs": 90.57,
+      "operations": [
+        {
+          "kind": "noop",
+          "sample": 0,
+          "milliseconds": 18.27,
+          "readBytes": 995535,
+          "writtenBytes": 0,
+          "readFiles": 1,
+          "fsyncCalls": 0,
+          "lstatCalls": 12,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.06,
+            "lstatSync": 0.04,
+            "readFileSync": 0.15
+          },
+          "nativeMilliseconds": 1.06,
+          "rendererMilliseconds": 17.21
+        },
+        {
+          "kind": "noop",
+          "sample": 1,
+          "milliseconds": 19.53,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 11,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.05,
+            "lstatSync": 0.03
+          },
+          "nativeMilliseconds": 0.13,
+          "rendererMilliseconds": 19.4
+        },
+        {
+          "kind": "noop",
+          "sample": 2,
+          "milliseconds": 17.04,
+          "readBytes": 0,
+          "writtenBytes": 0,
+          "readFiles": 0,
+          "fsyncCalls": 0,
+          "lstatCalls": 11,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.05,
+            "lstatSync": 0.03
+          },
+          "nativeMilliseconds": 0.13,
+          "rendererMilliseconds": 16.91
+        },
+        {
+          "kind": "layout",
+          "sample": 0,
+          "milliseconds": 84.34,
+          "readBytes": 16005236,
+          "writtenBytes": 32010234,
+          "readFiles": 2,
+          "fsyncCalls": 4,
+          "lstatCalls": 36,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.28,
+            "lstatSync": 0.43,
+            "writeFileSync": 9.73,
+            "fsyncSync": 0.01,
+            "readFileSync": 2.15
+          },
+          "nativeMilliseconds": 70.14,
+          "rendererMilliseconds": 14.2
+        },
+        {
+          "kind": "layout",
+          "sample": 1,
+          "milliseconds": 88.14,
+          "readBytes": 16005240,
+          "writtenBytes": 32010476,
+          "readFiles": 2,
+          "fsyncCalls": 4,
+          "lstatCalls": 36,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.32,
+            "lstatSync": 0.32,
+            "writeFileSync": 10.35,
+            "fsyncSync": 0.01,
+            "readFileSync": 2.54
+          },
+          "nativeMilliseconds": 73.18,
+          "rendererMilliseconds": 14.96
+        },
+        {
+          "kind": "layout",
+          "sample": 2,
+          "milliseconds": 96.37,
+          "readBytes": 16005236,
+          "writtenBytes": 32010476,
+          "readFiles": 2,
+          "fsyncCalls": 4,
+          "lstatCalls": 36,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.36,
+            "lstatSync": 0.37,
+            "writeFileSync": 13.18,
+            "fsyncSync": 0.01,
+            "readFileSync": 4.69
+          },
+          "nativeMilliseconds": 81.75,
+          "rendererMilliseconds": 14.62
+        },
+        {
+          "kind": "edit",
+          "sample": 0,
+          "milliseconds": 114.11,
+          "readBytes": 16006216,
+          "writtenBytes": 34001548,
+          "readFiles": 4,
+          "fsyncCalls": 6,
+          "lstatCalls": 66,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.55,
+            "lstatSync": 2.71,
+            "readFileSync": 2.17,
+            "writeFileSync": 12.77,
+            "fsyncSync": 0.02
+          },
+          "nativeMilliseconds": 93.08,
+          "rendererMilliseconds": 21.03
+        },
+        {
+          "kind": "edit",
+          "sample": 1,
+          "milliseconds": 106.59,
+          "readBytes": 17001757,
+          "writtenBytes": 34001560,
+          "readFiles": 5,
+          "fsyncCalls": 6,
+          "lstatCalls": 67,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.65,
+            "lstatSync": 0.54,
+            "readFileSync": 3.42,
+            "writeFileSync": 14.47,
+            "fsyncSync": 0.02
+          },
+          "nativeMilliseconds": 85.41,
+          "rendererMilliseconds": 21.18
+        },
+        {
+          "kind": "edit",
+          "sample": 2,
+          "milliseconds": 102.94,
+          "readBytes": 17001763,
+          "writtenBytes": 34001572,
+          "readFiles": 5,
+          "fsyncCalls": 6,
+          "lstatCalls": 67,
+          "inactiveAccesses": 0,
+          "ioMilliseconds": {
+            "realpathSync": 0.45,
+            "lstatSync": 0.61,
+            "readFileSync": 2.62,
+            "writeFileSync": 11.76,
+            "fsyncSync": 0.02
+          },
+          "nativeMilliseconds": 80.82,
+          "rendererMilliseconds": 22.12
+        }
+      ]
+    }
+  ],
+  "note": "Synchronous in-process Native bridge excludes Electron IPC overhead; real filesystem fsync/validation/history remain enabled."
+}

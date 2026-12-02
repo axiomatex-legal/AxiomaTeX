@@ -1,0 +1,6 @@
+PASS SVG export uses the production bridge, exact bytes and correct save filter
+PASS PDF export uses the production bridge, exact bytes and correct save filter
+PASS PNG export uses the production bridge, exact bytes and correct save filter
+PASS A stale token is rejected before showing a dialog or writing bytes
+PASS Canceling the save dialog preserves the established cancellation result without writing a file
+PASS A token revoked while the dialog is pending cannot write after a real vault reload

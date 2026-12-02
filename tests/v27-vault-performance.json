@@ -1,0 +1,54 @@
+{
+  "benchmark": "tools/vault-benchmark-v27.cjs",
+  "environment": "Linux execution workspace, CODEX_PRIMARY_RUNTIME_NODE (Node 24)",
+  "method": "Temporary disk-backed vaults of ordinary LaTeX notes, 4000 source characters per note. Measure initial folder load, saved-vault reload, and 12 single-note saves including JSON serialization, native validation, version history, fsync and atomic metadata/source replacement. Results are local measurements, not a Windows latency guarantee.",
+  "baseline": {
+    "notes": 1000,
+    "sourceCharactersPerNote": 4000,
+    "sourceCharacters": 4000000,
+    "firstLoadMs": 68.58,
+    "savedLoadMs": 65.28,
+    "saves": 12,
+    "saveMedianMs": 79.28,
+    "saveP95Ms": 94.74,
+    "noteContentReadsPerSave": 1000,
+    "bytesReadPerSave": 17698729.75,
+    "bytesWrittenPerSave": 9140484.67,
+    "retainedNotes": 1000
+  },
+  "optimized": [
+    {
+      "notes": 1000,
+      "sourceCharactersPerNote": 4000,
+      "sourceCharacters": 4000000,
+      "firstLoadMs": 66.93,
+      "savedLoadMs": 58.62,
+      "saves": 12,
+      "saveMedianMs": 33.5,
+      "saveP95Ms": 43.57,
+      "noteContentReadsPerSave": 0.92,
+      "bytesReadPerSave": 4475375.08,
+      "bytesWrittenPerSave": 8946989.33,
+      "retainedNotes": 1000
+    },
+    {
+      "notes": 2500,
+      "sourceCharactersPerNote": 4000,
+      "sourceCharacters": 10000000,
+      "firstLoadMs": 89.57,
+      "savedLoadMs": 130.45,
+      "saves": 12,
+      "saveMedianMs": 79.45,
+      "saveP95Ms": 99.26,
+      "noteContentReadsPerSave": 0.92,
+      "bytesReadPerSave": 11172873.08,
+      "bytesWrittenPerSave": 22339985.33,
+      "retainedNotes": 2500
+    }
+  ],
+  "old2500NoteResult": "Rejected explicitly by the former 2000-note / 5-million-character limit.",
+  "remainingWorkPerSave": "Every known source still receives file-identity/stat checks. Full current and previous metadata snapshots are still atomically persisted for recovery, so disk writes scale with vault text. Typing-save coalescing is measured separately in renderer tests.",
+  "limits": {"notes": 10000, "serializedCharacters": 24000000, "encodedBytes": 33554432, "sourceCharactersPerNote": 250000},
+  "focusedTests": ["vault-performance-v27.test.cjs", "vault-renderer-performance-v27.test.mjs"],
+  "validation": "Focused new tests: 12 passed. Existing vault/deletion/history suites: 51 passed. PDF storage/integration, renderer Beamer/assumptions, Markdown/derivation transaction suites also passed. Tests were run with --test-isolation=none so individual cases executed."
+}

@@ -1,0 +1,8 @@
+✔ Flood-fill vector runs preserve disconnected pixels and do not bridge gaps (2.784807ms)
+✔ Balanced erase ranges preserve exact chronological subsets at the drawing object limit (6.683556ms)
+✔ Composition-work guard uses actual export pixels, permits detailed drawings, and fails quickly for extreme stacks (1.439492ms)
+✔ Vector numbers and XML reject invalid coordinates and escape literal metadata (0.51144ms)
+✔ Embedded glyph path parser preserves curves and rejects incomplete or unknown draw commands (0.32984ms)
+✔ Math vector crop accepts the exact raster rounding margin and rejects stale geometry (0.358608ms)
+✔ Invalid format and a cancelled export do not allocate a canvas or resolve mathematics (0.775574ms)
+✔ Large empty exports retain the full paper size without allocating raster canvases (22.127178ms)

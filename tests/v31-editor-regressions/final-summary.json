@@ -1,0 +1,86 @@
+{
+  "scope": "Final functional browser checks after Live DOM retention and parser context cache changes; no performance claims. Renderer owner ran native prose, selection and completion; build validation ran the existing editor/Live subset.",
+  "sourceHashes": {
+    "editor.mjs": "767b892e7659704d165113a65bf6a859e4a9548d0e3fff9359c4dbf8c4693814",
+    "editor-assist.mjs": "2ec23afac9fa9fa1e4f27415e17988ecdc3e5e05e774547fe1d97ff3f5ad2f70",
+    "editor-tools.mjs": "ecdca0ba2a330b2b82226b73ab21a9b5a73665bdc41a8a0f539b702149b7e65c",
+    "core.mjs": "eaa00a4cc3d144d543e6b58a3ca43724aebdec2c03910c25676b0f1a689e1785",
+    "live-source.mjs": "b63819cd67c7a42f64a0a014d4b8f7683a61cc3cd4064c19ba0e77451f626ae8",
+    "snippets.mjs": "d8c5e437031dd2d9ab0539d15a11473a6461b13616989a9e8d9878dd0f9cd815",
+    "shortcut-manager.mjs": "8595714e09b53b5e86ea05e073c8bf1460e7719053d9d46847c86369879b2733"
+  },
+  "passed": 148,
+  "reports": [
+    {
+      "file": "v31-live-native-prose-production/report.json",
+      "passed": 18,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-live-selection-final/report.json",
+      "passed": 13,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-completion-final/report.json",
+      "passed": 8,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-indentation/browser-report.json",
+      "passed": 14,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-editor-tools-regression/results.json",
+      "passed": 20,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-editor-ui-regression/results.json",
+      "passed": 14,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-live-embeds-regression/report.json",
+      "passed": 8,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-typed-links-regression/results.json",
+      "passed": 16,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-editor-assist-regression/results.json",
+      "passed": 19,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    },
+    {
+      "file": "v31-protected-preamble-regression/results.json",
+      "passed": 18,
+      "failed": 0,
+      "errors": [],
+      "exitCode": 0
+    }
+  ],
+  "productionFilesUnchanged": true
+}

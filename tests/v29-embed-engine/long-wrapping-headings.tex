@@ -1,0 +1,68 @@
+\documentclass[12pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+\usepackage{xcolor}
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=210mm,paperheight=297mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.12}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=210mm\pdfpageheight=297mm\linespread{1.12}\normalsize}
+\begin{document}
+\begin{center}{\Large\bfseries Current embedded content}\end{center}
+
+\par\begingroup
+\begin{quote}
+\csname @ifundefined\endcsname{color}{}{\color[gray]{0.30}}
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\nobreak\smallskip{\raggedright\noindent \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading} \underline{A} \underline{carefully} \underline{chosen} \underline{editable} \underline{heading}\par}\nobreak\smallskip
+
+Inherited prose and $x^2+y^2=z^2$.
+\typeout{AXIOM EMBED FAMILY \csname f@family\endcsname SIZE \csname f@size\endcsname}
+\typeout{AXIOM EMBED COLOR \csname current@color\endcsname}
+An embedded footnote\footnote{A complete local footnote.} stays readable.
+\par\smallskip
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\end{quote}
+\endgroup\par
+
+
+\par\begingroup
+\begin{quote}
+\csname @ifundefined\endcsname{color}{}{\color[gray]{0.30}}
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\nobreak\smallskip{\raggedright\noindent \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWWWWWWWWWWWWWWWW}\allowbreak \underline{WWWW}\par}\nobreak\smallskip
+
+Inherited prose and $x^2+y^2=z^2$.
+\typeout{AXIOM EMBED FAMILY \csname f@family\endcsname SIZE \csname f@size\endcsname}
+\typeout{AXIOM EMBED COLOR \csname current@color\endcsname}
+An embedded footnote\footnote{A complete local footnote.} stays readable.
+\par\smallskip
+\noindent\hbox to\linewidth{\leaders\hbox{\rule[.5ex]{.65em}{.4pt}\hskip.35em}\hfill}\par
+\end{quote}
+\endgroup\par
+
+\end{document}

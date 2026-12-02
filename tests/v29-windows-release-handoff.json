@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "verifiedAt": "2026-10-03T18:05:18.460292+00:00",
+  "installer": {
+    "path": "/workspace/scratch/506e895f2fdd/axiomatex-1.18.0-release/AxiomaTeX-Setup-1.18.0-x64.exe",
+    "bytes": 151246081,
+    "sha256": "66531616e70125edca0ca0a7eb27c78e1bff178a1cb61343f93c3ac23e263036"
+  },
+  "isolatedBuildDirectory": "/tmp/axiom-windows-isolated-doasrj8a",
+  "extractedInstallerDirectory": "/tmp/axiom-windows-isolated-doasrj8a/installer-extracted",
+  "extractedPayloadDirectory": "/tmp/axiom-windows-isolated-doasrj8a/payload-extracted",
+  "productionFilesMatchedExcludingNormalizedPackageJSON": 1297,
+  "frozenProductionManifestFilesIncludingPackageJSON": 1298,
+  "frozenBuildInputFiles": 40,
+  "extractedPayloadFilesMatched": 103,
+  "unchangedOfficialRuntimeFilesMatched": 72,
+  "officialElectronArchiveFilesChecked": 73,
+  "asarSHA256": "7b8d0803aa136c792e3dbe26951d326cbaa83f2ab0f4cbc9348848f7879bce7c",
+  "asarUnpackedFiles": 26,
+  "asarIntegrityResources": 1,
+  "versionChecksPassed": true,
+  "iconsMatched": {
+    "application": 7,
+    "installer": 7,
+    "uninstaller": 7
+  },
+  "unsigned": true,
+  "executionLevel": "asInvoker",
+  "upgradeIdentity": {
+    "appId": "org.axiomnotes.app",
+    "productName": "AxiomaTeX",
+    "installerGuid": "79b3cda7-901e-5580-9e51-a30b0a0bf17c",
+    "perMachine": false,
+    "deleteAppDataOnUninstall": false,
+    "windowsUpgradeExecuted": false
+  },
+  "unexpectedRuntimeFiles": [],
+  "developmentFilesExcluded": true,
+  "frozenOriginalAndSnapshotStillMatch": true,
+  "linuxPackedAsarImportPassed": true,
+  "asarAndUnpackedBytesUnchangedAfterSmoke": true,
+  "linuxRuntimeProvenanceScope": "Matches the previously inspected installed/cache distribution; Linux upstream archive was not available for a fresh member check.",
+  "windowsExecutionPerformed": false,
+  "sourceZIPPackaged": false,
+  "installerZIPPackaged": false,
+  "npmPackageLockSHA256": "d9006ef2d7d151b67766f994a732ba0f4cb15303520b5b3f37c0c37f7edda9ab"
+}

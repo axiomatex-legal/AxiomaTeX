@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "Live toolbar requires an explicit PDF choice before inserting a selected native section",
+      "ok": true,
+      "milliseconds": 3260
+    },
+    {
+      "name": "Whole notes, imported headings and native/imported blocks compile while omit and pending content stay out of PDF",
+      "ok": true,
+      "milliseconds": 2818
+    },
+    {
+      "name": "Live editing around rendered cards serializes only exact host source and one undo restores it",
+      "ok": true,
+      "milliseconds": 840
+    },
+    {
+      "name": "Editing the original note updates the already open host Live card and compiled PDF",
+      "ok": true,
+      "milliseconds": 2520
+    },
+    {
+      "name": "Renaming an original note preserves both selector kinds, display aliases and PDF decisions",
+      "ok": true,
+      "milliseconds": 2463
+    },
+    {
+      "name": "Ordinary PDF selection after an expanded embed maps to the exact original host offsets",
+      "ok": true,
+      "milliseconds": 2925
+    },
+    {
+      "name": "Managed PDF page and filesystem PNG render in Live and compile without copying the wrong PDF page",
+      "ok": true,
+      "milliseconds": 1926
+    },
+    {
+      "name": "Missing targets and cyclic embeds compile clear placeholders while keeping source references editable",
+      "ok": true,
+      "milliseconds": 2251
+    },
+    {
+      "name": "Chooser imports PNG and ordinary PDF into the current vault before consent, and reuses an already managed PDF",
+      "ok": true,
+      "milliseconds": 10601
+    },
+    {
+      "name": "Both .tex and PDF export require pending choices, then export only explicitly included content",
+      "ok": true,
+      "milliseconds": 7122
+    },
+    {
+      "name": "Exact host references, original Markdown and native files survive save and app reload",
+      "ok": true,
+      "milliseconds": 4549
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "pdfEvidence": [
+    {
+      "name": "toolbar-native-section",
+      "bytes": 70344
+    },
+    {
+      "name": "mixed-decisions-and-selectors",
+      "bytes": 89662
+    },
+    {
+      "name": "source-edit-updated-host",
+      "bytes": 89671
+    },
+    {
+      "name": "renamed-source-host",
+      "bytes": 89682
+    },
+    {
+      "name": "managed-pdf-and-png",
+      "bytes": 66746
+    },
+    {
+      "name": "missing-and-cyclic",
+      "bytes": 84804
+    },
+    {
+      "name": "chooser-file-imports",
+      "bytes": 68705
+    },
+    {
+      "name": "reloaded-host",
+      "bytes": 89682
+    }
+  ],
+  "exports": [
+    {
+      "filename": "Explicit-export-choices.tex",
+      "mime": "application/x-tex",
+      "bytes": 3920,
+      "file": "actual-export-0.tex"
+    },
+    {
+      "filename": "Explicit-export-choices.pdf",
+      "mime": "application/pdf",
+      "bytes": 66212,
+      "file": "actual-export-1.pdf"
+    }
+  ],
+  "apiCalls": [
+    "vaultInfo",
+    "readVault",
+    "listFonts",
+    "saveVault",
+    "projectFileResources",
+    "ensurePackages",
+    "readAttachments",
+    "readPDFDocument",
+    "importAttachment",
+    "inspectPDFDocument",
+    "ensurePDFDocument",
+    "exportFile"
+  ],
+  "engine": "Chromium with production app/editor/embed adapters, actual offline PDFLaTeX and PDF.js, real filesystem VaultStore/PDFStore/PNG attachments. Local HTTP replaces Electron IPC; native OS dialogs and Windows execution not claimed."
+}

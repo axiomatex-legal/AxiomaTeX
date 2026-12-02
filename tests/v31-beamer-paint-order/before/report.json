@@ -1,0 +1,17 @@
+{
+  "hashes": {
+    "beamer-preview.mjs": "3b3f62841c7af26381de4034f59db8522c0f009d89e4f0c541ec71086410f971"
+  },
+  "errors": [],
+  "checks": [],
+  "initial": {
+    "width": 637,
+    "paints": 1
+  },
+  "oldFirst": {
+    "width": 700.7,
+    "paints": 2
+  },
+  "reproduced": true,
+  "ok": true
+}

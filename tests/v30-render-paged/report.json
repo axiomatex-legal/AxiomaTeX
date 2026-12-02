@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "scope": "Actual bundled PDFLaTeX and PDF.js in production Render workspace; twenty pages, mouse selection, source routing, highlight persistence, cache eviction and stale-source rejection. No Windows execution.",
+  "checks": [
+    {
+      "name": "the twenty-page authored PDF opens with a bounded initial selectable-page cache",
+      "ok": true,
+      "pages": 20,
+      "rendered": 3,
+      "nonzero": true
+    },
+    {
+      "name": "source navigation requests an offscreen page and highlights its exact authored word",
+      "ok": true,
+      "targetPage": 12,
+      "sourceStart": 1557
+    },
+    {
+      "name": "real PDF mouse selection creates a saved highlight on an offscreen page",
+      "ok": true,
+      "id": "8e402d03-e4dd-498e-ab03-b28037f476c2",
+      "quote": "AnchorTwelve",
+      "color": "#9ce6ad"
+    },
+    {
+      "name": "evicted highlight pages reload through the saved chooser without duplicate overlays or wrong source routing",
+      "ok": true,
+      "cachedPages": 8,
+      "sameHighlightId": true
+    },
+    {
+      "name": "a failed peer edit retains readable unseen pages of the accepted PDF and rejects their stale source navigation",
+      "ok": true,
+      "page": 20,
+      "staleNavigationEvents": 0,
+      "highlightPreserved": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

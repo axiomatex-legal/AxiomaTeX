@@ -1,0 +1,160 @@
+{
+  "checks": [
+    {
+      "name": "literal-urls physical forward/inverse positions",
+      "ok": true,
+      "forward": 15,
+      "inverse": 15
+    },
+    {
+      "name": "accent-groups physical forward/inverse positions",
+      "ok": true,
+      "forward": 25,
+      "inverse": 25
+    },
+    {
+      "name": "basic physical forward/inverse positions",
+      "ok": true,
+      "forward": 14,
+      "inverse": 14
+    },
+    {
+      "name": "typography physical forward/inverse positions",
+      "ok": true,
+      "forward": 35,
+      "inverse": 34
+    },
+    {
+      "name": "equations physical forward/inverse positions",
+      "ok": true,
+      "forward": 33,
+      "inverse": 30
+    },
+    {
+      "name": "wrapping physical forward/inverse positions",
+      "ok": true,
+      "forward": 300,
+      "inverse": 300
+    },
+    {
+      "name": "nested physical forward/inverse positions",
+      "ok": true,
+      "forward": 34,
+      "inverse": 34
+    },
+    {
+      "name": "one-macro physical forward/inverse positions",
+      "ok": true,
+      "forward": 11,
+      "inverse": 11
+    },
+    {
+      "name": "lists-math physical forward/inverse positions",
+      "ok": true,
+      "forward": 68,
+      "inverse": 62
+    }
+  ],
+  "results": [
+    {
+      "name": "literal-urls",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 15,
+      "inverse": 15,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "accent-groups",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 25,
+      "inverse": 25,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "basic",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 14,
+      "inverse": 14,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "typography",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 35,
+      "inverse": 34,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "equations",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 33,
+      "inverse": 30,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "wrapping",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 300,
+      "inverse": 300,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "nested",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 34,
+      "inverse": 34,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "one-macro",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 11,
+      "inverse": 11,
+      "staleRejected": true,
+      "generatedRejected": true
+    },
+    {
+      "name": "lists-math",
+      "status": 0,
+      "mapped": true,
+      "missing": [],
+      "problems": [],
+      "forward": 68,
+      "inverse": 62,
+      "staleRejected": true,
+      "generatedRejected": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,37 @@
+✔ History comparison reports exact inserted and removed LaTeX lines (1.443686ms)
+✔ Large changed blocks are bounded comparisons and preserve every source line (2.870627ms)
+✔ Metadata diff keeps formatting/provenance but omits source and volatile timestamps (0.374744ms)
+✔ VaultStore saves old source into history before replacing managed note files (26.806699ms)
+✔ External edits are not overwritten and the preceding in-app state is kept on reload (6.908611ms)
+✔ Deleting a note is cancelled if its recovery history cannot be written (3.301495ms)
+✔ History saves the previous complete note and effective preamble across restart (9.62491ms)
+✔ Typing is coalesced, but the first state and a substantial immediately replaced proof survive (11.00437ms)
+✔ Layout, updatedAt and workspace-only writes do not create automatic checkpoint noise (4.345319ms)
+✔ Named checkpoints deduplicate bytes and survive bounded automatic retention (18.273174ms)
+✔ Deleted notes remain recoverable without reusing an ID for a new copy (2.488371ms)
+✔ An in-place restore records current work first and returns a candidate without mutating the vault (3.730159ms)
+✔ Old tokens, stale notes and externally changed files prevent checkpoint or restoration (1.959549ms)
+✔ Settings are guarded against stale changes and named checkpoints work with automatic history disabled (1.9191ms)
+✔ Beamer frames, callouts, document formatting and annotation provenance survive a checkpoint (4.653459ms)
+✔ PDF binary nodes are excluded and a PDF annotation cannot silently change its origin (3.176174ms)
+✔ Symlinked history directories and checkpoint files are rejected (2.338239ms)
+✔ Corrupt main index recovers its previous complete backup; corrupt snapshot is not restored (3.720213ms)
+✔ A failed atomic index replacement keeps the old checkpoint readable and does not modify notes (3.076997ms)
+✔ A failed recovery checkpoint blocks prepareRestore before changing the note (3.358619ms)
+✔ History has explicit snapshot and total-vault bounds (0.991737ms)
+✔ Owned history paths include immutable snapshots and verified hashes for deletion recovery (1.815105ms)
+✔ Portable history backup preserves versions and supports remapped note IDs and attachments (16.662397ms)
+✔ Malformed or altered history backups are rejected before any history is changed (3.722988ms)
+✔ History import preflight performs validation without creating files and preserves old automatic versions (3.520027ms)
+✔ An annotation becomes an ordinary recovered copy only with explicit authorization (2.092706ms)
+✔ Returning after a typing pause preserves the beginning of a new editing run (2.906209ms)
+✔ Deletion keeps a recovery version even when automatic editing checkpoints are disabled (1.961562ms)
+✔ History import title collisions preserve wiki aliases and remap callout ranges through link and image changes (7.272509ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.910548

@@ -1,0 +1,6 @@
+{"name":"integrated-core","status":0,"pdfBytes":128377,"ms":913,"expected":true}
+{"name":"valid","status":0,"pdfBytes":140789,"ms":574,"expected":true}
+{"name":"invalid","status":1,"ms":53,"expected":true}
+{"name":"recovery","status":0,"pdfBytes":140789,"ms":539,"expected":true}
+{"name":"timeout","status":124,"ms":502,"expected":true}
+{"name":"after-timeout","status":0,"pdfBytes":140789,"ms":957,"expected":true}

@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "terms": 147306,
+  "senses": 117659,
+  "headword": "dark volcanic glass",
+  "geologicalDefinitionPreserved": true,
+  "modifiedSynsets": [
+    "n14880960",
+    "n08291582",
+    "a01355746"
+  ],
+  "changedResources": [
+    "dictionary/c.json",
+    "dictionary/d.json",
+    "dictionary/o.json",
+    "dictionary/v.json",
+    "en-GB.dic",
+    "en-US.dic"
+  ],
+  "unchangedResourceCount": 32,
+  "spelling": {
+    "en-US": {
+      "before": 49568,
+      "after": 49567,
+      "removed": 1
+    },
+    "en-GB": {
+      "before": 49601,
+      "after": 49600,
+      "removed": 1
+    }
+  },
+  "licensesUnchanged": true,
+  "upstreamPinsUnchanged": true,
+  "pristineProjectionReproduction": true,
+  "idempotent": true,
+  "forbiddenTermOccurrencesInResources": 0,
+  "firstPass": {
+    "terms": 147306,
+    "senses": 117659,
+    "changedFiles": [
+      "dictionary/c.json",
+      "dictionary/d.json",
+      "dictionary/o.json",
+      "dictionary/v.json",
+      "en-GB.dic",
+      "en-US.dic"
+    ],
+    "spellingAliasesRemoved": {
+      "en-US": 1,
+      "en-GB": 1
+    },
+    "alreadyNormalized": false
+  },
+  "secondPass": {
+    "terms": 147306,
+    "senses": 117659,
+    "changedFiles": [],
+    "spellingAliasesRemoved": {
+      "en-US": 0,
+      "en-GB": 0
+    },
+    "alreadyNormalized": true
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "sourceRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0",
+  "runtime": "v24.19.0",
+  "platform": "linux",
+  "electronBootstrap": "Pinned playwright-core official Electron loader, explicitly preloaded with -r for the custom executable path.",
+  "cases": [
+    {
+      "name": "10000-short",
+      "count": 10000,
+      "characters": 1600,
+      "sourceCharacters": 15998454,
+      "typingMs": 4653.22,
+      "firstToLastInputMs": 4575.68,
+      "rawInputIntervalsMs": [
+        64.95,
+        65.32,
+        65.25,
+        75.29,
+        71.56,
+        93.42,
+        64.27,
+        63.22,
+        64.8,
+        62.25,
+        88.36,
+        88.06,
+        66.65,
+        67.36,
+        64.33,
+        64.97,
+        63.43,
+        64.06,
+        64.18,
+        63.27,
+        65.75,
+        63.11,
+        73.47,
+        64.38,
+        62.69,
+        65.4,
+        62.95,
+        65.32,
+        64.41,
+        208.24,
+        185.1,
+        64.05,
+        63.18,
+        67.04,
+        63.68,
+        62.77,
+        64.9,
+        63.34,
+        63.61,
+        64.11,
+        64.74,
+        63.17,
+        64.18,
+        63.44,
+        67.46,
+        64.45,
+        61.84,
+        64.78,
+        65.88,
+        63.93,
+        67.41,
+        63.09,
+        62.75,
+        63.5,
+        62.87,
+        63.38,
+        63.4,
+        61.54,
+        62.67,
+        236.75,
+        181.94
+      ],
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 92.08,
+        "p95Ms": 28.25,
+        "over50": 3,
+        "over100": 0
+      },
+      "inputIntervals": {
+        "maxMs": 236.75,
+        "p95Ms": 181.94
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "prepareMs": 70.31
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 69.56
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 65.71
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "async",
+          "wallMs": 219.66,
+          "bytes": 16606688
+        },
+        {
+          "kind": "async",
+          "wallMs": 228.03,
+          "bytes": 16606718
+        },
+        {
+          "kind": "async",
+          "wallMs": 249.94,
+          "bytes": 16606720
+        }
+      ],
+      "nativeSlices": [
+        {
+          "phase": 0,
+          "ms": 20.35
+        },
+        {
+          "phase": 1,
+          "ms": 62.73
+        },
+        {
+          "phase": 2,
+          "ms": 118.64
+        },
+        {
+          "phase": 0,
+          "ms": 20.75
+        },
+        {
+          "phase": 1,
+          "ms": 79.21
+        },
+        {
+          "phase": 2,
+          "ms": 122.1
+        },
+        {
+          "phase": 0,
+          "ms": 22.82
+        },
+        {
+          "phase": 1,
+          "ms": 70.87
+        },
+        {
+          "phase": 2,
+          "ms": 141.21
+        }
+      ],
+      "maxNativeSliceMs": 141.21,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72",
+        "diskAllNoteSources": "ed762421c152f046c08225419822a89bd2d71475cd5c6180bce21652e1aa6b72"
+      },
+      "errors": []
+    },
+    {
+      "name": "eight-long",
+      "count": 9,
+      "characters": 1000000,
+      "sourceCharacters": 8000054,
+      "typingMs": 3786.1,
+      "firstToLastInputMs": 3716.02,
+      "rawInputIntervalsMs": [
+        60.94,
+        60.9,
+        59.27,
+        61.85,
+        60.35,
+        58.96,
+        61.84,
+        62.11,
+        58.84,
+        59.85,
+        60.25,
+        58.58,
+        58.57,
+        58.83,
+        65.38,
+        59.29,
+        58.32,
+        58.51,
+        58.39,
+        60.44,
+        58.69,
+        59.43,
+        58.81,
+        59.3,
+        61.64,
+        59.08,
+        61.92,
+        59.85,
+        59.18,
+        58.44,
+        59.92,
+        60.73,
+        59.01,
+        119.83,
+        59.69,
+        59.02,
+        59.36,
+        60.82,
+        59.83,
+        59.02,
+        59.13,
+        60.78,
+        60.01,
+        59.7,
+        61.02,
+        60.54,
+        59.27,
+        59.45,
+        66.98,
+        59.96,
+        58.88,
+        59.93,
+        59.45,
+        59.27,
+        59.14,
+        60.56,
+        59.47,
+        59.65,
+        59.73,
+        58.88,
+        59.23
+      ],
+      "expectedNominalTypingMs": 3410,
+      "charactersTyped": 62,
+      "heartbeat": {
+        "maxMs": 34.16,
+        "p95Ms": 26.33,
+        "over50": 0,
+        "over100": 0
+      },
+      "inputIntervals": {
+        "maxMs": 119.83,
+        "p95Ms": 62.11
+      },
+      "rendererSaves": [
+        {
+          "method": "autosave",
+          "prepareMs": 30.83
+        },
+        {
+          "method": "autosave",
+          "prepareMs": 27.87
+        }
+      ],
+      "nativeSaves": [
+        {
+          "kind": "async",
+          "wallMs": 55.93,
+          "bytes": 8001007
+        },
+        {
+          "kind": "async",
+          "wallMs": 59.2,
+          "bytes": 8001035
+        }
+      ],
+      "nativeSlices": [
+        {
+          "phase": 0,
+          "ms": 8.69
+        },
+        {
+          "phase": 1,
+          "ms": 16.62
+        },
+        {
+          "phase": 2,
+          "ms": 27.9
+        },
+        {
+          "phase": 0,
+          "ms": 10.08
+        },
+        {
+          "phase": 1,
+          "ms": 18.8
+        },
+        {
+          "phase": 2,
+          "ms": 20.28
+        }
+      ],
+      "maxNativeSliceMs": 27.9,
+      "savedStatus": "Saved in active",
+      "exactFinalDiskSource": true,
+      "sourceHashes": {
+        "algorithm": "sha256",
+        "expected": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "renderer": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "disk": "467f8e52890788de248badfb10bc909b5a767774d01d477d1bf5cd5067290954",
+        "expectedAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d",
+        "diskAllNoteSources": "fe94b417b65a52cc00bb672ddf04ea86c910e8a531e97d09a8b994010cd9123d"
+      },
+      "errors": []
+    }
+  ],
+  "scope": "Actual production Linux Electron main/preload and real atomic filesystem commits; typing uses native keyboard input. No Windows execution. Main-process native save timing excludes IPC encoding; renderer preparation timing includes synchronous invoke encoding."
+}

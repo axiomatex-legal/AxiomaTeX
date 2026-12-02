@@ -1,0 +1,47 @@
+\documentclass[12pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+
+\newwrite\AxiomNavInternalFile
+\immediate\openout\AxiomNavInternalFile=\jobname.axmap
+\newcount\AxiomNavInternalPage
+\AddToHook{shipout/before}{\global\advance\AxiomNavInternalPage by 1}
+\protected\def\AxiomNavInternalMark#1#2{\pdfsavepos\write\AxiomNavInternalFile{#1,#2,\the\AxiomNavInternalPage,\the\pdflastxpos,\the\pdflastypos}}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.12}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=148mm\pdfpageheight=210mm\linespread{1.12}\normalsize}
+\begin{document}
+First\AxiomNavInternalMark{0}{1} repeated\AxiomNavInternalMark{1}{1} word\AxiomNavInternalMark{2}{1} with\AxiomNavInternalMark{3}{1} \AxiomNavInternalMark{4}{0}\textit{(Lebesgue) Outer Measure}.\AxiomNavInternalMark{4}{1}
+
+Second\AxiomNavInternalMark{5}{1} repeated\AxiomNavInternalMark{6}{1} word\AxiomNavInternalMark{7}{1} appears\AxiomNavInternalMark{8}{1} here.\AxiomNavInternalMark{9}{1}
+
+Third\AxiomNavInternalMark{10}{1} repeated\AxiomNavInternalMark{11}{1} word\AxiomNavInternalMark{12}{1} appears\AxiomNavInternalMark{13}{1} here.\AxiomNavInternalMark{14}{1}
+\end{document}

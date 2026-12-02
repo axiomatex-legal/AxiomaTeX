@@ -1,0 +1,471 @@
+{
+  "assetRoot": "/workspace/scratch/506e895f2fdd/axiomatex-1.20.0/app/src/main/assets",
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "kernel-renew",
+      "source": "$\\epsilon$",
+      "preamble": "\\renewcommand{\\epsilon}{\\varepsilon}\n",
+      "effective": "\\renewcommand{\\epsilon}{\\varepsilon}\n\\renewcommand{\\epsilon}{\\varepsilon}\n",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\\renewcommand{\\epsilon}{\\varepsilon}\n\\renewcommand{\\epsilon}{\\varepsilon}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n$\\epsilon$\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 19543,
+        "text": "ε  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:\\epsilon",
+            "source": "\\renewcommand{\\epsilon}{\\varepsilon}",
+            "name": "\\epsilon",
+            "kind": "definition",
+            "command": "renewcommand",
+            "origin": "fixture/note"
+          }
+        ],
+        "ignored": []
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "$\\epsilon$",
+        "preamble": "\\renewcommand{\\epsilon}{\\varepsilon}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "source-renew",
+      "source": "\\newcommand{\\foo}{A}\n\\renewcommand{\\foo}{B}\n\n$\\foo$",
+      "preamble": "",
+      "effective": "",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\newcommand{\\foo}{A}\n\\renewcommand{\\foo}{B}\n\n$\\foo$\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 19736,
+        "text": "B  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:\\foo",
+            "source": "\\newcommand{\\foo}{A}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "newcommand",
+            "origin": "fixture/note"
+          },
+          {
+            "key": "definition:\\foo",
+            "source": "\\renewcommand{\\foo}{B}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "renewcommand",
+            "origin": "fixture/note"
+          }
+        ],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\newcommand{\\foo}{A}\n\\renewcommand{\\foo}{B}\n\n$\\foo$",
+        "preamble": "",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "shared-renew",
+      "source": "$\\foo$",
+      "preamble": "\\renewcommand{\\foo}{B}\n",
+      "effective": "\\newcommand{\\foo}{A}\n\\renewcommand{\\foo}{B}\n",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\\newcommand{\\foo}{A}\n\\renewcommand{\\foo}{B}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n$\\foo$\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 19736,
+        "text": "B  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:\\foo",
+            "source": "\\newcommand{\\foo}{A}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "newcommand",
+            "origin": "shared-editor"
+          }
+        ],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "$\\foo$",
+        "preamble": "\\renewcommand{\\foo}{B}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "local-chain",
+      "source": "$\\foo{X}{Y}$",
+      "preamble": "\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}\n",
+      "effective": "\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}\n",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n$\\foo{X}{Y}$\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 23637,
+        "text": "X   −   Y  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:\\foo",
+            "source": "\\newcommand{\\foo}[2][D]{#1+#2}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "newcommand",
+            "origin": "fixture/note"
+          },
+          {
+            "key": "definition:\\foo",
+            "source": "\\renewcommand{\\foo}[2]{#1-#2}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "renewcommand",
+            "origin": "fixture/note"
+          }
+        ],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "$\\foo{X}{Y}$",
+        "preamble": "\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "inherited-chain",
+      "source": "$\\foo{X}{Y}$",
+      "preamble": "",
+      "effective": "\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n$\\foo{X}{Y}$\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 23637,
+        "text": "X   −   Y  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:\\foo",
+            "source": "\\newcommand{\\foo}[2][D]{#1+#2}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "newcommand",
+            "origin": "fixture/note"
+          },
+          {
+            "key": "definition:\\foo",
+            "source": "\\renewcommand{\\foo}[2]{#1-#2}",
+            "name": "\\foo",
+            "kind": "definition",
+            "command": "renewcommand",
+            "origin": "fixture/note"
+          }
+        ],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "$\\foo{X}{Y}$",
+        "preamble": "\\newcommand{\\foo}[2][D]{#1+#2}\n\\renewcommand{\\foo}[2]{#1-#2}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "theorem-share-lemma",
+      "source": "\\begin{observation}Body.\\end{observation}",
+      "preamble": "\\newtheorem{observation}[lemma]{Observation}\n",
+      "effective": "\\newtheorem{observation}[lemma]{Observation}\n",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\\makeatletter\n\\theoremstyle{plain}\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\theoremstyle{plain}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{c@lemma}{\\@ifundefined{c@theorem}{}{\\expandafter\\let\\csname c@lemma\\endcsname\\c@theorem\\expandafter\\def\\csname cl@lemma\\endcsname{\\cl@theorem}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\newtheorem{observation}[lemma]{Observation}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\begin{observation}Body.\\end{observation}\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 52537,
+        "text": "Observation 1.   Body.  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:observation",
+            "source": "\\newtheorem{observation}[lemma]{Observation}",
+            "name": "observation",
+            "kind": "definition",
+            "command": "newtheorem",
+            "origin": "fixture/note"
+          }
+        ],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}",
+          "\\newcommand{\\foo}[2][D]{#1+#2}",
+          "\\renewcommand{\\foo}[2]{#1-#2}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\begin{observation}Body.\\end{observation}",
+        "preamble": "\\newtheorem{observation}[lemma]{Observation}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "renew-theorem-number",
+      "source": "\\begin{theorem}Body.\\end{theorem}",
+      "preamble": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+      "effective": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\\makeatletter\n\\theoremstyle{plain}\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\begin{theorem}Body.\\end{theorem}\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 51700,
+        "text": "Theorem T1.   Body.  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [
+          {
+            "key": "definition:\\thetheorem",
+            "source": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}",
+            "name": "\\thetheorem",
+            "kind": "definition",
+            "command": "renewcommand",
+            "origin": "fixture/note"
+          }
+        ],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}",
+          "\\newcommand{\\foo}[2][D]{#1+#2}",
+          "\\renewcommand{\\foo}[2]{#1-#2}",
+          "\\newtheorem{observation}[lemma]{Observation}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\begin{theorem}Body.\\end{theorem}",
+        "preamble": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "star-default-arguments",
+      "source": "$\\foo{C}+\\foo[D]{E}$",
+      "preamble": "\\newcommand*{\\foo}[2][A]{#1+#2}\n\\renewcommand*{\\foo}[2][B]{#1-#2}",
+      "effective": "\\newcommand*{\\foo}[2][A]{#1+#2}\n\\renewcommand*{\\foo}[2][B]{#1-#2}",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\\newcommand*{\\foo}[2][A]{#1+#2}\n\\renewcommand*{\\foo}[2][B]{#1-#2}\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n$\\foo{C}+\\foo[D]{E}$\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 27724,
+        "text": "B   −   C   +   D   −   E  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}",
+          "\\newcommand{\\foo}[2][D]{#1+#2}",
+          "\\renewcommand{\\foo}[2]{#1-#2}",
+          "\\newtheorem{observation}[lemma]{Observation}",
+          "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\begin{theorem}Body.\\end{theorem}",
+        "preamble": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "theorem-variants",
+      "source": "\\section{First}\n\\begin{within}Body.\\end{within}\n\\begin{unstar}Plain.\\end{unstar}",
+      "preamble": "\\newtheorem{within}{Within}[section]\n\\newtheorem*{unstar}{Unnumbered}",
+      "effective": "\\newtheorem{within}{Within}[section]\n\\newtheorem*{unstar}{Unnumbered}",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\\newtheorem{within}{Within}[section]\n\\newtheorem*{unstar}{Unnumbered}\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\section{First}\n\\begin{within}Body.\\end{within}\n\\begin{unstar}Plain.\\end{unstar}\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 54311,
+        "text": "1   First  Within 1.1.   Body.  Unnumbered.   Plain.  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 3
+      },
+      "shared": {
+        "version": 1,
+        "entries": [],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}",
+          "\\newcommand{\\foo}[2][D]{#1+#2}",
+          "\\renewcommand{\\foo}[2]{#1-#2}",
+          "\\newtheorem{observation}[lemma]{Observation}",
+          "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\begin{theorem}Body.\\end{theorem}",
+        "preamble": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "commented-theorem",
+      "source": "\\newtheorem % explanation\n{remark}{Custom remark}\n\\begin{remark}Body.\\end{remark}",
+      "preamble": "",
+      "effective": "",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\n\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\newtheorem % explanation\n{remark}{Custom remark}\n\\begin{remark}Body.\\end{remark}\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 52656,
+        "text": "Custom remark 1.   Body.  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 1
+      },
+      "shared": {
+        "version": 1,
+        "entries": [],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}",
+          "\\newcommand{\\foo}[2][D]{#1+#2}",
+          "\\renewcommand{\\foo}[2]{#1-#2}",
+          "\\newtheorem{observation}[lemma]{Observation}",
+          "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\begin{theorem}Body.\\end{theorem}",
+        "preamble": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+        "mode": "live"
+      }
+    },
+    {
+      "name": "theorem-family-numbering",
+      "source": "\\begin{theorem}First.\\end{theorem}\n\\begin{lemma}Second.\\end{lemma}\n\\begin{observation}Third.\\end{observation}\n\\begin{theorem}Fourth.\\end{theorem}",
+      "preamble": "\\newtheorem{observation}[lemma]{Observation}",
+      "effective": "\\newtheorem{observation}[lemma]{Observation}",
+      "tex": "\\documentclass[12pt]{extarticle}\n\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{lmodern}\n\\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}\n\\usepackage{xcolor,graphicx,microtype}\n\\makeatletter\n\\theoremstyle{plain}\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\theoremstyle{plain}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{c@lemma}{\\@ifundefined{c@theorem}{}{\\expandafter\\let\\csname c@lemma\\endcsname\\c@theorem\\expandafter\\def\\csname cl@lemma\\endcsname{\\cl@theorem}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\newtheorem{observation}[lemma]{Observation}\n\\makeatletter\n\\@ifundefined{theorem}{\\newtheorem{theorem}{Theorem}}{}\n\\@ifundefined{lemma}{\\@ifundefined{c@theorem}{\\newtheorem{lemma}{Lemma}}{\\newtheorem{lemma}[theorem]{Lemma}}}{}\n\\@ifundefined{proposition}{\\@ifundefined{c@theorem}{\\newtheorem{proposition}{Proposition}}{\\newtheorem{proposition}[theorem]{Proposition}}}{}\n\\@ifundefined{corollary}{\\@ifundefined{c@theorem}{\\newtheorem{corollary}{Corollary}}{\\newtheorem{corollary}[theorem]{Corollary}}}{}\n\\@ifundefined{claim}{\\@ifundefined{c@theorem}{\\newtheorem{claim}{Claim}}{\\newtheorem{claim}[theorem]{Claim}}}{}\n\\theoremstyle{definition}\n\\@ifundefined{definition}{\\@ifundefined{c@theorem}{\\newtheorem{definition}{Definition}}{\\newtheorem{definition}[theorem]{Definition}}}{}\n\\@ifundefined{example}{\\@ifundefined{c@theorem}{\\newtheorem{example}{Example}}{\\newtheorem{example}[theorem]{Example}}}{}\n\\@ifundefined{exercise}{\\@ifundefined{c@theorem}{\\newtheorem{exercise}{Exercise}}{\\newtheorem{exercise}[theorem]{Exercise}}}{}\n\\theoremstyle{remark}\n\\@ifundefined{remark}{\\@ifundefined{c@theorem}{\\newtheorem{remark}{Remark}}{\\newtheorem{remark}[theorem]{Remark}}}{}\n\\theoremstyle{plain}\n\\makeatother\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0.65em}\n\\setlength{\\emergencystretch}{2em}\n% Axiom PDF layout (millimetres and TeX points)\n\\usepackage{geometry}\n\\geometry{reset,portrait,paperwidth=148mm,paperheight=210mm,top=12mm,right=12mm,bottom=12mm,left=12mm}\n\\let\\AxiomOriginalNormalSize\\normalsize\n\\linespread{1.12}\n\\renewcommand{\\normalsize}{\\AxiomOriginalNormalSize\\fontsize{12pt}{14.4pt}\\selectfont}\n\\AtBeginDocument{\\pdfpagewidth=148mm\\pdfpageheight=210mm\\linespread{1.12}\\normalsize}\n\\begin{document}\n\\begin{theorem}First.\\end{theorem}\n\\begin{lemma}Second.\\end{lemma}\n\\begin{observation}Third.\\end{observation}\n\\begin{theorem}Fourth.\\end{theorem}\n\\end{document}\n",
+      "pdf": {
+        "status": 0,
+        "bytes": 55822,
+        "text": "Theorem 1.   First.  Lemma 2.   Second.  Observation 3.   Third.  Theorem 4.   Fourth.  1\n",
+        "error": null
+      },
+      "live": {
+        "status": 0,
+        "count": 4
+      },
+      "shared": {
+        "version": 1,
+        "entries": [],
+        "ignored": [
+          "\\renewcommand{\\epsilon}{\\varepsilon}",
+          "\\renewcommand{\\foo}{B}",
+          "\\newcommand{\\foo}{A}",
+          "\\newcommand{\\foo}[2][D]{#1+#2}",
+          "\\renewcommand{\\foo}[2]{#1-#2}",
+          "\\newtheorem{observation}[lemma]{Observation}",
+          "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}"
+        ]
+      },
+      "persisted": {
+        "noteId": "note",
+        "vaultToken": "fixture",
+        "source": "\\begin{theorem}Body.\\end{theorem}",
+        "preamble": "\\renewcommand{\\thetheorem}{T\\arabic{theorem}}\n",
+        "mode": "live"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,8 @@
+PASS Keyboard search matches title/content words and opens the selected exact source range
+PASS Searching while a local PDF is active retains the PDF and navigates an editor
+PASS Collapsed backlinks count real aliases, ignore comments/code, and jump to the referring text
+PASS Renamed note links keep their display aliases and backlinks refresh
+PASS Beamer search activates the matching slide without exposing frame wrappers
+PASS Snippets render imported markup literally, and the search dialog fits a narrow window
+PASS Current vault search excludes other notes; all-vault results switch safely despite duplicate IDs
+PASS Stale search selections are refused after source or vault changes

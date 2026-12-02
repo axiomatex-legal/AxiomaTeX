@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "lookup": {
+    "query": "dark volcanic glass",
+    "word": "dark volcanic glass",
+    "senses": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "acid or granitic glass formed by the rapid cooling of lava without crystallization; usually dark, but transparent in thin pieces",
+        "synonyms": [
+          "dark volcanic glass"
+        ]
+      }
+    ]
+  },
+  "spelling": {
+    "en-US": {
+      "issues": [],
+      "truncated": false,
+      "wordCount": 7
+    },
+    "en-GB": {
+      "issues": [],
+      "truncated": false,
+      "wordCount": 7
+    }
+  }
+}

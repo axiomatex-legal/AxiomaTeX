@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "Pair insertion records the actual location inside identical surrounding text",
+      "ok": true
+    },
+    {
+      "name": "Skipping a generated closer emits no source edit",
+      "ok": true
+    },
+    {
+      "name": "Generated environment Enter carries its complete inserted source",
+      "ok": true
+    },
+    {
+      "name": "Dollar promotion and empty-pair deletion use exact pre-edit spans",
+      "ok": true
+    },
+    {
+      "name": "Block indentation records a single exact replacement",
+      "ok": true
+    },
+    {
+      "name": "Native selection clamping produces bounded source offsets",
+      "ok": true
+    },
+    {
+      "name": "Read-only assistance emits no edit",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

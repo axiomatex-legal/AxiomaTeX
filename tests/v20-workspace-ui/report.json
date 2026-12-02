@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "name": "global New note and Ctrl+N show vault choice and restored pane IDs are unique",
+      "ok": true,
+      "ms": 355
+    },
+    {
+      "name": "graph plus creates note with only local PDF and graph panes",
+      "ok": true,
+      "ms": 743
+    },
+    {
+      "name": "graph plus restores a minimized note instead of hiding its dialog",
+      "ok": true,
+      "ms": 291
+    },
+    {
+      "name": "local PDF bytes page and reading depth survive Notes Beamer Notes",
+      "ok": true,
+      "ms": 3576
+    },
+    {
+      "name": "minimizing and restoring a duplicate preserves Source and Live scroll",
+      "ok": true,
+      "ms": 6371
+    },
+    {
+      "name": "verified PDF navigation routes to matching Live peer and keeps PDF mode",
+      "ok": true,
+      "ms": 133
+    },
+    {
+      "name": "an unavailable alternate vault keeps the note dialog open with its error",
+      "ok": true,
+      "ms": 428
+    },
+    {
+      "name": "saved note creation can explicitly choose another vault",
+      "ok": true,
+      "ms": 538
+    },
+    {
+      "name": "failed save does not switch vault or invent a created note",
+      "ok": true,
+      "ms": 267
+    },
+    {
+      "name": "visible close buttons close all panes and New note recovers an empty workspace",
+      "ok": true,
+      "ms": 343
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "requests": [],
+  "servedHashes": {
+    "/index.html": "095441c7d186cc61ee1c92bde7452f7f0de330a578b93e42da69f9ee557e9115",
+    "/packages.css": "9a358671d08d472ae5697683a0765b0e3911a03c90e53aac04993ed0e7e4bd2f",
+    "/editor-assist.css": "6b3ac9dde1d43f218711578e5f550f206e6bc88ce7aad7a53a77c215fb81f7e1",
+    "/language-tools.css": "34a56c5c140bfc7c143d93175b050088a3e518577552eef9ca2c60cedd216047",
+    "/pdf-highlights.css": "25ef0f30e26904428a80319b56ec5ceac70ffe6dd3934b4edcbbea45adf353ac",
+    "/style.css": "b2458546e1b260fe10a71b2dc9d85dcc3b3e9cb6ea3b8e853f6cc83574e362ad",
+    "/workspace.css": "b8a7507ec05a206318629ec8870311a81033dfb24d6ba891c879062fd1d4ab1f",
+    "/integration-v15.css": "7af0f04b562bbfa8f13fe4ebc078357e40739d4483bf321939166b4dbe63cdf8",
+    "/equation-preview.css": "d73728d9c5660f8d7258ebd43730affc55859a08520198e84917591ba69dce5e",
+    "/image-workflow.css": "b2f339820ccea5aa21e3ef21455c11700345cd9a0b2ac5b48c9d86a0244ca8c8",
+    "/wiki-links.css": "96492e68b7a845d72342030b1747be02a059a30cac829ba83f969ec2db23c0b0",
+    "/link-workflow.css": "2d0704c59a5fefde0ef907d4c9502d7f0ca277a79c359e7a513eb0443662ba59",
+    "/pdf-navigation.css": "19f4592fcc045880020d8b083e86e52066bb5b4fb14f2d542a79de4f80ed476b",
+    "/editor-gutters.css": "19e1656cec4a1961dccd5b4159778b5295c7ae6da71f540624a58373d449384a",
+    "/compact-ui.css": "d9b8a91be5e0aa873ecf2a06cc0ec4b0eed0d72ac95f719646cc5917aa1c4f5c",
+    "/pdf-sync.css": "9e7f6674cb2c1048f8878ec82ac1c8eaca195a7637b8a7d40084998da11390c6",
+    "/workspace.mjs": "351f1a6f17280c6a0ff3061947156bb11d5bd699271118d9b17be4e4590fe395",
+    "/app.mjs": "b66bdbe770fea8f97bafd195277014ea71cfe94409205cb400136c689092d9a1",
+    "/vault-store.mjs": "b6afe7245690c089daf95b7c860896dc57524da484356c6209522b69f607b931",
+    "/graph.mjs": "25e938c3cd11560ce58ccaef1a9d14d388f62255a509209a72107280458bb61d",
+    "/core.mjs": "3c49dca7cae062a868a4727673b9c6e595c5b5fb6180bdc591ce4fb1337cb84a",
+    "/local-pdf-viewer.mjs": "5d2ef1440f6f2ef55f85a001f4f9db760bc8c518f55f2f5e36d25184f224f796",
+    "/workspace-model.mjs": "7d8cf57d36a38335d6e2a46a4a18ceb0a4f329fd6992e7c5f0ccb838f93c4f1f",
+    "/appearance.mjs": "d9fe834556fa0758978155ff8dedf78b8bc8771bd750e2e28e4f22a58444f211",
+    "/beamer-workspace.mjs": "c9ba231ebf954c6e0630999cc4d78a5af99045f9eca91fe3f2673af16233a948",
+    "/editor.mjs": "b9d09893a85852a5c6a54e642880fa425598e17626203f20fe27423ba877c5ba",
+    "/typesetter.mjs": "9175e8f26e0a99d5c98fd9b65931a5e4d634882edaff28e5762ff597b043b18c",
+    "/live-source.mjs": "4d0d73eebd1a68d288ec8122692a6db7be9420db9a7b2893f34a7f8ed34dd149",
+    "/layout.mjs": "6c002da06f860847973537139177afa511391c8424fbf03458a6f4f41b6253b5",
+    "/package-preamble.mjs": "afda854fc3fffca9294cc8aa6cb9bb834e62d7eb6ca2c1020228b928c392b7cd",
+    "/font-catalog.mjs": "8a3ab8fae13bf3e7bdd609c4412b885ed364d1e9c453a8992447abfcd506d855",
+    "/note-resources.mjs": "7cbf4d0aef0957b151cec7d62a30f27da0ebb77206236f45020057b0fd6e5c51",
+    "/equation-preview.mjs": "fef24c93d896d6350c5f1a97fc988a60b869d0e56869649bbec5d36eb6e721ba",
+    "/image-workflow.mjs": "5b0d9e8d44c9815bfba2fd33b400a77abf5006ee6cf137dda596c119cfb9754b",
+    "/link-workflow.mjs": "af62e1f69d729ca0add822c7072c1c727943e447661121af911329ba03a18232",
+    "/shortcut-manager.mjs": "57d7de4abb9e7d24c60c03b53033437891d53fca979f54029b2dab291ec410d6",
+    "/editor-gutters.mjs": "b4b9e055a05c23f3ae22ed83c9239d49f5635ec3ae2ad3e342be360ae9160a5e",
+    "/custom-commands.mjs": "44f225a17706169f9da4245fb589ec7e56cf3eee115bd249591b1838dff70111",
+    "/document-identity-ui.mjs": "8ba020d98af6729d0144510fa56a19ae5a21fb7771dfbaf3e3b6d832ce52e9ff",
+    "/document-identity.mjs": "5369824679031be672dd0b795d8d54cba03139c3845e03f417fd12de0c6febb9",
+    "/pdf-sync.mjs": "1bb99eb55fce33466fa7ec211bdc7d3981ef313d7bba4e77f60f2837be23d742",
+    "/editor-assist.mjs": "904f1161b536805b916c705586e9102d731d6dde341b9a8415ec53790cc81428",
+    "/language-tools.mjs": "c20f196dc8521de84fcea1eb5cb9d6300fa5754cf40c10be2aa9fb788c14ba2e",
+    "/pdf-highlights.mjs": "c0078ad58a071be824a2593443a6907da870b5e9a6ac7797061c144da8f3a219",
+    "/beamer-model.mjs": "70d959c472e8d8ac0238e0ff860d15c51716ec09d402338898966fa1b358fe82",
+    "/project-files.mjs": "86916394d4e77399c634ce76d0ad56d767c1d4e9db2cec78e26327bcfcb1d1cd",
+    "/sample-notes.mjs": "cca4d3ea5b5014b3f2a7a6c6b95908db58b46a4f680f1a21079a7313bf917ce0",
+    "/appearance-colors.mjs": "cb8b60e898dc9566605c97ca22dccae25d68876d15780d04ec0d2902800bd9cf",
+    "/font-manager.mjs": "277ba91a294d3cab154505bf41eeb8a5eecb9b9704dbcd6de99b85832bda0cbf",
+    "/beamer-typesetter.mjs": "1acdb06ab5c13212cb23cbb5774a709bdac3856a2a6e78e22c580dc788c32920",
+    "/beamer-preview.mjs": "981635e467d0fd2dd1889cd41493435ae8555e89c6ec7f73ea23feedc5a336a5",
+    "/pdf-navigation.mjs": "a1c4569b84b1d4729bf4da3d1c8da3110a01a66d057e77031a60503c2534b1f7",
+    "/tex/engine.mjs": "7f3d0be25090006f9b73770005dd8e654c30376415e9e95cb3d0878eb710577c",
+    "/fragment-links.mjs": "3ffb05b2773ed76ae2417c0130d3204d95a269e517a4f208876a52ee295f0c55",
+    "/snippets.mjs": "8e3ea86bc65e0124dab0c3cc008c4508564b28199d9d9cf6d5a7b33bc4344bc4",
+    "/language-core.mjs": "ed5746d4145f30b37e08c5392e50b35bf4c6c3d12c1eb712184077aa691fc789",
+    "/beamer-frame-font.mjs": "ae863cda54e2397b3816748e3696572ba3b98f7771cbc85922964813b5575967",
+    "/tex/resources.mjs": "c5cfe7c91376b2ff15ef8a165dba5c3d0228864ff74331e6b34891f17a1f2e1c",
+    "/tex/attachments.mjs": "76bedce6f4863810c1db8f0ae422bc6c813503b607eec7544b16ff9e08637537",
+    "/local-pdf-viewer.css": "fae5aa78ba4cc6e3467258df85754f646a7d74e12ddd3f7449dedb7a13faabdd",
+    "/appearance.css": "4d1d24070fdc797bc1809ae9372895b7bcec86e550731209b277bda158a9b4f5",
+    "/font-manager.css": "e67fa296af95d8620ee86400b7cc600945c2370d45a4aad9ce146d1d2201e1e0",
+    "/fonts/catalog.css": "2eb505e5ed2d131db5a9c8c966ab6c40a9aa667f0d328e6a66db08e78475fce8",
+    "/beamer-workspace.css": "92e7f72f94c17ffb71800c827844537983f935cb4a436b68b4f9c2b5ead0a653",
+    "/live-layout.css": "6b1bb08704c0a990e71a2e8d37ab9cb533b04d86f0954e619308365eb012556e",
+    "/shortcut-manager.css": "1e97b6d4f0a4425a6782e530d9c33eca2962d1c199cbf84b73448d0125b26ab0",
+    "/document-identity-ui.css": "ce52e623464dee021a6178ddd3b89667ce352130b1452164b2219caf547fa129",
+    "/project-files.css": "ba28ba7fa20a66d39a60498f37c16ac07e98b5ada0611b84fd2ed77499b4c6f3",
+    "/tex/swiftlatexpdftex.js": "b32c60e3884ba6f024ca864da005e2cda75333e141376cd67d0e2ea45d9c8aa9",
+    "/vendor/pdf.mjs": "d4b840a3238bf6fbebe3dec7a7665757dad60fe014d657351a3f1f067a3df924",
+    "/vendor/pdf.worker.mjs": "499da1f7f1c6c24be898b556638d2ffec999b2ad234c796508e3d7c7025c28cb",
+    "/language-worker.mjs": "ddddcecccf2d9a4109fdca77736010b5b6dd80ee11295d68ba46d399ad6f9caa",
+    "/language-engine.mjs": "f6e6480d0c3554a6c643bb4de2838635896137c9e82b18e692075f5d8ae61de4",
+    "/language/nspell.mjs": "165379f7a6fbe67e85c35b824d7fa3f190b1863751eecb41223a137232452fe4"
+  },
+  "rejectedWrites": []
+}

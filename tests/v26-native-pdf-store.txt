@@ -1,0 +1,26 @@
+✔ Native originals are immutable; actual background PDF contains highlights and exact editable LaTeX (262.780962ms)
+✔ Rapid saves coalesce and an earlier worker cannot replace the newest annotation revision (282.545793ms)
+✔ A vault switch cancels pending import and export without writing into the new or old vault (84.325189ms)
+✔ Persisted canonical notes regenerate an absent working copy after restart (192.582276ms)
+✔ Encrypted/corrupt PDFs, false hashes, unsafe IDs, symlink folders and stale tokens are rejected (226.143714ms)
+✔ PDF nodes and annotation notes require a persisted original and a real anchor (73.571454ms)
+✔ Failed note creation can discard only an uncommitted, unchanged staging original (279.528068ms)
+✔ Backups preserve original identity, restore exact assets, and reject collisions and broken hashes (589.129009ms)
+✔ Reopening an exported PDF extracts its exact original and source without stacked highlights (364.110773ms)
+✔ External original or annotated-copy changes never get overwritten by autosave (262.637595ms)
+✔ A partial sidecar/PDF transaction recovers known ownership and rebuilds the current saved revision (285.67136ms)
+✔ Deletion pause cancels worker writes and exposes exact owned files; cancellation resumes (195.864591ms)
+✔ Background copies preserve attached resources and inherited preambles, and refresh after a resource edit (304.385549ms)
+✔ Highlight-only PDFs and several annotation notes per selection preserve their independent identities (269.691683ms)
+✔ An ordinary PDF inspection is read-only and invalid geometry cannot create orphan notes (163.117938ms)
+✔ Uncommitted imports left by a cancelled note creation are cleaned on reactivation without touching saved PDFs (339.13351ms)
+✔ Undoing to an in-flight source revision removes an obsolete queued successor (194.718273ms)
+✔ Packaged worker resolution executes from app.asar.unpacked with its complete offline import set (79.550694ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4542.894542

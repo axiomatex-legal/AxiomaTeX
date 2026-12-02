@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "Command builder previews and saves a parameterized macro with Ctrl+Enter",
+      "ok": true
+    },
+    {
+      "name": "Theorem builder generates shared numbering and disables the counter for starred theorems",
+      "ok": true
+    },
+    {
+      "name": "Existing raw definitions can be edited and removed without altering adjacent setup",
+      "ok": true
+    },
+    {
+      "name": "Modal traps boundary Tab focus and Escape cancels without changing text",
+      "ok": true
+    },
+    {
+      "name": "A stale source snapshot blocks definition saving and leaves later note content intact",
+      "ok": true
+    },
+    {
+      "name": "Inline status guards a stale remove action and PDF mode hides Commands",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

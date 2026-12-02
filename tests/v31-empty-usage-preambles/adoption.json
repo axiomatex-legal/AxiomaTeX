@@ -1,0 +1,5 @@
+{
+  "beforeSha256": "6c70734f68dccc663579b387fc4b62090c04a8cc2e2cb1c0cdef71a8e15d4b43",
+  "afterSha256": "bca317e3bf3b6b7878be0035c3712f564c63368f39dd09ffdbbbd644c13ca48a",
+  "change": "Omit zero-content ordinary preamble index entries; preserve body keys, nonempty preamble keys and the Beamer path."
+}

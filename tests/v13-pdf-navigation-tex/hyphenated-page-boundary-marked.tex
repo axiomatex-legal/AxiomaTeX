@@ -1,0 +1,109 @@
+\documentclass[12pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+
+\newwrite\AxiomNavInternalFile
+\immediate\openout\AxiomNavInternalFile=\jobname.axmap
+\newcount\AxiomNavInternalPage
+\AddToHook{shipout/before}{\global\advance\AxiomNavInternalPage by 1}
+\protected\def\AxiomNavInternalMark#1#2{\pdfsavepos\write\AxiomNavInternalFile{#1,#2,\the\AxiomNavInternalPage,\the\pdflastxpos,\the\pdflastypos}}
+
+
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=105mm,paperheight=148mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.5}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=105mm\pdfpageheight=148mm\linespread{1.5}\normalsize}
+\begin{document}
+Paragraph\AxiomNavInternalMark{0}{1} 1.\AxiomNavInternalMark{1}{1} A\AxiomNavInternalMark{2}{1} repeated\AxiomNavInternalMark{3}{1} word\AxiomNavInternalMark{4}{1} occurs\AxiomNavInternalMark{5}{1} with\AxiomNavInternalMark{6}{1} a\AxiomNavInternalMark{7}{1} long\AxiomNavInternalMark{8}{1} incomprehensibility\AxiomNavInternalMark{9}{1} phenomenon\AxiomNavInternalMark{10}{1} in\AxiomNavInternalMark{11}{1} ordinary\AxiomNavInternalMark{12}{1} mathematical\AxiomNavInternalMark{13}{1} prose.\AxiomNavInternalMark{14}{1}
+
+Paragraph\AxiomNavInternalMark{15}{1} 2.\AxiomNavInternalMark{16}{1} A\AxiomNavInternalMark{17}{1} repeated\AxiomNavInternalMark{18}{1} word\AxiomNavInternalMark{19}{1} occurs\AxiomNavInternalMark{20}{1} with\AxiomNavInternalMark{21}{1} a\AxiomNavInternalMark{22}{1} long\AxiomNavInternalMark{23}{1} incomprehensibility\AxiomNavInternalMark{24}{1} phenomenon\AxiomNavInternalMark{25}{1} in\AxiomNavInternalMark{26}{1} ordinary\AxiomNavInternalMark{27}{1} mathematical\AxiomNavInternalMark{28}{1} prose.\AxiomNavInternalMark{29}{1}
+
+Paragraph\AxiomNavInternalMark{30}{1} 3.\AxiomNavInternalMark{31}{1} A\AxiomNavInternalMark{32}{1} repeated\AxiomNavInternalMark{33}{1} word\AxiomNavInternalMark{34}{1} occurs\AxiomNavInternalMark{35}{1} with\AxiomNavInternalMark{36}{1} a\AxiomNavInternalMark{37}{1} long\AxiomNavInternalMark{38}{1} incomprehensibility\AxiomNavInternalMark{39}{1} phenomenon\AxiomNavInternalMark{40}{1} in\AxiomNavInternalMark{41}{1} ordinary\AxiomNavInternalMark{42}{1} mathematical\AxiomNavInternalMark{43}{1} prose.\AxiomNavInternalMark{44}{1}
+
+Paragraph\AxiomNavInternalMark{45}{1} 4.\AxiomNavInternalMark{46}{1} A\AxiomNavInternalMark{47}{1} repeated\AxiomNavInternalMark{48}{1} word\AxiomNavInternalMark{49}{1} occurs\AxiomNavInternalMark{50}{1} with\AxiomNavInternalMark{51}{1} a\AxiomNavInternalMark{52}{1} long\AxiomNavInternalMark{53}{1} incomprehensibility\AxiomNavInternalMark{54}{1} phenomenon\AxiomNavInternalMark{55}{1} in\AxiomNavInternalMark{56}{1} ordinary\AxiomNavInternalMark{57}{1} mathematical\AxiomNavInternalMark{58}{1} prose.\AxiomNavInternalMark{59}{1}
+
+Paragraph\AxiomNavInternalMark{60}{1} 5.\AxiomNavInternalMark{61}{1} A\AxiomNavInternalMark{62}{1} repeated\AxiomNavInternalMark{63}{1} word\AxiomNavInternalMark{64}{1} occurs\AxiomNavInternalMark{65}{1} with\AxiomNavInternalMark{66}{1} a\AxiomNavInternalMark{67}{1} long\AxiomNavInternalMark{68}{1} incomprehensibility\AxiomNavInternalMark{69}{1} phenomenon\AxiomNavInternalMark{70}{1} in\AxiomNavInternalMark{71}{1} ordinary\AxiomNavInternalMark{72}{1} mathematical\AxiomNavInternalMark{73}{1} prose.\AxiomNavInternalMark{74}{1}
+
+Paragraph\AxiomNavInternalMark{75}{1} 6.\AxiomNavInternalMark{76}{1} A\AxiomNavInternalMark{77}{1} repeated\AxiomNavInternalMark{78}{1} word\AxiomNavInternalMark{79}{1} occurs\AxiomNavInternalMark{80}{1} with\AxiomNavInternalMark{81}{1} a\AxiomNavInternalMark{82}{1} long\AxiomNavInternalMark{83}{1} incomprehensibility\AxiomNavInternalMark{84}{1} phenomenon\AxiomNavInternalMark{85}{1} in\AxiomNavInternalMark{86}{1} ordinary\AxiomNavInternalMark{87}{1} mathematical\AxiomNavInternalMark{88}{1} prose.\AxiomNavInternalMark{89}{1}
+
+Paragraph\AxiomNavInternalMark{90}{1} 7.\AxiomNavInternalMark{91}{1} A\AxiomNavInternalMark{92}{1} repeated\AxiomNavInternalMark{93}{1} word\AxiomNavInternalMark{94}{1} occurs\AxiomNavInternalMark{95}{1} with\AxiomNavInternalMark{96}{1} a\AxiomNavInternalMark{97}{1} long\AxiomNavInternalMark{98}{1} incomprehensibility\AxiomNavInternalMark{99}{1} phenomenon\AxiomNavInternalMark{100}{1} in\AxiomNavInternalMark{101}{1} ordinary\AxiomNavInternalMark{102}{1} mathematical\AxiomNavInternalMark{103}{1} prose.\AxiomNavInternalMark{104}{1}
+
+Paragraph\AxiomNavInternalMark{105}{1} 8.\AxiomNavInternalMark{106}{1} A\AxiomNavInternalMark{107}{1} repeated\AxiomNavInternalMark{108}{1} word\AxiomNavInternalMark{109}{1} occurs\AxiomNavInternalMark{110}{1} with\AxiomNavInternalMark{111}{1} a\AxiomNavInternalMark{112}{1} long\AxiomNavInternalMark{113}{1} incomprehensibility\AxiomNavInternalMark{114}{1} phenomenon\AxiomNavInternalMark{115}{1} in\AxiomNavInternalMark{116}{1} ordinary\AxiomNavInternalMark{117}{1} mathematical\AxiomNavInternalMark{118}{1} prose.\AxiomNavInternalMark{119}{1}
+
+Paragraph\AxiomNavInternalMark{120}{1} 9.\AxiomNavInternalMark{121}{1} A\AxiomNavInternalMark{122}{1} repeated\AxiomNavInternalMark{123}{1} word\AxiomNavInternalMark{124}{1} occurs\AxiomNavInternalMark{125}{1} with\AxiomNavInternalMark{126}{1} a\AxiomNavInternalMark{127}{1} long\AxiomNavInternalMark{128}{1} incomprehensibility\AxiomNavInternalMark{129}{1} phenomenon\AxiomNavInternalMark{130}{1} in\AxiomNavInternalMark{131}{1} ordinary\AxiomNavInternalMark{132}{1} mathematical\AxiomNavInternalMark{133}{1} prose.\AxiomNavInternalMark{134}{1}
+
+Paragraph\AxiomNavInternalMark{135}{1} 10.\AxiomNavInternalMark{136}{1} A\AxiomNavInternalMark{137}{1} repeated\AxiomNavInternalMark{138}{1} word\AxiomNavInternalMark{139}{1} occurs\AxiomNavInternalMark{140}{1} with\AxiomNavInternalMark{141}{1} a\AxiomNavInternalMark{142}{1} long\AxiomNavInternalMark{143}{1} incomprehensibility\AxiomNavInternalMark{144}{1} phenomenon\AxiomNavInternalMark{145}{1} in\AxiomNavInternalMark{146}{1} ordinary\AxiomNavInternalMark{147}{1} mathematical\AxiomNavInternalMark{148}{1} prose.\AxiomNavInternalMark{149}{1}
+
+Paragraph\AxiomNavInternalMark{150}{1} 11.\AxiomNavInternalMark{151}{1} A\AxiomNavInternalMark{152}{1} repeated\AxiomNavInternalMark{153}{1} word\AxiomNavInternalMark{154}{1} occurs\AxiomNavInternalMark{155}{1} with\AxiomNavInternalMark{156}{1} a\AxiomNavInternalMark{157}{1} long\AxiomNavInternalMark{158}{1} incomprehensibility\AxiomNavInternalMark{159}{1} phenomenon\AxiomNavInternalMark{160}{1} in\AxiomNavInternalMark{161}{1} ordinary\AxiomNavInternalMark{162}{1} mathematical\AxiomNavInternalMark{163}{1} prose.\AxiomNavInternalMark{164}{1}
+
+Paragraph\AxiomNavInternalMark{165}{1} 12.\AxiomNavInternalMark{166}{1} A\AxiomNavInternalMark{167}{1} repeated\AxiomNavInternalMark{168}{1} word\AxiomNavInternalMark{169}{1} occurs\AxiomNavInternalMark{170}{1} with\AxiomNavInternalMark{171}{1} a\AxiomNavInternalMark{172}{1} long\AxiomNavInternalMark{173}{1} incomprehensibility\AxiomNavInternalMark{174}{1} phenomenon\AxiomNavInternalMark{175}{1} in\AxiomNavInternalMark{176}{1} ordinary\AxiomNavInternalMark{177}{1} mathematical\AxiomNavInternalMark{178}{1} prose.\AxiomNavInternalMark{179}{1}
+
+Paragraph\AxiomNavInternalMark{180}{1} 13.\AxiomNavInternalMark{181}{1} A\AxiomNavInternalMark{182}{1} repeated\AxiomNavInternalMark{183}{1} word\AxiomNavInternalMark{184}{1} occurs\AxiomNavInternalMark{185}{1} with\AxiomNavInternalMark{186}{1} a\AxiomNavInternalMark{187}{1} long\AxiomNavInternalMark{188}{1} incomprehensibility\AxiomNavInternalMark{189}{1} phenomenon\AxiomNavInternalMark{190}{1} in\AxiomNavInternalMark{191}{1} ordinary\AxiomNavInternalMark{192}{1} mathematical\AxiomNavInternalMark{193}{1} prose.\AxiomNavInternalMark{194}{1}
+
+Paragraph\AxiomNavInternalMark{195}{1} 14.\AxiomNavInternalMark{196}{1} A\AxiomNavInternalMark{197}{1} repeated\AxiomNavInternalMark{198}{1} word\AxiomNavInternalMark{199}{1} occurs\AxiomNavInternalMark{200}{1} with\AxiomNavInternalMark{201}{1} a\AxiomNavInternalMark{202}{1} long\AxiomNavInternalMark{203}{1} incomprehensibility\AxiomNavInternalMark{204}{1} phenomenon\AxiomNavInternalMark{205}{1} in\AxiomNavInternalMark{206}{1} ordinary\AxiomNavInternalMark{207}{1} mathematical\AxiomNavInternalMark{208}{1} prose.\AxiomNavInternalMark{209}{1}
+
+Paragraph\AxiomNavInternalMark{210}{1} 15.\AxiomNavInternalMark{211}{1} A\AxiomNavInternalMark{212}{1} repeated\AxiomNavInternalMark{213}{1} word\AxiomNavInternalMark{214}{1} occurs\AxiomNavInternalMark{215}{1} with\AxiomNavInternalMark{216}{1} a\AxiomNavInternalMark{217}{1} long\AxiomNavInternalMark{218}{1} incomprehensibility\AxiomNavInternalMark{219}{1} phenomenon\AxiomNavInternalMark{220}{1} in\AxiomNavInternalMark{221}{1} ordinary\AxiomNavInternalMark{222}{1} mathematical\AxiomNavInternalMark{223}{1} prose.\AxiomNavInternalMark{224}{1}
+
+Paragraph\AxiomNavInternalMark{225}{1} 16.\AxiomNavInternalMark{226}{1} A\AxiomNavInternalMark{227}{1} repeated\AxiomNavInternalMark{228}{1} word\AxiomNavInternalMark{229}{1} occurs\AxiomNavInternalMark{230}{1} with\AxiomNavInternalMark{231}{1} a\AxiomNavInternalMark{232}{1} long\AxiomNavInternalMark{233}{1} incomprehensibility\AxiomNavInternalMark{234}{1} phenomenon\AxiomNavInternalMark{235}{1} in\AxiomNavInternalMark{236}{1} ordinary\AxiomNavInternalMark{237}{1} mathematical\AxiomNavInternalMark{238}{1} prose.\AxiomNavInternalMark{239}{1}
+
+Paragraph\AxiomNavInternalMark{240}{1} 17.\AxiomNavInternalMark{241}{1} A\AxiomNavInternalMark{242}{1} repeated\AxiomNavInternalMark{243}{1} word\AxiomNavInternalMark{244}{1} occurs\AxiomNavInternalMark{245}{1} with\AxiomNavInternalMark{246}{1} a\AxiomNavInternalMark{247}{1} long\AxiomNavInternalMark{248}{1} incomprehensibility\AxiomNavInternalMark{249}{1} phenomenon\AxiomNavInternalMark{250}{1} in\AxiomNavInternalMark{251}{1} ordinary\AxiomNavInternalMark{252}{1} mathematical\AxiomNavInternalMark{253}{1} prose.\AxiomNavInternalMark{254}{1}
+
+Paragraph\AxiomNavInternalMark{255}{1} 18.\AxiomNavInternalMark{256}{1} A\AxiomNavInternalMark{257}{1} repeated\AxiomNavInternalMark{258}{1} word\AxiomNavInternalMark{259}{1} occurs\AxiomNavInternalMark{260}{1} with\AxiomNavInternalMark{261}{1} a\AxiomNavInternalMark{262}{1} long\AxiomNavInternalMark{263}{1} incomprehensibility\AxiomNavInternalMark{264}{1} phenomenon\AxiomNavInternalMark{265}{1} in\AxiomNavInternalMark{266}{1} ordinary\AxiomNavInternalMark{267}{1} mathematical\AxiomNavInternalMark{268}{1} prose.\AxiomNavInternalMark{269}{1}
+
+Paragraph\AxiomNavInternalMark{270}{1} 19.\AxiomNavInternalMark{271}{1} A\AxiomNavInternalMark{272}{1} repeated\AxiomNavInternalMark{273}{1} word\AxiomNavInternalMark{274}{1} occurs\AxiomNavInternalMark{275}{1} with\AxiomNavInternalMark{276}{1} a\AxiomNavInternalMark{277}{1} long\AxiomNavInternalMark{278}{1} incomprehensibility\AxiomNavInternalMark{279}{1} phenomenon\AxiomNavInternalMark{280}{1} in\AxiomNavInternalMark{281}{1} ordinary\AxiomNavInternalMark{282}{1} mathematical\AxiomNavInternalMark{283}{1} prose.\AxiomNavInternalMark{284}{1}
+
+Paragraph\AxiomNavInternalMark{285}{1} 20.\AxiomNavInternalMark{286}{1} A\AxiomNavInternalMark{287}{1} repeated\AxiomNavInternalMark{288}{1} word\AxiomNavInternalMark{289}{1} occurs\AxiomNavInternalMark{290}{1} with\AxiomNavInternalMark{291}{1} a\AxiomNavInternalMark{292}{1} long\AxiomNavInternalMark{293}{1} incomprehensibility\AxiomNavInternalMark{294}{1} phenomenon\AxiomNavInternalMark{295}{1} in\AxiomNavInternalMark{296}{1} ordinary\AxiomNavInternalMark{297}{1} mathematical\AxiomNavInternalMark{298}{1} prose.\AxiomNavInternalMark{299}{1}
+
+Paragraph\AxiomNavInternalMark{300}{1} 21.\AxiomNavInternalMark{301}{1} A\AxiomNavInternalMark{302}{1} repeated\AxiomNavInternalMark{303}{1} word\AxiomNavInternalMark{304}{1} occurs\AxiomNavInternalMark{305}{1} with\AxiomNavInternalMark{306}{1} a\AxiomNavInternalMark{307}{1} long\AxiomNavInternalMark{308}{1} incomprehensibility\AxiomNavInternalMark{309}{1} phenomenon\AxiomNavInternalMark{310}{1} in\AxiomNavInternalMark{311}{1} ordinary\AxiomNavInternalMark{312}{1} mathematical\AxiomNavInternalMark{313}{1} prose.\AxiomNavInternalMark{314}{1}
+
+Paragraph\AxiomNavInternalMark{315}{1} 22.\AxiomNavInternalMark{316}{1} A\AxiomNavInternalMark{317}{1} repeated\AxiomNavInternalMark{318}{1} word\AxiomNavInternalMark{319}{1} occurs\AxiomNavInternalMark{320}{1} with\AxiomNavInternalMark{321}{1} a\AxiomNavInternalMark{322}{1} long\AxiomNavInternalMark{323}{1} incomprehensibility\AxiomNavInternalMark{324}{1} phenomenon\AxiomNavInternalMark{325}{1} in\AxiomNavInternalMark{326}{1} ordinary\AxiomNavInternalMark{327}{1} mathematical\AxiomNavInternalMark{328}{1} prose.\AxiomNavInternalMark{329}{1}
+
+Paragraph\AxiomNavInternalMark{330}{1} 23.\AxiomNavInternalMark{331}{1} A\AxiomNavInternalMark{332}{1} repeated\AxiomNavInternalMark{333}{1} word\AxiomNavInternalMark{334}{1} occurs\AxiomNavInternalMark{335}{1} with\AxiomNavInternalMark{336}{1} a\AxiomNavInternalMark{337}{1} long\AxiomNavInternalMark{338}{1} incomprehensibility\AxiomNavInternalMark{339}{1} phenomenon\AxiomNavInternalMark{340}{1} in\AxiomNavInternalMark{341}{1} ordinary\AxiomNavInternalMark{342}{1} mathematical\AxiomNavInternalMark{343}{1} prose.\AxiomNavInternalMark{344}{1}
+
+Paragraph\AxiomNavInternalMark{345}{1} 24.\AxiomNavInternalMark{346}{1} A\AxiomNavInternalMark{347}{1} repeated\AxiomNavInternalMark{348}{1} word\AxiomNavInternalMark{349}{1} occurs\AxiomNavInternalMark{350}{1} with\AxiomNavInternalMark{351}{1} a\AxiomNavInternalMark{352}{1} long\AxiomNavInternalMark{353}{1} incomprehensibility\AxiomNavInternalMark{354}{1} phenomenon\AxiomNavInternalMark{355}{1} in\AxiomNavInternalMark{356}{1} ordinary\AxiomNavInternalMark{357}{1} mathematical\AxiomNavInternalMark{358}{1} prose.\AxiomNavInternalMark{359}{1}
+
+Paragraph\AxiomNavInternalMark{360}{1} 25.\AxiomNavInternalMark{361}{1} A\AxiomNavInternalMark{362}{1} repeated\AxiomNavInternalMark{363}{1} word\AxiomNavInternalMark{364}{1} occurs\AxiomNavInternalMark{365}{1} with\AxiomNavInternalMark{366}{1} a\AxiomNavInternalMark{367}{1} long\AxiomNavInternalMark{368}{1} incomprehensibility\AxiomNavInternalMark{369}{1} phenomenon\AxiomNavInternalMark{370}{1} in\AxiomNavInternalMark{371}{1} ordinary\AxiomNavInternalMark{372}{1} mathematical\AxiomNavInternalMark{373}{1} prose.\AxiomNavInternalMark{374}{1}
+
+Paragraph\AxiomNavInternalMark{375}{1} 26.\AxiomNavInternalMark{376}{1} A\AxiomNavInternalMark{377}{1} repeated\AxiomNavInternalMark{378}{1} word\AxiomNavInternalMark{379}{1} occurs\AxiomNavInternalMark{380}{1} with\AxiomNavInternalMark{381}{1} a\AxiomNavInternalMark{382}{1} long\AxiomNavInternalMark{383}{1} incomprehensibility\AxiomNavInternalMark{384}{1} phenomenon\AxiomNavInternalMark{385}{1} in\AxiomNavInternalMark{386}{1} ordinary\AxiomNavInternalMark{387}{1} mathematical\AxiomNavInternalMark{388}{1} prose.\AxiomNavInternalMark{389}{1}
+
+Paragraph\AxiomNavInternalMark{390}{1} 27.\AxiomNavInternalMark{391}{1} A\AxiomNavInternalMark{392}{1} repeated\AxiomNavInternalMark{393}{1} word\AxiomNavInternalMark{394}{1} occurs\AxiomNavInternalMark{395}{1} with\AxiomNavInternalMark{396}{1} a\AxiomNavInternalMark{397}{1} long\AxiomNavInternalMark{398}{1} incomprehensibility\AxiomNavInternalMark{399}{1} phenomenon\AxiomNavInternalMark{400}{1} in\AxiomNavInternalMark{401}{1} ordinary\AxiomNavInternalMark{402}{1} mathematical\AxiomNavInternalMark{403}{1} prose.\AxiomNavInternalMark{404}{1}
+
+Paragraph\AxiomNavInternalMark{405}{1} 28.\AxiomNavInternalMark{406}{1} A\AxiomNavInternalMark{407}{1} repeated\AxiomNavInternalMark{408}{1} word\AxiomNavInternalMark{409}{1} occurs\AxiomNavInternalMark{410}{1} with\AxiomNavInternalMark{411}{1} a\AxiomNavInternalMark{412}{1} long\AxiomNavInternalMark{413}{1} incomprehensibility\AxiomNavInternalMark{414}{1} phenomenon\AxiomNavInternalMark{415}{1} in\AxiomNavInternalMark{416}{1} ordinary\AxiomNavInternalMark{417}{1} mathematical\AxiomNavInternalMark{418}{1} prose.\AxiomNavInternalMark{419}{1}
+
+Paragraph\AxiomNavInternalMark{420}{1} 29.\AxiomNavInternalMark{421}{1} A\AxiomNavInternalMark{422}{1} repeated\AxiomNavInternalMark{423}{1} word\AxiomNavInternalMark{424}{1} occurs\AxiomNavInternalMark{425}{1} with\AxiomNavInternalMark{426}{1} a\AxiomNavInternalMark{427}{1} long\AxiomNavInternalMark{428}{1} incomprehensibility\AxiomNavInternalMark{429}{1} phenomenon\AxiomNavInternalMark{430}{1} in\AxiomNavInternalMark{431}{1} ordinary\AxiomNavInternalMark{432}{1} mathematical\AxiomNavInternalMark{433}{1} prose.\AxiomNavInternalMark{434}{1}
+
+Paragraph\AxiomNavInternalMark{435}{1} 30.\AxiomNavInternalMark{436}{1} A\AxiomNavInternalMark{437}{1} repeated\AxiomNavInternalMark{438}{1} word\AxiomNavInternalMark{439}{1} occurs\AxiomNavInternalMark{440}{1} with\AxiomNavInternalMark{441}{1} a\AxiomNavInternalMark{442}{1} long\AxiomNavInternalMark{443}{1} incomprehensibility\AxiomNavInternalMark{444}{1} phenomenon\AxiomNavInternalMark{445}{1} in\AxiomNavInternalMark{446}{1} ordinary\AxiomNavInternalMark{447}{1} mathematical\AxiomNavInternalMark{448}{1} prose.\AxiomNavInternalMark{449}{1}
+
+Paragraph\AxiomNavInternalMark{450}{1} 31.\AxiomNavInternalMark{451}{1} A\AxiomNavInternalMark{452}{1} repeated\AxiomNavInternalMark{453}{1} word\AxiomNavInternalMark{454}{1} occurs\AxiomNavInternalMark{455}{1} with\AxiomNavInternalMark{456}{1} a\AxiomNavInternalMark{457}{1} long\AxiomNavInternalMark{458}{1} incomprehensibility\AxiomNavInternalMark{459}{1} phenomenon\AxiomNavInternalMark{460}{1} in\AxiomNavInternalMark{461}{1} ordinary\AxiomNavInternalMark{462}{1} mathematical\AxiomNavInternalMark{463}{1} prose.\AxiomNavInternalMark{464}{1}
+
+Paragraph\AxiomNavInternalMark{465}{1} 32.\AxiomNavInternalMark{466}{1} A\AxiomNavInternalMark{467}{1} repeated\AxiomNavInternalMark{468}{1} word\AxiomNavInternalMark{469}{1} occurs\AxiomNavInternalMark{470}{1} with\AxiomNavInternalMark{471}{1} a\AxiomNavInternalMark{472}{1} long\AxiomNavInternalMark{473}{1} incomprehensibility\AxiomNavInternalMark{474}{1} phenomenon\AxiomNavInternalMark{475}{1} in\AxiomNavInternalMark{476}{1} ordinary\AxiomNavInternalMark{477}{1} mathematical\AxiomNavInternalMark{478}{1} prose.\AxiomNavInternalMark{479}{1}
+
+Paragraph\AxiomNavInternalMark{480}{1} 33.\AxiomNavInternalMark{481}{1} A\AxiomNavInternalMark{482}{1} repeated\AxiomNavInternalMark{483}{1} word\AxiomNavInternalMark{484}{1} occurs\AxiomNavInternalMark{485}{1} with\AxiomNavInternalMark{486}{1} a\AxiomNavInternalMark{487}{1} long\AxiomNavInternalMark{488}{1} incomprehensibility\AxiomNavInternalMark{489}{1} phenomenon\AxiomNavInternalMark{490}{1} in\AxiomNavInternalMark{491}{1} ordinary\AxiomNavInternalMark{492}{1} mathematical\AxiomNavInternalMark{493}{1} prose.\AxiomNavInternalMark{494}{1}
+
+Paragraph\AxiomNavInternalMark{495}{1} 34.\AxiomNavInternalMark{496}{1} A\AxiomNavInternalMark{497}{1} repeated\AxiomNavInternalMark{498}{1} word\AxiomNavInternalMark{499}{1} occurs\AxiomNavInternalMark{500}{1} with\AxiomNavInternalMark{501}{1} a\AxiomNavInternalMark{502}{1} long\AxiomNavInternalMark{503}{1} incomprehensibility\AxiomNavInternalMark{504}{1} phenomenon\AxiomNavInternalMark{505}{1} in\AxiomNavInternalMark{506}{1} ordinary\AxiomNavInternalMark{507}{1} mathematical\AxiomNavInternalMark{508}{1} prose.\AxiomNavInternalMark{509}{1}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[paperwidth=160mm,paperheight=220mm,margin=12mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\linespread{1.15}
+\begin{document}
+\section*{Axiom Notes: mathematics and physics}
+Readable notes connect conceptual explanation to the precise equation. Inline mathematics $E=mc^2$ fits naturally into prose.
+$$ \int_{0}^{\infty}e^{-x^2}\,dx=\frac{\sqrt{\pi}}{2}. $$
+\begin{align}
+\nabla\cdot\mathbf{E}&=\frac{\rho}{\varepsilon_0},\\
+\nabla\times\mathbf{B}&=\mu_0\mathbf{J}+\mu_0\varepsilon_0\frac{\partial\mathbf{E}}{\partial t}.
+\end{align}
+\begin{theorem} If $f_n\to f$ uniformly on $[a,b]$, and every $f_n$ is continuous, then $f$ is continuous.\end{theorem}
+\begin{proof}Given $\epsilon>0$, choose $n$ so that $\lVert f_n-f\rVert_\infty<\epsilon/3$ and apply the triangle inequality.\end{proof}
+Matrices: $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\mathbb{R}\subset\mathbb{C}$, $\mathcal{L}$.
+\end{document}

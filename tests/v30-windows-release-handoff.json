@@ -1,0 +1,56 @@
+{
+  "version": "1.19.0",
+  "node": {
+    "tests": 1072,
+    "passed": 1072,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 11245.070911,
+    "evidence": "v30-release-node.txt"
+  },
+  "buildInputFixtureTests": 8,
+  "installer": {
+    "file": "AxiomaTeX-Setup-1.19.0-x64.exe",
+    "bytes": 151210154,
+    "sha256": "ac242ab92a6ed6e19bbd6f0e8e4d48b3e770918ca98823f1d2fd9041217c44e4",
+    "machine": "14c",
+    "subsystem": 2,
+    "certificateTableBytes": 0
+  },
+  "matchedASARSourceFiles": 1311,
+  "packageMetadataCheckedSeparately": true,
+  "frozenProductionEntries": 1312,
+  "frozenBuildInputs": 40,
+  "extractedPayloadFiles": 104,
+  "packagedModuleSmoke": {
+    "ok": true,
+    "electron": "44.2.0",
+    "node": "24.20.0",
+    "imported": [
+      "active-resources.mjs",
+      "document-limits.mjs",
+      "research-backup.mjs",
+      "beamer-rehearsal-model.mjs",
+      "pdf-annotation-export.mjs",
+      "vendor/pdf-lib.mjs"
+    ],
+    "noteLimitsChecked": true,
+    "activeAttachmentChecked": true,
+    "rehearsalFormattingChecked": true,
+    "pdfLibraryBytes": 574,
+    "archive": "/tmp/axiom-windows-isolated-0a19y3wu/payload-extracted/resources/app.asar",
+    "scope": "Host Electron imports and checks actual extracted Windows ASAR modules; no Windows execution.",
+    "windowsExecutionPerformed": false,
+    "hostPlatform": "linux",
+    "cliNoSandboxForBuildEnvironment": true,
+    "packagedFilesUnchanged": 28,
+    "archiveSha256": "e1e5384cef1826e06193964e35c939c40eb18729d69de63e308dccade982d141"
+  },
+  "linuxProductionSmoke": "v30-linux-electron/ipc-report.json",
+  "linuxExportSmoke": "v30-linux-electron-export/report.json",
+  "isolatedBuildDirectory": "/tmp/axiom-windows-isolated-0a19y3wu",
+  "windowsExecutionPerformed": false,
+  "verifiedAt": "2026-10-04T04:35:52.772Z"
+}

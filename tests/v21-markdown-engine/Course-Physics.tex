@@ -1,0 +1,84 @@
+\documentclass[12pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,cancel,braket,slashed,esint,tensor,stmaryrd}
+\usepackage{xcolor,graphicx,microtype}
+
+\usepackage{hyperref}
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\@ifundefined{c@theorem}{\newtheorem{lemma}{Lemma}}{\newtheorem{lemma}[theorem]{Lemma}}}{}
+\@ifundefined{proposition}{\@ifundefined{c@theorem}{\newtheorem{proposition}{Proposition}}{\newtheorem{proposition}[theorem]{Proposition}}}{}
+\@ifundefined{corollary}{\@ifundefined{c@theorem}{\newtheorem{corollary}{Corollary}}{\newtheorem{corollary}[theorem]{Corollary}}}{}
+\@ifundefined{claim}{\@ifundefined{c@theorem}{\newtheorem{claim}{Claim}}{\newtheorem{claim}[theorem]{Claim}}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\@ifundefined{c@theorem}{\newtheorem{definition}{Definition}}{\newtheorem{definition}[theorem]{Definition}}}{}
+\@ifundefined{example}{\@ifundefined{c@theorem}{\newtheorem{example}{Example}}{\newtheorem{example}[theorem]{Example}}}{}
+\@ifundefined{exercise}{\@ifundefined{c@theorem}{\newtheorem{exercise}{Exercise}}{\newtheorem{exercise}[theorem]{Exercise}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\@ifundefined{c@theorem}{\newtheorem{remark}{Remark}}{\newtheorem{remark}[theorem]{Remark}}}{}
+\theoremstyle{plain}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+% Axiom PDF layout (millimetres and TeX points)
+\usepackage{geometry}
+\geometry{reset,portrait,paperwidth=210mm,paperheight=297mm,top=12mm,right=12mm,bottom=12mm,left=12mm}
+\let\AxiomOriginalNormalSize\normalsize
+\linespread{1.12}
+\renewcommand{\normalsize}{\AxiomOriginalNormalSize\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginDocument{\pdfpagewidth=210mm\pdfpageheight=297mm\linespread{1.12}\normalsize}
+\begin{document}
+\begin{center}{\Large\bfseries Course/Physics}\end{center}
+\section*{Conservation with \textbf{\textit{a linked note}}}
+
+We retain \textbf{bold emphasis}, \textit{italic emphasis}, and 50\% confidence. Inline $E=mc^2$ and \(p=mv\). Also wrapped $x_{n}
++y$ and \(a_{n}
++b\).
+
+\begin{quote}
+\textbf{Energy identity}\par
+For a massive particle,
+$$E^2 = p^2c^2 + m^2c^4.$$
+\end{quote}
+
+\begin{enumerate}
+  \item Use the identity.
+  \begin{itemize}
+    \item Retain a nested list.
+  \end{itemize}
+  \item Check the limit.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{p{0.4500\linewidth}p{0.4500\linewidth}}
+\hline
+Quantity & Meaning \\ \hline
+$E$ & Energy \\
+$m$ & Mass \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{align*}
+x &= y + 1 \\
+y &= 2.
+\end{align*}
+
+See the footnote\footnote{Retained footnote content.}, the \href{https://example.com/page?q=1\&x=2}{reference}, and code below.
+
+
+\begin{verbatim}
+Code keeps its _underscores_ and # symbols.
+\end{verbatim}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth,keepaspectratio]{attachments/figure.png}
+\caption{A centered figure}
+\end{figure}
+\end{document}

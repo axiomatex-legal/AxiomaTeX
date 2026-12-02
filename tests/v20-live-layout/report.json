@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "name": "Actual PDFLaTeX renders standalone bold, italic, headings, nested math, and a long proof",
+      "ok": true
+    },
+    {
+      "name": "Narrow-pane reflow changes wrapping while preserving every rendered glyph scale",
+      "ok": true
+    },
+    {
+      "name": "Pane zoom changes glyph size uniformly and recomputes the reading width in em",
+      "ok": true
+    },
+    {
+      "name": "Very wide mathematics scrolls instead of shrinking and never changes the source",
+      "ok": true
+    },
+    {
+      "name": "Clicking a formatted command reveals exact editable source and caret offsets",
+      "ok": true
+    },
+    {
+      "name": "A scoped macro is preserved and rendered within a standalone text command",
+      "ok": true
+    },
+    {
+      "name": "Very long formatted prose wraps before exceeding the TeX box dimension",
+      "ok": true
+    },
+    {
+      "name": "Background repaint preserves scroll, focus, and a deep exact-source selection",
+      "ok": true
+    },
+    {
+      "name": "No external resources or browser errors; actual TeX fragment metrics match prose leading",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

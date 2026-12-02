@@ -1,0 +1,86 @@
+AXIOMATEX 1.21 — INDEPENDENT WORKSPACE NAVIGATION VERIFICATION
+
+Result: PASS, 18 of 18 focused integration checks.
+Page errors: 0. External requests: 0. Real PDFLaTeX and PDF.js executed.
+
+The production workspace opened the exact 7,653-character outer-measure note
+beside its PDF, with the exact 200-character Heine–Borel note resolved through
+the original embedded reference. The test supplied relsize and the eps alias
+as note preamble, without rewriting either note source.
+
+Measured source scrolling
+------------------------
+                                      1.20 baseline       1.21 candidate
+Live -> Source outer scrollTop         4039                0
+Live -> Source outer clientHeight      660                 660
+Live -> Source outer scrollHeight      4699                660
+Source textarea relative top          -4039               0
+Find + Commands outer scrollTop        4039                0
+Narrow/zoom outer clientHeight         186                 186
+Narrow/zoom textarea clientHeight      200                 186
+Narrow/zoom outer scrollHeight         4225                186
+
+The Source textarea moved normally on wheel input. Its containing viewport
+retained no second scroll range. Live had no obsolete gutter-created blank tail.
+The test never reset scrolling after a click, mode transition, layout change,
+blur, note switch, or minimize/restore operation being measured.
+
+Pointer and selection verification
+----------------------------------
+The final actual rendered-glyph clicks restored exact source offsets:
+401, 2051, 5650, 5790, 7448, and 7140. Each resulting caret was inside editable
+source DOM, focused, and visible in the actual editor viewport. Every test
+coordinate first passed visible client-box and elementFromPoint ownership
+checks against its intended rendered widget.
+
+After outside focus collapsed the source back into rendered content, the
+pre-embed passage at offset 5650 stayed visible at y=573.50 in a viewport
+spanning y=297.00 to 956.61. The late proof remained visible at y=632.70.
+With Find and Commands open, 110% pane zoom, and a 1050x790 browser window,
+the tested late sentence remained visible at y=594.15 inside the short
+viewport spanning y=521.00 to 706.61.
+
+Minimize/restore preserved the exact nonempty source selection [7172,7182).
+The setup asserted that this selection really existed, had Live focus, and
+was editable and visible before minimizing. Switching to a short note
+released the prior extent naturally. Returning to the original note, ordinary
+Live and Source wheel input, and all source-preservation checks passed.
+
+Peer PDF and compiler verification
+---------------------------------
+The peer stayed in PDF mode on the same note with scrollTop=1100 through every
+operation. Its exact source, full compiled PDF bytes, and document identity
+remained unchanged. The PDF was 157,671 bytes and six pages. Independent PDF
+text extraction confirmed the unique embedded Heine–Borel theorem sentence
+and the last supplied proof sentence.
+
+Initial and final peer PDF SHA-256:
+47ac470a7965e683c74091b3953b7313719bac2d57b4428a4bbf2d766a6419cf
+
+The observed run executed 24 successful engine jobs, five successful document
+results, and nine successful fragment batches. No compiler job failed.
+The recorded production asset hashes still matched after the run.
+
+Test setup correction and evidence scope
+---------------------------------------
+An earlier narrow probe attempted x=562.96 when the editor ended at x=555.36.
+That clicked the pane divider because the intended word was horizontally
+clipped by an intrinsically wide formula widget. The two corresponding
+initial-candidate rows were invalid setup, not product failures. The corrected
+probe chooses visible prose earlier in the same late sentence and enforces
+DOM hit ownership before clicking. The original report and setup-correction.json
+remain in tests/v32-workspace-navigation-initial-candidate.
+
+The initial 1.20 baseline had the same invalid narrow-click setup. Its eight
+other failures — four standard click/caret checks and four Source scrolling
+checks — remain valid product reproductions.
+
+Instrumentation observes the actual production classes and retains PDF text
+and vector geometry only as an independent pointer-coordinate oracle. It does
+not modify source maps or repair scrolling. The Native package bridge uses
+the verified offline cache; vault storage in this browser test is controlled
+local browser storage. This is Linux Chromium integration evidence, not a
+Windows installer, upgrade, uninstall, or native Windows runtime test.
+
+No production file was changed by the independent workspace verification task.
+Full measured detail: report.json and verification-summary.json.

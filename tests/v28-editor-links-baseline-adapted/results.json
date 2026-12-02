@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "Closed links paint on typing without a typesetter response",
+      "ok": true,
+      "typesetterResponses": 0
+    },
+    {
+      "name": "Plain and aliased links use exact callback targets and source offsets",
+      "ok": true
+    },
+    {
+      "name": "Keyboard links follow with Enter and edit with Alt+Enter",
+      "ok": true
+    },
+    {
+      "name": "Range selection and clipboard preserve source across atom labels",
+      "ok": true
+    },
+    {
+      "name": "Programmatic source navigation reveals an alias at its exact range",
+      "ok": true
+    },
+    {
+      "name": "Replacement wraps a selected range and retains inner selection",
+      "ok": true
+    },
+    {
+      "name": "Math atoms and link atoms coexist without source loss",
+      "ok": true
+    },
+    {
+      "name": "failure",
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at file:///tmp/axioma-v27-links-regression.mjs:92:12\n    at async check (file:///tmp/axioma-v27-links-regression.mjs:27:42)\n    at async file:///tmp/axioma-v27-links-regression.mjs:87:3"
+    }
+  ],
+  "errors": []
+}

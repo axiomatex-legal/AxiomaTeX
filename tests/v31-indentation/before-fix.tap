@@ -1,0 +1,132 @@
+✖ toolbar equation keeps the exact insertion-line tab and space prefix on its closing line (2.160504ms)
+✖ nested environment insertion affects only new wrapper text and keeps selected bytes exact (0.368191ms)
+✖ each environment shortcut retains its authored relative body indentation and title caret (0.391014ms)
+✖ a custom environment wrapper keeps its CRLF, relative indent, selected text and stored settings (0.24169ms)
+✖ prefix is taken only before the caret and follows nested line indentation rather than prose width (0.390096ms)
+✔ no-context callers, unindented insertion, inline wrappers and authored templates are unchanged (1.533414ms)
+✔ typed begin plus Enter already aligns the closer for mixed whitespace and nested environments (2.290092ms)
+✔ typed newline does not reindent or duplicate an existing imported closing environment (0.315821ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 3
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.572228
+
+✖ failing tests:
+
+test at tests/editor-indentation-v31.test.mjs:10:1
+✖ toolbar equation keeps the exact insertion-line tab and space prefix on its closing line (2.160504ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'preceding text\n  \\begin{equation*}\n\n\\end{equation*}\n'
+  - 'preceding text\n  \\begin{equation*}\n  \n  \\end{equation*}\n  '
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tests/editor-indentation-v31.test.mjs:14:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'preceding text\n  \\begin{equation*}\n\n\\end{equation*}\n',
+    expected: 'preceding text\n  \\begin{equation*}\n  \n  \\end{equation*}\n  ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/editor-indentation-v31.test.mjs:20:1
+✖ nested environment insertion affects only new wrapper text and keeps selected bytes exact (0.368191ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '\\begin{align*}\nx &= 1\\\\\r\n\t y &= 2 % α 😀\n\\end{align*}\n'
+  - '\\begin{align*}\n  \tx &= 1\\\\\r\n\t y &= 2 % α 😀\n  \t\\end{align*}\n  \t'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tests/editor-indentation-v31.test.mjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\\begin{align*}\nx &= 1\\\\\r\n\t y &= 2 % α 😀\n\\end{align*}\n',
+    expected: '\\begin{align*}\n  \tx &= 1\\\\\r\n\t y &= 2 % α 😀\n  \t\\end{align*}\n  \t',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/editor-indentation-v31.test.mjs:32:1
+✖ each environment shortcut retains its authored relative body indentation and title caret (0.391014ms)
+  AssertionError [ERR_ASSERTION]: align
+  + actual - expected
+  
+  + '\\begin{align}\n\n\\end{align}\n'
+  - '\\begin{align}\n \t \n \t \\end{align}\n \t '
+                     ^
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tests/editor-indentation-v31.test.mjs:36:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '\\begin{align}\n\n\\end{align}\n',
+    expected: '\\begin{align}\n \t \n \t \\end{align}\n \t ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/editor-indentation-v31.test.mjs:43:1
+✖ a custom environment wrapper keeps its CRLF, relative indent, selected text and stored settings (0.24169ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '\\begin{proposition}\r\n\t    a\r\n b\r\n\\end{proposition}\r\n'
+  - '\\begin{proposition}\r\n\t \t    a\r\n b\r\n\t \\end{proposition}\r\n\t '
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tests/editor-indentation-v31.test.mjs:47:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\\begin{proposition}\r\n\t    a\r\n b\r\n\\end{proposition}\r\n',
+    expected: '\\begin{proposition}\r\n\t \t    a\r\n b\r\n\t \\end{proposition}\r\n\t ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/editor-indentation-v31.test.mjs:52:1
+✖ prefix is taken only before the caret and follows nested line indentation rather than prose width (0.390096ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '\\begin{equation}\n\n\\end{equation}\n'
+  - '\\begin{equation}\n\t \n\t \\end{equation}\n\t '
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/506e895f2fdd/axiomatex-1.20.0/tests/editor-indentation-v31.test.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\\begin{equation}\n\n\\end{equation}\n',
+    expected: '\\begin{equation}\n\t \n\t \\end{equation}\n\t ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

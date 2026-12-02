@@ -1,0 +1,87 @@
+[
+  {
+    "name": "spacing-1",
+    "status": 0,
+    "bytes": 25372,
+    "ms": 984,
+    "ok": true,
+    "baselineTeXPt": 14.4,
+    "lineDeltaPDFPt": 14.346000000000004
+  },
+  {
+    "name": "spacing-1.12",
+    "status": 0,
+    "bytes": 25370,
+    "ms": 427,
+    "ok": true,
+    "baselineTeXPt": 16.12791,
+    "lineDeltaPDFPt": 16.068000000000005
+  },
+  {
+    "name": "spacing-1.5",
+    "status": 0,
+    "bytes": 25372,
+    "ms": 391,
+    "ok": true,
+    "baselineTeXPt": 21.59999,
+    "lineDeltaPDFPt": 21.520000000000003
+  },
+  {
+    "name": "spacing-2",
+    "status": 0,
+    "bytes": 25372,
+    "ms": 383,
+    "ok": true,
+    "baselineTeXPt": 28.79999,
+    "lineDeltaPDFPt": 28.693000000000005
+  },
+  {
+    "name": "full-spacing-source",
+    "status": 0,
+    "bytes": 15161,
+    "ms": 63,
+    "ok": true
+  },
+  {
+    "name": "full-spacing-override",
+    "status": 0,
+    "bytes": 12961,
+    "ms": 112,
+    "ok": true
+  },
+  {
+    "name": "attached-figures-pdf",
+    "status": 0,
+    "bytes": 40841,
+    "ms": 436,
+    "ok": true
+  },
+  {
+    "name": "attached-figures-live",
+    "status": 0,
+    "bytes": 40670,
+    "ms": 135,
+    "ok": true
+  },
+  {
+    "name": "attachment-workspace-isolated",
+    "status": 1,
+    "bytes": 0,
+    "ms": 174,
+    "ok": true
+  },
+  {
+    "name": "attachment-path-rejected",
+    "status": -254,
+    "bytes": 0,
+    "ms": 0,
+    "ok": true
+  },
+  {
+    "name": "attachment-error-recovery",
+    "status": 0,
+    "bytes": 47958,
+    "ms": 421,
+    "ok": true
+  }
+]

@@ -1,0 +1,6 @@
+PASS PDF.js preserves original selectable text and native forms on annotated pages
+PASS Actual PDF.js sees native highlight, exact Unicode LaTeX comments, and attachments
+PASS Actual PDFLaTeX compiles annotation math and its PDF becomes a linked appendix
+PASS Source roundtrip and regenerated export preserve original PDF bytes without duplication
+<string>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+PASS Poppler independently retains original text and renders highlight colors

@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "A metadata-only edit from a peer prevents stale Undo from erasing the new card",
+      "ok": true
+    },
+    {
+      "name": "Failed note callout saves roll back both peers and keep the dialog draft for retry",
+      "ok": true
+    },
+    {
+      "name": "Backup import recognizes callout-only changes instead of silently skipping the record",
+      "ok": true
+    },
+    {
+      "name": "Full backup attachment restore preserves callouts before between and within filename edits",
+      "ok": true
+    },
+    {
+      "name": "Failed Beamer callout saves restore the deck and frame then allow the same dialog to retry",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

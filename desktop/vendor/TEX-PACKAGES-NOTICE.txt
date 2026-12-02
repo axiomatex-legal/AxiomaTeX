@@ -1,0 +1,63 @@
+AxiomaTeX package installer, version 1.5
+
+Repository: TeX Live 2023, tlnet-final. This generation matches the frozen engine.
+Historic archives: https://tug.org/historic/
+Distribution information: https://tug.org/texlive/acquire-mirror.html
+
+The repository catalogue and package archives are downloaded over HTTPS.
+The plain catalogue must match its SHA-512 checksum. Each package archive
+must match both its size and SHA-512 checksum from the verified catalogue.
+No downloaded executable, installation script or format is run or installed.
+Runtime files retain their contents and embedded notices; licence and homepage
+metadata from the catalogue are recorded in each installed package manifest.
+
+A requested .sty file is resolved to its owning distribution package. The
+installer follows declared dependencies and literal RequirePackage statements
+in .sty and .cls files. Mutually exclusive driver .def requests are excluded.
+The app can retry additional missing .sty files without adding those transitive
+dependencies to the user's source or Packages field.
+
+The immutable kernel, formats and bundled files retain precedence. A newer
+kernel is never installed silently. Cached catalogue, manifests and resource
+files permit subsequent use without internet; modified resource bytes must be
+downloaded again. Downloaded resources belong to one isolated compilation job.
+PNG/JPEG attachments use a separate interface.
+
+Packages requiring LuaLaTeX, XeLaTeX, shell escape, an external executable or a
+newer kernel may not work with this PDFLaTeX engine. Common incompatible
+packages are identified before download; other errors remain in the compiler log.
+For documents requiring XeLaTeX or LuaLaTeX packages (such as fontspec,
+unicode-math, polyglossia, or luacode), switch that note or Render document via
+LaTeX -> Compiler; XeLaTeX and LuaLaTeX use the separate SHA-512-verified
+TeX Live 2026 non-executable data pack managed by desktop/tex-engines.cjs
+(<Axiom Notes user-data folder>/tex-engines/busytex/texlive-recommended.data,
+1,572 built-in packages), while experimental TeXyoN runs strictly offline from
+its bundled 63-package archive (texyon-pack.tar.gz) plus local vault files.
+Shell escape remains disabled across all sandboxed engines.
+Font packages that rely on TeX Live's updmap registration may also require an
+explicit \pdfmapfile command or an external TeX installation. The installer
+does not run updmap or rewrite the bundled pdftex.map file.
+
+Dedicated storage: <Axiom Notes user-data folder>/tex-packages
+  catalogue.json: verified metadata
+  installed/<package>/<archive hash>/: runtime files and verified manifest
+
+API: TexPackageManager({root, builtInIndexPath, fetchImpl?})
+  ensurePackages(names): queued installation/resource-read operation
+  status(names): read-only; no downloads and no folder creation
+Result: {ok, requested, downloaded, texResources, repository, folder, errors}
+  requested: [{name, status, package?, message?}]
+  statuses: bundled | installed | missing | error | unsupported
+  downloaded: names of installed distribution packages
+  errors: string[]
+  texResources: [{path: 'texmf/...', base64: '...'}]
+Partial valid resources are retained when a later dependency fails. Callers
+combining font and package resources must deduplicate exact resource paths.
+
+Bounds: 200 requested names, 100 dependencies per package, 32 MiB compressed
+archive, 20 MiB per resource, and 5,000 files / 128 MiB per compilation job.
+Unsafe paths, traversal, links, devices, unexpected runtime files, duplicate
+paths, scripts and formats are rejected. No native archive tool is needed.
+
+XZ decoder: xz-decompress 0.2.3 (MIT), including xz-embedded (public domain)
+and walloc (MIT). See XZ-LICENSE.txt and xz-decompress-provenance.json.

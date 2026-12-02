@@ -1,0 +1,623 @@
+/* Overleaf-style Folder & File Tree Sidebar for Render Mode — Harmonized with AxiomaTeX Palette */
+.render-workspace-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.render-workspace-body > .editor-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* File tree only appears in Live and Source modes; never in PDF mode */
+[data-editor-mode="pdf"] .overleaf-file-tree,
+[data-editor-mode="pdf"] .oft-reopen-bar,
+[data-editor-mode="pdf"] .oft-header-toggle,
+.render-workspace-body[data-editor-mode="pdf"] > .overleaf-file-tree,
+.render-workspace-body[data-editor-mode="pdf"] > .oft-reopen-bar {
+  display: none !important;
+}
+
+/* Persistent Ghost Sidebar Toggle inside Render .note-header-row (Option 2A: 0px wasted rail) */
+.oft-header-toggle {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin-right: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  border: 1px solid transparent;
+  border-radius: var(--craft-r-sm, 5px);
+  background: transparent;
+  color: var(--muted, #7a857d);
+  cursor: pointer;
+  transition:
+    background-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.oft-header-toggle[hidden] {
+  display: none !important;
+}
+
+.oft-header-toggle[aria-expanded="true"] {
+  color: var(--teal, #326e61);
+  background: color-mix(in srgb, var(--teal, #326e61) 8%, transparent);
+}
+
+.oft-header-toggle:hover,
+.oft-header-toggle:focus-visible {
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal, #326e61) 11%, transparent));
+  color: var(--teal, #326e61);
+}
+
+.oft-header-toggle:active {
+  background: var(--craft-active-accent, color-mix(in srgb, var(--teal, #326e61) 16%, transparent));
+}
+
+.oft-header-toggle:focus-visible {
+  outline: 2px solid var(--craft-focus-ring, var(--teal, #326e61));
+  outline-offset: 1px;
+}
+
+.oft-header-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.overleaf-file-tree {
+  position: relative;
+  width: var(--oft-width, 226px);
+  min-width: 160px;
+  max-width: 340px;
+  flex: 0 0 var(--oft-width, 226px);
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--paper, #fffefa) 62%, var(--bg, #f4f2eb));
+  color: var(--ink, #263e3a);
+  border-right: 1px solid var(--craft-hairline, var(--line, #dfe3d9));
+  font-family: var(--ui-font, Arial, Helvetica, sans-serif);
+  font-size: calc(12px * var(--ui-scale, 1));
+  user-select: none;
+  z-index: 4;
+}
+
+:root[data-theme-colors="custom"] .overleaf-file-tree {
+  background: color-mix(in srgb, var(--appearance-toolbar, var(--bg)) 82%, var(--paper));
+  color: var(--ink);
+  border-right-color: var(--craft-hairline, var(--line));
+}
+
+.overleaf-file-tree[hidden] {
+  display: none !important;
+}
+
+/* Unobtrusive 4px right-edge drag resize handle (160-340px) */
+.oft-resizer {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  bottom: 0;
+  width: 5px;
+  cursor: col-resize;
+  z-index: 6;
+  touch-action: none;
+}
+
+.oft-resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 2px;
+  background: transparent;
+  transition: background-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.oft-resizer:hover::after,
+.overleaf-file-tree.is-resizing .oft-resizer::after {
+  background: color-mix(in srgb, var(--teal, #326e61) 52%, transparent);
+}
+
+.oft-reopen-bar {
+  flex: 0 0 28px;
+  width: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--paper, #fffefa) 68%, var(--bg, #f4f2eb));
+  border-right: 1px solid var(--craft-hairline, var(--line, #dfe3d9));
+  padding: 5px 2px;
+  box-sizing: border-box;
+}
+
+:root[data-theme-colors="custom"] .oft-reopen-bar {
+  background: var(--appearance-toolbar, var(--bg));
+  border-right-color: var(--craft-hairline, var(--line));
+}
+
+.oft-reopen-bar[hidden] {
+  display: none !important;
+}
+
+.oft-reopen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted, #7a857d);
+  border: 1px solid transparent;
+  border-radius: var(--craft-r-sm, 5px);
+  cursor: pointer;
+  transition:
+    background-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.oft-reopen-btn svg {
+  width: 14.5px;
+  height: 14.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oft-reopen-btn:hover,
+.oft-reopen-btn:focus-visible {
+  border-color: var(--craft-border-hover, var(--teal, #326e61));
+  color: var(--teal, #326e61);
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal, #326e61) 8%, var(--paper, #fffefa)));
+}
+
+.oft-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 10px;
+  background: color-mix(in srgb, var(--paper, #fffefa) 82%, var(--bg, #f4f2eb));
+  border-bottom: 1px solid var(--craft-hairline, var(--line, #dfe3d9));
+  min-height: 35px;
+}
+
+:root[data-theme-colors="custom"] .oft-header {
+  background: var(--appearance-toolbar, var(--bg));
+  border-bottom-color: var(--craft-hairline, var(--line));
+}
+
+.oft-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--ink, #263e3a);
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 3px 5px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.oft-title-btn:hover,
+.oft-title-btn:focus-visible {
+  color: var(--teal, #326e61);
+  background: color-mix(in srgb, var(--teal, #326e61) 8%, var(--paper, #fffefa));
+}
+
+.oft-caret {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted, #7a857d);
+  transition: transform 0.14s ease;
+}
+
+.overleaf-file-tree.is-tree-collapsed .oft-caret {
+  transform: rotate(-90deg);
+}
+
+.overleaf-file-tree.is-tree-collapsed .oft-tree-container,
+.overleaf-file-tree.is-tree-collapsed .oft-footer-bar {
+  display: none;
+}
+
+.oft-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.oft-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--craft-r-sm, 5px);
+  background: transparent;
+  color: var(--muted, #7a857d);
+  cursor: pointer;
+  transition:
+    background-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color var(--craft-fast, 140ms) var(--craft-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.oft-icon-btn:hover,
+.oft-icon-btn:focus-visible {
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal, #326e61) 9%, var(--paper, #fffefa)));
+  border-color: transparent;
+  color: var(--teal, #326e61);
+}
+
+.oft-icon-btn:active {
+  background: var(--craft-active-accent, color-mix(in srgb, var(--teal, #326e61) 14%, var(--paper, #fffefa)));
+}
+
+.oft-icon-btn svg {
+  width: 14.5px;
+  height: 14.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oft-close-btn {
+  margin-left: 2px;
+}
+
+/* Inline Form for New File / New Folder / Rename / Move */
+.oft-inline-panel {
+  background: var(--paper, #fffefa);
+  border-bottom: 1px solid var(--craft-hairline, var(--line, #dfe3d9));
+  padding: 8px 10px;
+  display: grid;
+  gap: 6px;
+  font-size: calc(11.5px * var(--ui-scale, 1));
+}
+
+.oft-inline-panel[hidden] {
+  display: none !important;
+}
+
+.oft-inline-title {
+  font-weight: 600;
+  color: var(--ink, #263e3a);
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.oft-inline-panel label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted, #7a857d);
+  font-size: calc(10.5px * var(--ui-scale, 1));
+}
+
+.oft-inline-panel input,
+.oft-inline-panel select {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--bg, #f4f2eb);
+  color: var(--ink, #263e3a);
+  border: 1px solid var(--craft-border, var(--line, #dfe3d9));
+  border-radius: var(--craft-r-sm, 5px);
+  padding: 5px 7px;
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  font-family: inherit;
+}
+
+.oft-inline-panel select {
+  padding-right: 22px;
+}
+
+.oft-inline-panel input:focus,
+.oft-inline-panel select:focus {
+  border-color: var(--teal, #326e61);
+}
+
+.oft-inline-panel input:focus-visible,
+.oft-inline-panel select:focus-visible {
+  outline: 2px solid var(--craft-focus-ring, var(--teal, #326e61));
+  outline-offset: 1px;
+}
+
+.oft-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.oft-btn {
+  border: 1px solid var(--craft-border, var(--line, #dfe3d9));
+  background: var(--paper, #fffefa);
+  color: var(--ink, #263e3a);
+  border-radius: var(--craft-r-sm, 5px);
+  padding: 4px 8px;
+  font-size: calc(11px * var(--ui-scale, 1));
+  cursor: pointer;
+}
+
+.oft-btn:hover,
+.oft-btn:focus-visible {
+  border-color: var(--craft-border-hover, var(--teal, #326e61));
+  color: var(--teal, #326e61);
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal, #326e61) 6%, var(--paper, #fffefa)));
+}
+
+.oft-btn.oft-btn-primary {
+  background: var(--teal, #326e61);
+  border-color: var(--teal, #326e61);
+  color: var(--appearance-accent-ink, #ffffff);
+  font-weight: 600;
+}
+
+.oft-btn.oft-btn-primary:hover,
+.oft-btn.oft-btn-primary:focus-visible {
+  background: var(--craft-primary-hover, var(--teal, #326e61));
+  border-color: var(--craft-primary-hover, var(--teal, #326e61));
+  filter: none;
+  color: var(--appearance-accent-ink, #ffffff);
+}
+
+.oft-tree-container {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 5px 0 8px;
+}
+
+.oft-tree-root {
+  display: flex;
+  flex-direction: column;
+}
+
+.oft-folder-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.oft-children {
+  display: flex;
+  flex-direction: column;
+  margin-left: 14px;
+  padding-left: 6px;
+  border-left: 1px solid var(--craft-hairline, var(--line, #dfe3d9));
+}
+
+.oft-children[hidden] {
+  display: none !important;
+}
+
+.oft-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 1px 6px;
+  padding: 4px 8px;
+  min-height: 26px;
+  border-radius: var(--craft-r-sm, 5px);
+  cursor: pointer;
+  color: var(--ink, #263e3a);
+  position: relative;
+  transition:
+    background-color 110ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 110ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.oft-row:hover {
+  background: var(--craft-hover-wash, color-mix(in srgb, var(--teal, #326e61) 7%, var(--paper, #fffefa)));
+  color: var(--ink, #263e3a);
+}
+
+.oft-row.is-active {
+  background: color-mix(in srgb, var(--teal, #326e61) 12%, transparent);
+  color: var(--teal, #326e61);
+  font-weight: 600;
+}
+
+.oft-row.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--teal, #326e61);
+}
+
+.oft-row.is-selected-folder {
+  background: color-mix(in srgb, var(--teal, #326e61) 7%, transparent);
+}
+
+.oft-row.is-drag-over {
+  background: color-mix(in srgb, var(--teal, #326e61) 16%, transparent);
+  outline: 1px dashed var(--teal, #326e61);
+}
+
+.oft-chevron {
+  width: 12px;
+  flex: 0 0 12px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted, #7a857d);
+  line-height: 1;
+}
+
+.oft-file-spacer {
+  width: 4px;
+  flex: 0 0 4px;
+}
+
+.oft-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted, #7a857d);
+}
+
+.oft-folder-row .oft-icon {
+  color: var(--teal, #326e61);
+}
+
+.oft-file-row[data-file-ext="tex"] .oft-icon {
+  color: var(--muted, #7a857d);
+}
+
+.oft-row.is-active .oft-icon {
+  color: var(--teal, #326e61);
+}
+
+.oft-file-row[data-file-ext="sty"] .oft-icon,
+.oft-file-row[data-file-ext="cls"] .oft-icon {
+  color: #8c6d2f;
+}
+
+:root[data-color-scheme="dark"] .oft-file-row[data-file-ext="sty"] .oft-icon,
+:root[data-color-scheme="dark"] .oft-file-row[data-file-ext="cls"] .oft-icon {
+  color: #e2be70;
+}
+
+.oft-file-row[data-file-ext="bib"] .oft-icon,
+.oft-file-row[data-file-ext="bst"] .oft-icon {
+  color: #3b6978;
+}
+
+:root[data-color-scheme="dark"] .oft-file-row[data-file-ext="bib"] .oft-icon,
+:root[data-color-scheme="dark"] .oft-file-row[data-file-ext="bst"] .oft-icon {
+  color: #7bc4d9;
+}
+
+.oft-file-row[data-file-ext="img"] .oft-icon,
+.oft-file-row[data-file-ext="pdf"] .oft-icon {
+  color: var(--teal, #326e61);
+}
+
+.oft-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oft-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(11.5px * var(--ui-scale, 1));
+  line-height: 1.3;
+}
+
+.oft-main-badge {
+  flex: 0 0 auto;
+  font-size: calc(9px * var(--ui-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--teal, #326e61) 14%, var(--paper, #fffefa));
+  color: var(--teal, #326e61);
+  border: 1px solid color-mix(in srgb, var(--teal, #326e61) 28%, var(--line, #dfe3d9));
+  line-height: 1.25;
+}
+
+.oft-row-actions {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.oft-row:hover .oft-row-actions,
+.oft-row:focus-within .oft-row-actions {
+  display: inline-flex;
+}
+
+.oft-mini-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted, #7a857d);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: calc(10.5px * var(--ui-scale, 1));
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.oft-mini-btn:hover,
+.oft-mini-btn:focus-visible {
+  background: color-mix(in srgb, var(--teal, #326e61) 12%, var(--paper, #fffefa));
+  color: var(--teal, #326e61);
+}
+
+.oft-footer-bar {
+  border-top: 1px solid var(--craft-hairline, var(--line, #dfe3d9));
+  background: color-mix(in srgb, var(--paper, #fffefa) 75%, var(--bg, #f4f2eb));
+  padding: 5px 10px;
+  font-size: calc(10px * var(--ui-scale, 1));
+  color: var(--muted, #7a857d);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+:root[data-theme-colors="custom"] .oft-footer-bar {
+  background: var(--appearance-toolbar, var(--bg));
+  border-top-color: var(--craft-hairline, var(--line));
+}
+
+.oft-footer-target {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oft-caret,
+  .oft-icon-btn,
+  .oft-header-toggle,
+  .oft-reopen-btn,
+  .oft-row,
+  .oft-resizer::after {
+    transition-duration: 0.01ms !important;
+  }
+}

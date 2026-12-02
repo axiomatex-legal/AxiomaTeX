@@ -1,0 +1,999 @@
+              Long research manuscript
+                    Research author
+
+
+Contents
+1 Study 1                                 3
+
+2 Study 2                                 4
+
+3 Study 3                                 5
+
+4 Study 4                                 6
+
+5 Study 5                                 7
+
+6 Study 6                                 8
+
+7 Study 7                                 9
+
+8 Study 8                                10
+
+9 Study 9                                11
+
+10 Study 10                              12
+
+11 Study 11                              13
+
+12 Study 12                              14
+
+13 Study 13                              15
+
+14 Study 14                              16
+
+15 Study 15                              17
+
+16 Study 16                              18
+
+17 Study 17                              19
+
+18 Study 18                              20
+
+
+                           1
+19 Study 19       22
+
+20 Study 20       23
+
+
+
+
+              2
+    Inserted source words before the first heading.
+
+
+1    Study 1
+Study 1 develops the same calculation with independent observations. Paragraph
+1.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 2 is also relevant. The estimate Xn2 = n + 1
+uses the stated convention.
+    Paragraph 1.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 2 is also relevant. The
+estimate Xn2 = n + 1 uses the stated convention.
+    Paragraph 1.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 2 is also relevant. The
+estimate Xn2 = n + 1 uses the stated convention.
+    Paragraph 1.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 2 is also relevant. The
+estimate Xn2 = n + 1 uses the stated convention.
+    Paragraph 1.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 2 is also relevant. The
+estimate Xn2 = n + 1 uses the stated convention.
+    Paragraph 1.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 2 is also relevant. The
+estimate Xn2 = n + 1 uses the stated convention.
+
+
+
+                                        3
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (1)
+                                             2n + 1
+Equation (1) records the result for study 1.
+
+
+2    Study 2
+Study 2 develops the same calculation with independent observations. Paragraph
+2.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 3 is also relevant. The estimate Xn2 = n + 2
+uses the stated convention.
+    Paragraph 2.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 3 is also relevant. The
+estimate Xn2 = n + 2 uses the stated convention.
+    Paragraph 2.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 3 is also relevant. The
+estimate Xn2 = n + 2 uses the stated convention.
+    Paragraph 2.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 3 is also relevant. The
+estimate Xn2 = n + 2 uses the stated convention.
+    Paragraph 2.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 3 is also relevant. The
+estimate Xn2 = n + 2 uses the stated convention.
+    Paragraph 2.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+
+
+                                        4
+state from later increments. The evidence in Section 3 is also relevant. The
+estimate Xn2 = n + 2 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (2)
+                                             2n + 1
+Equation (2) records the result for study 2.
+
+
+3    Study 3
+Study 3 develops the same calculation with independent observations. Paragraph
+3.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 4 is also relevant. The estimate Xn2 = n + 3
+uses the stated convention.
+    Paragraph 3.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 4 is also relevant. The
+estimate Xn2 = n + 3 uses the stated convention.
+    Paragraph 3.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 4 is also relevant. The
+estimate Xn2 = n + 3 uses the stated convention.
+    Paragraph 3.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 4 is also relevant. The
+estimate Xn2 = n + 3 uses the stated convention.
+    Paragraph 3.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 4 is also relevant. The
+estimate Xn2 = n + 3 uses the stated convention.
+    Paragraph 3.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+
+
+                                        5
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 4 is also relevant. The
+estimate Xn2 = n + 3 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (3)
+                                             2n + 1
+Equation (3) records the result for study 3.
+
+
+4    Study 4
+Study 4 develops the same calculation with independent observations. Paragraph
+4.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 5 is also relevant. The estimate Xn2 = n + 4
+uses the stated convention.
+    Paragraph 4.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 5 is also relevant. The
+estimate Xn2 = n + 4 uses the stated convention.
+    Paragraph 4.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 5 is also relevant. The
+estimate Xn2 = n + 4 uses the stated convention.
+    Paragraph 4.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 5 is also relevant. The
+estimate Xn2 = n + 4 uses the stated convention.
+    Paragraph 4.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 5 is also relevant. The
+estimate Xn2 = n + 4 uses the stated convention.
+
+
+                                        6
+    Paragraph 4.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 5 is also relevant. The
+estimate Xn2 = n + 4 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (4)
+                                             2n + 1
+Equation (4) records the result for study 4.
+
+
+5    Study 5
+Study 5 develops the same calculation with independent observations. Paragraph
+5.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 6 is also relevant. The estimate Xn2 = n + 5
+uses the stated convention.
+    Paragraph 5.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 6 is also relevant. The
+estimate Xn2 = n + 5 uses the stated convention.
+    Paragraph 5.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 6 is also relevant. The
+estimate Xn2 = n + 5 uses the stated convention.
+    Paragraph 5.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 6 is also relevant. The
+estimate Xn2 = n + 5 uses the stated convention.
+    Paragraph 5.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+
+
+                                        7
+state from later increments. The evidence in Section 6 is also relevant. The
+estimate Xn2 = n + 5 uses the stated convention.
+    Paragraph 5.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 6 is also relevant. The
+estimate Xn2 = n + 5 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (5)
+                                             2n + 1
+Equation (5) records the result for study 5.
+
+
+6    Study 6
+Study 6 develops the same calculation with independent observations. Paragraph
+6.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 7 is also relevant. The estimate Xn2 = n + 6
+uses the stated convention.
+    Paragraph 6.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 7 is also relevant. The
+estimate Xn2 = n + 6 uses the stated convention.
+    Paragraph 6.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 7 is also relevant. The
+estimate Xn2 = n + 6 uses the stated convention.
+    Paragraph 6.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 7 is also relevant. The
+estimate Xn2 = n + 6 uses the stated convention.
+    Paragraph 6.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+
+
+                                        8
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 7 is also relevant. The
+estimate Xn2 = n + 6 uses the stated convention.
+    Paragraph 6.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 7 is also relevant. The
+estimate Xn2 = n + 6 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (6)
+                                             2n + 1
+Equation (6) records the result for study 6.
+
+
+7    Study 7
+Study 7 develops the same calculation with independent observations. Paragraph
+7.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 8 is also relevant. The estimate Xn2 = n + 7
+uses the stated convention.
+    Paragraph 7.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 8 is also relevant. The
+estimate Xn2 = n + 7 uses the stated convention.
+    Paragraph 7.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 8 is also relevant. The
+estimate Xn2 = n + 7 uses the stated convention.
+    Paragraph 7.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 8 is also relevant. The
+estimate Xn2 = n + 7 uses the stated convention.
+
+
+                                        9
+    Paragraph 7.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 8 is also relevant. The
+estimate Xn2 = n + 7 uses the stated convention.
+    Paragraph 7.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 8 is also relevant. The
+estimate Xn2 = n + 7 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (7)
+                                             2n + 1
+Equation (7) records the result for study 7.
+
+
+8    Study 8
+Study 8 develops the same calculation with independent observations. Paragraph
+8.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 9 is also relevant. The estimate Xn2 = n + 8
+uses the stated convention.
+    Paragraph 8.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 9 is also relevant. The
+estimate Xn2 = n + 8 uses the stated convention.
+    Paragraph 8.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 9 is also relevant. The
+estimate Xn2 = n + 8 uses the stated convention.
+    Paragraph 8.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+
+
+                                       10
+state from later increments. The evidence in Section 9 is also relevant. The
+estimate Xn2 = n + 8 uses the stated convention.
+    Paragraph 8.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 9 is also relevant. The
+estimate Xn2 = n + 8 uses the stated convention.
+    Paragraph 8.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 9 is also relevant. The
+estimate Xn2 = n + 8 uses the stated convention.
+                             D    E         n(n − 1)
+                               Xn2 = n +                                       (8)
+                                             2n + 1
+Equation (8) records the result for study 8.
+
+
+9    Study 9
+Study 9 develops the same calculation with independent observations. Paragraph
+9.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 10 is also relevant. The estimate Xn2 = n+9
+uses the stated convention.
+    Paragraph 9.2. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 10 is also relevant. The
+estimate Xn2 = n + 9 uses the stated convention.
+    Paragraph 9.3. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 10 is also relevant. The
+estimate Xn2 = n + 9 uses the stated convention.
+    Paragraph 9.4. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+
+
+                                       11
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 10 is also relevant. The
+estimate Xn2 = n + 9 uses the stated convention.
+    Paragraph 9.5. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 10 is also relevant. The
+estimate Xn2 = n + 9 uses the stated convention.
+    Paragraph 9.6. The recorded trajectory retains its previous direction. We use
+a conditional expectation to separate the effect of memory. The comparison uses
+the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 10 is also relevant. The
+estimate Xn2 = n + 9 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                        (9)
+                                              2n + 1
+Equation (9) records the result for study 9.
+
+
+10     Study 10
+Study 10 develops the same calculation with independent observations. Paragraph
+10.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 11 is also relevant. The estimate
+ Xn2 = n + 10 uses the stated convention.
+    Paragraph 10.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 11 is also relevant. The
+estimate Xn2 = n + 10 uses the stated convention.
+    Paragraph 10.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 11 is also relevant. The
+estimate Xn2 = n + 10 uses the stated convention.
+
+
+                                        12
+    Paragraph 10.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 11 is also relevant. The
+estimate Xn2 = n + 10 uses the stated convention.
+    Paragraph 10.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 11 is also relevant. The
+estimate Xn2 = n + 10 uses the stated convention.
+    Paragraph 10.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 11 is also relevant. The
+estimate Xn2 = n + 10 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (10)
+                                              2n + 1
+Equation (10) records the result for study 10.
+
+
+11     Study 11
+Study 11 develops the same calculation with independent observations. Paragraph
+11.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 12 is also relevant. The estimate
+ Xn2 = n + 11 uses the stated convention.
+    Paragraph 11.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 12 is also relevant. The
+estimate Xn2 = n + 11 uses the stated convention.
+    Paragraph 11.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+
+
+                                        13
+state from later increments. The evidence in Section 12 is also relevant. The
+estimate Xn2 = n + 11 uses the stated convention.
+    Paragraph 11.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 12 is also relevant. The
+estimate Xn2 = n + 11 uses the stated convention.
+    Paragraph 11.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 12 is also relevant. The
+estimate Xn2 = n + 11 uses the stated convention.
+    Paragraph 11.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 12 is also relevant. The
+estimate Xn2 = n + 11 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (11)
+                                              2n + 1
+Equation (11) records the result for study 11.
+
+
+12     Study 12
+Study 12 develops the same calculation with independent observations. Paragraph
+12.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 13 is also relevant. The estimate
+ Xn2 = n + 12 uses the stated convention.
+    Paragraph 12.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 13 is also relevant. The
+estimate Xn2 = n + 12 uses the stated convention.
+    Paragraph 12.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+
+
+                                        14
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 13 is also relevant. The
+estimate Xn2 = n + 12 uses the stated convention.
+    Paragraph 12.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 13 is also relevant. The
+estimate Xn2 = n + 12 uses the stated convention.
+    Paragraph 12.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 13 is also relevant. The
+estimate Xn2 = n + 12 uses the stated convention.
+    Paragraph 12.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 13 is also relevant. The
+estimate Xn2 = n + 12 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (12)
+                                              2n + 1
+Equation (12) records the result for study 12.
+
+
+13     Study 13
+Study 13 develops the same calculation with independent observations. Paragraph
+13.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 14 is also relevant. The estimate
+ Xn2 = n + 13 uses the stated convention.
+    Paragraph 13.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 14 is also relevant. The
+estimate Xn2 = n + 13 uses the stated convention.
+
+
+                                        15
+    Paragraph 13.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 14 is also relevant. The
+estimate Xn2 = n + 13 uses the stated convention.
+    Paragraph 13.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 14 is also relevant. The
+estimate Xn2 = n + 13 uses the stated convention.
+    Paragraph 13.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 14 is also relevant. The
+estimate Xn2 = n + 13 uses the stated convention.
+    Paragraph 13.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 14 is also relevant. The
+estimate Xn2 = n + 13 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (13)
+                                              2n + 1
+Equation (13) records the result for study 13.
+
+
+14     Study 14
+Study 14 develops the same calculation with independent observations. Paragraph
+14.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 15 is also relevant. The estimate
+ Xn2 = n + 14 uses the stated convention.
+    Paragraph 14.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+
+
+                                        16
+state from later increments. The evidence in Section 15 is also relevant. The
+estimate Xn2 = n + 14 uses the stated convention.
+    Paragraph 14.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 15 is also relevant. The
+estimate Xn2 = n + 14 uses the stated convention.
+    Paragraph 14.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 15 is also relevant. The
+estimate Xn2 = n + 14 uses the stated convention.
+    Paragraph 14.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 15 is also relevant. The
+estimate Xn2 = n + 14 uses the stated convention.
+    Paragraph 14.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 15 is also relevant. The
+estimate Xn2 = n + 14 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (14)
+                                              2n + 1
+Equation (14) records the result for study 14.
+
+
+15     Study 15
+Study 15 develops the same calculation with independent observations. Paragraph
+15.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 16 is also relevant. The estimate
+ Xn2 = n + 15 uses the stated convention.
+    Paragraph 15.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+
+
+                                        17
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 16 is also relevant. The
+estimate Xn2 = n + 15 uses the stated convention.
+    Paragraph 15.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 16 is also relevant. The
+estimate Xn2 = n + 15 uses the stated convention.
+    Paragraph 15.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 16 is also relevant. The
+estimate Xn2 = n + 15 uses the stated convention.
+    Paragraph 15.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 16 is also relevant. The
+estimate Xn2 = n + 15 uses the stated convention.
+    Paragraph 15.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 16 is also relevant. The
+estimate Xn2 = n + 15 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (15)
+                                              2n + 1
+Equation (15) records the result for study 15.
+
+
+16     Study 16
+Study 16 develops the same calculation with independent observations. Paragraph
+16.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 17 is also relevant. The estimate
+ Xn2 = n + 16 uses the stated convention.
+
+
+                                        18
+    Paragraph 16.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 17 is also relevant. The
+estimate Xn2 = n + 16 uses the stated convention.
+    Paragraph 16.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 17 is also relevant. The
+estimate Xn2 = n + 16 uses the stated convention.
+    Paragraph 16.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 17 is also relevant. The
+estimate Xn2 = n + 16 uses the stated convention.
+    Paragraph 16.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 17 is also relevant. The
+estimate Xn2 = n + 16 uses the stated convention.
+    Paragraph 16.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 17 is also relevant. The
+estimate Xn2 = n + 16 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (16)
+                                              2n + 1
+Equation (16) records the result for study 16.
+
+
+17     Study 17
+Study 17 develops the same calculation with independent observations. Paragraph
+17.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+
+
+                                        19
+later increments. The evidence in Section 18 is also relevant. The estimate
+ Xn2 = n + 17 uses the stated convention.
+    Paragraph 17.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 18 is also relevant. The
+estimate Xn2 = n + 17 uses the stated convention.
+    Paragraph 17.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 18 is also relevant. The
+estimate Xn2 = n + 17 uses the stated convention.
+    Paragraph 17.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 18 is also relevant. The
+estimate Xn2 = n + 17 uses the stated convention.
+    Paragraph 17.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 18 is also relevant. The
+estimate Xn2 = n + 17 uses the stated convention.
+    Paragraph 17.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 18 is also relevant. The
+estimate Xn2 = n + 17 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (17)
+                                              2n + 1
+Equation (17) records the result for study 17.
+
+
+18     Study 18
+Study 18 develops the same calculation with independent observations. Paragraph
+18.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+
+
+                                        20
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 19 is also relevant. The estimate
+ Xn2 = n + 18 uses the stated convention.
+    Paragraph 18.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 19 is also relevant. The
+estimate Xn2 = n + 18 uses the stated convention.
+    Paragraph 18.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 19 is also relevant. The
+estimate Xn2 = n + 18 uses the stated convention.
+    Paragraph 18.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 19 is also relevant. The
+estimate Xn2 = n + 18 uses the stated convention.
+    Paragraph 18.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 19 is also relevant. The
+estimate Xn2 = n + 18 uses the stated convention.
+    Paragraph 18.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 19 is also relevant. The
+estimate Xn2 = n + 18 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (18)
+                                              2n + 1
+Equation (18) records the result for study 18.
+
+
+
+
+                                        21
+19     Study 19
+Study 19 develops the same calculation with independent observations. Paragraph
+19.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from
+later increments. The evidence in Section 20 is also relevant. The estimate
+ Xn2 = n + 19 uses the stated convention.
+    Paragraph 19.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 20 is also relevant. The
+estimate Xn2 = n + 19 uses the stated convention.
+    Paragraph 19.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 20 is also relevant. The
+estimate Xn2 = n + 19 uses the stated convention.
+    Paragraph 19.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 20 is also relevant. The
+estimate Xn2 = n + 19 uses the stated convention.
+    Paragraph 19.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 20 is also relevant. The
+estimate Xn2 = n + 19 uses the stated convention.
+    Paragraph 19.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 20 is also relevant. The
+estimate Xn2 = n + 19 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                       (19)
+                                              2n + 1
+Equation (19) records the result for study 19.
+
+                                        22
+20     Study 20
+Study 20 develops the same calculation with independent observations. Paragraph
+20.1. The recorded trajectory retains its previous direction. We use a conditional
+expectation to separate the effect of memory. The comparison uses the same
+scale and preserves every observation. This description relates local computations
+to the complete model. The assumptions distinguish the initial state from later
+increments. The evidence in Section 1 is also relevant. The estimate Xn2 = n+20
+uses the stated convention.
+    Paragraph 20.2. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 1 is also relevant. The
+estimate Xn2 = n + 20 uses the stated convention.
+    Paragraph 20.3. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 1 is also relevant. The
+estimate Xn2 = n + 20 uses the stated convention.
+    Paragraph 20.4. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 1 is also relevant. The
+estimate Xn2 = n + 20 uses the stated convention.
+    Paragraph 20.5. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 1 is also relevant. The
+estimate Xn2 = n + 20 uses the stated convention.
+    Paragraph 20.6. The recorded trajectory retains its previous direction. We
+use a conditional expectation to separate the effect of memory. The comparison
+uses the same scale and preserves every observation. This description relates local
+computations to the complete model. The assumptions distinguish the initial
+state from later increments. The evidence in Section 1 is also relevant. The
+estimate Xn2 = n + 20 uses the stated convention.
+                              D   E          n(n − 1)
+                               Xn2 = n +                                      (20)
+                                              2n + 1
+Equation (20) records the result for study 20.
+
+                                        23
+Final marker: unchanged manuscript.
+
+
+
+
+                                24
+

@@ -1,0 +1,1622 @@
+{
+  "ok": true,
+  "requested": [
+    {
+      "name": "amsmath",
+      "status": "bundled"
+    },
+    {
+      "name": "csquotes",
+      "status": "installed",
+      "package": "csquotes"
+    },
+    {
+      "name": "tikz",
+      "status": "installed",
+      "package": "pgf"
+    },
+    {
+      "name": "siunitx",
+      "status": "bundled"
+    },
+    {
+      "name": "hyperref",
+      "status": "installed",
+      "package": "hyperref"
+    }
+  ],
+  "downloaded": [],
+  "texResources": [
+    {
+      "path": "texmf/tex/latex/csquotes/csq-compat.def",
+      "bytes": 3753
+    },
+    {
+      "path": "texmf/tex/latex/csquotes/csquotes.cfg",
+      "bytes": 7068
+    },
+    {
+      "path": "texmf/tex/latex/csquotes/csquotes.def",
+      "bytes": 21994
+    },
+    {
+      "path": "texmf/tex/latex/csquotes/csquotes.sty",
+      "bytes": 62761
+    },
+    {
+      "path": "texmf/tex/latex/atveryend/atveryend.sty",
+      "bytes": 19336
+    },
+    {
+      "path": "texmf/tex/latex/fp/defpattern.sty",
+      "bytes": 1081
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-addons.sty",
+      "bytes": 1275
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-basic.sty",
+      "bytes": 29695
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-eqn.sty",
+      "bytes": 11336
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-eval.sty",
+      "bytes": 6220
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-exp.sty",
+      "bytes": 16965
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-pas.sty",
+      "bytes": 3006
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-random.sty",
+      "bytes": 3702
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-snap.sty",
+      "bytes": 6519
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-trigo.sty",
+      "bytes": 28969
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp-upn.sty",
+      "bytes": 7154
+    },
+    {
+      "path": "texmf/tex/latex/fp/fp.sty",
+      "bytes": 983
+    },
+    {
+      "path": "texmf/tex/latex/fp/lfp.sty",
+      "bytes": 693
+    },
+    {
+      "path": "texmf/tex/plain/fp/fp.tex",
+      "bytes": 1176
+    },
+    {
+      "path": "texmf/tex/latex/ms/count1to.sty",
+      "bytes": 5220
+    },
+    {
+      "path": "texmf/tex/latex/ms/multitoc.sty",
+      "bytes": 4522
+    },
+    {
+      "path": "texmf/dvips/xcolor/xcolor.pro",
+      "bytes": 2140
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgf.tex",
+      "bytes": 543
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbim.tex",
+      "bytes": 457
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbla.tex",
+      "bytes": 349
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbma.tex",
+      "bytes": 393
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbpl.tex",
+      "bytes": 388
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbpt.tex",
+      "bytes": 351
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbsh.tex",
+      "bytes": 393
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfbsn.tex",
+      "bytes": 404
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/basiclayer/t-pgfcor.tex",
+      "bytes": 1286
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/frontendlayer/t-tikz.tex",
+      "bytes": 791
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/math/t-pgfmat.tex",
+      "bytes": 724
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/systemlayer/t-pgfsys.tex",
+      "bytes": 796
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/utilities/t-pgfcal.tex",
+      "bytes": 691
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/utilities/t-pgffor.tex",
+      "bytes": 666
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/utilities/t-pgfkey.tex",
+      "bytes": 633
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/utilities/t-pgfmod.tex",
+      "bytes": 1296
+    },
+    {
+      "path": "texmf/tex/context/third/pgf/utilities/t-pgfrcs.tex",
+      "bytes": 787
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcore.code.tex",
+      "bytes": 1016
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex",
+      "bytes": 43820
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex",
+      "bytes": 19324
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex",
+      "bytes": 6038
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex",
+      "bytes": 6911
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex",
+      "bytes": 4883
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex",
+      "bytes": 2544
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex",
+      "bytes": 44195
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex",
+      "bytes": 17311
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex",
+      "bytes": 21302
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex",
+      "bytes": 9691
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex",
+      "bytes": 33335
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorequick.code.tex",
+      "bytes": 2965
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex",
+      "bytes": 5196
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex",
+      "bytes": 20821
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex",
+      "bytes": 35249
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex",
+      "bytes": 22012
+    },
+    {
+      "path": "texmf/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex",
+      "bytes": 8893
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.code.tex",
+      "bytes": 8732
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.ee.IEC.code.tex",
+      "bytes": 9614
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.ee.code.tex",
+      "bytes": 4177
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.logic.CDH.code.tex",
+      "bytes": 590
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.logic.IEC.code.tex",
+      "bytes": 2108
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.logic.US.code.tex",
+      "bytes": 1571
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/circuits/tikzlibrarycircuits.logic.code.tex",
+      "bytes": 946
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/datavisualization/tikzlibrarydatavisualization.3d.code.tex",
+      "bytes": 2919
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/datavisualization/tikzlibrarydatavisualization.barcharts.code.tex",
+      "bytes": 997
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/datavisualization/tikzlibrarydatavisualization.code.tex",
+      "bytes": 93857
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/datavisualization/tikzlibrarydatavisualization.formats.functions.code.tex",
+      "bytes": 414
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/datavisualization/tikzlibrarydatavisualization.polar.code.tex",
+      "bytes": 20502
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/datavisualization/tikzlibrarydatavisualization.sparklines.code.tex",
+      "bytes": 632
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/graphs/tikzlibrarygraphs.code.tex",
+      "bytes": 86723
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/graphs/tikzlibrarygraphs.standard.code.tex",
+      "bytes": 2576
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzexternalshared.code.tex",
+      "bytes": 68925
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary3d.code.tex",
+      "bytes": 3243
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryangles.code.tex",
+      "bytes": 3644
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryanimations.code.tex",
+      "bytes": 33437
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex",
+      "bytes": 319
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryautomata.code.tex",
+      "bytes": 3986
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybabel.code.tex",
+      "bytes": 380
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybackgrounds.code.tex",
+      "bytes": 4572
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybending.code.tex",
+      "bytes": 345
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex",
+      "bytes": 15929
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalendar.code.tex",
+      "bytes": 12457
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarychains.code.tex",
+      "bytes": 6816
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex",
+      "bytes": 5628
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.footprints.code.tex",
+      "bytes": 319
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.fractals.code.tex",
+      "bytes": 317
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.markings.code.tex",
+      "bytes": 788
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex",
+      "bytes": 321
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex",
+      "bytes": 1319
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.shapes.code.tex",
+      "bytes": 315
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.text.code.tex",
+      "bytes": 29754
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryer.code.tex",
+      "bytes": 1169
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex",
+      "bytes": 1179
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex",
+      "bytes": 3626
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfixedpointarithmetic.code.tex",
+      "bytes": 276
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfolding.code.tex",
+      "bytes": 87147
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfpu.code.tex",
+      "bytes": 283
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryintersections.code.tex",
+      "bytes": 5286
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarylindenmayersystems.code.tex",
+      "bytes": 2866
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarymath.code.tex",
+      "bytes": 25524
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarymatrix.code.tex",
+      "bytes": 4228
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarymindmap.code.tex",
+      "bytes": 14804
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypatterns.code.tex",
+      "bytes": 770
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypatterns.meta.code.tex",
+      "bytes": 3036
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryperspective.code.tex",
+      "bytes": 3556
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypetri.code.tex",
+      "bytes": 4375
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplothandlers.code.tex",
+      "bytes": 331
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplotmarks.code.tex",
+      "bytes": 325
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex",
+      "bytes": 3937
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryquotes.code.tex",
+      "bytes": 3970
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryrdf.code.tex",
+      "bytes": 7646
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryscopes.code.tex",
+      "bytes": 981
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadings.code.tex",
+      "bytes": 708
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex",
+      "bytes": 2889
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex",
+      "bytes": 410
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex",
+      "bytes": 1201
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex",
+      "bytes": 494
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.gates.logic.IEC.code.tex",
+      "bytes": 1532
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.gates.logic.US.code.tex",
+      "bytes": 1303
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex",
+      "bytes": 339
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex",
+      "bytes": 329
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex",
+      "bytes": 923
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex",
+      "bytes": 475
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarysnakes.code.tex",
+      "bytes": 2732
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryspy.code.tex",
+      "bytes": 4066
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarysvg.path.code.tex",
+      "bytes": 911
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarythrough.code.tex",
+      "bytes": 1040
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex",
+      "bytes": 11518
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytrees.code.tex",
+      "bytes": 3360
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryturtle.code.tex",
+      "bytes": 2196
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryviews.code.tex",
+      "bytes": 1718
+    },
+    {
+      "path": "texmf/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex",
+      "bytes": 186782
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/experimental/tikzlibrarygraphdrawing.evolving.code.tex",
+      "bytes": 532
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/pgflibrarygraphdrawing.circular.code.tex",
+      "bytes": 430
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/pgflibrarygraphdrawing.code.tex",
+      "bytes": 34957
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/pgflibrarygraphdrawing.examples.code.tex",
+      "bytes": 366
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/pgflibrarygraphdrawing.force.code.tex",
+      "bytes": 3397
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/pgflibrarygraphdrawing.layered.code.tex",
+      "bytes": 368
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/pgflibrarygraphdrawing.trees.code.tex",
+      "bytes": 493
+    },
+    {
+      "path": "texmf/tex/generic/pgf/graphdrawing/tex/tikzlibrarygraphdrawing.code.tex",
+      "bytes": 7432
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/datavisualization/pgflibrarydatavisualization.barcharts.code.tex",
+      "bytes": 4855
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/datavisualization/pgflibrarydatavisualization.formats.functions.code.tex",
+      "bytes": 6017
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/datavisualization/pgflibrarydatavisualization.polar.code.tex",
+      "bytes": 7235
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.footprints.code.tex",
+      "bytes": 13375
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.fractals.code.tex",
+      "bytes": 2739
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.markings.code.tex",
+      "bytes": 5220
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex",
+      "bytes": 8843
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex",
+      "bytes": 7474
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.shapes.code.tex",
+      "bytes": 16487
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.text.code.tex",
+      "bytes": 12656
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/luamath/pgflibraryluamath.code.tex",
+      "bytes": 22123
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryarrows.code.tex",
+      "bytes": 31874
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex",
+      "bytes": 58801
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryarrows.spaced.code.tex",
+      "bytes": 6846
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarycurvilinear.code.tex",
+      "bytes": 14117
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryfadings.code.tex",
+      "bytes": 2563
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryfixedpointarithmetic.code.tex",
+      "bytes": 15631
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryfpu.code.tex",
+      "bytes": 85938
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryintersections.code.tex",
+      "bytes": 44571
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarylindenmayersystems.code.tex",
+      "bytes": 8255
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarypatterns.code.tex",
+      "bytes": 7936
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarypatterns.meta.code.tex",
+      "bytes": 15474
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex",
+      "bytes": 32995
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex",
+      "bytes": 14526
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryprofiler.code.tex",
+      "bytes": 20166
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibraryshadings.code.tex",
+      "bytes": 13134
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarysnakes.code.tex",
+      "bytes": 499
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarysvg.path.code.tex",
+      "bytes": 24742
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/pgflibrarytimelines.code.tex",
+      "bytes": 6995
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.ee.IEC.code.tex",
+      "bytes": 22892
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.ee.code.tex",
+      "bytes": 4878
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.IEC.code.tex",
+      "bytes": 24788
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.US.code.tex",
+      "bytes": 85454
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.code.tex",
+      "bytes": 3594
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex",
+      "bytes": 91587
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex",
+      "bytes": 33336
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.code.tex",
+      "bytes": 517
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex",
+      "bytes": 161011
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex",
+      "bytes": 46249
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex",
+      "bytes": 62281
+    },
+    {
+      "path": "texmf/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex",
+      "bytes": 90521
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfint.code.tex",
+      "bytes": 3063
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmath.code.tex",
+      "bytes": 949
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathcalc.code.tex",
+      "bytes": 13270
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfloat.code.tex",
+      "bytes": 104717
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.base.code.tex",
+      "bytes": 10165
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex",
+      "bytes": 28178
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.code.tex",
+      "bytes": 9649
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex",
+      "bytes": 3865
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex",
+      "bytes": 3177
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex",
+      "bytes": 11024
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.random.code.tex",
+      "bytes": 7890
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.round.code.tex",
+      "bytes": 3379
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex",
+      "bytes": 92405
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathode.code.tex",
+      "bytes": 6958
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathparser.code.tex",
+      "bytes": 37466
+    },
+    {
+      "path": "texmf/tex/generic/pgf/math/pgfmathutil.code.tex",
+      "bytes": 8471
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduleanimations.code.tex",
+      "bytes": 39645
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmodulebending.code.tex",
+      "bytes": 10901
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduledatavisualization.code.tex",
+      "bytes": 95452
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduledecorations.code.tex",
+      "bytes": 71742
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmodulematrix.code.tex",
+      "bytes": 21211
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmodulenonlineartransformations.code.tex",
+      "bytes": 12243
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduleoo.code.tex",
+      "bytes": 27080
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduleparser.code.tex",
+      "bytes": 19581
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduleplot.code.tex",
+      "bytes": 16121
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmoduleshapes.code.tex",
+      "bytes": 44792
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmodulesnakes.code.tex",
+      "bytes": 10130
+    },
+    {
+      "path": "texmf/tex/generic/pgf/modules/pgfmodulesorting.code.tex",
+      "bytes": 1918
+    },
+    {
+      "path": "texmf/tex/generic/pgf/pgf.revision.tex",
+      "bytes": 114
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgf.cfg",
+      "bytes": 926
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-common-pdf-via-dvi.def",
+      "bytes": 6762
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def",
+      "bytes": 5542
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-common-postscript.def",
+      "bytes": 22211
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-common-svg.def",
+      "bytes": 62448
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-dvi.def",
+      "bytes": 11349
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-dvipdfm.def",
+      "bytes": 2627
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def",
+      "bytes": 18502
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-dvips.def",
+      "bytes": 23756
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-dvisvgm.def",
+      "bytes": 5510
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-dvisvgm4ht.def",
+      "bytes": 2308
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-luatex.def",
+      "bytes": 13255
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-pdftex.def",
+      "bytes": 12612
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-tex4ht.def",
+      "bytes": 17612
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-textures.def",
+      "bytes": 2921
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-vtex.def",
+      "bytes": 2912
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys-xetex.def",
+      "bytes": 2926
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsys.code.tex",
+      "bytes": 61351
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsysanimations.code.tex",
+      "bytes": 59945
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex",
+      "bytes": 1896
+    },
+    {
+      "path": "texmf/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex",
+      "bytes": 7778
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfcalendar.code.tex",
+      "bytes": 24149
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfexternal.tex",
+      "bytes": 1017
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfexternalwithdepth.tex",
+      "bytes": 1280
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgffor.code.tex",
+      "bytes": 24033
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfkeys.code.tex",
+      "bytes": 39784
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex",
+      "bytes": 37433
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfrcs.code.tex",
+      "bytes": 4385
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfutil-common-lists.tex",
+      "bytes": 7372
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfutil-common.tex",
+      "bytes": 29239
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfutil-context.def",
+      "bytes": 11742
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfutil-latex.def",
+      "bytes": 6950
+    },
+    {
+      "path": "texmf/tex/generic/pgf/utilities/pgfutil-plain.def",
+      "bytes": 9975
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgf.sty",
+      "bytes": 1090
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbaseimage.sty",
+      "bytes": 344
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbaselayers.sty",
+      "bytes": 344
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbasematrix.sty",
+      "bytes": 388
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbasepatterns.sty",
+      "bytes": 344
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbaseplot.sty",
+      "bytes": 384
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbaseshapes.sty",
+      "bytes": 388
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfbasesnakes.sty",
+      "bytes": 398
+    },
+    {
+      "path": "texmf/tex/latex/pgf/basiclayer/pgfcore.sty",
+      "bytes": 373
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfarrows.sty",
+      "bytes": 437
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfautomata.sty",
+      "bytes": 7327
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty",
+      "bytes": 21013
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty",
+      "bytes": 989
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfheaps.sty",
+      "bytes": 2220
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibraryarrows.sty",
+      "bytes": 403
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibraryautomata.sty",
+      "bytes": 411
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibraryplothandlers.sty",
+      "bytes": 416
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibraryplotmarks.sty",
+      "bytes": 410
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibraryshapes.sty",
+      "bytes": 405
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibrarysnakes.sty",
+      "bytes": 404
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibrarytikzbackgrounds.sty",
+      "bytes": 415
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgflibrarytikztrees.sty",
+      "bytes": 400
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfnodes.sty",
+      "bytes": 434
+    },
+    {
+      "path": "texmf/tex/latex/pgf/compatibility/pgfshade.sty",
+      "bytes": 435
+    },
+    {
+      "path": "texmf/tex/latex/pgf/doc/pgfmanual-en-macros.tex",
+      "bytes": 58130
+    },
+    {
+      "path": "texmf/tex/latex/pgf/doc/pgfmanual.code.tex",
+      "bytes": 2544
+    },
+    {
+      "path": "texmf/tex/latex/pgf/doc/pgfmanual.pdflinks.code.tex",
+      "bytes": 15499
+    },
+    {
+      "path": "texmf/tex/latex/pgf/doc/pgfmanual.prettyprinter.code.tex",
+      "bytes": 50671
+    },
+    {
+      "path": "texmf/tex/latex/pgf/doc/pgfmanual.sty",
+      "bytes": 332
+    },
+    {
+      "path": "texmf/tex/latex/pgf/frontendlayer/libraries/tikzlibraryexternal.code.tex",
+      "bytes": 4100
+    },
+    {
+      "path": "texmf/tex/latex/pgf/frontendlayer/pgfpict2e.sty",
+      "bytes": 3727
+    },
+    {
+      "path": "texmf/tex/latex/pgf/frontendlayer/tikz.sty",
+      "bytes": 339
+    },
+    {
+      "path": "texmf/tex/latex/pgf/math/pgfmath.sty",
+      "bytes": 306
+    },
+    {
+      "path": "texmf/tex/latex/pgf/systemlayer/pgfsys.sty",
+      "bytes": 443
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/pgfcalendar.sty",
+      "bytes": 328
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/pgffor.sty",
+      "bytes": 348
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/pgfkeys.sty",
+      "bytes": 274
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/pgfpages.sty",
+      "bytes": 36299
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/pgfparser.sty",
+      "bytes": 332
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/pgfrcs.sty",
+      "bytes": 325
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/tikzexternal.sty",
+      "bytes": 5292
+    },
+    {
+      "path": "texmf/tex/latex/pgf/utilities/xxcolor.sty",
+      "bytes": 2232
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgf.tex",
+      "bytes": 503
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbaseimage.tex",
+      "bytes": 429
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbaselayers.tex",
+      "bytes": 431
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbasematrix.tex",
+      "bytes": 475
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbasepatterns.tex",
+      "bytes": 435
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbaseplot.tex",
+      "bytes": 467
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbaseshapes.tex",
+      "bytes": 475
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfbasesnakes.tex",
+      "bytes": 485
+    },
+    {
+      "path": "texmf/tex/plain/pgf/basiclayer/pgfcore.tex",
+      "bytes": 432
+    },
+    {
+      "path": "texmf/tex/plain/pgf/frontendlayer/tikz.tex",
+      "bytes": 448
+    },
+    {
+      "path": "texmf/tex/plain/pgf/math/pgfmath.tex",
+      "bytes": 432
+    },
+    {
+      "path": "texmf/tex/plain/pgf/systemlayer/pgfsys.tex",
+      "bytes": 523
+    },
+    {
+      "path": "texmf/tex/plain/pgf/utilities/pgfcalendar.tex",
+      "bytes": 384
+    },
+    {
+      "path": "texmf/tex/plain/pgf/utilities/pgffor.tex",
+      "bytes": 393
+    },
+    {
+      "path": "texmf/tex/plain/pgf/utilities/pgfkeys.tex",
+      "bytes": 372
+    },
+    {
+      "path": "texmf/tex/plain/pgf/utilities/pgfrcs.tex",
+      "bytes": 462
+    },
+    {
+      "path": "texmf/tex/latex/colortbl/colortbl.sty",
+      "bytes": 12355
+    },
+    {
+      "path": "texmf/tex/latex/pdfcolmk/pdfcolmk.sty",
+      "bytes": 700
+    },
+    {
+      "path": "texmf/tex/generic/atbegshi/atbegshi.sty",
+      "bytes": 24708
+    },
+    {
+      "path": "texmf/tex/latex/auxhook/auxhook.sty",
+      "bytes": 3935
+    },
+    {
+      "path": "texmf/tex/generic/bigintcalc/bigintcalc.sty",
+      "bytes": 40635
+    },
+    {
+      "path": "texmf/tex/generic/bitset/bitset.sty",
+      "bytes": 33961
+    },
+    {
+      "path": "texmf/tex/generic/gettitlestring/gettitlestring.sty",
+      "bytes": 8371
+    },
+    {
+      "path": "texmf/tex/latex/hycolor/hycolor.sty",
+      "bytes": 17914
+    },
+    {
+      "path": "texmf/tex/latex/hycolor/xcolor-patch.sty",
+      "bytes": 4860
+    },
+    {
+      "path": "texmf/tex/generic/intcalc/intcalc.sty",
+      "bytes": 31769
+    },
+    {
+      "path": "texmf/tex/generic/kvdefinekeys/kvdefinekeys.sty",
+      "bytes": 5412
+    },
+    {
+      "path": "texmf/tex/latex/kvsetkeys/kvsetkeys.sty",
+      "bytes": 13815
+    },
+    {
+      "path": "texmf/tex/latex/letltxmacro/letltxmacro.sty",
+      "bytes": 5766
+    },
+    {
+      "path": "texmf/tex/generic/pdfescape/pdfescape.sty",
+      "bytes": 19007
+    },
+    {
+      "path": "texmf/tex/latex/refcount/refcount.sty",
+      "bytes": 9878
+    },
+    {
+      "path": "texmf/tex/generic/uniquecounter/uniquecounter.sty",
+      "bytes": 7008
+    },
+    {
+      "path": "texmf/tex/latex/rerunfilecheck/rerunfilecheck.sty",
+      "bytes": 9714
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-ascii-print.def",
+      "bytes": 3257
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-ascii.def",
+      "bytes": 2870
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-clean7bit.def",
+      "bytes": 3765
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp1250.def",
+      "bytes": 10277
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp1251.def",
+      "bytes": 10128
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp1252.def",
+      "bytes": 4858
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp1257.def",
+      "bytes": 9657
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp437.def",
+      "bytes": 10585
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp850.def",
+      "bytes": 10434
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp852.def",
+      "bytes": 10733
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp855.def",
+      "bytes": 10349
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp858.def",
+      "bytes": 10415
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp865.def",
+      "bytes": 10605
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-cp866.def",
+      "bytes": 10531
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-dec-mcs.def",
+      "bytes": 7864
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-1.def",
+      "bytes": 3357
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-10.def",
+      "bytes": 9508
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-11.def",
+      "bytes": 8046
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-13.def",
+      "bytes": 9190
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-14.def",
+      "bytes": 9571
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-15.def",
+      "bytes": 9131
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-16.def",
+      "bytes": 9476
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-2.def",
+      "bytes": 9224
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-3.def",
+      "bytes": 8734
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-4.def",
+      "bytes": 9196
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-5.def",
+      "bytes": 8835
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-6.def",
+      "bytes": 5528
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-7.def",
+      "bytes": 8589
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-8.def",
+      "bytes": 5956
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-iso-8859-9.def",
+      "bytes": 8976
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-koi8-r.def",
+      "bytes": 10600
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-mac-centeuro.def",
+      "bytes": 11598
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-mac-cyrillic.def",
+      "bytes": 10942
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-mac-roman.def",
+      "bytes": 10575
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-nextstep.def",
+      "bytes": 10464
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-pdfdoc.def",
+      "bytes": 5108
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-utf16le.def",
+      "bytes": 2764
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-utf32be.def",
+      "bytes": 4522
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-utf32le.def",
+      "bytes": 4718
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/se-utf8.def",
+      "bytes": 11635
+    },
+    {
+      "path": "texmf/tex/generic/stringenc/stringenc.sty",
+      "bytes": 21514
+    },
+    {
+      "path": "texmf/tex/latex/url/url.sty",
+      "bytes": 12796
+    },
+    {
+      "path": "texmf/fonts/map/dvips/zapfding/uzd.map",
+      "bytes": 24
+    },
+    {
+      "path": "texmf/fonts/tfm/adobe/zapfding/pzdr.tfm",
+      "bytes": 1528
+    },
+    {
+      "path": "texmf/fonts/tfm/urw35vf/zapfding/uzdr.tfm",
+      "bytes": 1548
+    },
+    {
+      "path": "texmf/fonts/type1/urw/zapfding/uzdr.pfb",
+      "bytes": 45955
+    },
+    {
+      "path": "texmf/tex/latex/zapfding/uuzd.fd",
+      "bytes": 148
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/backref.sty",
+      "bytes": 14055
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hdvipdfm.def",
+      "bytes": 42691
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hdvips.def",
+      "bytes": 3971
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hdvipson.def",
+      "bytes": 5792
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hdviwind.def",
+      "bytes": 17553
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hluatex.def",
+      "bytes": 51074
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hpdftex.def",
+      "bytes": 48154
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/htex4ht.cfg",
+      "bytes": 1499
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/htex4ht.def",
+      "bytes": 7634
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/htexture.def",
+      "bytes": 6158
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hvtex.def",
+      "bytes": 26732
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hvtexhtm.def",
+      "bytes": 4169
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hvtexmrk.def",
+      "bytes": 2874
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hxetex.def",
+      "bytes": 44482
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hyperref-patches.sty",
+      "bytes": 4862
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hyperref.sty",
+      "bytes": 220920
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/hypertex.def",
+      "bytes": 6974
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/minitoc-hyper.sty",
+      "bytes": 280
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/nameref.sty",
+      "bytes": 11026
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/nohyperref.sty",
+      "bytes": 2128
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/ntheorem-hyper.sty",
+      "bytes": 284
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/pd1enc.def",
+      "bytes": 14249
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/pdfmark.def",
+      "bytes": 48273
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/psdextra.def",
+      "bytes": 39335
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/puarenc.def",
+      "bytes": 3871
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/puenc-extra.def",
+      "bytes": 2213
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/puenc.def",
+      "bytes": 117112
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/puvnenc.def",
+      "bytes": 9419
+    },
+    {
+      "path": "texmf/tex/latex/hyperref/xr-hyper.sty",
+      "bytes": 3379
+    },
+    {
+      "path": "texmf/tex/latex/kvoptions/kvoptions-patch.sty",
+      "bytes": 14825
+    },
+    {
+      "path": "texmf/tex/latex/kvoptions/kvoptions.sty",
+      "bytes": 22555
+    }
+  ],
+  "repository": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/",
+  "folder": "temporary test cache",
+  "errors": []
+}

@@ -1,0 +1,223 @@
+{
+  "scope": "Actual Chromium SVG DOM; no CSS probes or rendering substitutions.",
+  "checks": [
+    {
+      "name": "Repeated visibility refreshes leave the live SVG geometry and node identities untouched",
+      "ok": true,
+      "evidence": {
+        "geometryMutations": 0,
+        "sameNode": true,
+        "samePositions": true,
+        "sameTransform": true,
+        "layoutPending": false
+      }
+    },
+    {
+      "name": "A real pane resize still refits the complete graph and updates its SVG viewBox",
+      "ok": true,
+      "evidence": {
+        "viewBox": "0 0 1000 650",
+        "transform": {
+          "x": 494.8414820378005,
+          "y": 302.2730667729454,
+          "scale": 1.3537814141418254
+        },
+        "nodes": 50,
+        "edges": 49
+      }
+    },
+    {
+      "name": "A resized pane preserves the user zoom and shifts the existing view center",
+      "ok": true,
+      "evidence": {
+        "before": {
+          "x": 493.55185254725063,
+          "y": 296.59133346618177,
+          "scale": 1.6922267676772818
+        },
+        "after": {
+          "x": 593.5518525472506,
+          "y": 346.59133346618177,
+          "scale": 1.6922267676772818
+        }
+      }
+    },
+    {
+      "name": "Showing an unchanged-size pane refits changes made while it was hidden",
+      "ok": true,
+      "evidence": {
+        "before": 1.5,
+        "after": 0.13611134374451303,
+        "viewBox": "0 0 1200 750",
+        "nodes": 51,
+        "edges": 50,
+        "visible": true
+      }
+    },
+    {
+      "name": "Active and PDF connection halos preserve their visual alpha without element opacity effects",
+      "ok": true,
+      "evidence": {
+        "0": {
+          "opacity": 1,
+          "fillOpacity": 0.26,
+          "transition": "fill-opacity"
+        },
+        "1": {
+          "opacity": 1,
+          "fillOpacity": 0.24,
+          "transition": "fill-opacity"
+        },
+        "2": {
+          "opacity": 1,
+          "fillOpacity": 0.16,
+          "transition": "fill-opacity"
+        },
+        "20": {
+          "opacity": 1,
+          "fillOpacity": 0.11,
+          "transition": "fill-opacity"
+        }
+      }
+    },
+    {
+      "name": "Large graphs retain every accessible SVG node, edge and shape at the same coordinates",
+      "ok": true,
+      "evidence": {
+        "nodes": 5000,
+        "edges": 4996,
+        "buttons": 5000,
+        "direct": true,
+        "pdf": "M-7.00 -10.00 H3.00 L8.00 -5.00 V10.00 H-7.00 Z",
+        "annotation": "M160.00 -10.00 L170.00 0.00 L160.00 10.00 L150.00 0.00 Z",
+        "circle": "320.00"
+      }
+    },
+    {
+      "name": "Large-graph PDF focus, keyboard movement and missing-note actions use the original callbacks",
+      "ok": true,
+      "evidence": {
+        "focus": "pdf",
+        "distances": {
+          "pdf": 0,
+          "ann": 1,
+          "b": 2,
+          "c": 3,
+          "missing": 4
+        },
+        "dimmed": 4995,
+        "opened": [
+          {
+            "id": "pdf",
+            "missing": false,
+            "mode": "browse"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Large-graph dragging, pan, zoom and delete mode retain source identities and hit areas",
+      "ok": true,
+      "evidence": {
+        "moved": {
+          "point": {
+            "x": 525,
+            "y": 25,
+            "vx": 0,
+            "vy": 0,
+            "pinned": true
+          },
+          "same": true,
+          "coordinate": 525,
+          "opened": 3
+        },
+        "deleted": {
+          "opened": {
+            "id": "pdf",
+            "missing": false,
+            "mode": "delete"
+          },
+          "focus": null,
+          "aria": "Source paper, delete"
+        }
+      }
+    },
+    {
+      "name": "Both size-threshold crossings preserve retained PDF, annotation and note positions and elements",
+      "ok": true,
+      "evidence": {
+        "before": {
+          "pdf": [
+            146.7602996826172,
+            -63.6510009765625,
+            20.656494140625,
+            27.54199981689453
+          ],
+          "ann": [
+            362.9649963378906,
+            -63.6510009765625,
+            27.5419921875,
+            27.54199981689453
+          ],
+          "b": [
+            586.05517578125,
+            -60.89680099487305,
+            22.03363037109375,
+            22.033599853515625
+          ]
+        },
+        "middle": {
+          "pdf": [
+            146.7602996826172,
+            -63.6510009765625,
+            20.656494140625,
+            27.54199981689453
+          ],
+          "ann": [
+            362.9649963378906,
+            -63.6510009765625,
+            27.5419921875,
+            27.54199981689453
+          ],
+          "b": [
+            586.05517578125,
+            -60.89680099487305,
+            22.03363037109375,
+            22.033599853515625
+          ]
+        },
+        "after": {
+          "pdf": [
+            146.7602996826172,
+            -63.6510009765625,
+            20.656494140625,
+            27.54199981689453
+          ],
+          "ann": [
+            362.9649963378906,
+            -63.6510009765625,
+            27.5419921875,
+            27.54199981689453
+          ],
+          "b": [
+            586.05517578125,
+            -60.89680099487305,
+            22.03363037109375,
+            22.033599853515625
+          ]
+        },
+        "relative": true,
+        "relativePaths": {
+          "pdf": "M-7-10 H3 L8-5 V10 H-7 Z",
+          "fold": "M3-9 V-5 H7 M-3 0 H4 M-3 4 H4",
+          "annotation": "M0-10 L10 0 L0 10 L-10 0 Z"
+        },
+        "same": true,
+        "direct": true,
+        "nodes": 5000,
+        "edges": 4996
+      }
+    }
+  ],
+  "errors": []
+}

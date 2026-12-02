@@ -1,0 +1,20 @@
+PASS source: syntax preserves exact source, selection, and native IME composition
+PASS source: Ctrl+H replaces all plain matches as one source edit
+PASS source: regex captures, next/previous and invalid regex are safe
+PASS source: replacing the current match advances and stale source cannot be replaced
+PASS source: prose and local command completion uses keyboard and preserves argument pairing
+PASS source: environment completion cooperates with Enter and nested delimiters
+PASS source: completion stays out of comments, verbatim, and selection edits
+PASS source: typed complete commands update local frequency without accepting suggestions
+PASS live: syntax preserves exact source, selection, and native IME composition
+PASS live: Ctrl+H replaces all plain matches as one source edit
+PASS live: regex captures, next/previous and invalid regex are safe
+PASS live: replacing the current match advances and stale source cannot be replaced
+PASS live: prose and local command completion uses keyboard and preserves argument pairing
+PASS live: environment completion cooperates with Enter and nested delimiters
+PASS live: completion stays out of comments, verbatim, and selection edits
+PASS live: typed complete commands update local frequency without accepting suggestions
+PASS Source hidden overlay and large-source painting stay bounded
+PASS Find navigation includes all matches beyond its in-memory page
+PASS A pathological regular expression can be stopped without blocking editing
+PASS Dark theme uses readable syntax colors and keeps the source exact

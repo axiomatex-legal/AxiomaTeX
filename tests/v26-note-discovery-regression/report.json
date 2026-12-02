@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "Keyboard search matches title/content words and opens the selected exact source range",
+      "ok": true
+    },
+    {
+      "name": "Searching while a local PDF is active retains the PDF and navigates an editor",
+      "ok": true
+    },
+    {
+      "name": "Collapsed backlinks count real aliases, ignore comments/code, and jump to the referring text",
+      "ok": true
+    },
+    {
+      "name": "Renamed note links keep their display aliases and backlinks refresh",
+      "ok": true
+    },
+    {
+      "name": "Beamer search activates the matching slide without exposing frame wrappers",
+      "ok": true
+    },
+    {
+      "name": "Snippets render imported markup literally, and the search dialog fits a narrow window",
+      "ok": true
+    },
+    {
+      "name": "Current vault search excludes other notes; all-vault results switch safely despite duplicate IDs",
+      "ok": true
+    },
+    {
+      "name": "Stale search selections are refused after source or vault changes",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "engine": "Chromium; actual filesystem VaultStore; local HTTP Native bridge; no native Windows execution"
+}

@@ -1,0 +1,48 @@
+Offline English terminology normalization
+
+The release's terminology requirement is implemented as a documented local data adaptation. No English UI or lookup/checking function was removed.
+
+Dictionary changes
+- Geological synset n14880960 now has the descriptive headword dark volcanic glass.
+- Its original geological definition, part of speech, and sense identity are unchanged.
+- The entry and required sense record move from the original alphabetic shard to d.json.
+- Two illustrative gloss occurrences, n08291582 and a01355746, use the same descriptive wording.
+- Baseline comparison confirms that all other dictionary records are unchanged.
+- Actual totals remain 147,306 indexed terms and 117,659 distinct sense identities.
+
+Spelling changes
+- Exactly one upstream alias is omitted from each locale, with no other entry changes.
+- en-US.dic has 49,567 entries, previously 49,568.
+- en-GB.dic has 49,600 entries, previously 49,601.
+- Both dictionary headers match their actual entry counts.
+- The descriptive phrase passes actual US and UK spelling checks.
+
+Reproduction and provenance
+- tools/language_terminology_v29.py derives the upstream term from the designated WordNet synset at runtime. The source does not store or encode that term.
+- tools/bundle-language-v15.py calls the postprocessor after creating the checksum-pinned upstream projection.
+- The postprocessor validates input hashes, validates the complete planned change, preserves all other records, refreshes resource hashes/byte counts, and records the local modification.
+- PROVENANCE.json retains the original archive pins, original projection hashes/sources for the six changed resources, and current hashes/sources.
+- All original copyright and license files remain byte-identical.
+- The language README explicitly describes the adaptation and no longer claims every synonym and gloss is an exact upstream copy.
+- The language-engine source change is a provenance comment only; runtime logic is unchanged.
+
+Validation
+- 19 Node tests passed: 16 existing language engine/integrity tests and 3 new terminology tests.
+- All 12 existing browser language checks passed; no browser errors or external requests occurred.
+- Actual lookup returns the original geological definition for dark volcanic glass and loads d.json.
+- Reapplying the postprocessor to a pristine 1.17 bundled-data baseline reproduces every shipped language resource and PROVENANCE.json exactly.
+- A second pass produces no changes and byte-identical files.
+- Exactly six of 38 manifested resource files changed: dictionary/c.json, dictionary/d.json, dictionary/o.json, dictionary/v.json, en-GB.dic, and en-US.dic. The other 32 resources are byte-identical to the pristine baseline.
+- A case-insensitive release-source scan, with binary files treated as text, found zero files containing the excluded term. The term is derived transiently from the pristine baseline and is not included in the report.
+
+Evidence
+- baseline-comparison.json: exact permitted change comparison, counts, hashes, license preservation, pristine reproduction, and idempotence.
+- lookup.json: actual engine definition and both spelling results.
+- engine-tests.txt: Node test output.
+- browser-report.json: actual browser checks and request/error inventory.
+- source-scan.json: sanitized full-source scan result.
+
+Scope of reproduction evidence
+The deterministic postprocessing stage was reproduced from the pristine bundled upstream projection. The archive download/conversion stage was not rerun; its upstream archive URLs and checksum pins are unchanged, and the bundler CLI/import integration was checked.
+
+All research production modules remain frozen and unchanged by this terminology task.

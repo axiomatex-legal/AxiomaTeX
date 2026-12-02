@@ -1,0 +1,72 @@
+import {loadPlaywright, chromiumExecutable} from './browser-test-runtime.cjs';
+/** Full application search/backlink tests with the real folder-vault backend.
+ * The bridge is local HTTP, not Electron IPC; no native Windows execution is claimed. */
+import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
+import {createBeamerDeck,parseBeamerDeck,updateBeamerFrame} from '../app/src/main/assets/beamer-model.mjs';
+const require=createRequire(import.meta.url),{VaultStore}=require('../desktop/vault-store.cjs'),{chromium}=loadPlaywright();
+const project=fileURLToPath(new URL('../',import.meta.url)),assets=path.join(project,'app/src/main/assets'),output=path.join(project,'tests/v25-note-discovery');fs.mkdirSync(output,{recursive:true});
+const nativeRoot=path.join(output,'native-stub');fs.rmSync(nativeRoot,{recursive:true,force:true});fs.mkdirSync(nativeRoot);const store=new VaultStore({userData:path.join(nativeRoot,'profile')});
+const folder=name=>{const file=path.join(nativeRoot,name);fs.mkdirSync(file);return file;},note=(id,title,source)=>({id,title,source,updatedAt:'2026-09-29T00:00:00Z'}),vault=(notes,activeId=notes[0].id)=>({schemaVersion:1,notes,activeId,settings:{fontSize:21,preamble:'',workspace:{orientation:'horizontal',panes:[{type:'note',noteId:activeId,mode:'source',size:1,zoom:1},{type:'graph',size:1,zoom:1}]}}});
+store.openFolder(folder('Other vault'));store.save(JSON.stringify(vault([note('main','Independent notebook','A crossvaultneedle only in the other vault.')])),store.info().token);const otherId=store.info().id;
+let deck=createBeamerDeck({title:'Thermodynamics',includeTitlePage:false}),frame=parseBeamerDeck(deck.source,deck.beamer).frames[0];deck=updateBeamerFrame(deck.source,deck.beamer,frame.id,'Entropy replay refers to [[Outer measure|the result]].');
+const initial=vault([note('main','Outer measure','Countable subadditivity is useful in physics.'),note('proof','Measure proof','Introduction.\nThe countable physics example uses [[Outer measure|a short name]].\n% [[Outer measure]] is ignored\n\\verb|[[Outer measure]]|'),note('literal','Markup sample','Literal <img src=x onerror=alert(1)> sample.'),{...note('deck','Thermodynamics',deck.source),kind:'beamer',beamer:deck.beamer}]);
+store.openFolder(folder('Current vault'));store.save(JSON.stringify(initial),store.info().token);const currentId=store.info().id;
+const external=path.join(project,'tests/v19-workspace-ui/standard14-external.pdf');assert.ok(fs.existsSync(external));
+const errors=[],checks=[],network=[],api=async(name,args)=>{
+  if(name==='vaultInfo')return store.info();if(name==='readVault')return store.read();if(name==='saveVault')return store.save(...args);
+  if(name==='searchNotes')return store.searchNotes(args[0]);if(name==='switchVault')return store.switch(args[0]);if(name==='listVaults')return store.list();
+  if(name==='listFonts')return {ok:true,fonts:[]};if(name==='ensurePackages')return {ok:true,requested:args[0].map(name=>({name,status:'bundled',message:'Test: actual compiler remains bundled.'})),errors:[],texResources:[]};
+  if(name==='readAttachments')return {ok:true,files:[]};if(name==='chooseLocalPDF')return {ok:true,name:'External reading.pdf',base64:fs.readFileSync(external).toString('base64')};
+  throw Error('Unexpected fixture operation: '+name);
+};
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.png':'image/png','.woff2':'font/woff2'};
+const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');if(url.pathname==='/__native'){let body='';for await(const chunk of req)body+=chunk;const q=JSON.parse(body),result=await api(q.name,q.args);res.setHeader('Content-Type','application/json');res.end(JSON.stringify({result}));return;}const file=path.resolve(assets,'.'+(url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname)));if(!file.startsWith(assets+path.sep)||!fs.existsSync(file)){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);}catch(error){res.writeHead(500);res.end(String(error));}});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({executablePath:chromiumExecutable(chromium),args:['--no-sandbox','--no-zygote','--single-process','--disable-dev-shm-usage']}),context=await browser.newContext({viewport:{width:1400,height:900}}),page=await context.newPage();page.setDefaultTimeout(20000);
+await context.route('**/*',route=>{if(route.request().url().startsWith(origin)||/^(data|blob):/.test(route.request().url()))route.continue();else{network.push(route.request().url());route.abort();}});page.on('pageerror',error=>errors.push(error.stack||String(error)));
+await context.addInitScript(()=>{const call=(name,...args)=>{const xhr=new XMLHttpRequest();xhr.open('POST','/__native',false);xhr.setRequestHeader('Content-Type','application/json');xhr.send(JSON.stringify({name,args}));if(xhr.status!==200)throw Error(xhr.responseText);return JSON.parse(xhr.responseText).result;};window.Native={vaultInfo:()=>call('vaultInfo'),readVault:()=>call('readVault'),saveVault:(...args)=>call('saveVault',...args),searchNotes:async q=>call('searchNotes',q),switchVault:async id=>call('switchVault',id),listVaults:async()=>call('listVaults'),listFonts:async()=>call('listFonts'),ensurePackages:async q=>call('ensurePackages',q),readAttachments:async q=>call('readAttachments',q),chooseLocalPDF:async()=>call('chooseLocalPDF'),onExport:()=>{},onImport:()=>{}};});
+const dialog=()=>page.locator('.note-search-dialog[open]'),check=async(name,run)=>{await run();checks.push({name,ok:true});console.log('PASS '+name);};
+async function search(query){await page.locator('#search-notes').click();await dialog().getByLabel('Search words or phrase').fill(query);await page.waitForFunction(()=>document.querySelector('.note-search-dialog .discovery-status')?.textContent.includes('matching location'));}
+try{
+  await page.goto(origin);await page.waitForFunction(()=>window.AxiomWorkspace);
+  await check('Keyboard search matches title/content words and opens the selected exact source range',async()=>{
+    await page.keyboard.press('Control+Shift+F');await dialog().getByLabel('Search words or phrase').fill('countable physics');await page.waitForFunction(()=>document.querySelectorAll('.discovery-result').length===2);
+    await dialog().getByLabel('Search words or phrase').press('ArrowDown');assert.equal(await page.evaluate(()=>document.activeElement.className),'discovery-result');await page.keyboard.press('Enter');await page.waitForFunction(()=>!document.querySelector('.note-search-dialog[open]'));
+    const out=await page.evaluate(()=>{const p=AxiomWorkspace.panes.find(p=>p.element.classList.contains('active-pane'));return {range:p.controller.getSourceSelection(),source:p.controller.getSource()};});assert.equal(out.source.slice(out.range.start,out.range.end).toLowerCase(),'countable');
+    await search('subadditivity');await dialog().locator('.discovery-result').click();const sourceMode=await page.evaluate(()=>{const p=AxiomWorkspace.panes.find(p=>p.element.classList.contains('active-pane')),r=p.controller.getSourceSelection();return {mode:p.controller.getMode(),word:r.source.slice(r.start,r.end)};});assert.deepEqual(sourceMode,{mode:'source',word:'subadditivity'});
+  });
+  await check('Searching while a local PDF is active retains the PDF and navigates an editor',async()=>{
+    await page.evaluate(async()=>{const info=await Native.chooseLocalPDF(),bytes=Uint8Array.from(atob(info.base64),c=>c.charCodeAt(0));AxiomWorkspace.openPDFFile({name:info.name,bytes});});await page.waitForFunction(()=>AxiomWorkspace.panes.some(p=>p.state.type==='local-pdf'));
+    await search('Introduction');await dialog().locator('.discovery-result').click();assert.equal(await page.evaluate(()=>AxiomWorkspace.panes.filter(p=>p.state.type==='local-pdf').length),1);
+    assert.equal(await page.evaluate(()=>{const p=AxiomWorkspace.panes.find(p=>p.state.type==='note'&&p.controller.getNoteId()==='proof');const r=p.controller.getSourceSelection();return r.source.slice(r.start,r.end);}), 'Introduction');
+  });
+  await check('Collapsed backlinks count real aliases, ignore comments/code, and jump to the referring text',async()=>{
+    await page.evaluate(()=>AxiomWorkspace.openNote('main'));const target=page.locator('.workspace-pane').filter({has:page.locator('.pane-note-select option:checked[value=main]')}).first();
+    await target.locator('.note-backlinks summary').click();await page.waitForFunction(()=>document.querySelector('.note-backlinks[open] .backlink-count')?.textContent==='2 notes');
+    assert.equal(await target.locator('.backlink-context').count(),2);await page.screenshot({path:path.join(output,'backlinks.png')});
+    await target.getByRole('button',{name:'Open reference in Measure proof, line 2',exact:true}).click();
+    const found=await page.evaluate(()=>{const p=AxiomWorkspace.panes.find(p=>p.state.type==='note'&&p.controller.getNoteId()==='proof'&&p.controller.getMode()!=='pdf');const r=p.controller.getSourceSelection();return r.source.slice(r.start,r.end);});assert.equal(found,'[[Outer measure|a short name]]');
+  });
+  await check('Renamed note links keep their display aliases and backlinks refresh',async()=>{
+    await page.evaluate(async()=>{const {renameWikiLinks}=await import('/core.mjs');for(const n of AxiomWorkspace.store.current.notes)n.source=renameWikiLinks(n.source,'Outer measure','Measure and properties');AxiomWorkspace.store.current.notes.find(n=>n.id==='main').title='Measure and properties';AxiomWorkspace.store.save('rename-test');AxiomWorkspace.openNote('main');});
+    await page.waitForTimeout(250);const data=await page.evaluate(()=>{const p=AxiomWorkspace.panes.find(p=>p.controller?.getNoteId?.()==='main');return {count:p.body.querySelector('.backlink-count').textContent,source:AxiomWorkspace.store.current.notes.find(n=>n.id==='proof').source};});assert.equal(data.count,'2 notes');assert.match(data.source,/\[\[Measure and properties\|a short name\]\]/);
+  });
+  await check('Beamer search activates the matching slide without exposing frame wrappers',async()=>{
+    await search('Entropy replay');await dialog().locator('.discovery-result').click();await page.waitForFunction(()=>AxiomWorkspace.getMode()==='beamer');
+    const out=await page.evaluate(()=>{const p=AxiomWorkspace.panes.find(p=>p.state.type==='beamer-editor'),r=p.controller.getSourceSelection();return {frame:r.frameId,source:r.source,selected:r.source.slice(r.start,r.end),backlinks:!!p.body.querySelector('.note-backlinks')};});assert.equal(out.frame,frame.id);assert.equal(out.selected,'Entropy');assert.equal(out.source.includes('\\begin{frame}'),false);assert.equal(out.backlinks,true);
+    await page.evaluate(()=>AxiomWorkspace.switchMode('notes'));assert.equal(await page.evaluate(()=>AxiomWorkspace.panes.filter(p=>p.state.type==='local-pdf').length),1);
+  });
+  await check('Snippets render imported markup literally, and the search dialog fits a narrow window',async()=>{
+    await search('literal');assert.equal(await dialog().locator('.discovery-results img,.discovery-results script').count(),0);assert.match(await dialog().locator('.discovery-snippet').textContent(),/<img src=x/);
+    await page.setViewportSize({width:480,height:720});assert.equal(await dialog().evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);await page.screenshot({path:path.join(output,'search-narrow.png')});await dialog().getByRole('button',{name:'Close note search',exact:true}).first().click();await page.setViewportSize({width:1400,height:900});
+  });
+  await check('Current vault search excludes other notes; all-vault results switch safely despite duplicate IDs',async()=>{
+    await page.locator('#search-notes').click();await dialog().getByLabel('Search words or phrase').fill('crossvaultneedle');await page.waitForFunction(()=>document.querySelector('.discovery-status')?.textContent.startsWith('No matching'));assert.equal(await dialog().locator('.discovery-result').count(),0);
+    await dialog().getByLabel('Note search scope').selectOption('all');await page.waitForFunction(()=>document.querySelectorAll('.discovery-result').length===1);assert.match(await dialog().locator('.discovery-result-meta').textContent(),/Other vault/);assert.equal(store.info().id,currentId);
+    await page.screenshot({path:path.join(output,'search-all-vaults.png')});await dialog().locator('.discovery-result').click();await page.waitForFunction(id=>AxiomWorkspace.store.info.id===id,otherId);
+    assert.equal(await page.evaluate(()=>AxiomWorkspace.store.current.notes[0].title),'Independent notebook');const selected=await page.evaluate(()=>{const r=AxiomWorkspace.panes.find(p=>p.state.type==='note').controller.getSourceSelection();return r.source.slice(r.start,r.end);});assert.equal(selected,'crossvaultneedle');
+  });
+  await check('Stale search selections are refused after source or vault changes',async()=>{
+    const out=await page.evaluate(async()=>{const {NoteDiscoveryIndex}=await import('/note-discovery.mjs'),w=AxiomWorkspace,r=new NoteDiscoveryIndex().update(w.store.current.notes).search('crossvaultneedle',{vaultId:w.store.info.id}).results[0];r.originToken=w.store.info.token;w.panes.find(p=>p.state.type==='note').controller.setSource(w.store.current.notes[0].source+' Changed.');w.flush();const source=await w.navigateDiscovery(r),token=await w.navigateDiscovery({...r,originToken:'old'});return {source,token};});assert.deepEqual(out,{source:false,token:false});
+  });
+  assert.deepEqual(errors,[]);assert.deepEqual(network,[]);fs.writeFileSync(path.join(output,'report.json'),JSON.stringify({checks,errors,externalRequests:network,engine:'Chromium; actual filesystem VaultStore; local HTTP Native bridge; no native Windows execution'},null,2));
+}catch(error){await page.screenshot({path:path.join(output,'failure.png')});fs.writeFileSync(path.join(output,'report.json'),JSON.stringify({checks,errors,error:error.stack},null,2));throw error;}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -1,0 +1,99 @@
+{
+  "verifiedAt": "2026-12-02T14:36:42.836Z",
+  "application": {
+    "file": "AxiomaTeX.exe",
+    "bytes": 246201856,
+    "sha256": "2897d070997fb4a8abef5c10dc4d6675f5ccd025c5491ccf65f6448880e06df7",
+    "machine": "8664",
+    "subsystem": 2,
+    "certificateTableBytes": 0
+  },
+  "installer": {
+    "file": "AxiomaTeX-Setup-1.21.0-x64.exe",
+    "bytes": 175810928,
+    "sha256": "21f42d39a1e1bd39e8ba211240225892396b83517b02e75fb93088d99de4cf28",
+    "machine": "14c",
+    "subsystem": 2,
+    "certificateTableBytes": 0
+  },
+  "version": {
+    "CompanyName": "Juan Samuel A. Ordonio",
+    "FileDescription": "AxiomaTeX",
+    "FileVersion": "1.21.0",
+    "InternalName": "AxiomaTeX",
+    "LegalCopyright": "Copyright © 2026 Juan Samuel A. Ordonio",
+    "OriginalFilename": "",
+    "ProductName": "AxiomaTeX",
+    "ProductVersion": "1.21.0.0",
+    "SquirrelAwareVersion": "1"
+  },
+  "installerVersion": {
+    "CompanyName": "Juan Samuel A. Ordonio",
+    "FileDescription": "Offline LaTeX studio for connected notes, Beamer presentations, and multi-file Render documents with local PDFLaTeX, XeLaTeX, LuaLaTeX, and experimental TeXyoN",
+    "FileVersion": "1.21.0",
+    "LegalCopyright": "Copyright © 2026 Juan Samuel A. Ordonio",
+    "ProductName": "AxiomaTeX",
+    "ProductVersion": "1.21.0"
+  },
+  "installerExecutionLevel": "asInvoker",
+  "runtime": {
+    "electronVersion": "44.2.0",
+    "archiveSource": "https://github.com/electron/electron/releases/download/v44.2.0/electron-v44.2.0-win32-x64.zip",
+    "archiveSha256": "4021363e3090d67a144ebedb90765cf193b0e61f300c519c83f0174502a481da",
+    "officialArchiveFiles": 73,
+    "runtimeFilesHashMatched": 70,
+    "unexpectedFiles": [],
+    "stagedFiles": 110
+  },
+  "asarIntegrity": {
+    "resourceCount": 1,
+    "records": [
+      {
+        "file": "resources\\app.asar",
+        "alg": "SHA256",
+        "value": "3d29b93e8e59a6ec8cb111aa75a4abd12ca121cf6799a39cc21497185934094d"
+      }
+    ]
+  },
+  "logo": {
+    "application": {
+      "source": "desktop/icon.ico",
+      "icoSha256": "400f67cf220c4204c31207ea590810ce53502eac50c3e034ed03fba79b3adace",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "matchedEmbeddedImages": 7
+    },
+    "installer": {
+      "source": "desktop/icon.ico",
+      "icoSha256": "400f67cf220c4204c31207ea590810ce53502eac50c3e034ed03fba79b3adace",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "matchedEmbeddedImages": 7
+    }
+  },
+  "asarSha256": "ec1b146a78f9fbade54077cc139f4a54c4150aa7345bf35b68fe7e03e42be62a",
+  "matchedProductionFiles": 1341,
+  "developmentFilesExcluded": true,
+  "upgradeIdentity": {
+    "appId": "org.axiomnotes.app",
+    "productName": "AxiomaTeX",
+    "installerGuid": "79b3cda7-901e-5580-9e51-a30b0a0bf17c",
+    "perMachine": false,
+    "deleteAppDataOnUninstall": false,
+    "windowsUpgradeExecuted": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "release": "2023",
+  "catalogue": {
+    "repository": "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final/",
+    "sha512": "2d308c409eaffb3baa5c61340384d921569d281774fa9189712d652ebd07706b8aeca3f92e919f23686cbcd5d33c47cfe22c5b19b739e0e9a3bff58477968d09"
+  },
+  "packages": [
+    {
+      "package": "relsize",
+      "revision": "30707",
+      "license": "pd",
+      "homepage": "",
+      "archiveSHA512": "90a4829b63d86214c44cadab6b9c9c114d6abfbd72dd4cd8bddb18add9b7fede2867f39d57b03ac9e7762950db71664767554b515b5409cc873d8b31aebb2c1c",
+      "repository": "https://texlive.texjp.org/2023/tlnet/",
+      "installedAt": "2026-10-04T05:16:06.811Z",
+      "files": [
+        {
+          "path": "texmf/tex/latex/relsize/relsize.sty",
+          "sha512": "c188a9361231133a68aeef92992ad077a183d280aa081379bae62c7d6d75700b07ac050da9ad08dd4f256b4945614e9106357ab79cc01d5344c747b29260529b"
+        }
+      ]
+    },
+    {
+      "package": "type1cm",
+      "revision": "21820",
+      "license": "lppl",
+      "homepage": "",
+      "archiveSHA512": "85a72c942e61dc0c0fd3fd7646d264ee692ecaf4e2badab4f68dbcc380a1c88a78d4ce066e23a08d1cfb29ed3af0115b08ea05a0e078283513eb14f9c6031863",
+      "repository": "https://texlive.texjp.org/2023/tlnet/",
+      "installedAt": "2026-10-04T05:16:06.991Z",
+      "files": [
+        {
+          "path": "texmf/tex/latex/type1cm/type1cm.sty",
+          "sha512": "abf18f927a40838941c0a4ad5010dbd953db76628e5f4712d8c72a3e9024170e3c17b6ec92220281d504b287ad800292227c22062964d168e1cce6269922101e"
+        }
+      ]
+    }
+  ]
+}

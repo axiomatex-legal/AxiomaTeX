@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "scope": "Production preview and bundled PDFLaTeX; DOM/PDF display stubbed",
+  "networkAttempts": 0,
+  "checks": [
+    {
+      "name": "shared-conflict-renamed",
+      "ok": true,
+      "pdfBytes": 49332,
+      "text": "              Preserved meanings\n\nExisting content: ORIGINAL.\nIncoming content: CHANGED.\n\n\n\n\n                              1\n\f"
+    },
+    {
+      "name": "inherited-preview",
+      "ok": true,
+      "pdfBytes": 47676,
+      "text": "                 Inherited preview\n\nInherited content: AVAILABLE. Appended prose.\n\n\n\n\n                             1\n\f"
+    },
+    {
+      "name": "theorem-counters",
+      "ok": true,
+      "pdfBytes": 64556,
+      "text": "        Independent theorem counters\nLocal Proposition 1. Existing local statement.\n\nIncoming Proposition 1. Incoming statement.\n\nIncoming counter: 1.\n\nIncoming Proposition 3. Next incoming statement.\n\nLocal Proposition 2. Next local statement.\n\n\n\n\n                               1\n\f"
+    },
+    {
+      "name": "shared-note-embed",
+      "ok": true,
+      "pdfBytes": 48390,
+      "text": "                Expanded preview\n\nBefore embed.\n\n\n\n\n     Included\n\n     Embedded content: VISIBLE.\n\n\n\n\nAfter embed.\n\n\n\n\n                             1\n\f"
+    },
+    {
+      "name": "render-source-owned",
+      "ok": true,
+      "pdfBytes": 15906,
+      "text": "Existing content: ORIGINAL. Incoming content: CHANGED.\n\n\n\n\n                              1\n\f"
+    },
+    {
+      "name": "beamer-shared-embed",
+      "ok": true,
+      "pdfBytes": 67063,
+      "text": "First slide\n\n\n\n\n  Shared slide: VISIBLE.\n\n      Included\n      Embedded content: VISIBLE.\n\n\n\n\n                                   1/1\n\f"
+    },
+    {
+      "name": "render-beamer-source-owned",
+      "ok": true,
+      "pdfBytes": 24722,
+      "text": "Raw Beamer title\n\n\n\n\n   Traditional source: SOURCE.\n\fSecond frame\n\n\n\n\n  Offline class resources are available.\n\f"
+    }
+  ]
+}

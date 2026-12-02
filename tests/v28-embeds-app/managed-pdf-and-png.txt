@@ -1,0 +1,28 @@
+                   Local embedded files
+
+Files before.
+
+      Embedded: Managed source / page 2
+
+
+
+
+           MANAGEDPAGETWO
+           Immutable local PDF fixture.
+
+
+
+
+      Embedded: embed-fixture.png
+
+
+
+
+                                          1
+Files after.
+
+
+
+
+               2
+
