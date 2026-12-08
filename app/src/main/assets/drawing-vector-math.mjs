@@ -102,7 +102,7 @@ export async function mathVectorSVG(vector, {signal, prefix='math', pdfjs:provid
       if(!fill&&!stroke&&name!=='endPath')fail(name||String(operation));
       if(stroke&&state.lineWidth===0)fail('a device-width stroke');
       if((fill||stroke)&&d){emit(wrap(`<path d="${d}" transform="${matrix(state.ctm)}" ${style(fill,stroke,evenOdd)}/>`));pathCount++;}
-      if(pendingClip!==null&&d){addClip(d,state.ctm,pendingClip);pendingClip=null;}
+      if(pendingClip!==null){if(d)addClip(d,state.ctm,pendingClip);pendingClip=null;}
       currentPath='';
     };
     const font=(name,size)=>{state.font=page.commonObjs.get(name);if(!state.font||state.font.missingFile||state.font.isInvalidPDFjsFont)fail('a missing embedded font');state.direction=size<0?-1:1;state.fontSize=Math.abs(size);};

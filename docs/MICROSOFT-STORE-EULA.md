@@ -1,7 +1,7 @@
 # AxiomaTeX License & Trademark Terms (Microsoft Store Edition — GNU AGPL-3.0)
 
 **Effective Date:** December 2026  
-**Software:** AxiomaTeX Desktop Application for Windows (Version 1.21.0 and Store updates)  
+**Software:** AxiomaTeX Desktop Application for Windows (Version 1.21.2 and Store updates)  
 **Author, Publisher & Trademark Owner:** Juan Samuel A. Ordonio (`SertackerTex`)  
 **Source Code License:** GNU Affero General Public License, Version 3.0 (`AGPL-3.0-only`)  
 **Trademark & Brand Policy:** https://axiomatex-legal.github.io/axiomatex-legal/TRADEMARKS  

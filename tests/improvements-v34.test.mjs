@@ -125,7 +125,7 @@ test('Task (1): packages and custom commands stay strictly isolated per note whi
 // (2) Path A Open-Source (GNU AGPL-3.0) + Exclusive Trademark Docs, Store Readiness & Zero Forbidden Brand Mentions
 // ============================================================================
 
-test('Task (2): package metadata, verifier, LICENSE, TRADEMARKS, BRANDING-LICENSE, CONTRIBUTING, EULA, Privacy Policy, Support, and Store guides establish Path A AGPL-3.0 + Exclusive Trademark licensing', () => {
+test('Task (2): package metadata, verifier, LICENSE, TRADEMARKS, BRANDING-LICENSE, CONTRIBUTING, EULA, Privacy Policy, Support, and Store EULA establish Path A AGPL-3.0 + Exclusive Trademark licensing', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
   assert.equal(pkg.license, 'AGPL-3.0-only');
@@ -144,9 +144,7 @@ test('Task (2): package metadata, verifier, LICENSE, TRADEMARKS, BRANDING-LICENS
     'EULA.md',
     'PRIVACY-POLICY.md',
     'SUPPORT.md',
-    'docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md',
-    'docs/COMMERCIAL-DISTRIBUTION-GUIDE.md',
-    'docs/PATH-A-GITHUB-AND-MICROSOFT-STORE-GUIDE.md',
+    'docs/MICROSOFT-STORE-EULA.md',
   ]) {
     const full = path.join(ROOT, requiredDoc);
     assert.equal(fs.existsSync(full), true, `Missing required Path A doc: ${requiredDoc}`);

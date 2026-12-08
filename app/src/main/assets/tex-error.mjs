@@ -1,3 +1,50 @@
+const LOG_FILE_EXT = '(?:tex|ltx|sty|cls|clo|def|cfg|fd|ldf|lua|dict|enc|aux|vrb|toc|nav|snm|out|bbl|bst|bib|bbx|cbx|lbx|dbx|dtx|ins|lof|lot|idx|ind)';
+const QUOTED_LOG_FILE_RE = new RegExp(`^"([^"()\\r\\n]+\\.${LOG_FILE_EXT})"(?=[()\\s]|$)`, 'i');
+const SINGLE_LOG_FILE_RE = new RegExp(`^([^()\\s]+\\.${LOG_FILE_EXT})(?=[()\\s]|$)`, 'i');
+const FULL_LOG_FILE_RE = new RegExp(`^[^()\\s]+\\.${LOG_FILE_EXT}$`, 'i');
+
+function extractLogFile(prefix, parenAt) {
+  const rest = prefix.slice(parenAt + 1);
+  const quoted = QUOTED_LOG_FILE_RE.exec(rest);
+  if (quoted) return quoted[1];
+  const single = SINGLE_LOG_FILE_RE.exec(rest);
+  if (single) return single[1];
+  // TeX wraps log paths across lines at max_print_line (79 chars). Unwrap up to
+  // 4 wrapped segments without consuming balanced ')' delimiters or merging
+  // ordinary unwrapped multi-line text.
+  let curLineStart = prefix.lastIndexOf('\n', parenAt) + 1;
+  let pos = parenAt + 1;
+  let acc = '';
+  for (let step = 0; step < 4 && pos < prefix.length; step++) {
+    let end = pos;
+    while (end < prefix.length) {
+      const c = prefix[end];
+      if (c === '(' || c === ')' || c === ' ' || c === '\t' || c === '\r' || c === '\n') break;
+      end++;
+    }
+    const chunk = prefix.slice(pos, end);
+    if (step > 0 && (!chunk || chunk[0] === '!')) break;
+    acc += chunk;
+    const after = prefix[end];
+    if (acc && FULL_LOG_FILE_RE.test(acc) && (after === undefined || after === ')' || after === '(' || after === ' ' || after === '\t' || after === '\r' || after === '\n')) {
+      return acc;
+    }
+    if (after !== '\r' && after !== '\n') break;
+    const lineLen = end - curLineStart;
+    const wrapsAtBoundary = lineLen >= 74 || acc.includes('/') || (step === 0 && parenAt - curLineStart >= 74);
+    if (!wrapsAtBoundary) break;
+    let nextPos = end;
+    if (prefix[nextPos] === '\r') nextPos++;
+    if (prefix[nextPos] === '\n') nextPos++;
+    if (nextPos >= prefix.length) break;
+    const peek = prefix[nextPos];
+    if (peek === '(' || peek === ')' || peek === ' ' || peek === '\t' || peek === '\r' || peek === '\n' || peek === '!') break;
+    curLineStart = nextPos;
+    pos = nextPos;
+  }
+  return null;
+}
+
 /** Read TeX's active input stack at the first error. A package's line number
  * must never be presented as an unrelated editable line in the main note. */
 export function compilerError(value, diagnostics = null) {
@@ -27,7 +74,7 @@ export function compilerError(value, diagnostics = null) {
   const prefix=first<0?'':log.slice(0,first),after=first<0?log:log.slice(first);
   const stack=[];
   for(let at=0;at<prefix.length;at++){
-    if(prefix[at]==='('){const file=prefix.slice(at+1).match(/^([^()\s]+\.(?:tex|sty|cls|clo|def|cfg|fd|aux|vrb|toc|nav|snm|out|bbl))(?:[\s)]|$)/)?.[1];stack.push(file||null);}
+    if(prefix[at]==='('){stack.push(extractLogFile(prefix,at));}
     else if(prefix[at]===')')stack.pop();
   }
   const file=stack.findLast(Boolean)||null,line=Number(after.match(/^l\.(\d+)\b/m)?.[1])||null;

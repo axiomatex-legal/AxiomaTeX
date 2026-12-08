@@ -113,6 +113,9 @@ export const GRAPH_CSS = `
 .axiom-graph .ag-clear-focus { flex:none; padding:3px 7px; border:1px solid var(--craft-border,var(--line,#d7d0d7));
   border-radius:calc(var(--craft-r-lg,10px) - 4px); background:var(--appearance-toolbar,var(--paper,#fafafa));
   color:var(--ink,inherit); font:inherit; font-size:11px; cursor:pointer; }
+.axiom-graph .ag-clear-focus:hover { background:var(--craft-hover-accent,color-mix(in srgb,var(--teal,#594c5b) 10%,var(--paper,#fafafa)));
+  border-color:var(--craft-border-hover,var(--teal,#594c5b)); }
+.axiom-graph .ag-clear-focus:active { background:var(--craft-active-accent,color-mix(in srgb,var(--teal,#594c5b) 16%,var(--paper,#fafafa))); }
 .axiom-graph .ag-clear-focus:focus-visible { outline:2px solid var(--teal,#594c5b); outline-offset:2px; }
 .axiom-graph .ag-inspector { position:absolute; top:0; left:0; z-index:5; max-width:min(248px,calc(100% - 20px));
   padding:7px 10px; border:1px solid var(--craft-border,var(--line,#d7d0d7)); border-radius:var(--craft-r-lg,10px);
@@ -646,7 +649,7 @@ export class GraphView {
     this._updateStatus();
     if (initial || animateFit) {
       if (initial) this._userView = false;
-      this._fit(false, {animate:animateFit});
+      this._fit(false, {animate:animateFit, notifyZoom:Boolean(animateFit && this.nodes.length > 0)});
     }
     if (topologyChanged && this.nodes.length) {
       this._startLayout((initial || animateFit) && !this._userView);
@@ -1100,7 +1103,7 @@ export class GraphView {
       fitOnComplete:Boolean(fitOnComplete),
       task:null, drawing:false,
       largeGraph:ids.length >= 400,
-      remainingLarge:LAYOUT_STEPS,
+      remainingLarge:Math.max(1, Math.round(LAYOUT_STEPS * clamp(alpha, 0.1, 1))),
       sinceDraw:0,
       drawEvery:ids.length >= 1000 ? 6 : 2,
       reducedMotion:this._reducedMotion(),
@@ -1115,10 +1118,12 @@ export class GraphView {
 
   _reheat(alpha = 0.42, {fitOnSettle = false} = {}) {
     if (!this.nodes.length || this._destroyed) return;
+    const steps = Math.max(1, Math.round(LAYOUT_STEPS * clamp(alpha, 0.1, 1)));
     if (!this._layoutJob) {
       this._buildLayoutJob(alpha, fitOnSettle);
     } else {
       this._alpha = Math.max(this._alpha, alpha);
+      this._layoutJob.remainingLarge = Math.max(this._layoutJob.remainingLarge, steps);
       if (fitOnSettle) this._layoutJob.fitOnComplete = true;
     }
     this._ensureLoop();
@@ -1181,7 +1186,7 @@ export class GraphView {
         else this._alpha = Math.max(this._alpha * 0.992, 0.28);
         if (job.fitOnComplete && !this._userView && this._alpha < 0.45) {
           job.fitOnComplete = false;
-          this._fit(false, {animate:true});
+          this._fit(false, {animate:true, notifyZoom:true});
         }
         if (!this._dragNode && this._alpha < 0.004) {
           this._layoutJob = null;
@@ -1200,12 +1205,22 @@ export class GraphView {
               job.drawing = false; job.sinceDraw = 0;
               if (!job.remainingLarge) {
                 this._layoutJob = null; this._alpha = 0;
-                if (job.fitOnComplete && !this._userView) this._fit(false, {animate:false});
+                if (job.fitOnComplete && !this._userView) this._fit(false, {animate:false, notifyZoom:true});
                 break;
               }
             } else {
+              if (!job.largeGraph) {
+                applyLabelCollision(job.points, job.radii, job.labelHalfWidths, dragIdx, Math.min(1, this._alpha * 1.4));
+                if (!this._dragNode) this._alpha *= 0.955;
+                else this._alpha = Math.max(this._alpha * 0.992, 0.28);
+              }
               job.remainingLarge--; job.sinceDraw++; this._layoutMetrics.steps++;
-              if (!job.remainingLarge || (!job.reducedMotion && job.sinceDraw >= job.drawEvery)) job.drawing = true;
+              if (!job.remainingLarge || (!job.largeGraph && !this._dragNode && this._alpha < 0.004)) {
+                job.remainingLarge = 0;
+                job.drawing = true;
+              } else if (!job.reducedMotion && job.sinceDraw >= job.drawEvery) {
+                job.drawing = true;
+              }
             }
           }
         } while (this.window.performance.now() - start < FRAME_BUDGET_MS);
@@ -1422,12 +1437,12 @@ export class GraphView {
     };
   }
 
-  _fit(userAction, {animate = true} = {}) {
+  _fit(userAction, {animate = true, notifyZoom = userAction} = {}) {
     if (this._destroyed) return;
     if (userAction) this._userView = true;
     const target = this._computeFitTransform();
     this._fitScale = target.scale || 1;
-    this._setCamera(target, {animate, notifyZoom:userAction});
+    this._setCamera(target, {animate, notifyZoom:Boolean(notifyZoom)});
   }
 
   fit(options = {}) { this._fit(true, {animate:options?.animate !== false}); }

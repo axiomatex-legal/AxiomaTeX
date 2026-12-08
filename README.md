@@ -1,4 +1,4 @@
-# AxiomaTeX 1.21.0 for Windows (`GNU AGPL-3.0`)
+# AxiomaTeX 1.21.2 for Windows (`GNU AGPL-3.0`)
 
 AxiomaTeX (formerly Axiom Notes) is an open-source (`GNU AGPL-3.0`), offline-first LaTeX desktop studio created by **Juan Samuel A. Ordonio (`SertackerTex`)** with three
 workspace modes: **Note Taking**, **Beamer**, and **Render**. Notes, presentations,
@@ -22,8 +22,8 @@ the selected mode and layouts are saved with the vault.
 - **Exclusive Trademarks & Brand Assets (`AGPL-3.0 §7(b)–(e)`):** The **`AxiomaTeX`**, **`SertackerTex`**, and **`Axiom Notes`** names, Mauve logos/icons (`desktop/icon.*`, `desktop/appx/*`), Store identities (`SertackerTex.AxiomaTeX`), and Store artwork are **exclusive trademarks and brand assets of Juan Samuel A. Ordonio** governed by [`TRADEMARKS.md`](TRADEMARKS.md) and [`BRANDING-LICENSE.txt`](BRANDING-LICENSE.txt). Unofficial builds or forks distributed to others must completely rebrand per `TRADEMARKS.md`.
 - **Official Microsoft Store Edition (Recommended — Funds Development):** Purchase and install official signed **AxiomaTeX** directly from the **Microsoft Store** on 64-bit Windows 10 or Windows 11. Your purchase directly funds ongoing maintenance and provides **Microsoft Store code signing (zero SmartScreen warnings)**, one-click installation, and automatic background updates.
 - **Building From Source:** You may inspect, modify, and build locally from https://github.com/axiomatex-legal/AxiomaTeX (`npm ci && npm run start`; see [`WINDOWS-BUILD.md`](WINDOWS-BUILD.md)).
-- **Direct Windows Installer (`AxiomaTeX-Windows-Installer-1.21.0.zip`):** Extract the ZIP archive, then run the included
-`AxiomaTeX-Setup-1.21.0-x64.exe` on 64-bit Windows 10 or Windows 11.
+- **Direct Windows Installer (`AxiomaTeX-Windows-Installer-1.21.2.zip`):** Extract the ZIP archive, then run the included
+`AxiomaTeX-Setup-1.21.2-x64.exe` on 64-bit Windows 10 or Windows 11.
 The installer installs for your Windows user and offers Start menu and desktop
 shortcuts. It includes the desktop runtime, default PDFLaTeX engine, bundled
 XeLaTeX/LuaLaTeX (BusyTeX) WebAssembly runtime, strictly offline experimental
@@ -39,11 +39,11 @@ for the same Windows user. Earlier Axiom Notes installations adopt **AxiomaTeX**
 the application ID, upgrade identity and note-data location are unchanged.
 Use **Back up all notes** before upgrading to keep a portable copy.
 
-If installing an un-notarized standalone `.exe` build outside the Microsoft Store prior to Authenticode signing, Windows SmartScreen may display an unknown-publisher prompt; verify the installer SHA-256 checksum against `AxiomaTeX-1.21.0-SHA256SUMS.txt` before running (see `docs/COMMERCIAL-DISTRIBUTION-GUIDE.md`).
+If installing an un-notarized standalone `.exe` build outside the Microsoft Store prior to Authenticode signing, Windows SmartScreen may display an unknown-publisher prompt; verify the installer SHA-256 checksum against `AxiomaTeX-1.21.2-SHA256SUMS.txt` before running (see `WINDOWS-BUILD.md`).
 
 ## Commercial & Workflow Enhancements in 1.21
 
-In addition to the Live click-caret and scrolling repairs below, version 1.21.0 includes:
+In addition to the Live click-caret and scrolling repairs below, version 1.21.2 includes:
 
 - **Strict per-note & per-presentation preamble isolation:** Cross-note and cross-vault shared LaTeX package and preamble inheritance has been retired so packages and custom commands defined in one note never cause errors in other notes. Each note and presentation keeps its own synchronized **Packages** and **Commands**, while vault `.sty` style files (`+ Style (.sty)` / **Project files**) allow explicit opt-in sharing.
 - **Multi-file Render mode & out-of-the-box Type 1 T1 fonts:** Integrated multi-file folder and file tree in Render mode (Source and Live views) with nested folders, `\input`/`\include` subdirectory support, `figures/` and `attachments/` image resolution, automatic **MAIN** root document compilation when editing sub-files, Type 1 Computer Modern Super (`ec*`/`tc*`) font mappings so `\usepackage[T1]{fontenc}` works without requiring `lmodern`, and fast single-engine paired compilation.
@@ -55,7 +55,7 @@ In addition to the Live click-caret and scrolling repairs below, version 1.21.0 
   - **Virtualized Searchable Dropdowns & Collapsible Render Sidebar:** Theme-native `craft-select` dropdowns with fixed-row-height DOM virtualization and instant search across all pane selectors and dialogs (eliminating the legacy 80-item header dropdown cutoff), plus a collapsible & resizable Render file tree sidebar (`Ctrl+\`).
   - **Living Constellation Concept Maps:** 60 fps spring-damped physics, critically-damped camera panning/zooming, elastic node drag, hover neighborhood spotlight with floating inspector card, curved Bezier edges with directional chevrons, hub-weighted node sizing, Quick Filter, and Local Depth (`All` / `1-hop` / `2-hop`).
   - **8-Layer TeX & Typing Latency Overhaul:** Warm shared TeX worker pool, decoupled background Beamer navigation verification, binary immutable TeX resource mounting, per-family font filtering, stat-cached project files, in-worker kpse/aux caching, lazy `pdfSync` finalization, zero-flash PDF pre-rendering, incremental Live DOM retention, shared single-mirror Source gutters, checkpointed `O(1)` LaTeX edit context, and compile-time indexed LaTeX Suite matching.
-  - **Comprehensive Stability, Theme-Contrast & Commercial Compliance Hardening:** End-to-end reliability fixes across desktop IPC, TeX worker lifecycle, editor/render/drawing workflows, CSS specificity/stacking/theme overrides, complete AGPL-3.0 §6(d) / URW Base35 / XZ attribution, and Microsoft Store readiness. See [`docs/ENHANCEMENTS-GUIDE.md`](docs/ENHANCEMENTS-GUIDE.md) for complete details.
+  - **Comprehensive Stability, Theme-Contrast & Commercial Compliance Hardening (`v59`–`v70`):** End-to-end reliability fixes across desktop IPC, TeX worker lifecycle (TeXyoN wedged-worker cleanup & cross-note raster isolation, BusyTeX host lifecycle & memory-retention elimination, XeLaTeX/LuaLaTeX download-state & pipeline error surfacing, multi-line preamble sanitization), Beamer & Render workflows, Figure Studio selection/clipboard/TikZ/plotter accuracy, PDF/image viewer cleanup, CSS specificity/stacking/theme overrides, complete AGPL-3.0 §6(d) / URW Base35 / XZ attribution, and Microsoft Store readiness. See [`docs/ENHANCEMENTS-GUIDE.md`](docs/ENHANCEMENTS-GUIDE.md) and [`docs/RELEASE-1.21.md`](docs/RELEASE-1.21.md) for complete details.
 
 ## Corrected in 1.21
 
@@ -128,7 +128,7 @@ at the end of this file also describe their own release versions.
 
 ## Current limits
 
-| Item | 1.21.0 limit |
+| Item | 1.21.2 limit |
 | --- | --- |
 | Source for one note, Annotation Note, Render document or complete Beamer deck | 2,000,000 UTF-16 characters and 10,000 logical lines |
 | Notes/documents in one vault | 10,000 records across document kinds |
@@ -795,17 +795,17 @@ See **Current limits** for the separate PDF, backup and registered-vault budgets
 
 ## Verification and limits
 
-`VALIDATION.md` records both the 1.21.0 Commercial Release Hardening & Native
-Windows Verification Addendum (`v33`–`v65`, including full Node regression suites
-and isolated native Windows packaged `AxiomaTeX.exe` CDP smoke tests across
-themes and all four compilers) and the retained historical Linux validation
-records beneath it. It identifies which checks exercise actual PDFLaTeX,
-XeLaTeX, LuaLaTeX, TeXyoN, and PDF.js, native filesystem code, Electron IPC, or
-explicit model fixtures. The live Mathpix service is not called by these
-regression checks.
+`VALIDATION.md` records both the 1.21.2 Commercial Release Hardening & Native
+Windows Verification Addendum (`v33`–`v66` baseline + `v67`–`v70` full architecture
+audit fixes, including full Node regression suites and isolated native Windows
+packaged `AxiomaTeX.exe` CDP smoke tests across themes and all four compilers) and
+the retained historical Linux validation records beneath it. It identifies which
+checks exercise actual PDFLaTeX, XeLaTeX, LuaLaTeX, TeXyoN, and PDF.js, native
+filesystem code, Electron IPC, or explicit model fixtures. The live Mathpix
+service is not called by these regression checks.
 
 `INSTALLER-SHA256.txt`, `tests/windows-package-verification.json`, and
-`AxiomaTeX-1.21.0-SHA256SUMS.txt` record the exact current installer, ASAR,
+`AxiomaTeX-1.21.2-SHA256SUMS.txt` record the exact current installer, ASAR,
 and release-archive hashes alongside frozen source manifests and ZIP CRC checks.
 
 ## Build and source
@@ -833,7 +833,7 @@ require network access unless their exact verified caches are available; the
 installed app’s core editing and bundled TeX assets work offline.
 
 **AxiomaTeX is free and open-source software (`GNU AGPL-3.0`) — Copyright © 2026 Juan Samuel A. Ordonio (`SertackerTex`).**
-Its source code is licensed under **GNU AGPL-3.0** (`LICENSE`), while the **`AxiomaTeX`** and **`SertackerTex`** names, logos, icons, and Store identities remain exclusive trademarks governed by `TRADEMARKS.md` and `BRANDING-LICENSE.txt` (`AGPL-3.0 §7(b)–(e)`); see also `CONTRIBUTING.md`, `EULA.md`, `docs/MICROSOFT-STORE-EULA.md`, `PRIVACY-POLICY.md`, `SUPPORT.md`, `docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md`, `docs/COMMERCIAL-DISTRIBUTION-GUIDE.md`, and `docs/PATH-A-GITHUB-AND-MICROSOFT-STORE-GUIDE.md` (legal portal at `https://axiomatex-legal.github.io/axiomatex-legal`; source repository at `https://github.com/axiomatex-legal/AxiomaTeX`). Bundled third-party open-source runtime components—including the isolated SwiftLaTeX WebAssembly PDFLaTeX worker (`AGPL-3.0-only`), TeXlyre BusyTeX WebAssembly XeLaTeX & LuaLaTeX worker (`AGPL-3.0`, based on MIT-licensed BusyTeX by Vadim Kantorov and TeX Live 2026 engines/libraries), experimental TeXyoN WebAssembly worker (`@texyon/wasm@0.2.1`, MIT source by Yendric / Tectonic Project + `fflate`, compiled WASM under `AGPL-3.0-or-later` linking Artifex MuPDF, dvipdfmx, and TECkit), TeX Live packages, Latin Modern / TeX Gyre / URW Base35 / DejaVu fonts, PDF.js, pdf-lib, Electron, `xz-decompress`, and Princeton WordNet 3.0 / SCOWL dictionaries—retain their respective compatible open-source licenses; see `app/src/main/assets/THIRD-PARTY-NOTICES.txt`, the in-app third-party notices dialog, `third-party/TEX-ENGINE.md`, and the AGPL-3.0 §6(d) corresponding-source releases published at `https://github.com/axiomatex-legal/AxiomaTeX/releases` and `https://github.com/axiomatex-legal/axiomatex-legal/releases`.
+Its source code is licensed under **GNU AGPL-3.0** (`LICENSE`), while the **`AxiomaTeX`** and **`SertackerTex`** names, logos, icons, and Store identities remain exclusive trademarks governed by `TRADEMARKS.md` and `BRANDING-LICENSE.txt` (`AGPL-3.0 §7(b)–(e)`); see also `CONTRIBUTING.md`, `EULA.md`, `docs/MICROSOFT-STORE-EULA.md`, `PRIVACY-POLICY.md`, and `SUPPORT.md` (legal portal at `https://axiomatex-legal.github.io/axiomatex-legal`; source repository at `https://github.com/axiomatex-legal/AxiomaTeX`). Bundled third-party open-source runtime components—including the isolated SwiftLaTeX WebAssembly PDFLaTeX worker (`AGPL-3.0-only`), TeXlyre BusyTeX WebAssembly XeLaTeX & LuaLaTeX worker (`AGPL-3.0`, based on MIT-licensed BusyTeX by Vadim Kantorov and TeX Live 2026 engines/libraries), experimental TeXyoN WebAssembly worker (`@texyon/wasm@0.2.1`, MIT source by Yendric / Tectonic Project + `fflate`, compiled WASM under `AGPL-3.0-or-later` linking Artifex MuPDF, dvipdfmx, and TECkit), TeX Live packages, Latin Modern / TeX Gyre / URW Base35 / DejaVu fonts, PDF.js, pdf-lib, Electron, `xz-decompress`, and Princeton WordNet 3.0 / SCOWL dictionaries—retain their respective compatible open-source licenses; see `app/src/main/assets/THIRD-PARTY-NOTICES.txt`, the in-app third-party notices dialog, `third-party/TEX-ENGINE.md`, and the AGPL-3.0 §6(d) corresponding-source releases published at `https://github.com/axiomatex-legal/AxiomaTeX/releases` and `https://github.com/axiomatex-legal/axiomatex-legal/releases`.
 
 Beamer syntax reference: [official Beamer user guide](https://texdoc.org/serve/beamer/0).
 
@@ -842,7 +842,7 @@ Beamer syntax reference: [official Beamer user guide](https://texdoc.org/serve/b
 
 The following records describe earlier releases. Their historical test workloads,
 source limits and counts belong to those versions. Use the current instructions
-and **Current limits** above for 1.21.0. Existing features remain available where
+and **Current limits** above for 1.21.2. Existing features remain available where
 they apply; old measurements are not fresh 1.21 results.
 
 ### 1.17: reliable callouts and dynamic embedded content

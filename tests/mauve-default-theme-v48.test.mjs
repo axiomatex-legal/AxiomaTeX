@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import {
   DEFAULT_APPEARANCE,
   APPEARANCE_PRESETS,
@@ -121,21 +122,42 @@ test('LaTeX source code syntax highlighting colors remain 100% unchanged across 
   assert.doesNotMatch(css, /data-appearance\s*=\s*"mauve"/);
 });
 
-test('Logo vector artwork geometry stays identical while adopting Tailwind v4.2 Mauve colors', () => {
+test('Logo vector artwork uses the hand-constructed Euclidean Compass Pivot Point A in Tailwind v4.2 Mauve colors with PNG/ICO parity', () => {
   const desktopSvg = readAsset('desktop/icon.svg');
   const assetSvg = readAsset('app/src/main/assets/brand-icon.svg');
   assert.equal(desktopSvg, assetSvg);
-  // Exact unchanged vector geometry
+  // Canonical 4C-3 Compass Pivot Point vector structure & Mauve tokens
   assert.match(desktopSvg, /<rect width="256" height="256" rx="56" fill="#463947"\/>/);
-  assert.match(desktopSvg, /d="M120 53H138L185 182Q188 190 199 190V199H143V190H151Q160 190 157 182L127 92L94 182Q91 190 101 190H108V199H57V190Q73 190 78 177Z" fill="#fafafa"/);
-  assert.match(desktopSvg, /<path d="M97 151H153" fill="none" stroke="#d7d0d7" stroke-width="8"\/>/);
-  assert.match(desktopSvg, /<circle cx="97" cy="151" r="10"\/>/);
-  assert.match(desktopSvg, /<circle cx="153" cy="151" r="10"\/>/);
+  assert.match(desktopSvg, /<mask id="axiomatex-compass-pivot">/);
+  assert.match(desktopSvg, /<g fill="#d7d0d7">[\s\S]*?<\/g>/);
+  assert.match(desktopSvg, /<g fill="#fafafa" mask="url\(#axiomatex-compass-pivot\)">[\s\S]*?<\/g>/);
+  const dashedBlock = desktopSvg.match(/<g fill="#d7d0d7">([\s\S]*?)<\/g>/)?.[1] || '';
+  const solidBlock = desktopSvg.match(/<g fill="#fafafa" mask="url\(#axiomatex-compass-pivot\)">([\s\S]*?)<\/g>/)?.[1] || '';
+  assert.equal((dashedBlock.match(/<path\b/g) || []).length, 5, 'Expected 5 dashed compass arc segments');
+  assert.equal((solidBlock.match(/<path\b/g) || []).length, 2, 'Expected 2 solid hand-ruled straightedge strokes');
 
-  // Desktop & app brand PNGs match byte-for-byte
+  // Desktop & app brand PNGs match byte-for-byte at 512x512 RGBA
   const desktopPng = fs.readFileSync(new URL('../desktop/icon.png', import.meta.url));
   const assetPng = fs.readFileSync(new URL('../app/src/main/assets/brand-icon.png', import.meta.url));
   assert.ok(desktopPng.equals(assetPng));
+  assert.equal(desktopPng.readUInt32BE(16), 512);
+  assert.equal(desktopPng.readUInt32BE(20), 512);
+  assert.equal(desktopPng[25], 6);
+
+  // Windows ICO parses cleanly via resedit with all 7 expected sizes
+  const require = createRequire(import.meta.url);
+  const { Data } = require('resedit');
+  const ico = Data.IconFile.from(fs.readFileSync(new URL('../desktop/icon.ico', import.meta.url)));
+  assert.deepEqual(
+    ico.icons.map(icon => icon.width || icon.data.width || icon.data.bitmapInfo?.width),
+    [16, 24, 32, 48, 64, 128, 256],
+  );
+
+  // Brand identity concept document exists and documents the Euclidean Compass Pivot design
+  const brandDoc = readAsset('docs/BRAND-IDENTITY.md');
+  assert.match(brandDoc, /Euclid/);
+  assert.match(brandDoc, /Compass Pivot Point/);
+  assert.match(brandDoc, /#463947/);
 });
 
 test('Startup chrome colors in HTML, Electron main, package.json, and app.mjs live math ink match Mauve default', () => {

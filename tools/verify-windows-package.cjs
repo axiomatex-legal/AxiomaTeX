@@ -70,9 +70,14 @@ const icons=Resource.IconGroupEntry.fromEntries(resources.entries);if(!icons.len
 // finding an icon group would also accept a stale Electron or earlier app icon.
 const iconDigest=icon=>sha(Buffer.from(icon.isRaw()?icon.bin:icon.generate()));
 const expectedIcons=Data.IconFile.from(fs.readFileSync(path.join(root,'desktop/icon.ico'))).icons.map(icon=>({width:icon.width||icon.data.width||icon.data.bitmapInfo?.width,digest:iconDigest(icon.data)}));
+const expectedIconDigests=expectedIcons.map(icon=>icon.digest).sort();
 function verifyLogo(resources,label){
  const groups=Resource.IconGroupEntry.fromEntries(resources.entries);if(!groups.length)throw Error(label+' has no logo');
- const matches=groups.map(group=>group.getIconItemsFromEntries(resources.entries)).find(items=>items.length===expectedIcons.length&&items.every(icon=>expectedIcons.some(expected=>expected.digest===iconDigest(icon))));
+ const matches=groups.map(group=>group.getIconItemsFromEntries(resources.entries)).find(items=>{
+  if(items.length!==expectedIconDigests.length)return false;
+  const actualDigests=items.map(iconDigest).sort();
+  return actualDigests.every((digest,index)=>digest===expectedIconDigests[index]);
+ });
  if(!matches)throw Error(label+' icon does not match the supplied AxiomaTeX logo');
  return {source:'desktop/icon.ico',icoSha256:sha(fs.readFileSync(path.join(root,'desktop/icon.ico'))),sizes:expectedIcons.map(icon=>icon.width),matchedEmbeddedImages:matches.length};
 }

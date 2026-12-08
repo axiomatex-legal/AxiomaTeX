@@ -124,7 +124,7 @@ test('65.2: LICENSE, EULA, MICROSOFT-STORE-EULA, and PRIVACY-POLICY cover all fo
 // Group 65.3 — User, Support, Engine, Store & Validation Docs Reconciliation
 // ============================================================================
 
-test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-PACKAGES-V11, fonts/README, TEX-PACKAGES-NOTICE, Store/Commercial guides, package-installer, and VALIDATION are reconciled and trademark-clean', () => {
+test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-PACKAGES-V11, fonts/README, TEX-PACKAGES-NOTICE, package-installer, and VALIDATION are reconciled and trademark-clean', () => {
   const readme = read('README.md');
   const support = read('SUPPORT.md');
   const guide = read('docs/ENHANCEMENTS-GUIDE.md');
@@ -133,18 +133,13 @@ test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-P
   const texV11 = read('third-party/TEX-PACKAGES-V11.md');
   const fontsReadme = read('app/src/main/assets/fonts/README.md');
   const pkgNotice = read('desktop/vendor/TEX-PACKAGES-NOTICE.txt');
-  const storeGuide = read('docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md');
-  const distGuide = read('docs/COMMERCIAL-DISTRIBUTION-GUIDE.md');
   const packInstaller = read('tools/package-installer.py');
   const validation = read('VALIDATION.md');
 
-  // Publisher & Store identity consistency in Store guide & Validation
-  for (const doc of [storeGuide, validation]) {
-    assert.ok(doc.includes('SertackerTex.AxiomaTeX'), 'Missing Partner Center Identity Name');
-    assert.ok(doc.includes('CN=BDBBBD65-3662-4546-80F4-EADFE878B50B'), 'Missing Partner Center Publisher');
-    assert.ok(doc.includes('SertackerTex'), 'Missing Partner Center PublisherDisplayName');
-  }
-  assert.match(storeGuide, /Juan Samuel A\. Ordonio/);
+  // Publisher & Store identity consistency in Validation & installer packaging
+  assert.ok(validation.includes('SertackerTex.AxiomaTeX'), 'Missing Partner Center Identity Name');
+  assert.ok(validation.includes('CN=BDBBBD65-3662-4546-80F4-EADFE878B50B'), 'Missing Partner Center Publisher');
+  assert.ok(validation.includes('SertackerTex'), 'Missing Partner Center PublisherDisplayName');
   assert.match(packInstaller, /Juan Samuel A\. Ordonio/);
 
   // Multi-compiler presence across all user & operations docs
@@ -156,8 +151,6 @@ test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-P
     ['third-party/TEX-ENGINE.md', texEngine],
     ['third-party/TEX-PACKAGES-V11.md', texV11],
     ['desktop/vendor/TEX-PACKAGES-NOTICE.txt', pkgNotice],
-    ['docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md', storeGuide],
-    ['docs/COMMERCIAL-DISTRIBUTION-GUIDE.md', distGuide],
     ['tools/package-installer.py', packInstaller],
     ['VALIDATION.md', validation],
   ]) {
@@ -178,23 +171,8 @@ test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-P
   assert.match(pkgNotice, /desktop\/tex-engines\.cjs/);
   assert.match(texEngine, /pplib/);
   assert.match(texEngine, /fflate/);
-  assert.match(distGuide, /Path A Legal Posture Resolution/);
   assert.match(validation, /v33`–`v6[56]/);
   assert.doesNotMatch(validation, /TeXyoN[^|\n]*Poppler/i, 'VALIDATION.md must not list Poppler under TeXyoN');
-
-  // Microsoft Store listing character limits enforced
-  const shortDescMatch = storeGuide.match(/### Short Description[^\n]*\r?\n```text\r?\n([\s\S]*?)\r?\n```/);
-  assert.ok(shortDescMatch, 'Expected Short Description block in Store submission guide');
-  assert.ok(shortDescMatch[1].trim().length <= 270, `Short Description exceeds 270 chars (${shortDescMatch[1].trim().length})`);
-
-  const featuresMatch = storeGuide.match(/### Key Features[^\n]*\r?\n([\s\S]*?)\r?\n### Search Terms/);
-  assert.ok(featuresMatch, 'Expected Key Features section in Store submission guide');
-  const featureLines = featuresMatch[1].split(/\r?\n/).filter(l => l.startsWith('- '));
-  assert.ok(featureLines.length >= 5 && featureLines.length <= 20);
-  for (const line of featureLines) {
-    const bulletText = line.slice(2).trim();
-    assert.ok(bulletText.length <= 200, `Store Key Feature exceeds 200 chars (${bulletText.length}): ${bulletText}`);
-  }
 
   // Zero competitor trademarks across all docs
   for (const [name, doc] of [
@@ -203,8 +181,6 @@ test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-P
     ['docs/ENHANCEMENTS-GUIDE.md', guide],
     ['docs/RELEASE-1.21.md', release121],
     ['third-party/TEX-ENGINE.md', texEngine],
-    ['docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md', storeGuide],
-    ['docs/COMMERCIAL-DISTRIBUTION-GUIDE.md', distGuide],
     ['tools/package-installer.py', packInstaller],
   ]) {
     assert.doesNotMatch(doc, /\b(?:Overleaf|Prism|Obsidian)\b/i, `Prohibited competitor name found in ${name}`);

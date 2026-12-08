@@ -3,6 +3,8 @@
 .editor-syntax-content{box-sizing:border-box;min-height:100%;border:0;margin:0;overflow:visible;transform-origin:top left}
 textarea.has-syntax-colors{position:relative;z-index:1;color:transparent!important;-webkit-text-fill-color:transparent!important;background:transparent!important;caret-color:var(--editor-native-caret,var(--ink,#385247))!important}
 textarea.has-syntax-colors::selection{background:color-mix(in srgb,var(--teal,#326e61) 26%,transparent);color:transparent}
+textarea.has-syntax-colors.sync-source-flash::selection{background:#ffe66a78;color:transparent}
+:root[data-color-scheme="dark"] textarea.has-syntax-colors.sync-source-flash::selection{background:#f2be5559;color:transparent}
 .editor-syntax-overlay[hidden],.editor-find-panel[hidden],.editor-replace-row[hidden],.editor-command-popup[hidden],.editor-tool-buttons[hidden],.editor-clipboard-panel[hidden],.editor-clipboard-form[hidden],.editor-clipboard-row[hidden]{display:none!important}
 :root[data-color-scheme="dark"]{--syntax-command:#c5b4fa;--syntax-environment:#e8bf7a;--syntax-delimiter:#83d0c7;--syntax-comment:#a2b7a3;--syntax-parameter:#f3a4bf;--syntax-verbatim:#cbb795}
 ::highlight(axioma-latex-command){color:var(--syntax-command,#6652a3)}

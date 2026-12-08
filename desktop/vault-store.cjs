@@ -17,14 +17,14 @@ const MAX_REGISTERED_VAULTS = 1000, MAX_REGISTRY_BYTES = 8 * 1024 * 1024;
 const MAX_ATTACHMENTS_TOTAL = 60 * 1024 * 1024;
 const MANAGED_PDF_EXPORT_LIMITS=Object.freeze({count:4,fileBytes:64*1024*1024,totalBytes:128*1024*1024});
 const managedPDFPath=/^attachments\/embed-([A-Za-z0-9_-]{1,100})\.pdf$/;
-const texAttachmentPattern=()=>/\\includegraphics\s*\*?\s*(?:\[[^\]]*\]\s*)?\{((?:\.\/)?(?:attachments|figures)\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g)|attachments\/embed-[A-Za-z0-9_-]{1,100}\.pdf)\}/gi;
+const texAttachmentPattern=()=>/\\includegraphics\s*\*?\s*(?:(?:<[^<>{}\r\n]*>|\[[^\]]*\])\s*){0,3}\{((?:\.\/)?(?:attachments|figures)\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g)|attachments\/embed-[A-Za-z0-9_-]{1,100}\.pdf)\}/gi;
 const hash = value => createHash('sha256').update(value).digest('hex');
 const clone = value => JSON.parse(JSON.stringify(value));
 const emptyVault = () => ({schemaVersion: 1, notes: [], activeId: null, settings: {fontSize: 21, preamble: ''}});
 
 function managedPDFReferences(source){
   const result=new Map();
-  for(const match of source.matchAll(/\\includegraphics\s*\*?\s*(?:\[[^\]]*\]\s*)?\{([^{}\r\n]*)\}/gi)){
+  for(const match of source.matchAll(/\\includegraphics\s*\*?\s*(?:(?:<[^<>{}\r\n]*>|\[[^\]]*\])\s*){0,3}\{([^{}\r\n]*)\}/gi)){
     const relative=match[1];if(!relative.startsWith('attachments/')||!(/\.pdf$/i.test(relative)))continue;
     const managed=relative.match(managedPDFPath);if(!managed)throw Error('Only generated managed PDF paths inside attachments/ can be copied with a LaTeX export.');
     result.set(relative,{path:relative,documentId:managed[1]});
@@ -1083,11 +1083,12 @@ class VaultStore {
           push(item.pdfDocument.fileName.replace(/\.pdf$/i, ''));
         }
       };
+      const preambleKey = item => (typeof item?.preamble === 'string' ? item.preamble : null);
       const affectedEmbedTitles = new Set();
       let anyTargetChanged = vaultPreambleChanged || vaultAppearanceChanged || noteCountChanged;
       for (const note of data.notes) {
         const prior = previousNotes.get(note.id);
-        if (!prior || prior.source !== note.source || (prior.preamble ?? '') !== (note.preamble ?? '') || (prior.title ?? '') !== (note.title ?? '') || !sameOptionalJson(prior.markdownImport, note.markdownImport) || !sameOptionalJson(prior.pdfDocument, note.pdfDocument)) {
+        if (!prior || prior.source !== note.source || preambleKey(prior) !== preambleKey(note) || (prior.title ?? '') !== (note.title ?? '') || !sameOptionalJson(prior.markdownImport, note.markdownImport) || !sameOptionalJson(prior.pdfDocument, note.pdfDocument)) {
           anyTargetChanged = true;
           addEmbedKeys(affectedEmbedTitles, note);
           addEmbedKeys(affectedEmbedTitles, prior);
@@ -1148,7 +1149,7 @@ class VaultStore {
         const prior = previousNotes.get(note.id);
         const sourceChanged = !prior || prior.source !== note.source;
         const managedMetaChanged = Boolean(file?.managed && prior && (
-          (prior.preamble ?? '') !== (note.preamble ?? '') ||
+          preambleKey(prior) !== preambleKey(note) ||
           (prior.title ?? '') !== (note.title ?? '') ||
           (prior.compiler ?? 'pdflatex') !== (note.compiler ?? 'pdflatex') ||
           !sameOptionalJson(prior.pdfSettings, note.pdfSettings) ||

@@ -1,17 +1,17 @@
 {
-  "verifiedAt": "2026-12-02T14:36:42.836Z",
+  "verifiedAt": "2026-12-06T23:58:29.918Z",
   "application": {
     "file": "AxiomaTeX.exe",
     "bytes": 246201856,
-    "sha256": "2897d070997fb4a8abef5c10dc4d6675f5ccd025c5491ccf65f6448880e06df7",
+    "sha256": "2693b989589a27152d3eb1986abb966bbbe77a9f6b5d01f20735f3d8423c81f3",
     "machine": "8664",
     "subsystem": 2,
     "certificateTableBytes": 0
   },
   "installer": {
-    "file": "AxiomaTeX-Setup-1.21.0-x64.exe",
-    "bytes": 175810928,
-    "sha256": "21f42d39a1e1bd39e8ba211240225892396b83517b02e75fb93088d99de4cf28",
+    "file": "AxiomaTeX-Setup-1.21.2-x64.exe",
+    "bytes": 176049313,
+    "sha256": "df89336407a429643a1d9e5981db644990dcca1832fa83f109d99b938039687d",
     "machine": "14c",
     "subsystem": 2,
     "certificateTableBytes": 0
@@ -19,21 +19,21 @@
   "version": {
     "CompanyName": "Juan Samuel A. Ordonio",
     "FileDescription": "AxiomaTeX",
-    "FileVersion": "1.21.0",
+    "FileVersion": "1.21.2",
     "InternalName": "AxiomaTeX",
     "LegalCopyright": "Copyright © 2026 Juan Samuel A. Ordonio",
     "OriginalFilename": "",
     "ProductName": "AxiomaTeX",
-    "ProductVersion": "1.21.0.0",
+    "ProductVersion": "1.21.2.0",
     "SquirrelAwareVersion": "1"
   },
   "installerVersion": {
     "CompanyName": "Juan Samuel A. Ordonio",
     "FileDescription": "Offline LaTeX studio for connected notes, Beamer presentations, and multi-file Render documents with local PDFLaTeX, XeLaTeX, LuaLaTeX, and experimental TeXyoN",
-    "FileVersion": "1.21.0",
+    "FileVersion": "1.21.2",
     "LegalCopyright": "Copyright © 2026 Juan Samuel A. Ordonio",
     "ProductName": "AxiomaTeX",
-    "ProductVersion": "1.21.0"
+    "ProductVersion": "1.21.2"
   },
   "installerExecutionLevel": "asInvoker",
   "runtime": {
@@ -51,14 +51,14 @@
       {
         "file": "resources\\app.asar",
         "alg": "SHA256",
-        "value": "3d29b93e8e59a6ec8cb111aa75a4abd12ca121cf6799a39cc21497185934094d"
+        "value": "42c8875b49e75d285a59ef40f77be0a8857a495e85f97e99a9aeaf5b6e9c769d"
       }
     ]
   },
   "logo": {
     "application": {
       "source": "desktop/icon.ico",
-      "icoSha256": "400f67cf220c4204c31207ea590810ce53502eac50c3e034ed03fba79b3adace",
+      "icoSha256": "dd33283d845fe3acd804f39ade37bf1f0e9ac9e45a46d8d312a5c13aa05132f7",
       "sizes": [
         16,
         24,
@@ -72,7 +72,7 @@
     },
     "installer": {
       "source": "desktop/icon.ico",
-      "icoSha256": "400f67cf220c4204c31207ea590810ce53502eac50c3e034ed03fba79b3adace",
+      "icoSha256": "dd33283d845fe3acd804f39ade37bf1f0e9ac9e45a46d8d312a5c13aa05132f7",
       "sizes": [
         16,
         24,
@@ -85,7 +85,7 @@
       "matchedEmbeddedImages": 7
     }
   },
-  "asarSha256": "ec1b146a78f9fbade54077cc139f4a54c4150aa7345bf35b68fe7e03e42be62a",
+  "asarSha256": "c209378f74e580c24d0ffe590f00cc524bef7dc1f8e8fd2f2f9a70b37b14224a",
   "matchedProductionFiles": 1341,
   "developmentFilesExcluded": true,
   "upgradeIdentity": {

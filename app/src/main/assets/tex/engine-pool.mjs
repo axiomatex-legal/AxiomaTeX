@@ -7,7 +7,7 @@ import {normalizeCompiler} from '../compiler-config.mjs';
 
 const bundleCache = new Map();
 
-export async function getSharedBundle(baseUrl) {
+export async function getSharedBundle(baseUrl, {copy = true} = {}) {
   const key = String(baseUrl || new URL('./', import.meta.url));
   let entry = bundleCache.get(key);
   if (!entry) {
@@ -26,8 +26,8 @@ export async function getSharedBundle(baseUrl) {
     bundleCache.set(key, entry);
   }
   const {bundleBuffer, index} = await entry;
-  // Transfer a fresh slice to each worker while retaining the cached master copy.
-  return {bundle: bundleBuffer.slice(0), index};
+  // Transfer a fresh slice to transferring workers; read-only bridge extractors can pass copy: false.
+  return {bundle: copy ? bundleBuffer.slice(0) : bundleBuffer, index};
 }
 
 const sharedEngines = new Map();
@@ -92,7 +92,7 @@ async function getSharedCompilerEngine(compiler, options = {}) {
         engine = new TexyonEngineAdapter({
           timeoutMs: options.timeoutMs || 45000,
           initTimeoutMs: options.initTimeoutMs || 60000,
-          bundleProvider: getSharedBundle,
+          bundleProvider: () => getSharedBundle(undefined, {copy: false}),
         });
       } else {
         const mod = await import('./busytex-engine.mjs');
@@ -101,7 +101,7 @@ async function getSharedCompilerEngine(compiler, options = {}) {
           driver: id,
           timeoutMs: options.timeoutMs || 60000,
           initTimeoutMs: options.initTimeoutMs || 120000,
-          bundleProvider: getSharedBundle,
+          bundleProvider: () => getSharedBundle(undefined, {copy: false}),
         });
       }
       sharedCompilerEngines.set(id, engine);

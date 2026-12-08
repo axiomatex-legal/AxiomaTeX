@@ -1,4 +1,4 @@
-AXIOMATEX 1.21.0 — GNU AGPL-3.0 LICENSE, TRADEMARK POLICY & THIRD-PARTY NOTICES
+AXIOMATEX 1.21.2 — GNU AGPL-3.0 LICENSE, TRADEMARK POLICY & THIRD-PARTY NOTICES
 
 AxiomaTeX is free and open-source desktop software licensed under the GNU
 Affero General Public License, version 3.0 (AGPL-3.0-only).
@@ -48,7 +48,7 @@ Complete machine-readable corresponding source for the SwiftLaTeX worker—
 including SwiftLaTeX-v20022022-source.zip, swiftlatexpdftex-upstream.js,
 tools/patch-offline-worker.py, tools/tex-bundle.py, and the three inlined
 worker helper modules (attachments.mjs, resources.mjs, compile-state.mjs)—is
-available free of charge via AxiomaTeX-ThirdParty-TeX-Worker-Sources-1.21.0.zip
+available free of charge via AxiomaTeX-ThirdParty-TeX-Worker-Sources-1.21.2.zip
 at:
   https://github.com/axiomatex-legal/axiomatex-legal/releases
 Alternatively, for at least three (3) years from your acquisition of this
@@ -103,7 +103,7 @@ Corresponding Source (AGPL-3.0 Section 6(d) & GPL-2.0 Section 3) & Written Offer
 Complete machine-readable corresponding source references, provenance records
 (busytex-provenance.json, busytex/LICENSE), and the worker wrapper
 (app/src/main/assets/tex/busytex/axiom-busytex-worker.js) are available free of
-charge via AxiomaTeX-ThirdParty-TeX-Worker-Sources-1.21.0.zip at:
+charge via AxiomaTeX-ThirdParty-TeX-Worker-Sources-1.21.2.zip at:
   https://github.com/axiomatex-legal/axiomatex-legal/releases
 and upstream at https://github.com/TeXlyre/texlyre-busytex and
 https://github.com/TeXlyre/texlyre-busytex-build. Alternatively, for at least
@@ -161,7 +161,7 @@ Complete machine-readable corresponding source for @texyon/wasm 0.2.1 is
 available at https://github.com/texyon-org/texyon, and complete provenance and
 license notices (texyon-provenance.json, texyon/LICENSE,
 texyon/THIRD_PARTY_NOTICES.md, and texyon/licenses/AGPL-3.0.txt, GPL-2.0.txt,
-LGPL-2.1.txt) are included in AxiomaTeX-ThirdParty-TeX-Worker-Sources-1.21.0.zip
+LGPL-2.1.txt) are included in AxiomaTeX-ThirdParty-TeX-Worker-Sources-1.21.2.zip
 at:
   https://github.com/axiomatex-legal/axiomatex-legal/releases
 Alternatively, for at least three (3) years from your acquisition of this

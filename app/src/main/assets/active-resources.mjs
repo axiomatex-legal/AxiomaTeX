@@ -137,7 +137,18 @@ export function activeAttachmentPaths(value='',{knownAttachments=[],folderMap=nu
     if(proseCommands.has(match[1]))continue;
     const isImageCmd=IMAGE_COMMANDS.has(match[1]),isUrlCmd=URL_COMMANDS.has(match[1]);
     let at=commands.lastIndex;
-    if(source[at]==='['){at=balancedEnd(source,at,'[',']');while(/\s/.test(source[at]||'')&&at<source.length)at++;}
+    const skipSpace=()=>{while(/\s/.test(source[at]||'')&&at<source.length)at++;};
+    for(let opt=0;opt<4;opt++){
+      if(source[at]==='['){
+        const end=balancedEnd(source,at,'[',']');
+        if(end<=at||source[end-1]!==']')break;
+        at=end;skipSpace();
+      }else if(source[at]==='<'){
+        const ov=/^<[^<>{}\r\n]*>/.exec(source.slice(at));
+        if(!ov)break;
+        at+=ov[0].length;skipSpace();
+      }else break;
+    }
     while(source[at]==='{'){
       const end=balancedEnd(source,at);
       const hit=resolveArg(source.slice(at+1,end-1),{allowImageAlias:isImageCmd,allowQualified:!isUrlCmd});

@@ -26,6 +26,16 @@ failure.txt
 *.pem
 signing/
 
+# Internal workspace directives & private publisher guides (keep local in E:\AxiomaTeX\Publisher-Guides\)
+GEMINI.md
+HANDOFF.md
+docs/*-SUBMISSION-GUIDE*.md
+docs/*-DISTRIBUTION-GUIDE*.md
+docs/*-PUBLISHING-GUIDE*.md
+docs/*-UPDATE-GUIDE*.md
+docs/*-PUBLISHER-GUIDE*.md
+docs/PATH-A-*.md
+
 # Reproducible v31 package-probe scratch outputs
 tests/v31-packages/real-network/cache/
 tests/v31-packages/real-network/resources.json

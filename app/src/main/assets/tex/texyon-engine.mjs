@@ -12,6 +12,99 @@ import {SAFE_BUNDLED_BRIDGE_FILES} from '../compiler-config.mjs';
 const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|txt)$/i;
 const MAX_RESIDENT_WORKERS = 2;
 const TEXYON_SKIP_BRIDGE = new Set(['bm']);
+const RAW_TEX_ENVS = new Set([
+  'verbatim', 'verbatim*', 'Verbatim', 'BVerbatim', 'LVerbatim', 'SaveVerbatim',
+  'lstlisting', 'lstlisting*', 'minted', 'minted*', 'comment',
+]);
+
+function stripTexLineComments(source) {
+  return String(source ?? '').replace(/(^|[^\\])((?:\\\\)*)%[^\r\n]*/g, '$1$2');
+}
+
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function findRealBeginDocumentOffset(source) {
+  const text = String(source ?? '');
+  const len = text.length;
+  let braceDepth = 0;
+  let i = 0;
+  while (i < len) {
+    const ch = text[i];
+    if (ch === '%') {
+      const nl = text.indexOf('\n', i + 1);
+      if (nl < 0) return -1;
+      i = nl + 1;
+      continue;
+    }
+    if (ch === '{') { braceDepth++; i++; continue; }
+    if (ch === '}') { if (braceDepth > 0) braceDepth--; i++; continue; }
+    if (ch === '\\') {
+      if (i + 1 >= len) break;
+      const next = text[i + 1];
+      if (!/[A-Za-z@]/.test(next)) {
+        i += 2;
+        continue;
+      }
+      let j = i + 2;
+      while (j < len && /[A-Za-z@]/.test(text[j])) j++;
+      const word = text.slice(i + 1, j);
+      if (word === 'verb') {
+        let k = j;
+        if (k < len && text[k] === '*') k++;
+        if (k < len && text[k] !== '\n' && text[k] !== '\r') {
+          const delim = text[k];
+          let m = k + 1;
+          while (m < len && text[m] !== delim && text[m] !== '\n' && text[m] !== '\r') m++;
+          i = m < len && text[m] === delim ? m + 1 : m;
+          continue;
+        }
+        i = k;
+        continue;
+      }
+      if (word === 'begin') {
+        let k = j;
+        while (k < len) {
+          if (/\s/.test(text[k])) { k++; continue; }
+          if (text[k] === '%') {
+            const nl = text.indexOf('\n', k + 1);
+            k = nl < 0 ? len : nl + 1;
+            continue;
+          }
+          break;
+        }
+        if (k < len && text[k] === '{') {
+          const close = text.indexOf('}', k + 1);
+          if (close > k) {
+            const env = text.slice(k + 1, close).trim();
+            if (env === 'document' && braceDepth === 0) return i;
+            if (RAW_TEX_ENVS.has(env)) {
+              const endRe = new RegExp(`\\\\end\\s*\\{\\s*${escapeRegex(env)}\\s*\\}`, 'g');
+              endRe.lastIndex = close + 1;
+              const match = endRe.exec(text);
+              i = match ? match.index + match[0].length : len;
+              continue;
+            }
+            i = close + 1;
+            continue;
+          }
+        }
+      }
+      i = j;
+      continue;
+    }
+    i++;
+  }
+  return -1;
+}
+
+function toZeroCopyUint8Array(value) {
+  if (value instanceof Uint8Array) return value;
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  return null;
+}
 
 function toUint8Array(value) {
   if (value instanceof Uint8Array) return value;
@@ -119,18 +212,22 @@ export class TexyonEngineAdapter {
   constructor({
     timeoutMs = 30000,
     initTimeoutMs = 45000,
+    closeGraceMs = 250,
     baseUrl = new URL('./texyon/', import.meta.url).href,
     bundleProvider = null,
     createEngine = null,
   } = {}) {
     this.timeoutMs = timeoutMs;
     this.initTimeoutMs = initTimeoutMs;
+    this.closeGraceMs = Number.isFinite(Number(closeGraceMs)) && Number(closeGraceMs) >= 0 ? Number(closeGraceMs) : 250;
     this.baseUrl = baseUrl;
     this.bundleProvider = bundleProvider;
     this.createEngine = createEngine;
     this.workers = new Map(); // slotKey -> slot
     this.pendingSlots = new Map(); // slotKey -> Promise<slot>
+    this.pendingInitWorkers = new Set(); // active init handles for immediate termination on close
     this.bridgeCache = new Map(); // filename -> string
+    this.bridgeExtracted = false;
     this.bundlePromise = null;
     this.lifecycleEpoch = 0;
     this.closed = false;
@@ -145,23 +242,136 @@ export class TexyonEngineAdapter {
     await this._getSlot(key);
   }
 
-  _evictSlotObject(slot) {
+  _terminateSlotWorker(slot) {
+    if (!slot || slot.terminated) return;
+    slot.terminated = true;
+    if (slot.closeTimer) {
+      clearTimeout(slot.closeTimer);
+      slot.closeTimer = null;
+    }
+    try { slot.worker?.terminate?.(); } catch {}
+    if (!slot.worker && typeof slot.engine?.terminate === 'function') {
+      try { slot.engine.terminate(); } catch {}
+    }
+  }
+
+  _evictSlotObject(slot, { immediate = false } = {}) {
     if (!slot || slot.evicted) return;
     slot.evicted = true;
     const err = new Error('This TeXyoN worker slot was evicted.');
     err.code = 'SLOT_EVICTED';
     try { slot.rejectEvicted?.(err); } catch {}
     slot.binaryCache?.clear?.();
-    slot.engine?.close?.().catch?.(() => {});
+    const hasForceHandle = Boolean(slot.worker || typeof slot.engine?.terminate === 'function');
+    if (immediate && hasForceHandle) {
+      this._terminateSlotWorker(slot);
+      if (!slot.worker) {
+        try { slot.engine?.close?.().catch?.(() => {}); } catch {}
+      }
+      return;
+    }
+    let closePromise = null;
+    try { closePromise = slot.engine?.close?.() ?? null; } catch {}
+    if (hasForceHandle) {
+      if (this.closeGraceMs <= 0) {
+        this._terminateSlotWorker(slot);
+      } else {
+        slot.closeTimer = setTimeout(() => {
+          slot.closeTimer = null;
+          this._terminateSlotWorker(slot);
+        }, this.closeGraceMs);
+        slot.closeTimer.unref?.();
+      }
+    }
+    if (closePromise && typeof closePromise.then === 'function') {
+      closePromise.then(
+        () => {
+          if (slot.closeTimer) {
+            clearTimeout(slot.closeTimer);
+            slot.closeTimer = null;
+          }
+          slot.terminated = true;
+        },
+        () => {
+          this._terminateSlotWorker(slot);
+        },
+      );
+    }
   }
 
-  _slotCall(slot, promise, ms, label) {
+  _createDefaultEngine(shouldAbort) {
+    const base = this.baseUrl;
+    const opts = {
+      workerUrl: new URL('worker.js', base).href,
+      moduleUrl: new URL('texyon_wasm.wasm', base).href,
+      packUrl: new URL('texyon-pack.tar.gz', base).href,
+      primary: 'main.tex',
+      raster: true,
+    };
+    let capturedWorker = null;
+    const promise = Promise.resolve().then(() => {
+      if (shouldAbort()) throw new Error('This TeXyoN engine was closed.');
+      const OrigWorker = globalThis.Worker;
+      if (typeof OrigWorker !== 'function') {
+        return TexyonEngine.create(opts);
+      }
+      const CaptureWorker = function AxiomaCapturedTexyonWorker(...args) {
+        const w = new OrigWorker(...args);
+        capturedWorker = w;
+        return w;
+      };
+      CaptureWorker.prototype = OrigWorker.prototype;
+      let patched = false;
+      try {
+        try {
+          globalThis.Worker = CaptureWorker;
+          patched = true;
+        } catch {}
+        return TexyonEngine.create(opts);
+      } finally {
+        if (patched) {
+          try { globalThis.Worker = OrigWorker; } catch {}
+        }
+      }
+    });
+    return { promise, getWorker: () => capturedWorker };
+  }
+
+  _attachWorkerBitmapGuard(worker, isEvicted) {
+    if (!worker || typeof worker.onmessage !== 'function' || worker._axiomaBitmapGuardAttached) return;
+    const origOnMessage = worker.onmessage;
+    worker._axiomaBitmapGuardAttached = true;
+    worker.onmessage = event => {
+      const msg = event?.data;
+      if (msg?.kind === 'passed') {
+        closeTexyonRasters(msg.result?.rasters);
+      } else if (isEvicted()) {
+        if (msg?.kind === 'compiled') closeTexyonRasters(msg.result?.rasters);
+        else if (msg?.kind === 'rastered') closeTexyonRasters(msg.rasters);
+      }
+      return origOnMessage.call(worker, event);
+    };
+  }
+
+  _slotCall(slot, promise, ms, label, onLateResolve = null) {
     if (this.closed || !slot || slot.evicted) {
+      if (onLateResolve) Promise.resolve(promise).then(val => { try { onLateResolve(val); } catch {} }, () => {});
       const err = new Error('This TeXyoN worker slot is no longer active.');
       err.code = 'SLOT_EVICTED';
       return Promise.reject(err);
     }
-    return withTimeout(Promise.race([promise, slot.evictedPromise]), ms, label);
+    let racedOut = false;
+    if (onLateResolve) {
+      Promise.resolve(promise).then(val => {
+        if (racedOut) {
+          try { onLateResolve(val); } catch {}
+        }
+      }, () => {});
+    }
+    return withTimeout(Promise.race([promise, slot.evictedPromise]), ms, label).catch(err => {
+      racedOut = true;
+      throw err;
+    });
   }
 
   _getExistingSlot(key) {
@@ -182,19 +392,66 @@ export class TexyonEngineAdapter {
     if (pending) return pending;
 
     const epoch = this.lifecycleEpoch;
-    const base = this.baseUrl;
-    const factory = this.createEngine || (() => TexyonEngine.create({
-      workerUrl: new URL('worker.js', base).href,
-      moduleUrl: new URL('texyon_wasm.wasm', base).href,
-      packUrl: new URL('texyon-pack.tar.gz', base).href,
-      primary: 'main.tex',
-      raster: true,
-    }));
+    let capturedWorker = null;
+    let getCapturedWorker = () => capturedWorker;
+    let initTerminated = false;
+    let rejectInitCancel = null;
+    const initCancelPromise = new Promise((_, reject) => { rejectInitCancel = reject; });
+    initCancelPromise.catch(() => {});
+    const initHandle = {
+      terminate: (reason = 'This TeXyoN engine was closed.') => {
+        if (initTerminated) return;
+        initTerminated = true;
+        const w = getCapturedWorker();
+        try { w?.terminate?.(); } catch {}
+        try { rejectInitCancel?.(new Error(reason)); } catch {}
+      },
+    };
+    this.pendingInitWorkers.add(initHandle);
 
     const initPromise = (async () => {
-      const engine = await withTimeout(Promise.resolve().then(factory), this.initTimeoutMs, 'TeXyoN initialization');
-      if (this.closed || epoch !== this.lifecycleEpoch) {
-        await engine?.close?.().catch?.(() => {});
+      let engine = null;
+      try {
+        let rawPromise;
+        if (this.createEngine) {
+          rawPromise = Promise.resolve().then(this.createEngine);
+        } else {
+          const created = this._createDefaultEngine(() => this.closed || epoch !== this.lifecycleEpoch || initTerminated);
+          getCapturedWorker = created.getWorker;
+          rawPromise = created.promise;
+        }
+        rawPromise.then(
+          lateEngine => {
+            if (initTerminated || this.closed || epoch !== this.lifecycleEpoch) {
+              const w = getCapturedWorker();
+              if (w) {
+                try { w.terminate(); } catch {}
+              } else {
+                try { lateEngine?.close?.().catch?.(() => {}); } catch {}
+              }
+            }
+          },
+          () => {},
+        );
+        engine = await withTimeout(
+          Promise.race([rawPromise, initCancelPromise]),
+          this.initTimeoutMs,
+          'TeXyoN initialization',
+        );
+        capturedWorker = getCapturedWorker();
+      } catch (error) {
+        capturedWorker = getCapturedWorker();
+        initHandle.terminate(error?.message || 'TeXyoN initialization aborted.');
+        throw error;
+      } finally {
+        this.pendingInitWorkers.delete(initHandle);
+      }
+      if (this.closed || epoch !== this.lifecycleEpoch || initTerminated) {
+        if (capturedWorker) {
+          initHandle.terminate('This TeXyoN engine was closed.');
+        } else {
+          await engine?.close?.().catch?.(() => {});
+        }
         throw new Error('This TeXyoN engine was closed.');
       }
       // Enforce LRU cap AFTER async init resolves so concurrent cold starts never exceed MAX_RESIDENT_WORKERS.
@@ -214,6 +471,9 @@ export class TexyonEngineAdapter {
       const slot = {
         key: slotKey,
         engine,
+        worker: capturedWorker,
+        terminated: false,
+        closeTimer: null,
         queue: Promise.resolve(),
         binaryCache: new Map(),
         evicted: false,
@@ -224,6 +484,7 @@ export class TexyonEngineAdapter {
         publishedToken: 0,
         lastPageCount: 0,
       };
+      this._attachWorkerBitmapGuard(capturedWorker, () => this.closed || slot.evicted);
       this.workers.set(slotKey, slot);
       return slot;
     })();
@@ -236,17 +497,17 @@ export class TexyonEngineAdapter {
     }
   }
 
-  async _evictSlot(key, expectedSlot = null) {
+  async _evictSlot(key, expectedSlot = null, options = {}) {
     const slotKey = String(key || 'default');
     const current = this.workers.get(slotKey);
     if (expectedSlot) {
       if (current === expectedSlot) this.workers.delete(slotKey);
-      this._evictSlotObject(expectedSlot);
+      this._evictSlotObject(expectedSlot, options);
       return;
     }
     if (!current) return;
     this.workers.delete(slotKey);
-    this._evictSlotObject(current);
+    this._evictSlotObject(current, options);
   }
 
   _stableBinary(slot, mountPath, u8, sha256 = '') {
@@ -263,45 +524,58 @@ export class TexyonEngineAdapter {
 
   async _extractBridgedAddons(source, mountedKeys) {
     if (!this.bundleProvider) return {};
+    const stripped = stripTexLineComments(source);
     const wanted = new Set();
     for (const [pkg, files] of Object.entries(SAFE_BUNDLED_BRIDGE_FILES)) {
       if (TEXYON_SKIP_BRIDGE.has(pkg)) continue;
-      const pkgRe = new RegExp(`\\\\(?:usepackage|RequirePackage)\\s*(?:\\[[^\\]]*\\]\\s*)?\\{[^}]*\\b${pkg}\\b|\\b${pkg}\\.sty\\b`);
-      if (pkgRe.test(source)) {
+      const esc = escapeRegex(pkg);
+      const pkgRe = new RegExp(`\\\\(?:usepackage|RequirePackage)\\s*(?:\\[[^\\]]*\\]\\s*)?\\{[^}]*\\b${esc}\\b|\\b${esc}\\.sty\\b`);
+      if (pkgRe.test(stripped)) {
         for (const name of files) {
           if (!mountedKeys.has(name)) wanted.add(name);
         }
       }
     }
     if (!wanted.size) return {};
+    let needsExtract = false;
+    for (const name of wanted) {
+      if (!this.bridgeCache.has(name)) {
+        needsExtract = true;
+        break;
+      }
+    }
+    if (needsExtract && !this.bridgeExtracted) {
+      const load = this.bundlePromise || (this.bundlePromise = Promise.resolve().then(() => this.bundleProvider()));
+      try {
+        const resolved = await load;
+        const bytes = toZeroCopyUint8Array(resolved?.bundle);
+        const index = resolved?.index;
+        if (bytes && index && typeof index === 'object') {
+          const decoder = new TextDecoder('utf-8');
+          for (const [pkg, files] of Object.entries(SAFE_BUNDLED_BRIDGE_FILES)) {
+            if (TEXYON_SKIP_BRIDGE.has(pkg)) continue;
+            for (const name of files) {
+              if (this.bridgeCache.has(name)) continue;
+              const entry = index[name];
+              if (!Array.isArray(entry) || entry.length < 2) continue;
+              const [offset, length] = entry;
+              if (offset >= 0 && length > 0 && offset + length <= bytes.byteLength) {
+                this.bridgeCache.set(name, decoder.decode(bytes.subarray(offset, offset + length)));
+              }
+            }
+          }
+          if (bytes.byteLength > 0) this.bridgeExtracted = true;
+        }
+      } catch {
+        // Keep bridgeExtracted false so a subsequent compile may retry cleanly.
+      } finally {
+        if (this.bundlePromise === load) this.bundlePromise = null;
+      }
+    }
     const out = {};
-    const missing = [];
     for (const name of wanted) {
       if (this.bridgeCache.has(name)) out[name] = this.bridgeCache.get(name);
-      else missing.push(name);
     }
-    if (!missing.length) return out;
-    try {
-      if (!this.bundlePromise) {
-        this.bundlePromise = Promise.resolve(this.bundleProvider()).catch(err => {
-          this.bundlePromise = null;
-          throw err;
-        });
-      }
-      const { bundle, index } = await this.bundlePromise;
-      const bytes = new Uint8Array(bundle);
-      const decoder = new TextDecoder('utf-8');
-      for (const name of missing) {
-        const entry = index?.[name];
-        if (!Array.isArray(entry) || entry.length < 2) continue;
-        const [offset, length] = entry;
-        if (offset >= 0 && length > 0 && offset + length <= bytes.byteLength) {
-          const text = decoder.decode(bytes.subarray(offset, offset + length));
-          this.bridgeCache.set(name, text);
-          out[name] = text;
-        }
-      }
-    } catch {}
     return out;
   }
 
@@ -331,7 +605,10 @@ export class TexyonEngineAdapter {
     }
 
     const run = async () => {
-      if (this.closed || slot.evicted || !isCurrent()) {
+      if (this.closed || slot.evicted) {
+        return { pdf: null, aux: '', log: '', status: -255, evicted: true, metrics: { engine: 'texyon' } };
+      }
+      if (!isCurrent()) {
         return { pdf: null, aux: '', log: '', status: -254, superseded: true };
       }
       slot.busy++;
@@ -401,15 +678,16 @@ export class TexyonEngineAdapter {
         // XeTeX pack, 8-bit T1/OT1 lmodern TFM metrics (e.g. rm-lmr7) are absent
         // while OpenType lmroman*.otf + cmr*.pfb are complete. Supply standard
         // XeTeX no-op shims unless the user mounted custom .sty overrides.
-        if (!mountedKeys.has('inputenc.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\binputenc\b/.test(text)) {
+        const uncommentedText = stripTexLineComments(text);
+        if (!mountedKeys.has('inputenc.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\binputenc\b/.test(uncommentedText)) {
           projectFiles['inputenc.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{inputenc}[2026/01/01 AxiomaTeX XeTeX UTF-8 compatibility shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('inputenc.sty');
         }
-        if (!mountedKeys.has('fontenc.sty') && /\\(?:usepackage|RequirePackage)\s*\[\s*T1\s*\]\s*\{fontenc\}/.test(text)) {
+        if (!mountedKeys.has('fontenc.sty') && /\\(?:usepackage|RequirePackage)\s*\[\s*T1\s*\]\s*\{fontenc\}/.test(uncommentedText)) {
           projectFiles['fontenc.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{fontenc}[2026/01/01 AxiomaTeX XeTeX TU OpenType compatibility shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('fontenc.sty');
         }
-        if (!mountedKeys.has('lmodern.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\blmodern\b/.test(text)) {
+        if (!mountedKeys.has('lmodern.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\blmodern\b/.test(uncommentedText)) {
           projectFiles['lmodern.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{lmodern}[2026/01/01 AxiomaTeX XeTeX OpenType Latin Modern shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('lmodern.sty');
         }
@@ -421,7 +699,8 @@ export class TexyonEngineAdapter {
         // \begin{document} (preserving exact 1-to-1 main.tex line numbers for
         // SyncTeX and diagnostics) so 12pt italic/theorem/bold/sans/mono work
         // in both Note Taking and Render modes without missing-font errors.
-        if (!mountedKeys.has('axiomatex-texyon-fonts.tex') && /\\begin\s*\{document\}/.test(text)) {
+        const beginDocAt = mountedKeys.has('axiomatex-texyon-fonts.tex') ? -1 : findRealBeginDocumentOffset(text);
+        if (beginDocAt >= 0) {
           projectFiles['axiomatex-texyon-fonts.tex'] = [
             '\\makeatletter',
             '\\DeclareFontShape{TU}{lmr}{m}{it}{<->\\UnicodeFontFile{lmroman10-italic}{\\UnicodeFontTeXLigatures}}{}',
@@ -451,11 +730,14 @@ export class TexyonEngineAdapter {
             '\\DeclareFontShape{TU}{lmtt}{b}{n}{<-11>\\UnicodeFontFile{lmmono10-regular}{}<11->\\UnicodeFontFile{lmmono12-regular}{}}{}',
             '\\makeatother',
           ].join('\n') + '\n';
-          projectFiles['main.tex'] = text.replace(/\\begin\s*\{document\}/, '\\input{axiomatex-texyon-fonts.tex}$&');
+          projectFiles['main.tex'] = text.slice(0, beginDocAt) + '\\input{axiomatex-texyon-fonts.tex}' + text.slice(beginDocAt);
           mountedKeys.add('axiomatex-texyon-fonts.tex');
         }
 
-        if (this.closed || slot.evicted || !isCurrent()) {
+        if (this.closed || slot.evicted) {
+          return { pdf: null, aux: '', log: '', status: -255, evicted: true, metrics: { engine: 'texyon' } };
+        }
+        if (!isCurrent()) {
           return { pdf: null, aux: '', log: '', status: -254, superseded: true };
         }
 
@@ -465,8 +747,13 @@ export class TexyonEngineAdapter {
           slot.engine.compile(projectFiles, viewport, scale),
           timeoutMs,
           'TeXyoN compile',
+          late => closeTexyonRasters(late?.rasters),
         );
-        if (this.closed || slot.evicted || !isCurrent()) {
+        if (this.closed || slot.evicted) {
+          closeTexyonRasters(compiled?.rasters);
+          return { pdf: null, aux: '', log: '', status: -255, evicted: true, metrics: { engine: 'texyon' } };
+        }
+        if (!isCurrent()) {
           closeTexyonRasters(compiled?.rasters);
           return { pdf: null, aux: '', log: '', status: -254, superseded: true };
         }
@@ -532,9 +819,18 @@ export class TexyonEngineAdapter {
 
         // Backward-compatible full-PDF path: close any unused rasters and export authoritative PDF.
         closeTexyonRasters(compiled?.rasters);
-        const exported = await this._slotCall(slot, slot.engine.exportPdf(), timeoutMs, 'TeXyoN PDF export');
+        const exported = await this._slotCall(
+          slot,
+          slot.engine.exportPdf(),
+          timeoutMs,
+          'TeXyoN PDF export',
+          late => closeExportTailBitmaps(late),
+        );
         closeExportTailBitmaps(exported);
-        if (this.closed || slot.evicted || !isCurrent()) {
+        if (this.closed || slot.evicted) {
+          return { pdf: null, aux: '', log: '', status: -255, evicted: true, metrics: { engine: 'texyon' } };
+        }
+        if (!isCurrent()) {
           return { pdf: null, aux: '', log: '', status: -254, superseded: true };
         }
         const pdf = exported?.pdf instanceof Uint8Array ? exported.pdf : (exported?.pdf ? new Uint8Array(exported.pdf) : null);
@@ -564,7 +860,7 @@ export class TexyonEngineAdapter {
         }
         const timedOut = error?.code === 'TIMEOUT';
         if (isFatalSlotError(error)) {
-          await this._evictSlot(slotKey, slot);
+          await this._evictSlot(slotKey, slot, { immediate: true });
         }
         return {
           pdf: null,
@@ -600,15 +896,22 @@ export class TexyonEngineAdapter {
       if (!validPages.length) return { status: 0, rasters: [] };
       slot.busy++;
       try {
-        const rasters = await this._slotCall(slot, slot.engine.raster(validPages, safeScale), limitMs, 'TeXyoN raster');
+        const rasters = await this._slotCall(
+          slot,
+          slot.engine.raster(validPages, safeScale),
+          limitMs,
+          'TeXyoN raster',
+          late => closeTexyonRasters(late),
+        );
         if (this.closed || slot.evicted || !checkCurrent()) {
           closeTexyonRasters(rasters);
-          return { status: slot.evicted ? -255 : -254, evicted: slot.evicted, superseded: !slot.evicted, rasters: [] };
+          const evicted = this.closed || slot.evicted;
+          return { status: evicted ? -255 : -254, evicted, superseded: !evicted, rasters: [] };
         }
         return { status: 0, rasters: Array.isArray(rasters) ? rasters : [] };
       } catch (error) {
         if (error?.code === 'SLOT_EVICTED') return { status: -255, evicted: true, rasters: [] };
-        if (isFatalSlotError(error)) await this._evictSlot(slot.key, slot);
+        if (isFatalSlotError(error)) await this._evictSlot(slot.key, slot, { immediate: true });
         return { status: -254, error: String(error?.message || error), rasters: [] };
       } finally {
         slot.busy = Math.max(0, slot.busy - 1);
@@ -632,17 +935,24 @@ export class TexyonEngineAdapter {
       if (typeof slot.engine?.continueTail !== 'function') return { status: 0, result: null };
       slot.busy++;
       try {
-        const result = await this._slotCall(slot, slot.engine.continueTail(), limitMs, 'TeXyoN continueTail');
+        const result = await this._slotCall(
+          slot,
+          slot.engine.continueTail(),
+          limitMs,
+          'TeXyoN continueTail',
+          late => closeTexyonRasters(late?.rasters),
+        );
         if (!result) return { status: 0, result: null };
         if (Number.isInteger(result.pageCount)) slot.lastPageCount = result.pageCount;
         if (this.closed || slot.evicted || !checkCurrent()) {
           closeTexyonRasters(result?.rasters);
-          return { status: slot.evicted ? -255 : -254, evicted: slot.evicted, superseded: !slot.evicted, result: null };
+          const evicted = this.closed || slot.evicted;
+          return { status: evicted ? -255 : -254, evicted, superseded: !evicted, result: null };
         }
         return { status: 0, result };
       } catch (error) {
         if (error?.code === 'SLOT_EVICTED') return { status: -255, evicted: true, result: null };
-        if (isFatalSlotError(error)) await this._evictSlot(slot.key, slot);
+        if (isFatalSlotError(error)) await this._evictSlot(slot.key, slot, { immediate: true });
         return { status: -254, error: String(error?.message || error), result: null };
       } finally {
         slot.busy = Math.max(0, slot.busy - 1);
@@ -668,10 +978,17 @@ export class TexyonEngineAdapter {
       }
       slot.busy++;
       try {
-        const exported = await this._slotCall(slot, slot.engine.exportPdf(), limitMs, 'TeXyoN PDF export');
+        const exported = await this._slotCall(
+          slot,
+          slot.engine.exportPdf(),
+          limitMs,
+          'TeXyoN PDF export',
+          late => closeExportTailBitmaps(late),
+        );
         closeExportTailBitmaps(exported);
         if (this.closed || slot.evicted || !checkCurrent()) {
-          return { status: slot.evicted ? -255 : -254, evicted: slot.evicted, superseded: !slot.evicted, pdf: null };
+          const evicted = this.closed || slot.evicted;
+          return { status: evicted ? -255 : -254, evicted, superseded: !evicted, pdf: null };
         }
         const pdf = exported?.pdf instanceof Uint8Array ? exported.pdf : (exported?.pdf ? new Uint8Array(exported.pdf) : null);
         if (!pdf || !pdf.byteLength) return { status: 1, pdf: null, log: 'TeXyoN produced no PDF output.' };
@@ -680,7 +997,7 @@ export class TexyonEngineAdapter {
         if (error?.code === 'SLOT_EVICTED') return { status: -255, evicted: true, pdf: null };
         if (!checkCurrent()) return { status: -254, superseded: true, pdf: null };
         const timedOut = error?.code === 'TIMEOUT';
-        if (isFatalSlotError(error)) await this._evictSlot(slot.key, slot);
+        if (isFatalSlotError(error)) await this._evictSlot(slot.key, slot, { immediate: true });
         return { status: timedOut ? 124 : 1, pdf: null, log: String(error?.message || error || 'TeXyoN PDF export failed.') };
       } finally {
         slot.busy = Math.max(0, slot.busy - 1);
@@ -704,11 +1021,16 @@ export class TexyonEngineAdapter {
   close() {
     this.closed = true;
     this.lifecycleEpoch++;
+    for (const handle of [...this.pendingInitWorkers]) {
+      handle.terminate('This TeXyoN engine was closed.');
+    }
+    this.pendingInitWorkers.clear();
     for (const slot of this.workers.values()) {
       this._evictSlotObject(slot);
     }
     this.workers.clear();
     this.pendingSlots.clear();
+    this.bundlePromise = null;
   }
 
   async restart() {

@@ -21,6 +21,15 @@ function groupEnd(source, start) {
   }
   return source.length;
 }
+function literalBraceEnd(source, start) {
+  if(source[start]!=='{')return start;
+  let depth=1;
+  for(let i=start+1;i<source.length;i++) {
+    if(source[i]==='{')depth++;
+    else if(source[i]==='}'&&!--depth)return i+1;
+  }
+  return source.length;
+}
 
 /** English prose only, with exact UTF-16 offsets into the unchanged source.
  * Mathematical expressions, setup, comments, command names, code and paths are
@@ -67,9 +76,34 @@ export function proseWords(value,{maxWords=50000}={}) {
     if(source[i]!=='\\')continue;
     const command=commandAt(source,i);hide(i,command.end);
     let cursor=command.end;
-    if(command.name==='verb'||command.name==='lstinline') {
+    if(command.name==='verb'||command.name==='Verb'||command.name==='lstinline'||command.name==='mintinline') {
+      while(source[cursor]===' '||source[cursor]==='\t')cursor++;
+      if(command.name!=='verb'&&source[cursor]==='[') {
+        const optEnd=groupEnd(source,cursor);
+        hide(cursor,optEnd);cursor=optEnd;
+        while(source[cursor]===' '||source[cursor]==='\t')cursor++;
+      }
+      if(command.name==='mintinline'&&source[cursor]==='{') {
+        const langEnd=groupEnd(source,cursor);
+        hide(cursor,langEnd);cursor=langEnd;
+        while(source[cursor]===' '||source[cursor]==='\t')cursor++;
+      }
       const separator=source[cursor];
-      if(separator&&!/\s/.test(separator)){const end=source.indexOf(separator,cursor+1);hide(cursor,end<0?source.length:end+1);}
+      if((command.name==='lstinline'||command.name==='mintinline')&&separator==='{') {
+        const end=literalBraceEnd(source,cursor);
+        hide(cursor,end);
+        i=Math.max(i,end-1);
+        continue;
+      }
+      if(separator&&!/\s/.test(separator)) {
+        const close=source.indexOf(separator,cursor+1),lf=source.indexOf('\n',cursor+1),cr=source.indexOf('\r',cursor+1);
+        const lineEnd=cr>=0&&lf>=0?Math.min(cr,lf):cr>=0?cr:lf;
+        const end=close>=0&&(lineEnd<0||close<lineEnd)?close+1:lineEnd<0?source.length:lineEnd;
+        hide(cursor,end);
+        i=Math.max(i,end-1);
+        continue;
+      }
+      i=Math.max(i,cursor-1);
       continue;
     }
     // Overlay specifications and generic optional parameters are setup, not

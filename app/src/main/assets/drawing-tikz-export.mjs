@@ -20,22 +20,59 @@ const num = v => {
   return Object.is(n, -0) ? '0' : String(n);
 };
 
+const TEX_TEXT_ESCAPES = {
+  '\\': '\\textbackslash{}',
+  '#': '\\#',
+  '$': '\\$',
+  '%': '\\%',
+  '&': '\\&',
+  '_': '\\_',
+  '{': '\\{',
+  '}': '\\}',
+  '^': '\\textasciicircum{}',
+  '~': '\\textasciitilde{}',
+};
+
 function escapeTexText(text) {
   return String(text || '')
-    .replace(/\\/g, '\\textbackslash{}')
-    .replace(/([#$%&_{}])/g, '\\$1')
-    .replace(/\^/g, '\\textasciicircum{}')
-    .replace(/~/g, '\\textasciitilde{}')
+    .replace(/[\\#$%&_{}^~]/g, ch => TEX_TEXT_ESCAPES[ch])
+    .replace(/\r?\n(?=\[)/g, '\\\\{}')
     .replace(/\r?\n/g, '\\\\');
 }
 
+function isEscapedAt(text, index) {
+  let backslashes = 0;
+  for (let i = index - 1; i >= 0 && text[i] === '\\'; i--) backslashes++;
+  return backslashes % 2 === 1;
+}
+
+function stripUnescapedTexComments(text) {
+  return String(text || '').split(/\r?\n/).map(line => {
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '%' && !isEscapedAt(line, i)) return line.slice(0, i);
+    }
+    return line;
+  }).join('\n');
+}
+
 function stripMathDelimiters(raw) {
-  const s = String(raw || '').trim();
-  if (s.startsWith('$$') && s.endsWith('$$') && s.length > 4) return `\\displaystyle ${s.slice(2, -2).trim()}`;
-  if (s.startsWith('\\[') && s.endsWith('\\]') && s.length > 4) return `\\displaystyle ${s.slice(2, -2).trim()}`;
-  if (s.startsWith('\\(') && s.endsWith('\\)') && s.length > 4) return s.slice(2, -2).trim();
-  if (s.startsWith('$') && s.endsWith('$') && s.length > 2) return s.slice(1, -1).trim();
-  return s;
+  let s = stripUnescapedTexComments(raw).replace(/\r?\n[ \t]*\r?\n+/g, ' ').trim();
+  let display = false;
+  if (s.startsWith('$$') && s.endsWith('$$') && s.length > 4 && !isEscapedAt(s, s.length - 2)) {
+    s = s.slice(2, -2).trim();
+    display = true;
+  } else if (s.startsWith('\\[') && s.endsWith('\\]') && s.length > 4 && !isEscapedAt(s, s.length - 2)) {
+    s = s.slice(2, -2).trim();
+    display = true;
+  } else if (s.startsWith('\\(') && s.endsWith('\\)') && s.length > 4 && !isEscapedAt(s, s.length - 2)) {
+    s = s.slice(2, -2).trim();
+  } else if (s.startsWith('$') && s.endsWith('$') && s.length > 2 && !isEscapedAt(s, s.length - 1)) {
+    s = s.slice(1, -1).trim();
+  }
+  if (!s) return '';
+  s = s.replace(/\r?\n/g, ' ');
+  if (isEscapedAt(s, s.length)) s += ' ';
+  return display ? `\\displaystyle ${s}` : s;
 }
 
 function tikzDashOption(lineStyle) {
@@ -94,7 +131,8 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
   const ppcm = Math.max(10, Math.min(200, Number(pixelsPerCm) || 50));
   const visibleLayers = drawingLayers(project).filter(l => l.visible !== false);
   const visibleIds = new Set(visibleLayers.map(l => l.id));
-  const visibleItems = project.items.filter(item => visibleIds.has(item.layerId || 'layer-1') && item.type !== 'eraser');
+  const allVisibleItems = project.items.filter(item => visibleIds.has(item.layerId || 'layer-1'));
+  const visibleItems = allVisibleItems.filter(item => item.type !== 'eraser');
 
   // Compute logical bounds
   let minX = 0, minY = 0, maxX = project.width, maxY = project.height;
@@ -117,6 +155,14 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
   const originX = minX;
   const originY = maxY; // Flip Y so +Y goes up in TikZ
   const toXY = (px, py) => ({ x: (px - originX) / ppcm, y: (originY - py) / ppcm });
+  const polyToTikzCycle = pts => pts.map((pt, idx) => {
+    const p = toXY(pt.x, pt.y);
+    return `${idx ? '-- ' : ''}(${num(p.x)},${num(p.y)})`;
+  }).join(' ') + ' -- cycle';
+  const outerPad = Math.max(project.width, project.height, maxX - minX, maxY - minY, 200) * 0.5 + 100;
+  const outerBL = toXY(Math.min(0, minX) - outerPad, Math.max(project.height, maxY) + outerPad);
+  const outerTR = toXY(Math.max(project.width, maxX) + outerPad, Math.min(0, minY) - outerPad);
+  const outerRectExpr = `(${num(outerBL.x)},${num(outerBL.y)}) rectangle (${num(outerTR.x)},${num(outerTR.y)})`;
 
   // Deduplicated HTML color table
   const colorMap = new Map();
@@ -137,11 +183,60 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
   const diagnostics = [];
 
   for (const layer of visibleLayers) {
-    const layerItems = visibleItems.filter(item => (item.layerId || 'layer-1') === layer.id);
-    if (!layerItems.length) continue;
-    bodyLines.push(`  % Layer: ${layer.name.replace(/[\r\n%]/g, ' ')}`);
+    const layerItems = allVisibleItems.filter(item => (item.layerId || 'layer-1') === layer.id);
+    if (!layerItems.some(item => item.type !== 'eraser')) continue;
+    let layerBuf = [];
+
+    const pushItemLines = (lines, item, rotCenter = null) => {
+      let wrapped = lines;
+      if (rotCenter) {
+        wrapped = [
+          `  \\begin{scope}[rotate around={${num(-item.rotation)}:(${num(rotCenter.x)},${num(rotCenter.y)})}]`,
+          ...wrapped.map(l => '  ' + l),
+          '  \\end{scope}',
+        ];
+      }
+      if (Array.isArray(item.clip) && item.clip.length >= 3) {
+        wrapped = [
+          '  \\begin{scope}',
+          `    \\clip ${polyToTikzCycle(item.clip)};`,
+          ...wrapped.map(l => '  ' + l),
+          '  \\end{scope}',
+        ];
+      }
+      for (const l of wrapped) layerBuf.push(l);
+    };
 
     for (const item of layerItems) {
+      if (item.type === 'eraser') {
+        if (!layerBuf.length || !Array.isArray(item.points) || !item.points.length) continue;
+        if (item.closed && item.points.length >= 3) {
+          layerBuf = [
+            '  \\begin{scope}',
+            `    \\clip[overlay, even odd rule] ${outerRectExpr} ${polyToTikzCycle(item.points)};`,
+            ...layerBuf.map(l => '  ' + l),
+            '  \\end{scope}',
+          ];
+        } else {
+          const eStyle = drawingStrokeStyle(item);
+          const eLwPt = Math.max(0.4, eStyle.lineWidth * 0.72);
+          if (item.points.length === 1) {
+            const p = toXY(item.points[0].x, item.points[0].y);
+            layerBuf.push(`  \\fill[white] (${num(p.x)},${num(p.y)}) circle (${num(eLwPt / 2)}pt);`);
+          } else {
+            const cmds = item.smooth && item.points.length >= 3
+              ? smoothPenCommands(item.points)
+              : item.points.map((pt, idx) => ({ op: idx ? 'L' : 'M', x: pt.x, y: pt.y }));
+            for (const sp of commandsToTikzPath(cmds, toXY)) {
+              layerBuf.push(`  \\draw[draw=white, line width=${num(eLwPt)}pt, line cap=round, line join=round] ${sp};`);
+            }
+          }
+          const eraserDiag = 'Freehand eraser strokes are approximated with white knockout strokes in TikZ; use SVG or PDF for true transparent erasing.';
+          if (!diagnostics.includes(eraserDiag)) diagnostics.push(eraserDiag);
+        }
+        continue;
+      }
+
       if (item.type === 'fill' || item.type === 'image') {
         if (!diagnostics.includes('Raster image / flood-fill layers are omitted in TikZ code; use SVG or PDF to include them.')) {
           diagnostics.push('Raster image / flood-fill layers are omitted in TikZ code; use SVG or PDF to include them.');
@@ -164,7 +259,8 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
         const scale = Math.round((item.fontSize / 16) * 100) / 100;
         if (Math.abs(scale - 1) > 0.08) opts.push(`scale=${num(scale)}`);
         const mathTex = stripMathDelimiters(item.latex);
-        bodyLines.push(`  \\node[${opts.join(', ')}] at (${num(p.x)},${num(p.y)}) {$${mathTex}$};`);
+        const mathBody = mathTex ? `$${mathTex}$` : '';
+        pushItemLines([`  \\node[${opts.join(', ')}] at (${num(p.x)},${num(p.y)}) {${mathBody}};`], item);
         continue;
       }
 
@@ -174,7 +270,7 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
         const opts = [`text=${ink}`, 'align=left', 'inner sep=1pt'];
         if (item.rotation) opts.push(`rotate=${num(-item.rotation)}`);
         if (style.alpha < 0.999) opts.push(`opacity=${num(style.alpha)}`);
-        bodyLines.push(`  \\node[${opts.join(', ')}] at (${num(p.x)},${num(p.y)}) {${escapeTexText(item.text)}};`);
+        pushItemLines([`  \\node[${opts.join(', ')}] at (${num(p.x)},${num(p.y)}) {${escapeTexText(item.text)}};`], item);
         continue;
       }
 
@@ -182,31 +278,25 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
         const b = rawDrawingBounds(item);
         return b ? toXY(b.x + b.width / 2, b.y + b.height / 2) : null;
       })() : null;
-      const pushRotated = (lines) => {
-        if (rotCenter) {
-          bodyLines.push(`  \\begin{scope}[rotate around={${num(-item.rotation)}:(${num(rotCenter.x)},${num(rotCenter.y)})}]`);
-          for (const l of lines) bodyLines.push('  ' + l);
-          bodyLines.push('  \\end{scope}');
-        } else {
-          for (const l of lines) bodyLines.push(l);
-        }
-      };
+      const pushRotated = lines => pushItemLines(lines, item, rotCenter);
 
       const baseOpts = [`draw=${ink}`, `line width=${num(lwPt)}pt`, 'line cap=round', 'line join=round'];
       if (dash) baseOpts.push(dash);
       if (style.alpha < 0.999) baseOpts.push(`draw opacity=${num(style.alpha)}`);
+      const drawOp = style.alpha < 0.999 ? `, draw opacity=${num(style.alpha)}` : '';
+      const fillOp = style.alpha < 0.999 ? `, fill opacity=${num(style.alpha)}` : '';
 
       if (item.type === 'pen') {
         if (item.points.length === 1) {
           const p = toXY(item.points[0].x, item.points[0].y);
-          bodyLines.push(`  \\fill[${ink}] (${num(p.x)},${num(p.y)}) circle (${num(lwPt / 2)}pt);`);
+          pushItemLines([`  \\fill[${ink}${fillOp}] (${num(p.x)},${num(p.y)}) circle (${num(lwPt / 2)}pt);`], item);
           continue;
         }
         const cmds = item.smooth && item.points.length >= 3
           ? smoothPenCommands(item.points)
           : item.points.map((pt, idx) => ({ op: idx ? 'L' : 'M', x: pt.x, y: pt.y }));
         const subPaths = commandsToTikzPath(cmds, toXY);
-        for (const sp of subPaths) bodyLines.push(`  \\draw[${baseOpts.join(', ')}] ${sp};`);
+        pushItemLines(subPaths.map(sp => `  \\draw[${baseOpts.join(', ')}] ${sp};`), item);
         continue;
       }
 
@@ -218,12 +308,13 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
         if (sTok || eTok) {
           usesArrowsMeta = true;
           opts.push(`${sTok}-${eTok}`);
+          if (style.alpha < 0.999) opts.push(`fill opacity=${num(style.alpha)}`);
         }
         const lines = [`  \\draw[${opts.join(', ')}] (${num(a.x)},${num(a.y)}) -- (${num(b.x)},${num(b.y)});`];
         if (item.arrowMid && item.arrowMid !== 'none') {
           const midHeads = buildItemArrowheads({ ...item, arrowStart: 'none', arrowEnd: 'none' }, [{ x: item.x1, y: item.y1 }, { x: item.x2, y: item.y2 }], style.lineWidth);
-          for (const h of midHeads.filled) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\fill[${ink}] ${sp};`);
-          for (const h of midHeads.stroked) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt] ${sp};`);
+          for (const h of midHeads.filled) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\fill[${ink}${fillOp}] ${sp};`);
+          for (const h of midHeads.stroked) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt, line cap=round, line join=round${drawOp}] ${sp};`);
         }
         pushRotated(lines);
         continue;
@@ -239,6 +330,7 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
       const drawOpts = [...baseOpts];
       if (geom.hollowWhiteFill) {
         drawOpts.push('fill=white');
+        if (style.alpha < 0.999) drawOpts.push(`fill opacity=${num(style.alpha)}`);
       } else if (hasFill) {
         drawOpts.push(`fill=${colorName(item.fill)}`);
         const effFillOp = style.alpha * fillAlpha;
@@ -300,7 +392,7 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
 
       if (geom.extraPaths?.length) {
         for (const sub of geom.extraPaths) {
-          for (const sp of commandsToTikzPath(sub, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt, line cap=round, line join=round] ${sp};`);
+          for (const sp of commandsToTikzPath(sub, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt, line cap=round, line join=round${drawOp}] ${sp};`);
         }
       }
       if (geom.dashedPaths?.length) {
@@ -310,15 +402,20 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
       }
       if (geom.extraFilled?.length) {
         for (const sub of geom.extraFilled) {
-          for (const sp of commandsToTikzPath(sub, toXY)) lines.push(`  \\fill[${ink}] ${sp};`);
+          for (const sp of commandsToTikzPath(sub, toXY)) lines.push(`  \\fill[${ink}${fillOp}] ${sp};`);
         }
       }
       if (DRAWING_ARROWABLE_TYPES.includes(item.type) && !item.closed && (item.arrowStart || item.arrowEnd || item.arrowMid)) {
         const heads = buildItemArrowheads(item, geom.pathSamples || geom.polyline, style.lineWidth);
-        for (const h of heads.filled) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\fill[${ink}] ${sp};`);
-        for (const h of heads.stroked) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt, line cap=round, line join=round] ${sp};`);
+        for (const h of heads.filled) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\fill[${ink}${fillOp}] ${sp};`);
+        for (const h of heads.stroked) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt, line cap=round, line join=round${drawOp}] ${sp};`);
       }
       pushRotated(lines);
+    }
+
+    if (layerBuf.length) {
+      bodyLines.push(`  % Layer: ${layer.name.replace(/[\r\n%]/g, ' ')}`);
+      for (const l of layerBuf) bodyLines.push(l);
     }
   }
 

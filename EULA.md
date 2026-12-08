@@ -1,7 +1,7 @@
 # AxiomaTeX Software License, Trademark & Distribution Terms
 
 **Effective Date:** December 2026  
-**Software:** AxiomaTeX Desktop Application (Version 1.21.0 and official updates)  
+**Software:** AxiomaTeX Desktop Application (Version 1.21.2 and official updates)  
 **Copyright & Trademark Owner:** Juan Samuel A. Ordonio (`SertackerTex`)  
 **Source Code License:** GNU Affero General Public License, Version 3.0 (`AGPL-3.0-only`) — see [`LICENSE`](LICENSE)  
 **Trademark & Brand Policy:** [`TRADEMARKS.md`](TRADEMARKS.md) & [`BRANDING-LICENSE.txt`](BRANDING-LICENSE.txt)  

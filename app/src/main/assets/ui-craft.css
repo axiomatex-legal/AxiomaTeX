@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AxiomaTeX UI Craft & Presentation Polish Layer (v1.21.0)
+   AxiomaTeX UI Craft & Presentation Polish Layer (v1.21.2)
    Strictly presentation-layer only: derives every hairline, hover/press wash,
    focus ring, and scrollbar thumb dynamically from existing theme CSS tokens
    without altering any base theme palette, syntax highlight color, or feature.
@@ -271,8 +271,8 @@ button:hover {
     transform var(--craft-fast) var(--craft-ease);
 }
 
-/* Graceful theme-derived hover/press fallback for dialogs, viewers & panels (low specificity via :where) */
-:where(
+/* Graceful theme-derived hover/press fallback for dialogs, viewers & panels (specificity (0,1,3) beats dynamically appended (0,1,1) base button rules while staying below dedicated (0,2,x) list/chip hovers & Tiers 2-4) */
+html body :where(
   .modal,
   dialog,
   .local-pdf-viewer,
@@ -304,6 +304,13 @@ button:hover {
   .ap-close,
   .iw-close,
   .lw-close,
+  .as-close,
+  .dp-plotter-close,
+  .nh-heading > button,
+  .document-identity-dialog header button,
+  .embed-dialog-heading button,
+  .research-menu-heading button,
+  .language-heading button,
   [data-close],
   [data-vault-close],
   [data-replay="apply"],
@@ -312,6 +319,7 @@ button:hover {
   [type="submit"],
   [aria-pressed="true"],
   [aria-selected="true"],
+  [aria-current="true"],
   .ap-tabs button,
   .ap-presets > button,
   .ap-reading-card,
@@ -323,7 +331,7 @@ button:hover {
   border-color: var(--craft-border-hover);
 }
 
-:where(
+html body :where(
   .modal,
   dialog,
   .local-pdf-viewer,
@@ -355,6 +363,13 @@ button:hover {
   .ap-close,
   .iw-close,
   .lw-close,
+  .as-close,
+  .dp-plotter-close,
+  .nh-heading > button,
+  .document-identity-dialog header button,
+  .embed-dialog-heading button,
+  .research-menu-heading button,
+  .language-heading button,
   [data-close],
   [data-vault-close],
   [data-replay="apply"],
@@ -363,6 +378,7 @@ button:hover {
   [type="submit"],
   [aria-pressed="true"],
   [aria-selected="true"],
+  [aria-current="true"],
   .ap-tabs button,
   .ap-presets > button,
   .ap-reading-card,
@@ -1121,6 +1137,11 @@ html:root body :is(
   .beamer-rehearsal-dialog select,
   .beamer-slide-list-dialog select,
   .oft-inline-panel select,
+  .local-image-toolbar select,
+  .local-pdf-annotation-toolbar select,
+  .pdf-notebook-filters select,
+  .pdf-highlights-actions select,
+  .language-check-controls select,
   dialog select
 ) {
   background-image: var(--craft-chevron);
@@ -1135,6 +1156,8 @@ html:root body .workspace-pane .drawing-panel :is(
   .dp-prop-group select,
   .dp-export-row select,
   .dp-zoom select,
+  .dp-menu-inline select,
+  .dp-math-options select,
   .dp-plotter-dialog select
 ) {
   background-image: var(--craft-chevron);
@@ -1886,7 +1909,14 @@ html:root body :is(
   .shortcut-manager-dialog header button,
   .shortcut-footnote-dialog header button,
   [data-close],
-  [data-vault-close]
+  [data-vault-close],
+  .as-close,
+  .dp-plotter-close,
+  .nh-heading > button,
+  .document-identity-dialog header button,
+  .embed-dialog-heading button,
+  .research-menu-heading button,
+  .language-heading button
 ):hover {
   background-color: var(--craft-hover-wash);
 }
@@ -1901,7 +1931,14 @@ html:root body :is(
   .shortcut-manager-dialog header button,
   .shortcut-footnote-dialog header button,
   [data-close],
-  [data-vault-close]
+  [data-vault-close],
+  .as-close,
+  .dp-plotter-close,
+  .nh-heading > button,
+  .document-identity-dialog header button,
+  .embed-dialog-heading button,
+  .research-menu-heading button,
+  .language-heading button
 ):active {
   background-color: var(--craft-active-wash);
   transform: translateY(0.5px);

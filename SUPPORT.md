@@ -1,6 +1,6 @@
 # AxiomaTeX Customer Support & Operations Guide
 
-**Product:** AxiomaTeX 1.21.0 (Official Windows x64 Build — GNU AGPL-3.0)  
+**Product:** AxiomaTeX 1.21.2 (Official Windows x64 Build — GNU AGPL-3.0)  
 **Author & Publisher:** Juan Samuel A. Ordonio (`SertackerTex`)  
 **Official Public Source Repository:** https://github.com/axiomatex-legal/AxiomaTeX  
 **Trademark Policy:** https://axiomatex-legal.github.io/axiomatex-legal/TRADEMARKS  
@@ -32,13 +32,13 @@
    - **Switching from the standalone `.exe` installer to Microsoft Store?** Click **Your vaults → Open a folder** and choose your existing vault folder on disk (or restore a portable `.json` backup via **Settings & export → Import notes**).
    - **Before uninstalling the Microsoft Store edition:** Keep vaults in regular user folders (such as `Documents`) and export a portable backup via **Settings & export → Back up all notes**, because Windows clears an MSIX app's private `LocalCache` directory upon uninstall.
 
-### Direct Windows Installer (`AxiomaTeX-Setup-1.21.0-x64.exe`)
-1. Extract `AxiomaTeX-Windows-Installer-1.21.0.zip` to a local folder.
+### Direct Windows Installer (`AxiomaTeX-Setup-1.21.2-x64.exe`)
+1. Extract `AxiomaTeX-Windows-Installer-1.21.2.zip` to a local folder.
 2. Close any running AxiomaTeX window.
-3. Run `AxiomaTeX-Setup-1.21.0-x64.exe` under your regular Windows user account (no administrator elevation required).
+3. Run `AxiomaTeX-Setup-1.21.2-x64.exe` under your regular Windows user account (no administrator elevation required).
 4. Optional integrity check in PowerShell before installing:
    ```powershell
-   Get-FileHash .\AxiomaTeX-Setup-1.21.0-x64.exe -Algorithm SHA256
+   Get-FileHash .\AxiomaTeX-Setup-1.21.2-x64.exe -Algorithm SHA256
    ```
    Compare the output hash against `SHA256SUMS.txt` included in the installer archive.
 
@@ -86,6 +86,6 @@ For technical support on official builds published by Juan Samuel A. Ordonio (`S
 - **Corresponding Source & Compliance Releases (AGPL-3.0 §6(d)):** https://github.com/axiomatex-legal/AxiomaTeX/releases and https://github.com/axiomatex-legal/axiomatex-legal/releases
 
 To help us resolve technical issues quickly, please include:
-1. Your AxiomaTeX version (`1.21.0`, shown under **Settings & export → About AxiomaTeX**) and edition (**Microsoft Store** or **Standalone Installer**).
+1. Your AxiomaTeX version (`1.21.2`, shown under **Settings & export → About AxiomaTeX**) and edition (**Microsoft Store** or **Standalone Installer**).
 2. Your Windows 10 or Windows 11 build version.
 3. The workspace mode (**Note Taking**, **Beamer**, or **Render**), the active compiler (**PDFLaTeX**, **XeLaTeX**, **LuaLaTeX**, or **TeXyoN**), and, if compilation-related, the text shown under **Details** in the compiler banner (you never need to send private notes).

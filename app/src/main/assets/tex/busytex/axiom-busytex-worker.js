@@ -22,15 +22,36 @@ function extractRawTexLog(result) {
   if (Array.isArray(result?.logs) && result.logs.length) {
     const isTex = entry => {
       const cmd = String(entry?.cmd || '');
-      return !cmd.startsWith('bibtex') && !cmd.startsWith('makeindex') && !cmd.startsWith('xdvipdfmx');
+      return !cmd.startsWith('bibtex') && !cmd.startsWith('biber') && !cmd.startsWith('makeindex') && !cmd.startsWith('xdvipdfmx');
     };
+    const combineEntryText = (entry, preferTexLog) => {
+      if (preferTexLog && typeof entry?.log === 'string' && entry.log.trim()) return entry.log;
+      const seen = new Set();
+      const parts = [];
+      for (const raw of [entry?.stderr, entry?.log, entry?.stdout]) {
+        if (typeof raw !== 'string') continue;
+        const trimmed = raw.trim();
+        if (!trimmed || seen.has(trimmed)) continue;
+        seen.add(trimmed);
+        parts.push(trimmed);
+      }
+      return parts.join('\n');
+    };
+    // Prioritize the last failing step so xdvipdfmx / bibtex8 / biber / makeindex
+    // fatal errors are never masked by an earlier passing TeX log.
+    for (let i = result.logs.length - 1; i >= 0; i--) {
+      const entry = result.logs[i];
+      if (entry && Number.isFinite(Number(entry.exit_code)) && Number(entry.exit_code) !== 0) {
+        const text = combineEntryText(entry, isTex(entry));
+        if (text) return text;
+      }
+    }
     for (let i = result.logs.length - 1; i >= 0; i--) {
       const entry = result.logs[i];
       if (isTex(entry) && typeof entry.log === 'string' && entry.log.trim()) return entry.log;
     }
     for (let i = result.logs.length - 1; i >= 0; i--) {
-      const entry = result.logs[i];
-      const text = [entry?.log, entry?.stdout, entry?.stderr].filter(Boolean).join('\n').trim();
+      const text = combineEntryText(result.logs[i], false);
       if (text) return text;
     }
   }

@@ -91,7 +91,7 @@ class BuildInputFreezeTests(unittest.TestCase):
             self.verify()
 
     def test_source_packaging_checks_the_additional_build_input_manifest(self):
-        for name in ('CONTRIBUTING.md', '.gitignore', 'EULA.md', 'PRIVACY-POLICY.md', 'SUPPORT.md', 'README.md', 'VALIDATION.md', 'READING-PRESETS.md', 'WINDOWS-BUILD.md', 'INSTALLER-SHA256.txt'):
+        for name in ('CONTRIBUTING.md', '.gitignore', '.gitattributes', 'EULA.md', 'PRIVACY-POLICY.md', 'SUPPORT.md', 'README.md', 'VALIDATION.md', 'READING-PRESETS.md', 'WINDOWS-BUILD.md', 'INSTALLER-SHA256.txt'):
             (self.original / name).write_text('Fixture documentation')
         for name in ('tests', 'third-party', 'docs'):
             (self.original / name).mkdir(exist_ok=True)
@@ -123,6 +123,7 @@ class BuildInputFreezeTests(unittest.TestCase):
         self.assertEqual(valid.returncode, 0, valid.stderr)
         self.assertEqual(json.loads(valid.stdout)['matchedBuildInputs'], len(self.inputs))
         with zipfile.ZipFile(Path(self.temp.name) / 'fixture-source.zip') as archive:
+            self.assertIn('AxiomaTeX-Source-1.0.0/.gitattributes', archive.namelist())
             self.assertEqual(archive.read('AxiomaTeX-Source-1.0.0/docs/RELEASE-1.18.md'), b'Fixture release guide\n')
             self.assertEqual(archive.read('AxiomaTeX-Source-1.0.0/docs/imports/compatibility.md'), b'Fixture import guide\n')
             for name in excluded:

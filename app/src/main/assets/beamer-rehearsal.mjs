@@ -23,7 +23,7 @@ export function createBeamerRehearsal({session,store,onError=()=>{},timer=new Re
  }
  const unsubscribe=session.subscribe(event=>{
   if(!current())return;
-  if(['source','status','compiled'].includes(event.type)&&timer.sourceChanged(session.signature)){if(timer.phase==='paused')checkpoint();else emit();}
+  if(['source','frame-body','status','compiled'].includes(event.type)&&timer.sourceChanged(session.signature)){if(timer.phase==='paused')checkpoint();else emit();}
   // A later ordinary vault save also persists an earlier failed rehearsal save.
   if(event.type==='saved'&&event.saved!==false&&(event.saved===true||event.origin===undefined)&&!saving&&pending&&session.note.beamerRehearsal===pending&&!store.error){pending=null;lastError='';timer.markSaved();emit();}
  });

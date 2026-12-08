@@ -80,9 +80,6 @@ test('66.2: zero contradictory proprietary or reverse-engineering bans remain ac
     'README.md',
     'WINDOWS-BUILD.md',
     'docs/RELEASE-1.21.md',
-    'docs/COMMERCIAL-DISTRIBUTION-GUIDE.md',
-    'docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md',
-    'docs/PATH-A-GITHUB-AND-MICROSOFT-STORE-GUIDE.md',
     'app/src/main/assets/index.html',
     'app/src/main/assets/THIRD-PARTY-NOTICES.txt',
     'tools/package-installer.py',
@@ -139,6 +136,18 @@ test('66.3: TRADEMARKS.md, BRANDING-LICENSE.txt, CONTRIBUTING.md, and .gitignore
   assert.match(gitignore, /^node_modules\/$/m);
   assert.match(gitignore, /^dist\/$/m);
   assert.match(gitignore, /^\*\.pfx$/m);
+  for (const rule of [
+    'GEMINI.md',
+    'HANDOFF.md',
+    'docs/*-SUBMISSION-GUIDE*.md',
+    'docs/*-DISTRIBUTION-GUIDE*.md',
+    'docs/*-PUBLISHING-GUIDE*.md',
+    'docs/*-UPDATE-GUIDE*.md',
+    'docs/*-PUBLISHER-GUIDE*.md',
+    'docs/PATH-A-*.md',
+  ]) {
+    assert.ok(gitignore.split(/\r?\n/).includes(rule), `.gitignore missing private-guide exclusion rule: ${rule}`);
+  }
 });
 
 // ============================================================================
@@ -163,39 +172,49 @@ test('66.4: docs/MICROSOFT-STORE-EULA.md fits Partner Center 10,000-char box, ov
 });
 
 // ============================================================================
-// Group 66.5 — Complete Hold-My-Hand Guide Coverage
+// Group 66.5 — Private Publisher Guide Exclusion & Public Repo Hygiene
 // ============================================================================
 
-test('66.5: docs/PATH-A-GITHUB-AND-MICROSOFT-STORE-GUIDE.md covers GitHub, IPOPHL Class 9, and all 6 Partner Center sections cleanly', () => {
-  const guide = read('docs/PATH-A-GITHUB-AND-MICROSOFT-STORE-GUIDE.md');
-  for (const token of [
-    'axiomatex-legal',
-    'https://github.com/axiomatex-legal/AxiomaTeX',
-    'GitHub Desktop',
-    'index.md',
-    'AGPL-3.0 license',
-    'IPOPHL',
-    'eTMfile',
-    'Small Entity',
-    'Class 9',
-    '9PP5FSXBRDJL',
-    'Pricing and availability',
-    '$19.99 USD',
-    'Properties',
-    'Age ratings',
-    'Packages',
-    '11/27/2026',
-    'Store listings',
-    '01-Note-Taking-and-Concept-Map.png',
-    'AxiomaTeX-Store-BoxArt-1080x1080.png',
-    'AxiomaTeX-Store-Poster-720x1080.png',
-    'Additional license terms',
-    'Submission options',
-    'Additional Testing Information',
-    'Policy 11.2',
-    'runFullTrust',
-    'Submit for certification',
-  ]) {
-    assert.ok(guide.includes(token), `PATH-A guide missing required walkthrough section/token: ${token}`);
+test('66.5: internal publisher/submission/distribution guides stay outside public docs/, public links, and source packaging', () => {
+  const privateGuides = [
+    'docs/PATH-A-GITHUB-AND-MICROSOFT-STORE-GUIDE.md',
+    'docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md',
+    'docs/COMMERCIAL-DISTRIBUTION-GUIDE.md',
+  ];
+  for (const rel of privateGuides) {
+    assert.equal(fs.existsSync(path.join(ROOT, rel)), false, `Internal publisher guide must not live in public workspace: ${rel}`);
   }
+
+  // Public Store EULA must remain in docs/, while no internal publisher/walkthrough guide pattern may enter docs/
+  assert.equal(fs.existsSync(path.join(ROOT, 'docs/MICROSOFT-STORE-EULA.md')), true, 'Public docs/MICROSOFT-STORE-EULA.md must remain in docs/');
+  const internalGuidePattern = /^(?:PATH-A-.*|.*-(?:SUBMISSION|DISTRIBUTION|PUBLISHING|UPDATE|PUBLISHER)-GUIDE.*)\.md$/i;
+  const walkDocs = dir => {
+    const out = [];
+    for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkDocs(full));
+      else if (entry.isFile()) out.push(full);
+    }
+    return out;
+  };
+  for (const file of walkDocs(path.join(ROOT, 'docs'))) {
+    const base = path.basename(file);
+    assert.equal(
+      internalGuidePattern.test(base),
+      false,
+      `Internal publisher guide must stay in private local E:\\AxiomaTeX\\Publisher-Guides\\, not public docs/: ${path.relative(ROOT, file)}`
+    );
+  }
+
+  // Public docs must not contain dangling references to moved private guides
+  for (const rel of ['README.md', 'WINDOWS-BUILD.md', 'VALIDATION.md', 'docs/RELEASE-1.21.md']) {
+    const text = read(rel);
+    for (const moved of privateGuides) {
+      assert.equal(text.includes(moved), false, `Dangling private guide reference (${moved}) found in public doc ${rel}`);
+    }
+  }
+
+  // Source packaging script also defends against sweeping up internal publisher guides
+  const packageSourcePy = read('tools/package-source.py');
+  assert.match(packageSourcePy, /internal_publisher_guide/);
 });

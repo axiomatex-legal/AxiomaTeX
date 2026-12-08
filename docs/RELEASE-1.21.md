@@ -10,7 +10,7 @@ not rewritten.
 The existing editor, parser, PDFLaTeX engine, workspace and pane controllers,
 routing, native bridge, error handling, and vault format remain in use. This
 guide covers the core `1.21` Live navigation and scrolling repairs; subsequent
-`1.21.0` commercial enhancements—including the intentional retirement of
+`1.21.x` commercial enhancements—including the intentional retirement of
 cross-note shared LaTeX preamble inheritance in favor of per-note isolation and
 vault `.sty` files, multi-file Render trees, LaTeX Suite snippets, Open Image,
 UI Craft hardening, and per-note multi-compiler selection (`PDFLaTeX`,
@@ -156,12 +156,20 @@ The tests establish the behavior of the supplied example and the recorded
 regressions; they are not a proof of exact per-glyph correspondence for every
 possible LaTeX package and macro.
 
+## Stability & reliability fixes in 1.21.2
+
+Version `1.21.2` delivers a full-codebase architecture audit hardening pass (`v67`–`v70`) across all workspace modes, compilers, and packaging pipelines without breaking existing user workflows or vaults:
+
+- **TeX compilers & live preview:** Eliminated wedged TeXyoN worker hangs, cross-note live raster corruption, aborted-pass `ImageBitmap` retention, and BusyTeX worker lifecycle races / 50–100 MB bundle buffer retention; fixed TeX Live 2026 download status/cancel state, `xdvipdfmx`/`bibtex8` error surfacing, multi-line `fontspec`/Lua/`polyglossia` preamble sanitization for Live previews, and TeX 79-column wrapped error paths.
+- **Workspace, editor & UI polish:** Fixed deleting the last ordinary note alongside PDF/Render/Beamer documents, Focus Mode reveal/dismiss & mouse-click focus cleanup, multi-pane movement skipping minimized panes, local PDF pane duplication & Render subfile PDF synchronization, IME-safe title `Enter` & equation preview handling, vault backup compact fallback, `CraftSelect` keyboard/resize behavior, `GraphView` reduced-motion/zoom convergence, and CSS Tier 1 hover specificity & dark-mode error contrast.
+- **Beamer, Render, Figure Studio, PDF & desktop persistence:** Hardened Beamer `<overlay>`/`fragile`/Rehearsal/deck-title handling, Render file-tree folder remapping & async vault-token guards, Figure Studio `liveStyleBase` scoping, layer-scoped Z-ordering, `Ctrl+A`/clipboard/polyline/uniform resize/TikZ opacity & eraser cutout export, local image/PDF viewer concurrent-open cleanup, desktop preamble inheritance sync, symlink/junction `.md` imports, and `ctimeNs`-aware project-file stat caching.
+
 ## Install or update
 
 1. Close AxiomaTeX. The existing **Back up all notes** command can save a portable
    copy before updating.
-2. Extract `AxiomaTeX-Windows-Installer-1.21.0.zip`.
-3. Run `AxiomaTeX-Setup-1.21.0-x64.exe` for the same Windows user as the existing
+2. Extract `AxiomaTeX-Windows-Installer-1.21.2.zip`.
+3. Run `AxiomaTeX-Setup-1.21.2-x64.exe` for the same Windows user as the existing
    installation.
 4. Reopen the note and use Live normally. No source conversion or special option
    is required for the repairs.
@@ -170,4 +178,4 @@ The application ID, upgrade identity, and note-data location remain unchanged.
 AxiomaTeX source code is licensed under **GNU AGPL-3.0** (`LICENSE`), while the `AxiomaTeX` and `SertackerTex` names, icons, and brand assets remain exclusive trademarks governed by `TRADEMARKS.md` and `BRANDING-LICENSE.txt` (see also `EULA.md`, `PRIVACY-POLICY.md`, and `SUPPORT.md`).
 
 For Microsoft Store installations, packages are signed and updated automatically by Microsoft Store. Standalone `.exe` builds built prior to Authenticode signing are extracted and checked
-against the frozen production inputs and pinned runtime; see `VALIDATION.md` and `docs/COMMERCIAL-DISTRIBUTION-GUIDE.md`.
+against the frozen production inputs and pinned runtime; see `VALIDATION.md` and `WINDOWS-BUILD.md`.

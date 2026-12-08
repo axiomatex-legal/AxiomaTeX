@@ -71,6 +71,7 @@ export function createTexyonLivePreview({
   let destroyed = false;
   let mounted = false;
   let sessionRev = 0;
+  let frameRev = 0;
   let hydrateRev = 0;
   let tailTimer = null;
   let rafScroll = 0;
@@ -86,13 +87,17 @@ export function createTexyonLivePreview({
   const visibleSet = new Set();
   const records = []; // index 0..pageCount-1
   const pendingRasterPages = new Set();
-  let rasterInFlight = false;
+  let activeRasterPump = null;
+
+  function hasCurrentRasterPump() {
+    return Boolean(activeRasterPump && activeRasterPump.rev === sessionRev && activeRasterPump.fRev === frameRev);
+  }
 
   function dpr() {
     return Math.min(2, Math.max(1, Number(win.devicePixelRatio) || 1));
   }
 
-  function clearTextLayer(record) {
+  function clearTextLayer(record, { keepPromise = false } = {}) {
     if (!record) return;
     if (record.layer) {
       try { record.layer.cancel(); } catch {}
@@ -100,7 +105,7 @@ export function createTexyonLivePreview({
       record.layer = null;
     }
     record.hydrated = false;
-    record.hydratePromise = null;
+    if (!keepPromise) record.hydratePromise = null;
     record.textLayer.replaceChildren();
     record.textLayer.style.removeProperty('width');
     record.textLayer.style.removeProperty('height');
@@ -317,18 +322,22 @@ export function createTexyonLivePreview({
         pendingRasterPages.add(idx);
       }
     }
-    if (pendingRasterPages.size && !rasterInFlight) {
+    if (pendingRasterPages.size && !hasCurrentRasterPump()) {
       void pumpRasters();
     }
   }
 
   async function pumpRasters() {
-    if (rasterInFlight || destroyed || !mounted || !activeSlotKey) return;
-    rasterInFlight = true;
+    if (destroyed || !mounted || !activeSlotKey || hasCurrentRasterPump()) return;
     const rev = sessionRev;
+    const fRev = frameRev;
     const slotKey = activeSlotKey;
+    const token = activeCompileToken;
+    const pumpToken = { rev, fRev };
+    activeRasterPump = pumpToken;
+    const isCurrentFrame = () => !destroyed && mounted && rev === sessionRev && fRev === frameRev && activeSlotKey === slotKey && activeCompileToken === token;
     try {
-      while (!destroyed && mounted && rev === sessionRev && pendingRasterPages.size) {
+      while (isCurrentFrame() && pendingRasterPages.size) {
         const batch = [...pendingRasterPages].filter(i => i >= 0 && i < records.length);
         pendingRasterPages.clear();
         if (!batch.length) break;
@@ -342,11 +351,11 @@ export function createTexyonLivePreview({
           byScale.get(key).indices.push(idx);
         }
         for (const { scale, indices } of byScale.values()) {
-          if (destroyed || !mounted || rev !== sessionRev) break;
+          if (!isCurrentFrame()) break;
           const res = await typesetter.rasterTeXyoNPages(slotKey, indices, scale, {
-            isCurrent: () => !destroyed && mounted && rev === sessionRev,
+            isCurrent: isCurrentFrame,
           });
-          if (destroyed || !mounted || rev !== sessionRev) {
+          if (!isCurrentFrame()) {
             closeTexyonRasters(res?.rasters);
             return;
           }
@@ -365,10 +374,10 @@ export function createTexyonLivePreview({
         }
       }
     } catch (error) {
-      if (!destroyed && mounted && rev === sessionRev) onError(error);
+      if (isCurrentFrame()) onError(error);
     } finally {
-      rasterInFlight = false;
-      if (!destroyed && mounted && rev === sessionRev && pendingRasterPages.size) {
+      if (activeRasterPump === pumpToken) activeRasterPump = null;
+      if (!destroyed && mounted && activeSlotKey && pendingRasterPages.size && !hasCurrentRasterPump()) {
         void pumpRasters();
       }
     }
@@ -379,16 +388,24 @@ export function createTexyonLivePreview({
     tailTimer = null;
     if (destroyed || !mounted || !activeSlotKey) return;
     const rev = sessionRev;
+    const fRev = frameRev;
     const slotKey = activeSlotKey;
+    const token = activeCompileToken;
+    const isCurrentFrame = () => !destroyed && mounted && rev === sessionRev && fRev === frameRev && activeSlotKey === slotKey && activeCompileToken === token;
     tailTimer = setTimeout(async () => {
       tailTimer = null;
-      if (destroyed || !mounted || rev !== sessionRev || activeSlotKey !== slotKey) return;
+      if (!isCurrentFrame()) return;
       try {
         const res = await typesetter.continueTeXyoNTail(slotKey, {
-          isCurrent: () => !destroyed && mounted && rev === sessionRev,
+          isCurrent: isCurrentFrame,
         });
-        if (destroyed || !mounted || rev !== sessionRev) {
+        if (!isCurrentFrame()) {
           closeTexyonRasters(res?.result?.rasters);
+          return;
+        }
+        if (res?.evicted) {
+          closeTexyonRasters(res?.result?.rasters);
+          onEvicted(slotKey);
           return;
         }
         const tail = res?.result;
@@ -452,17 +469,16 @@ export function createTexyonLivePreview({
 
   async function hydrateRecordPage(record, pdf, rev) {
     if (!record || !pdf || record.hydrated || record.hydratePromise) return record?.hydratePromise || null;
-    record.hydratePromise = (async () => {
-      if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
-      const page = await pdf.getPage(record.number);
-      if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) {
-        try { page.cleanup(); } catch {}
-        return null;
-      }
+    if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
+    let settled = false;
+    let promise;
+    promise = (async () => {
+      let page = null;
       try {
+        if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
+        page = await pdf.getPage(record.number);
+        if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
         const natural = page.getViewport({ scale: 1 });
-        const cssScale = activeWidth / Math.max(1, natural.width);
-        const cssViewport = page.getViewport({ scale: cssScale });
         // Populate embedded PDF fonts via getOperatorList before building TextLayer
         // so selectable spans align precisely with TeXyoN's rasterized ink.
         const [content] = await Promise.all([page.getTextContent(), page.getOperatorList()]);
@@ -475,7 +491,11 @@ export function createTexyonLivePreview({
         }
         if (doc.fonts && doc.fonts.status !== 'loaded') await doc.fonts.ready;
         if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) return null;
-        clearTextLayer(record);
+        // Compute viewport from the live activeWidth right before mounting TextLayer
+        // so any rescale() during getTextContent/getOperatorList/fonts.ready is honored.
+        let cssScale = activeWidth / Math.max(1, natural.width);
+        let cssViewport = page.getViewport({ scale: cssScale });
+        clearTextLayer(record, { keepPromise: true });
         const layer = new typesetter.pdfjs.TextLayer({
           textContentSource: content,
           container: record.textLayer,
@@ -489,8 +509,20 @@ export function createTexyonLivePreview({
           activeLayers.delete(layer);
         }
         if (destroyed || !mounted || rev !== hydrateRev || hydratedPdf !== pdf) {
-          clearTextLayer(record);
+          if (record.layer === layer) {
+            clearTextLayer(record, { keepPromise: record.hydratePromise !== promise });
+          }
           return null;
+        }
+        // If rescale() changed activeWidth while layer.render() was awaiting, sync
+        // the newly rendered layer and viewport to the latest width before publishing.
+        const latestScale = activeWidth / Math.max(1, natural.width);
+        if (Math.abs(latestScale - cssScale) > 1e-4) {
+          cssScale = latestScale;
+          cssViewport = page.getViewport({ scale: cssScale });
+          if (typeof layer.update === 'function') {
+            try { layer.update({ viewport: cssViewport }); } catch {}
+          }
         }
         record.hydrated = true;
         record.viewport = cssViewport;
@@ -502,16 +534,18 @@ export function createTexyonLivePreview({
         onPageHydrated(record.view);
         return record.view;
       } catch (error) {
-        if (!isCancelError(error) && !destroyed && mounted && rev === hydrateRev) {
-          clearTextLayer(record);
+        if (!isCancelError(error) && !destroyed && mounted && rev === hydrateRev && record.hydratePromise === promise) {
+          clearTextLayer(record, { keepPromise: true });
         }
         return null;
       } finally {
-        try { page.cleanup(); } catch {}
-        record.hydratePromise = null;
+        settled = true;
+        try { page?.cleanup?.(); } catch {}
+        if (record.hydratePromise === promise) record.hydratePromise = null;
       }
     })();
-    return record.hydratePromise;
+    if (!settled) record.hydratePromise = promise;
+    return promise;
   }
 
   function queueVisibleHydration(extraIndices = []) {
@@ -553,6 +587,8 @@ export function createTexyonLivePreview({
     activeSlotKey = String(preview.slotKey || '');
     activeCompileToken = Number(preview.compileToken) || 0;
     const slotChanged = wasMounted && prevSlotKey !== activeSlotKey;
+    frameRev++;
+    if (slotChanged) sessionRev++;
     activeWidth = width;
     activeContext = context;
     pendingRasterPages.clear();
@@ -595,7 +631,17 @@ export function createTexyonLivePreview({
         rec.view.content = null;
         rec.view.textDivs = [];
         applyRecordGeometry(rec, sizeBp[0], sizeBp[1], width);
-        if (slotChanged || Math.abs(prevW - rec.sizeBp[0]) > 0.1 || Math.abs(prevH - rec.sizeBp[1]) > 0.1 || Math.abs(prevScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
+        if (slotChanged) {
+          rec.painted = false;
+          rec.paintedScale = 0;
+          rec.needsRaster = true;
+          rec.wrapper.dataset.rendered = 'false';
+          rec.wrapper.setAttribute('aria-busy', 'true');
+          if (rec.canvas.width > 0 && rec.canvas.height > 0) {
+            rec.canvas.getContext('2d')?.clearRect(0, 0, rec.canvas.width, rec.canvas.height);
+          }
+          onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
+        } else if (Math.abs(prevW - rec.sizeBp[0]) > 0.1 || Math.abs(prevH - rec.sizeBp[1]) > 0.1 || Math.abs(prevScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
           rec.needsRaster = true;
           onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
         }
@@ -719,6 +765,8 @@ export function createTexyonLivePreview({
 
   function cancel() {
     sessionRev++;
+    frameRev++;
+    activeRasterPump = null;
     clearTimeout(tailTimer);
     tailTimer = null;
     if (rafScroll) {

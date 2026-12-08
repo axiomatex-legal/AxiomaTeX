@@ -35,7 +35,7 @@ def verify(source, node='node'):
     if source.is_dir():
         names = {p.relative_to(source).as_posix() for p in source.rglob('*')
                  if p.is_file() and 'node_modules' not in p.relative_to(source).parts}
-        modules = [(name, (source / name).read_text()) for name in sorted(names) if name.endswith('.mjs')]
+        modules = [(name, (source / name).read_text(encoding='utf-8')) for name in sorted(names) if name.endswith('.mjs')]
     else:
         with zipfile.ZipFile(source) as archive:
             if archive.testzip():
@@ -47,7 +47,7 @@ def verify(source, node='node'):
             modules = [(name, archive.read(prefix + name).decode('utf-8'))
                        for name in sorted(names) if name.endswith('.mjs')]
     parsed = subprocess.run([node, '--experimental-vm-modules', '-e', PARSE_MODULES],
-                            input=json.dumps(modules), capture_output=True, text=True, check=True)
+                            input=json.dumps(modules), capture_output=True, text=True, encoding='utf-8', check=True)
     errors, bare, relative = [], set(), 0
     for module in json.loads(parsed.stdout):
         if 'error' in module:
@@ -81,7 +81,7 @@ def main():
     output = json.dumps(result, indent=2) + '\n'
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(output)
+        args.report.write_text(output, encoding='utf-8')
     print(output, end='')
     return 0 if result['ok'] else 1
 

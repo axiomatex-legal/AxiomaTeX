@@ -175,15 +175,21 @@ class TexEngineManager {
     }
 
     const work = (async () => {
-      await this._ensureSafeDir(this.root);
-      await this._ensureSafeDir(this.busytexDir);
-      const destination = this._dataFilePath();
-      const temp = path.join(this.busytexDir, '.tmp-' + crypto.randomBytes(6).toString('hex') + '.data');
-      const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
-      const requestSignal = AbortSignal.any([controller.signal, timeoutSignal]);
+      let temp = null;
       let handle;
       let reader;
+      const clearActive = () => {
+        if (this._activeDownload === work) this._activeDownload = null;
+        if (this._activeAbort === controller) this._activeAbort = null;
+      };
       try {
+        await this._ensureSafeDir(this.root);
+        await this._ensureSafeDir(this.busytexDir);
+        const destination = this._dataFilePath();
+        temp = path.join(this.busytexDir, '.tmp-' + crypto.randomBytes(6).toString('hex') + '.data');
+        const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
+        const requestSignal = AbortSignal.any([controller.signal, timeoutSignal]);
+
         onProgress?.({ phase: 'connecting', loaded: 0, total: this.dataPack.bytes });
         const response = await this.fetchImpl(this.dataPack.url, { signal: requestSignal, redirect: 'follow' });
         requestSignal.throwIfAborted();
@@ -242,6 +248,7 @@ class TexEngineManager {
         handle = undefined;
 
         await renameWithRetryAsync(temp, destination);
+        temp = null;
         await atomicWriteJson(this._manifestPath(), {
           id: this.dataPack.id,
           fileName: this.dataPack.fileName,
@@ -251,10 +258,24 @@ class TexEngineManager {
           verifiedAt: new Date().toISOString(),
         });
 
+        clearActive();
         onProgress?.({ phase: 'ready', loaded: this.dataPack.bytes, total: this.dataPack.bytes });
         return { ok: true, downloaded: true, ...(await this.status()) };
       } catch (error) {
-        if (reader) await reader.cancel().catch(() => {});
+        if (reader) {
+          await reader.cancel().catch(() => {});
+          try { reader.releaseLock(); } catch {}
+          reader = undefined;
+        }
+        if (handle) {
+          await handle.close().catch(() => {});
+          handle = undefined;
+        }
+        if (temp) {
+          await fsp.unlink(temp).catch(() => {});
+          temp = null;
+        }
+        clearActive();
         const cancelled = controller.signal.aborted;
         const message = cancelled
           ? 'TeX Live 2026 data pack download was cancelled.'
@@ -266,9 +287,8 @@ class TexEngineManager {
       } finally {
         if (reader) try { reader.releaseLock(); } catch {}
         if (handle) await handle.close().catch(() => {});
-        await fsp.unlink(temp).catch(() => {});
-        if (this._activeDownload === work) this._activeDownload = null;
-        if (this._activeAbort === controller) this._activeAbort = null;
+        if (temp) await fsp.unlink(temp).catch(() => {});
+        clearActive();
       }
     })();
 

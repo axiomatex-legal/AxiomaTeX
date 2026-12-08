@@ -10,7 +10,13 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import zipfile
+
+INTERNAL_PUBLISHER_GUIDE_RE = re.compile(
+    r'^(?:PATH-A-.*|.*-(?:SUBMISSION|DISTRIBUTION|PUBLISHING|UPDATE|PUBLISHER)-GUIDE.*)\.md$',
+    re.IGNORECASE,
+)
 
 project = Path(__file__).resolve().parents[1]
 version = json.loads((project / 'package.json').read_text())['version']
@@ -37,7 +43,13 @@ def temporary_package_probe(file):
             or name.startswith('tests/v31-packages/app/failure'))
 
 
-for name in ('LICENSE', 'TRADEMARKS.md', 'BRANDING-LICENSE.txt', 'CONTRIBUTING.md', '.gitignore', 'EULA.md', 'PRIVACY-POLICY.md', 'SUPPORT.md', 'README.md', 'VALIDATION.md', 'READING-PRESETS.md', 'WINDOWS-BUILD.md', 'INSTALLER-SHA256.txt', 'package.json', 'package-lock.json'):
+def internal_publisher_guide(file):
+    """Exclude private local publisher/submission/distribution guides from public source kits."""
+    rel = file.relative_to(project).as_posix()
+    return rel.startswith('docs/') and bool(INTERNAL_PUBLISHER_GUIDE_RE.match(file.name))
+
+
+for name in ('LICENSE', 'TRADEMARKS.md', 'BRANDING-LICENSE.txt', 'CONTRIBUTING.md', '.gitignore', '.gitattributes', 'EULA.md', 'PRIVACY-POLICY.md', 'SUPPORT.md', 'README.md', 'VALIDATION.md', 'READING-PRESETS.md', 'WINDOWS-BUILD.md', 'INSTALLER-SHA256.txt', 'package.json', 'package-lock.json'):
     files.append(project / name)
 for directory in ('app', 'desktop', 'docs', 'third-party', 'tools', 'tests'):
     for current, dirs, names in os.walk(project / directory):
@@ -50,7 +62,7 @@ for directory in ('app', 'desktop', 'docs', 'third-party', 'tools', 'tests'):
                 continue
             if name.startswith(('xvfb','FAIL-')) or name in {'failure.png', 'failure.txt'}:
                 continue
-            if temporary_package_probe(file):
+            if temporary_package_probe(file) or internal_publisher_guide(file):
                 continue
             files.append(file)
 root = f'AxiomaTeX-Source-{version}'

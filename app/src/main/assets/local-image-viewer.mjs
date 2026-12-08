@@ -1205,14 +1205,26 @@ export function createLocalImageViewer({
     img.draggable = false;
 
     let url;
+    let isBlobUrl = false;
     if (typeof URL?.createObjectURL === 'function' && typeof Blob === 'function') {
       url = URL.createObjectURL(new Blob([payload], {type: info.mime}));
       objectUrl = url;
+      isBlobUrl = true;
     } else {
       let binary = '';
       for (let i = 0; i < payload.length; i++) binary += String.fromCharCode(payload[i]);
       url = `data:${info.mime};base64,${btoa(binary)}`;
     }
+    const releaseOwnMedia = () => {
+      img.onload = null;
+      img.onerror = null;
+      img.removeAttribute?.('src');
+      if (isBlobUrl && url) {
+        if (objectUrl === url) objectUrl = null;
+        try { URL.revokeObjectURL(url); } catch {}
+        url = '';
+      }
+    };
 
     const loaded = new Promise((resolve, reject) => {
       let settled = false;
@@ -1238,11 +1250,16 @@ export function createLocalImageViewer({
     try {
       await loaded;
     } catch (err) {
-      revokeObjectUrl();
-      img.removeAttribute?.('src');
+      releaseOwnMedia();
+      if (destroyed || token !== generation) return null;
       throw err;
     }
-    if (destroyed || token !== generation) return null;
+    img.onload = null;
+    img.onerror = null;
+    if (destroyed || token !== generation) {
+      releaseOwnMedia();
+      return null;
+    }
 
     let w = Number(img.naturalWidth) || 0;
     let h = Number(img.naturalHeight) || 0;
@@ -1258,16 +1275,16 @@ export function createLocalImageViewer({
       h = dims.height;
     }
     if (!w || !h) {
-      revokeObjectUrl();
-      img.removeAttribute?.('src');
+      releaseOwnMedia();
+      if (destroyed || token !== generation) return null;
       throw new Error(`Could not determine dimensions of ${info.label} image.`);
     }
     if (info.format !== 'svg') {
       try {
         assertDimensions(w, h);
       } catch (err) {
-        revokeObjectUrl();
-        img.removeAttribute?.('src');
+        releaseOwnMedia();
+        if (destroyed || token !== generation) return null;
         throw err;
       }
     }
@@ -1275,12 +1292,13 @@ export function createLocalImageViewer({
   }
 
   async function open(value) {
+    let token = null;
     try {
       const fileName = String(value?.name || 'Local image').slice(0, 260);
       const bytes = validLocalImageBytes(value?.bytes, fileName);
       const info = detectLocalImageFormat(bytes, fileName);
       closeImage();
-      const token = generation;
+      token = generation;
       imageName = fileName;
       byteLength = bytes.byteLength;
       message('Opening ' + imageName + '…');
@@ -1328,7 +1346,7 @@ export function createLocalImageViewer({
       });
       return true;
     } catch (error) {
-      if (!destroyed) {
+      if (!destroyed && (token === null || token === generation)) {
         const msg = error?.message || String(error);
         if (!mediaNode) renderEmptyState();
         syncToolbarState();

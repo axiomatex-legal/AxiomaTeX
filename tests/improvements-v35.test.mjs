@@ -316,11 +316,13 @@ test('Commercial documentation maintains zero mentions of prohibited competitor 
   const docFiles = [
     'README.md',
     'LICENSE',
+    'TRADEMARKS.md',
+    'CONTRIBUTING.md',
     'EULA.md',
     'PRIVACY-POLICY.md',
     'SUPPORT.md',
     'docs/ENHANCEMENTS-GUIDE.md',
-    'docs/COMMERCIAL-DISTRIBUTION-GUIDE.md',
+    'docs/MICROSOFT-STORE-EULA.md',
   ];
   for (const rel of docFiles) {
     const p = path.join(ROOT, rel);

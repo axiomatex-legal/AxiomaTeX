@@ -1,4 +1,5 @@
 import {uid,now,MAX_NOTES,MAX_VAULT,toBase64,attachmentPaths} from './vault-store.mjs';
+import {sourceLimitError} from './document-limits.mjs';
 import {extractDocumentBody,hasDocumentClass} from './core.mjs';
 import {RENDER_TEMPLATE} from './render-document.mjs';
 import {listVaultProjectFiles,saveVaultProjectFile,deleteVaultProjectFile,styleFileTemplate,includeStyleFileInNote,projectFileUsage} from './project-files.mjs';
@@ -530,7 +531,7 @@ export function resolveRenderAttachmentHints(sourceText,knownAttachments=[]){
   }
   const matched=new Set();
   const src=stripTexComments(sourceText);
-  for(const m of src.matchAll(/\\includegraphics\s*\*?(?:\s*\[[^\]]*\])?\s*\{([^{}]+)\}/g)){
+  for(const m of src.matchAll(/\\includegraphics\s*\*?(?:\s*(?:<[^<>{}\r\n]*>|\[[^\]]*\])){0,3}\s*\{([^{}]+)\}/g)){
     const target=m[1].trim().replace(/^"|"$/g,'').replace(/\\/g,'/').replace(/^\.\/+/,'').replace(/^\/+|\/+$/g,'').toLowerCase();
     const hit=byLower.get(target);
     if(hit)matched.add(hit);
@@ -793,11 +794,12 @@ export function createRenderFileTree({
           if(!/\.[A-Za-z0-9]+$/.test(rawName))rawName+='.'+kind;
           const initialSource=kind==='sty'?styleFileTemplate(rawName):kind==='cls'?`\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesClass{${rawName.replace(/\.cls$/i,'')}}[Custom class]\n\\LoadClass{article}\n`:'@article{sample2026,\n  author = {Author Name},\n  title = {Article Title},\n  journal = {Journal},\n  year = {2026}\n}\n';
           const saved=await saveVaultProjectFile(store,{name:rawName,source:initialSource,defaultExt:kind});
-          if(real()?.info?.token!==token)return;
+          if(disposed||real()?.info?.token!==token)return;
           if(folder)assignFileToRenderFolder(store,'project:'+saved.file.name,folder);
           saveTreeState();
           closeInlineForm();
           await refresh();
+          if(disposed||real()?.info?.token!==token)return;
           onCompile?.();
           onToast(`Created ${saved.file.name}${folder?' in '+folder:''}.`);
           onOpenProjectFile?.(saved.file.name);
@@ -915,7 +917,10 @@ export function createRenderFileTree({
         if(item.kind==='folder'){
           const nextPath=nameInput.value.trim();
           const updated=renameRenderFolder(store,item.path,nextPath,{attachments:getAttachments()});
-          if(selectedFolder===item.path)selectedFolder=updated||'';
+          if(selectedFolder===item.path||selectedFolder.startsWith(item.path+'/')){
+            selectedFolder=updated?updated+selectedFolder.slice(item.path.length):'';
+            updateTargetFolderLabel();
+          }
         }else{
           const nextFolder=normalizeTreeFolderPath(folderSelect.value);
           assignFileToRenderFolder(store,item.key,nextFolder);
@@ -1004,7 +1009,7 @@ export function createRenderFileTree({
     delBtn.onclick=async e=>{
       e.stopPropagation();
       deleteRenderFolder(store,folderNode.path,{attachments:getAttachments()});
-      if(selectedFolder===folderNode.path)selectedFolder='';
+      if(selectedFolder===folderNode.path||selectedFolder.startsWith(folderNode.path+'/'))selectedFolder='';
       updateTargetFolderLabel();saveTreeState();await refresh();
     };
 
@@ -1144,13 +1149,14 @@ export function createRenderFileTree({
         const token=real()?.info?.token;
         try{
           await deleteVaultProjectFile(store,{name:item.name});
-          if(real()?.info?.token!==token)return;
+          if(disposed||real()?.info?.token!==token)return;
           const state=getTreeState();
           delete state.fileFolders[item.key];
           saveTreeState();
           await refresh();
+          if(disposed||real()?.info?.token!==token)return;
           onCompile?.();
-        }catch(err){onToast(err.message||String(err));}
+        }catch(err){if(!disposed)onToast(err.message||String(err));}
       };
       actions.append(delBtn);
     }
@@ -1171,12 +1177,17 @@ export function createRenderFileTree({
 
   async function refresh(){
     if(disposed)return;
+    const token=real()?.info?.token;
     syncVisibility();
     try{
       const listed=await listVaultProjectFiles(store);
+      if(disposed||real()?.info?.token!==token)return;
       projectFilesCache=listed.files||[];
-    }catch{projectFilesCache=[];}
-    if(disposed)return;
+    }catch{
+      if(disposed||real()?.info?.token!==token)return;
+      projectFilesCache=[];
+    }
+    if(disposed||real()?.info?.token!==token)return;
     const state=getTreeState();
     syncVisibility();
 
@@ -1297,50 +1308,68 @@ export function createRenderFileTree({
   uploadInput?.addEventListener('change',async()=>{
     const files=[...(uploadInput.files||[])];
     uploadInput.value='';
-    if(!files.length)return;
+    if(!files.length||disposed)return;
+    const token=real()?.info?.token;
+    const targetFolder=selectedFolder;
+    const isAlive=()=>!disposed&&real()?.info?.token===token;
     let uploaded=0;
     for(const file of files){
+      if(!isAlive())break;
       try{
-        const ext=(file.name.split('.').pop()||'').toLowerCase();
+        const rawName=String(file.name||'');
+        const dot=rawName.lastIndexOf('.');
+        const ext=dot>0?rawName.slice(dot+1).toLowerCase():'';
         if(['sty','cls','bib','bst'].includes(ext)){
-          const token=real()?.info?.token;
           const text=await file.text();
-          if(real()?.info?.token!==token)break;
-          const saved=await saveVaultProjectFile(store,{name:file.name,source:text,defaultExt:ext});
-          if(real()?.info?.token!==token)break;
-          if(selectedFolder)assignFileToRenderFolder(store,'project:'+saved.file.name,selectedFolder);
+          if(!isAlive())break;
+          const saved=await saveVaultProjectFile(store,{name:rawName,source:text,defaultExt:ext});
+          if(!isAlive())break;
+          if(targetFolder)assignFileToRenderFolder(store,'project:'+saved.file.name,targetFolder);
           uploaded++;
         }else if(['png','jpg','jpeg','pdf'].includes(ext)&&importAttachmentFile){
           const imported=await importAttachmentFile(file);
+          if(!isAlive())break;
           const attPath=imported?.path||(imported?.noteId?`attachments/embed-${imported.noteId}.pdf`:'');
           if(attPath){
-            assignFileToRenderFolder(store,'attachment:'+attPath,selectedFolder||'figures');
+            assignFileToRenderFolder(store,'attachment:'+attPath,targetFolder||'figures');
             uploaded++;
           }
         }else{
+          if(typeof file.size==='number'&&file.size>MAX_VAULT)throw new Error('This file is too large for this vault.');
           const text=await file.text();
+          if(!isAlive())break;
+          const limitErr=sourceLimitError(text);
+          if(limitErr)throw new Error(limitErr);
           const notes=real().current.notes;
-          if(notes.length<MAX_NOTES){
-            let title=file.name.replace(/[\[\]\r\n|]/g,' ').trim()||'Uploaded.tex';
-            if(!/\.tex$/i.test(title))title+='.tex';
-            let unique=title,i=2;
-            while(notes.some(n=>n.title.toLowerCase()===unique.toLowerCase()))unique=title.replace(/\.tex$/i,'')+`-${i++}.tex`;
-            const created={id:uid(),title:unique,source:text,kind:'render',updatedAt:now(),...(selectedFolder?{renderFolder:selectedFolder}:{})};
-            notes.push(created);
-            if(selectedFolder)assignFileToRenderFolder(store,'note:'+created.id,selectedFolder);
-            uploaded++;
-            onOpenNote?.(created.id);
+          if(notes.length>=MAX_NOTES)throw new Error('The 10,000-note limit has been reached.');
+          let title=rawName.normalize('NFC').replace(/[\[\]\r\n|]/g,' ').trim()||'Uploaded.tex';
+          if(!/\.tex$/i.test(title))title+='.tex';
+          if(title.length>120)title=title.slice(0,116).trimEnd()+'.tex';
+          let unique=title,i=2;
+          while(notes.some(n=>n.title.toLowerCase()===unique.toLowerCase())){
+            const suffix=`-${i++}.tex`;
+            unique=title.replace(/\.tex$/i,'').slice(0,120-suffix.length).trimEnd()+suffix;
           }
+          const created={id:uid(),title:unique,source:text,kind:'render',updatedAt:now(),...(targetFolder?{renderFolder:targetFolder}:{})};
+          notes.push(created);
+          if(JSON.stringify(real().current).length>MAX_VAULT){
+            notes.pop();
+            throw new Error('This vault is full. Move or delete some notes before uploading more files.');
+          }
+          if(targetFolder)assignFileToRenderFolder(store,'note:'+created.id,targetFolder);
+          uploaded++;
+          onOpenNote?.(created.id);
         }
       }catch(err){
-        onToast(err.message||String(err));
+        if(!disposed)onToast(err.message||String(err));
       }
     }
-    if(uploaded){
+    if(uploaded&&isAlive()){
       saveTreeState();
       await refresh();
+      if(!isAlive())return;
       onCompile?.();
-      onToast(`Uploaded ${uploaded} file${uploaded===1?'':'s'}${selectedFolder?' to '+selectedFolder:''}.`);
+      onToast(`Uploaded ${uploaded} file${uploaded===1?'':'s'}${targetFolder?' to '+targetFolder:''}.`);
     }
   },{signal:events.signal});
 

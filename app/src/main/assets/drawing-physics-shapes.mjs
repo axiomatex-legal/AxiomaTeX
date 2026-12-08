@@ -851,7 +851,7 @@ export const DRAWING_TEMPLATES = Object.freeze([
       const id = () => idFactory('tpl');
       const items = [];
       const wallX = cx - 200, floorY = cy + 60, blockY = floorY - 56;
-      items.push({ id: id(), type: 'hatched-plane', layerId, color: '#334155', thickness: 2.5, x1: wallX, y1: cy + 60, x2: wallX, y2: cy - 80 });
+      items.push({ id: id(), type: 'hatched-plane', layerId, color: '#334155', thickness: 2.5, x1: wallX, y1: cy - 80, x2: wallX, y2: floorY });
       items.push({ id: id(), type: 'hatched-plane', layerId, color: '#334155', thickness: 2.5, x1: wallX, y1: floorY, x2: cx + 210, y2: floorY });
       items.push({ id: id(), type: 'spring', layerId, color: '#111827', thickness: 2.4, x1: wallX, y1: blockY + 28, x2: cx + 10, y2: blockY + 28, coils: 7 });
       items.push({ id: id(), type: 'rectangle', layerId, color: '#111827', fill: '#2563eb', fillOpacity: 0.18, thickness: 2.5, x1: cx + 10, y1: blockY, x2: cx + 94, y2: floorY });

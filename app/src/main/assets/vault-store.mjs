@@ -159,11 +159,11 @@ export class VaultStore {
         if(!unchanged){const error=sourceLimitError(note.source);if(error)throw Error(error);}
         sources.set(note.id,note.source);lengths.set(note.id,unchanged?this.serializedSourceLengths.get(note.id):JSON.stringify(note.source).length);
       }
-      const {savedAt,...input}=vault,inputContent=JSON.stringify(input),inputMetadata=sourceFreeMetadata(vault),priorTracking=vault.settings.assumptionTracking;
+      const {savedAt,...input}=vault,inputMetadata=sourceFreeMetadata(vault),priorTracking=vault.settings.assumptionTracking;
       const trackingSignature=JSON.stringify(priorTracking);
       const tracking=priorTracking?reconcileAssumptionTracking(vault,this.assumptionTargets):priorTracking;
       const candidate=priorTracking?{...input,settings:{...input.settings,assumptionTracking:tracking}}:input;
-      const content=priorTracking?JSON.stringify(candidate):inputContent,unchanged=this.savedContent!==null&&content===this.savedContent;
+      const content=JSON.stringify(candidate),unchanged=this.savedContent!==null&&content===this.savedContent;
       const timestamp=unchanged?this.savedTimestamp:now(),raw=unchanged?this.savedRaw:content.slice(0,-1)+',"savedAt":'+JSON.stringify(timestamp)+'}';
       if(raw.length>MAX_VAULT)throw Error('The vault exceeds the 24 million text character limit. Move some notes to another vault.');
       const targets=tracking?captureAssumptionTargets(candidate):new Map();

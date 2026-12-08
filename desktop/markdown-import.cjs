@@ -20,7 +20,7 @@ function checkedFile(root,relative){
   if(!isInsideRoot(fs.realpathSync(current),root))throw Error('This file is outside the selected folder.');
   return {file:current,stat};
 }
-function commonRoot(files){let root=path.dirname(files[0]);for(const file of files)while(normPath(file)!==normPath(root)&&!isInsideRoot(file,root)){const parent=path.dirname(root);if(parent===root)throw Error('Choose Markdown files from the same drive.');root=parent;}return fs.realpathSync(root);}
+function commonLexicalRoot(files){let root=path.dirname(files[0]);for(const file of files)while(normPath(file)!==normPath(root)&&!isInsideRoot(file,root)){const parent=path.dirname(root);if(parent===root)throw Error('Choose Markdown files from the same drive.');root=parent;}return root;}
 function resolvePath(value,from){
   try{value=decodeURIComponent(value);}catch{}
   value=String(value).trim().replace(/^<|>$/g,'').split('#')[0].split('?')[0];
@@ -55,9 +55,9 @@ function imageReferences(source){
 function readMarkdownSelection({files=[],folder=null}={}){
   if(folder&&files.length)throw Error('Choose files or one folder.');
   if(!folder&&!files.length)throw Error('Choose at least one Markdown file.');
-  let root;
+  let root,rawRoot;
   if(folder){root=fs.realpathSync(path.resolve(folder));if(!fs.statSync(root).isDirectory())throw Error('Choose a folder.');}
-  else{files=files.map(file=>path.resolve(file));if(files.some(file=>! /\.md$/i.test(file)))throw Error('Choose Markdown (.md) files.');root=commonRoot(files);}
+  else{files=files.map(file=>path.resolve(file));if(files.some(file=>! /\.md$/i.test(file)))throw Error('Choose Markdown (.md) files.');rawRoot=commonLexicalRoot(files);root=fs.realpathSync(rawRoot);if(!fs.statSync(root).isDirectory())throw Error('Choose Markdown (.md) files.');}
   const inventory=[],warnings=[];let visited=0,stopped=false;
   function walk(relative,depth){
     if(stopped)return;
@@ -76,7 +76,7 @@ function readMarkdownSelection({files=[],folder=null}={}){
   // Selected notes do not depend on scanning an unrelated Documents tree.
   // Folder import traverses the chosen vault; file import reads selections first.
   if(folder)walk('',0);
-  const selected=folder?inventory.filter(name=>/\.md$/i.test(name)):files.map(file=>path.relative(root,file).split(path.sep).join('/'));
+  const selected=folder?inventory.filter(name=>/\.md$/i.test(name)):files.map(file=>path.relative(rawRoot,file).split(path.sep).join('/'));
   if(!selected.length)throw Error('This folder contains no Markdown (.md) notes.');
   if(selected.length>LIMITS.files)throw Error('Import no more than 2,000 Markdown notes at once.');
   let totalText=0;

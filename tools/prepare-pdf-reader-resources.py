@@ -22,7 +22,7 @@ with tarfile.open(args.archive) as archive:
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        resources.append({'path': str(relative), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+        resources.append({'path': relative.as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
 record = {'package': 'pdfjs-dist', 'version': '5.6.205', 'source': 'https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.6.205.tgz', 'sha512': EXPECTED, 'legacyRuntimeMatchesOfficialDist': True, 'resources': resources}
-(root / 'PDFJS-RESOURCES.json').write_text(json.dumps(record, indent=2) + '\n')
+(root / 'PDFJS-RESOURCES.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8', newline='\n')
 print(f'Verified {len(resources)} reader resources, {sum(item["bytes"] for item in resources):,} bytes')

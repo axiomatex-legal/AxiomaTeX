@@ -242,6 +242,7 @@ export function createCraftSelect({
     pinnedWrap.className = 'cs-pinned-wrap';
     pinnedRow = doc.createElement('button');
     pinnedRow.type = 'button';
+    pinnedRow.id = `${listboxId}-pinned`;
     pinnedRow.className = 'cs-option cs-pinned-option';
     pinnedRow.setAttribute('role', 'option');
     pinnedRow.dataset.value = pinnedTopItem.value;
@@ -413,6 +414,7 @@ export function createCraftSelect({
       const item = filteredItems[i];
       const row = doc.createElement('button');
       row.type = 'button';
+      row.tabIndex = -1;
       row.id = `${listboxId}-opt-${i}`;
       row.className = 'cs-option';
       row.setAttribute('role', 'option');
@@ -492,17 +494,29 @@ export function createCraftSelect({
     }
   }
 
-  function reposition() {
+  function reposition({syncWindow = true, centerActive = false} = {}) {
     if (!open || destroyed) return;
+    const beforeAvailH = computeAvailableListHeight();
+    const beforePlacement = popover.dataset.placement || '';
     const trigRect = typeof trigger.getBoundingClientRect === 'function' ? trigger.getBoundingClientRect() : {width: minWidth};
     const clampedMinW = Math.min(maxWidth, Math.max(minWidth, Math.round(trigRect.width || 0)));
-    positionFloatingPanel(trigger, popover, {
+    const opts = {
       placement: 'bottom-start',
       gap: 4,
       margin: 8,
       minWidth: clampedMinW,
       maxWidth,
-    });
+    };
+    positionFloatingPanel(trigger, popover, opts);
+    if (syncWindow) {
+      const afterAvailH = computeAvailableListHeight();
+      const afterPlacement = popover.dataset.placement || '';
+      if (afterAvailH !== beforeAvailH || afterPlacement !== beforePlacement) {
+        if (centerActive && activeIndex >= 0) scrollIndexIntoView(activeIndex, {center: true});
+        renderWindow();
+        positionFloatingPanel(trigger, popover, opts);
+      }
+    }
   }
 
   function applyFilter(rawQuery, {resetScroll = true} = {}) {
@@ -526,7 +540,7 @@ export function createCraftSelect({
         renderWindow();
       }
     }
-    reposition();
+    reposition({centerActive: !rawQuery || !rawQuery.trim()});
   }
 
   function selectValue(nextValue, nextLabel, {trusted = true} = {}) {
@@ -549,6 +563,25 @@ export function createCraftSelect({
     renderWindow();
   }
 
+  function getPopoverTabStops() {
+    const stops = [];
+    if (searchInput) stops.push(searchInput);
+    if (searchClear && !searchClear.hidden) stops.push(searchClear);
+    if (pinnedRow) stops.push(pinnedRow);
+    if (!searchInput) stops.push(viewport);
+    if (footerBtnEl) stops.push(footerBtnEl);
+    return stops;
+  }
+
+  function focusListControl() {
+    if (searchInput) {
+      searchInput.focus({preventScroll: true});
+    } else {
+      viewport.tabIndex = -1;
+      viewport.focus({preventScroll: true});
+    }
+  }
+
   function handleListKeydown(e) {
     if (!open) return;
     const key = e.key;
@@ -560,11 +593,53 @@ export function createCraftSelect({
     }
     if (key === 'ArrowDown') {
       e.preventDefault();
+      if (e.target === pinnedRow) {
+        if (filteredItems.length) {
+          activeIndex = 0;
+          scrollIndexIntoView(0);
+          renderWindow();
+          focusListControl();
+        } else if (footerBtnEl) {
+          footerBtnEl.focus({preventScroll: true});
+        }
+        return;
+      }
+      if (e.target === footerBtnEl) return;
+      if (!filteredItems.length) {
+        if (footerBtnEl) footerBtnEl.focus({preventScroll: true});
+        return;
+      }
+      if (activeIndex >= filteredItems.length - 1 && footerBtnEl) {
+        footerBtnEl.focus({preventScroll: true});
+        return;
+      }
       moveActive(1);
       return;
     }
     if (key === 'ArrowUp') {
       e.preventDefault();
+      if (e.target === footerBtnEl) {
+        if (filteredItems.length) {
+          activeIndex = filteredItems.length - 1;
+          scrollIndexIntoView(activeIndex);
+          renderWindow();
+          focusListControl();
+        } else if (pinnedRow) {
+          pinnedRow.focus({preventScroll: true});
+        } else {
+          focusListControl();
+        }
+        return;
+      }
+      if (e.target === pinnedRow) return;
+      if (!filteredItems.length) {
+        if (pinnedRow) pinnedRow.focus({preventScroll: true});
+        return;
+      }
+      if (activeIndex <= 0 && pinnedRow) {
+        pinnedRow.focus({preventScroll: true});
+        return;
+      }
       moveActive(-1);
       return;
     }
@@ -598,19 +673,54 @@ export function createCraftSelect({
       }
       return;
     }
-    if (key === 'Enter') {
-      if (e.target === footerBtnEl || e.target === searchClear || e.target === pinnedRow) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const chosen = filteredItems[activeIndex];
-      if (chosen) selectValue(chosen.value, chosen.label, {trusted: true});
-      return;
+    if (key === 'Enter' || key === ' ') {
+      if (e.target === pinnedRow) {
+        e.preventDefault();
+        e.stopPropagation();
+        selectValue(pinnedTopItem.value, pinnedTopItem.label, {trusted: true});
+        return;
+      }
+      if (e.target === footerBtnEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        close({restoreFocus: false});
+        footerAction?.onClick?.();
+        return;
+      }
+      if (e.target === searchClear) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilter('', {resetScroll: true});
+          searchInput.focus({preventScroll: true});
+        }
+        return;
+      }
+      if (key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        const chosen = filteredItems[activeIndex];
+        if (chosen) selectValue(chosen.value, chosen.label, {trusted: true});
+        return;
+      }
     }
     if (key === 'Tab') {
+      const stops = getPopoverTabStops();
+      const currentIdx = stops.indexOf(e.target);
+      if (stops.length > 1 && currentIdx >= 0) {
+        const nextIdx = e.shiftKey ? currentIdx - 1 : currentIdx + 1;
+        if (nextIdx >= 0 && nextIdx < stops.length) {
+          e.preventDefault();
+          e.stopPropagation();
+          stops[nextIdx].focus({preventScroll: true});
+          return;
+        }
+      }
       close({restoreFocus: false});
       return;
     }
-    if (!searchable && key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (!searchable && e.target !== pinnedRow && e.target !== footerBtnEl && e.target !== searchClear && key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
       clearTimeout(typeAheadTimer);
       typeAheadBuffer += key.toLocaleLowerCase();
       typeAheadTimer = setTimeout(() => { typeAheadBuffer = ''; }, 550);
@@ -645,7 +755,7 @@ export function createCraftSelect({
     if (searchInput) searchInput.value = '';
     trigger.setAttribute('aria-expanded', 'true');
     showPopoverLayer(popover);
-    reposition();
+    reposition({syncWindow: false});
     applyFilter('', {resetScroll: true});
     if (searchInput) {
       searchInput.focus({preventScroll: true});

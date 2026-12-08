@@ -13,20 +13,25 @@ export function unlinkNoteReferences(source,title) {
   for(const link of links.reverse())output=output.slice(0,link.start)+escapeLatexText(link.alias)+output.slice(link.end);
   return output;
 }
+const isOrdinaryNote=note=>!['pdf','beamer','render'].includes(note?.kind);
 export function deleteNoteTransaction(vault,id,{emptyId,updatedAt=new Date().toISOString()}={}) {
   const index=vault.notes.findIndex(note=>note.id===id);if(index<0)return null;
-  if(vault.notes.length===1&&!emptyId)throw new Error('An empty note ID is required when removing the final note.');
-  const note=structuredClone(vault.notes[index]),changes=[];vault.notes.splice(index,1);
+  const target=vault.notes[index];
+  const removesLastNote=vault.notes.length===1;
+  const removesLastOrdinary=isOrdinaryNote(target)&&vault.notes.filter(isOrdinaryNote).length===1;
+  if((removesLastNote||removesLastOrdinary)&&!emptyId)throw new Error('An empty note ID is required when removing the final note.');
+  const note=structuredClone(target),changes=[];vault.notes.splice(index,1);
   for(const other of vault.notes){const {edits,frameEdits}=calloutLinkEdits(other,source=>unlinkNoteReferences(source,note.title));const updated=applyCalloutEdits(other,edits,frameEdits);if(updated.source!==other.source){changes.push({id:other.id,before:other.source,after:updated.source,updatedAt:other.updatedAt,inverse:invertSourceEdits(edits),inverseFrames:Object.fromEntries(Object.entries(frameEdits).map(([id,edits])=>[id,invertSourceEdits(edits)]))});Object.assign(other,updated);other.updatedAt=updatedAt;}}
-  let scratchId=null;if(!vault.notes.length){scratchId=emptyId;vault.notes.push({id:emptyId,title:'Untitled note',source:'',updatedAt});}
-  const activeId=vault.activeId;if(activeId===id)vault.activeId=vault.notes[0].id;
+  let scratchId=null;if(!vault.notes.length||(removesLastOrdinary&&!vault.notes.some(isOrdinaryNote))){scratchId=emptyId;vault.notes.push({id:emptyId,title:'Untitled note',source:'',updatedAt});}
+  const activeId=vault.activeId;if(activeId===id)vault.activeId=scratchId||(isOrdinaryNote(note)?vault.notes.find(isOrdinaryNote)?.id:vault.notes.find(n=>n.kind===note.kind)?.id)||vault.notes.find(isOrdinaryNote)?.id||vault.notes.find(n=>n.kind!=='pdf')?.id||vault.notes[0].id;
   return {note,index,changes,scratchId,activeId};
 }
 /** Newer edits win: Undo never overwrites work performed after deletion. */
 export function undoNoteDeletion(vault,transaction) {
   if(!transaction||vault.notes.some(note=>note.id===transaction.note.id))return {restored:false,skipped:0};
-  if(vault.notes.length>=MAX_NOTES)throw new Error('This vault is full. Move a note to another vault before restoring.');
-  if(transaction.scratchId){const scratch=vault.notes.findIndex(note=>note.id===transaction.scratchId&&note.title==='Untitled note'&&!note.source&&!note.preamble&&!note.pdfSettings);if(scratch>=0)vault.notes.splice(scratch,1);}
+  const scratch=transaction.scratchId?vault.notes.findIndex(note=>note.id===transaction.scratchId&&note.title==='Untitled note'&&!note.source&&!note.preamble&&!note.pdfSettings):-1;
+  if(vault.notes.length-(scratch>=0?1:0)>=MAX_NOTES)throw new Error('This vault is full. Move a note to another vault before restoring.');
+  if(scratch>=0)vault.notes.splice(scratch,1);
   vault.notes.splice(Math.min(transaction.index,vault.notes.length),0,structuredClone(transaction.note));
   let skipped=0;for(const change of transaction.changes){const note=vault.notes.find(item=>item.id===change.id);if(!note||note.source!==change.after){skipped++;continue;}if(change.inverse)Object.assign(note,applyCalloutEdits(note,change.inverse,change.inverseFrames));else note.source=change.before;note.updatedAt=change.updatedAt;}
   if(!vault.notes.some(note=>note.id===vault.activeId)||vault.activeId===transaction.scratchId)vault.activeId=transaction.note.id;
@@ -36,6 +41,18 @@ export function moveToSlot(items,item,slot) {
   const old=items.indexOf(item);if(old<0)return false;
   const remaining=items.filter(value=>value!==item),next=Math.max(0,Math.min(remaining.length,slot));if(next===old)return false;
   remaining.splice(next,0,item);items.splice(0,items.length,...remaining);return true;
+}
+export function moveVisiblePane(items,item,delta) {
+  if(!Array.isArray(items)||!item||item.state?.minimized)return false;
+  const index=items.indexOf(item),step=Math.trunc(Number(delta)||0);
+  if(index<0||!step)return false;
+  const visibleIndices=[];
+  for(let i=0;i<items.length;i++)if(!items[i]?.state?.minimized)visibleIndices.push(i);
+  const visiblePos=visibleIndices.indexOf(index),targetPos=visiblePos+step;
+  if(visiblePos<0||targetPos<0||targetPos>=visibleIndices.length)return false;
+  const targetIndex=visibleIndices[targetPos];
+  [items[index],items[targetIndex]]=[items[targetIndex],items[index]];
+  return true;
 }
 
 /** Build a note in one vault; callers persist or roll back this transaction. */

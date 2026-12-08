@@ -37,7 +37,16 @@ export function beamerEmbedExportProblem(note,parsed,expansion,notes=[]){
  return {issue,frameId:frame?.id,location,message,nested:!!nested};
 }
 
-export function newBeamerNote(store,title='Untitled presentation') {
+function uniqueBeamerTitle(notes,raw,fallback='Imported presentation'){
+  const base=String(raw||'').normalize('NFC').replace(/[\[\]\r\n|]/g,' ').replace(/\s+/g,' ').trim().slice(0,110)||fallback;
+  const used=new Set((notes||[]).map(n=>String(n.title||'').normalize('NFC').toLowerCase()));
+  let title=base,index=2;
+  while(used.has(title.toLowerCase())){const suffix=` (${index++})`;title=base.slice(0,120-suffix.length).trimEnd()+suffix;}
+  return title;
+}
+
+export function newBeamerNote(store,rawTitle='Untitled presentation') {
+  const title=uniqueBeamerTitle(store.current?.notes,rawTitle,'Untitled presentation');
   const appearance=normalizeAppearance(store.current.settings.appearance,store.current.settings.fontSize);
   const deck=createBeamerDeck({title,settings:{followAppearance:true,fontFamily:appearance.pdf.fontFamily==='lmodern'?'lm-sans':appearance.pdf.fontFamily,paperColor:appearance.pdf.paperColor,textColorMode:appearance.pdf.textColorMode,textColor:appearance.pdf.textColor,accentColor:appearance.colors.accent}});
   const note={id:uid(),title,...deck,preamble:'',updatedAt:now()};
@@ -444,7 +453,8 @@ function createFrameEditor({root,paneId,session,store,createNotePane,template,zo
         if(token!==store.info.token)throw new Error('The vault changed. Paste into the intended vault again.');
         if(store.current.notes.length>=MAX_NOTES)throw new Error('This vault has reached its note limit.');
         const managed=manageBeamerDeck(text,{}, {title:'Imported presentation'});const limitError=sourceLimitError(managed.source);if(limitError)throw new Error(limitError);
-        const title=beamerTitleDetails(managed.source).title.replace(/\\[A-Za-z]+|[{}]/g,'').trim().slice(0,120)||'Imported presentation';
+        const rawTitle=beamerTitleDetails(managed.source).title.replace(/\\[A-Za-z]+|[{}]/g,'');
+        const title=uniqueBeamerTitle(store.current.notes,rawTitle,'Imported presentation');
         const imported={id:uid(),kind:'beamer',title,source:managed.source,beamer:managed.beamer,updatedAt:now()};
         store.current.notes.push(imported);if(!store.save('beamer-paste-import')){store.current.notes.pop();throw new Error(store.error||'The presentation could not be saved.');}
         close();onOpenDeck(imported.id);
@@ -772,8 +782,8 @@ function createSlideSettings(session,store,onError,onWatermark){
     if(settings.followAppearance)Object.assign(settings,themeColors);
     const title=name.value.normalize('NFC').trim();
     if(!title){onError('Give the presentation a name.');return;}
-    if(/[\[\]\r\n|]/.test(title)||store.current.notes.some(n=>n.id!==session.noteId&&n.title.toLowerCase()===title.toLowerCase())){onError('Choose a unique presentation name without brackets or |.');return;}
-    if(title===session.note.title){if(session.mutate((source,metadata)=>updateBeamerSettings(source,metadata,settings)))details.open=false;return;}
+    if(title===session.note.title.normalize('NFC').trim()){if(session.mutate((source,metadata)=>updateBeamerSettings(source,metadata,settings)))details.open=false;return;}
+    if(/[\[\]\r\n|]/.test(title)||store.current.notes.some(n=>n.id!==session.noteId&&n.title.normalize('NFC').toLowerCase()===title.toLowerCase())){onError('Choose a unique presentation name without brackets or |.');return;}
     if(!session.flushEditors())return;
     const oldTitle=session.note.title,touched=[];
     const rollback=()=>{for(const {note,previous} of touched){for(const key of Object.keys(note))if(!(key in previous))delete note[key];Object.assign(note,previous);}};

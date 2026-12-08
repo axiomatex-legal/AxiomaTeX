@@ -15,7 +15,7 @@ function snippetView(snippet){const el=node('span','discovery-snippet');if(snipp
 
 export function createNoteDiscovery({store,beforeOpen=()=>true,onNavigate=()=>false,onError=()=>{}}) {
   if(!document.querySelector('link[href="note-discovery.css"]')){const link=node('link');link.rel='stylesheet';link.href='note-discovery.css';document.head.append(link);}
-  const panels=new Set();let searchVersion=0,timer,panelTimer,limit=100,indexBusy=false,indexError='',savedToken=null;
+  const panels=new Set();let searchVersion=0,timer,panelTimer,limit=100,indexBusy=false,indexError='',savedToken=null,indexEpoch=0;
   const index=new BackgroundNoteDiscovery({onStatus:state=>{indexBusy=state.busy;indexError=state.error||'';if(dialog.open){indexStatus.textContent=indexError||(indexBusy?'Updating search in the background…':'');retry.hidden=!indexError;}}});
   const dialog=node('dialog','note-search-dialog');dialog.setAttribute('aria-labelledby','note-search-heading');
   const heading=node('header','discovery-heading'),title=node('h2','','Search notes');title.id='note-search-heading';heading.append(title,button('×','Close note search',()=>dialog.close()));
@@ -25,7 +25,7 @@ export function createNoteDiscovery({store,beforeOpen=()=>true,onNavigate=()=>fa
   const hint=node('p','discovery-help','Match all words in any order. Use "a phrase" for consecutive words. Searches stay on this device.'),status=node('p','discovery-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   const list=node('div','discovery-results');list.setAttribute('aria-label','Matching notes');
   const unavailable=node('details','discovery-unavailable'),unavailableSummary=node('summary','','Unavailable vaults'),unavailableList=node('ul');unavailable.append(unavailableSummary,unavailableList);unavailable.hidden=true;
-  const indexRow=node('div','discovery-index-row'),indexStatus=node('span','discovery-index-status'),retry=button('Retry search','Rebuild background search',()=>{index.retry(store.current.notes,store.info.token);for(const panel of panels)panel.refresh(true);runSearch();});indexStatus.setAttribute('role','status');retry.hidden=true;indexRow.append(indexStatus,retry);
+  const indexRow=node('div','discovery-index-row'),indexStatus=node('span','discovery-index-status'),retry=button('Retry search','Rebuild background search',()=>{retryIndex();for(const panel of panels)panel.refresh(true);runSearch();});indexStatus.setAttribute('role','status');retry.hidden=true;indexRow.append(indexStatus,retry);
   const footer=node('footer','discovery-footer'),more=button('Show more results','Show more matching notes',()=>{limit=Math.min(500,limit+100);runSearch();}),done=button('Close','Close note search',()=>dialog.close());footer.append(more,done);more.hidden=true;
   dialog.append(heading,fields,hint,indexRow,status,list,unavailable,footer);document.body.append(dialog);
 
@@ -59,7 +59,13 @@ export function createNoteDiscovery({store,beforeOpen=()=>true,onNavigate=()=>fa
   };
   function updateIndex(){
     if(savedToken!==store.info.token){savedToken=store.info.token;closeSavedEditor();renderSaved();}
-    return index.update(store.current.notes,store.info.token);
+    const changed=index.update(store.current.notes,store.info.token);
+    if(changed)indexEpoch++;
+    return changed;
+  }
+  function retryIndex(){
+    indexEpoch++;
+    index.retry(store.current.notes,store.info.token);
   }
   function openResult(result,originToken){
     if(originToken!==store.info.token){onError('The vault changed. Search again in the current vault.');return;}
@@ -119,7 +125,7 @@ export function createNoteDiscovery({store,beforeOpen=()=>true,onNavigate=()=>fa
     }else{
       editor.append(section);
     }
-    let seenId=null,seenToken=null,dirty=true,shown=40,version=0,disposed=false,result=null,popoverAbort=null;
+    let seenId=null,seenToken=null,seenEpoch=-1,dirty=true,shown=40,version=0,disposed=false,result=null,popoverAbort=null;
     function placePopover(){
       if(!inline||!section.open)return;
       positionFloatingPanel(summary,content,{placement:'top-start',gap:6,margin:8,minWidth:260,maxWidth:380});
@@ -159,15 +165,15 @@ export function createNoteDiscovery({store,beforeOpen=()=>true,onNavigate=()=>fa
       if(result.references>shown)content.append(button('Show more references','Show more backlinks',()=>{shown+=40;render();}));
       placePopover();
     }
-    const panel={async refresh(changed=false){const id=getNoteId();if(id!==seenId||seenToken!==store.info.token){seenId=id;seenToken=store.info.token;dirty=true;shown=40;result=null;}if(changed)dirty=true;if(!dirty)return;
-      dirty=false;const request=++version,token=store.info.token;count.textContent='Updating…';content.replaceChildren();updateIndex();
+    const panel={async refresh(changed=false){const id=getNoteId(),updated=updateIndex();if(id!==seenId||seenToken!==store.info.token){seenId=id;seenToken=store.info.token;seenEpoch=-1;dirty=true;shown=40;result=null;}if(changed||updated||seenEpoch!==indexEpoch)dirty=true;if(!dirty)return;
+      dirty=false;const request=++version,token=store.info.token,epoch=indexEpoch;seenEpoch=epoch;count.textContent='Updating…';content.replaceChildren();
       try{const found=await index.backlinks(id);if(disposed||request!==version||token!==store.info.token||id!==getNoteId())return;result=found;render();}
-      catch(error){if(disposed||request!==version||token!==store.info.token)return;dirty=true;if(error instanceof StaleDiscoveryResult)return;count.textContent='Unavailable';if(section.open){content.append(node('p','discovery-help',error.message),button('Retry backlinks','Retry backlinks',()=>{index.retry(store.current.notes,store.info.token);panel.refresh(true);}));placePopover();}}
+      catch(error){if(disposed||request!==version||token!==store.info.token)return;seenEpoch=-1;dirty=true;if(error instanceof StaleDiscoveryResult){if(indexEpoch!==epoch)void panel.refresh(true);return;}count.textContent='Unavailable';if(section.open){content.append(node('p','discovery-help',error.message),button('Retry backlinks','Retry backlinks',()=>{retryIndex();panel.refresh(true);}));placePopover();}}
     },destroy(){disposed=true;version++;closePopover();panels.delete(panel);section.remove();}};
-    section.addEventListener('toggle',()=>{if(dirty)panel.refresh();else render();syncPopover();});panels.add(panel);panel.refresh();return panel;
+    section.addEventListener('toggle',()=>{if(dirty||seenEpoch!==indexEpoch)panel.refresh();else render();syncPopover();});panels.add(panel);panel.refresh();return panel;
   }
   const unsubscribe=store.subscribe(()=>{clearTimeout(panelTimer);panelTimer=setTimeout(()=>{renderSaved();const changed=updateIndex();for(const panel of panels)panel.refresh(changed);if(dialog.open)runSearch();},180);});
-  return {open(){if(!beforeOpen())return false;updateIndex();renderSaved();saveNew.disabled=!parseNoteSearchQuery(input.value).length;indexStatus.textContent=indexError||(indexBusy?'Updating search in the background…':'');retry.hidden=!indexError;if(!dialog.open)dialog.showModal();limit=100;runSearch();input.focus();input.select();return true;},
+  return {open(){if(!beforeOpen())return false;updateIndex();renderSaved();saveNew.disabled=!parseNoteSearchQuery(input.value).length||savedSearches(store.current.settings.savedSearches).length>=SAVED_SEARCH_LIMIT;indexStatus.textContent=indexError||(indexBusy?'Updating search in the background…':'');retry.hidden=!indexError;if(!dialog.open)dialog.showModal();limit=100;runSearch();input.focus();input.select();return true;},
     mountBacklinks,refresh(){renderSaved();const changed=updateIndex();for(const panel of panels)panel.refresh(changed);},close:()=>dialog.close(),
     destroy(){unsubscribe();clearTimeout(timer);clearTimeout(panelTimer);for(const panel of [...panels])panel.destroy();index.destroy();dialog.remove();}};
 }

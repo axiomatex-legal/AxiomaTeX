@@ -2,9 +2,9 @@
 @container(max-width:360px){.workspace-pane[data-type="local-image"] .workspace-pane-toolbar .pane-type-select{width:88px}}
 .local-image-viewer{display:flex;flex:1;min-height:0;min-width:0;flex-direction:column;overflow:hidden;position:relative;border-radius:0 0 10px 10px;background:var(--bg)}
 .local-image-toolbar{display:flex;flex:none;gap:5px;align-items:center;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--craft-hairline,var(--line));font-size:11px;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
-.local-image-toolbar button,.local-image-toolbar select{border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-sm,5px);padding:0 8px;height:26px;box-sizing:border-box;color:var(--ink);background:var(--paper);font:inherit;font-weight:500;line-height:1;cursor:pointer}
+.local-image-toolbar button,.local-image-toolbar select{border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-sm,5px);padding:0 8px;height:26px;box-sizing:border-box;color:var(--ink);background-color:var(--paper);font:inherit;font-weight:500;line-height:1;cursor:pointer}
 .local-image-toolbar button{display:inline-flex;align-items:center;justify-content:center}
-.local-image-toolbar button:hover:not(:disabled),.local-image-toolbar select:hover{border-color:var(--craft-border-hover,color-mix(in srgb,var(--teal) 45%,var(--line)));background:var(--craft-hover-accent,color-mix(in srgb,var(--teal) 6%,var(--paper)))}
+.local-image-toolbar button:hover:not(:disabled),.local-image-toolbar select:hover{border-color:var(--craft-border-hover,color-mix(in srgb,var(--teal) 45%,var(--line)));background-color:var(--craft-hover-accent,color-mix(in srgb,var(--teal) 6%,var(--paper)))}
 .local-image-toolbar button[aria-pressed="true"]{border-color:var(--craft-border-active,color-mix(in srgb,var(--teal) 55%,var(--line)));background:var(--craft-active-accent,color-mix(in srgb,var(--teal) 12%,var(--paper)));color:var(--teal);font-weight:500}
 .local-image-toolbar button:disabled{opacity:.48;cursor:default}
 .local-image-toolbar label{display:inline-flex;align-items:center;white-space:nowrap}

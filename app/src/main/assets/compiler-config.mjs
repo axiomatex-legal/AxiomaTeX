@@ -106,6 +106,18 @@ const UNICODE_ONLY_PACKAGES = new Set([
   'luatexja-fontspec',
 ]);
 
+function isInLineComment(text, index) {
+  const lineStart = text.lastIndexOf('\n', index - 1) + 1;
+  for (let i = lineStart; i < index; i++) {
+    if (text[i] === '\\') {
+      i++;
+      continue;
+    }
+    if (text[i] === '%') return true;
+  }
+  return false;
+}
+
 /** Remove engine-only font/Lua preamble directives before rendering Live inline
  * math fragments on the fast warm PDFLaTeX fragment worker, while preserving
  * user math macros (\newcommand, \DeclareMathOperator, etc.). */
@@ -114,47 +126,118 @@ export function sanitizePreambleForPdflatexFragments(preamble = '') {
   if (!source.trim()) return source;
   let cleaned = source
     .replace(/\\begin\{luacode\*?\}[\s\S]*?\\end\{luacode\*?\}/g, '')
-    .replace(/\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}/g, (match, list) => {
-      const kept = list.split(',').map(s => s.trim()).filter(name => name && !UNICODE_ONLY_PACKAGES.has(name));
+    .replace(/\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}/g, (match, list, offset, str) => {
+      if (isInLineComment(str, offset)) return match;
+      const rawItems = list.replace(/(^|[^\\])((?:\\\\)*)%[^\r\n]*/g, '$1$2').split(',').map(s => s.trim()).filter(Boolean);
+      const kept = rawItems.filter(name => !UNICODE_ONLY_PACKAGES.has(name));
       if (!kept.length) return '';
-      if (kept.length === list.split(',').filter(s => s.trim()).length) return match;
+      if (kept.length === rawItems.length) return match;
       const opt = match.match(/(\[[^\]]*\])/)?.[1] || '';
       return `\\usepackage${opt}{${kept.join(',')}}`;
     });
 
-  // Strip balanced single/multi-arg fontspec/polyglossia/lua setup commands line-safely.
+  // Strip balanced single/multi-arg fontspec/polyglossia/lua setup commands safely
+  // across single or multi-line formatting without consuming subsequent definitions.
+  const peekNextArg = (text, from) => {
+    let p = from;
+    let emptyLines = 0;
+    while (p < text.length) {
+      const ch = text[p];
+      if (ch === ' ' || ch === '\t') {
+        p++;
+        continue;
+      }
+      if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && text[p + 1] === '\n') p += 2;
+        else p++;
+        emptyLines++;
+        if (emptyLines >= 2) return from; // Blank line (\par) — never cross into next paragraph.
+        continue;
+      }
+      if (ch === '%') {
+        while (p < text.length && text[p] !== '\r' && text[p] !== '\n') p++;
+        if (p < text.length) {
+          if (text[p] === '\r' && text[p + 1] === '\n') p += 2;
+          else p++;
+          emptyLines = 1;
+        }
+        continue;
+      }
+      return p;
+    }
+    return from;
+  };
+
   const stripCommand = (text, cmdPattern) => {
     let out = '';
     let i = 0;
     const re = new RegExp(cmdPattern, 'g');
     let m;
     while ((m = re.exec(text)) !== null) {
+      if (isInLineComment(text, m.index)) {
+        out += text.slice(i, m.index + m[0].length);
+        i = m.index + m[0].length;
+        continue;
+      }
       out += text.slice(i, m.index);
       let pos = m.index + m[0].length;
-      const skipWs = () => { while (pos < text.length && /[ \t]/.test(text[pos])) pos++; };
       const skipGroup = (open, close) => {
         if (text[pos] !== open) return false;
         let depth = 0;
         while (pos < text.length) {
-          if (text[pos] === '\\') { pos += 2; continue; }
+          if (text[pos] === '\\') { pos = Math.min(pos + 2, text.length); continue; }
+          if (text[pos] === '%') {
+            while (pos < text.length && text[pos] !== '\r' && text[pos] !== '\n') pos++;
+            continue;
+          }
           if (text[pos] === open) depth++;
           else if (text[pos] === close) { depth--; pos++; if (depth === 0) return true; continue; }
           pos++;
         }
         return true;
       };
-      if (text[pos] === '+') pos++;
-      skipWs();
-      if (text[pos] === '\\' && /[A-Za-z@]/.test(text[pos + 1] || '')) {
-        pos += 2;
-        while (pos < text.length && /[A-Za-z@]/.test(text[pos])) pos++;
-        skipWs();
+      const consumeOptionalBrackets = () => {
+        while (true) {
+          const next = peekNextArg(text, pos);
+          if (text[next] !== '[') break;
+          pos = next;
+          skipGroup('[', ']');
+        }
+      };
+      const consumeMandatoryBrace = () => {
+        const next = peekNextArg(text, pos);
+        if (text[next] !== '{') return false;
+        pos = next;
+        return skipGroup('{', '}');
+      };
+      const cmd = m[1];
+      if (cmd === 'defaultfontfeatures') {
+        const plus = peekNextArg(text, pos);
+        if (text[plus] === '+') pos = plus + 1;
+        consumeOptionalBrackets();
+        consumeMandatoryBrace();
+      } else if (cmd === 'newfontfamily') {
+        const first = peekNextArg(text, pos);
+        if (text[first] === '\\' && /[A-Za-z@]/.test(text[first + 1] || '')) {
+          pos = first + 2;
+          while (pos < text.length && /[A-Za-z@]/.test(text[pos])) pos++;
+        } else if (text[first] === '{') {
+          pos = first;
+          skipGroup('{', '}');
+        }
+        consumeOptionalBrackets();
+        consumeMandatoryBrace();
+        consumeOptionalBrackets();
+      } else if (cmd === 'setmainfont' || cmd === 'setsansfont' || cmd === 'setmonofont' || cmd === 'setmathfont') {
+        consumeOptionalBrackets();
+        consumeMandatoryBrace();
+        consumeOptionalBrackets();
+      } else if (cmd === 'setmainlanguage' || cmd === 'setotherlanguage' || cmd === 'setotherlanguages' || cmd === 'setdefaultlanguage') {
+        consumeOptionalBrackets();
+        consumeMandatoryBrace();
+      } else {
+        consumeMandatoryBrace();
       }
-      while (text[pos] === '[') { skipGroup('[', ']'); skipWs(); }
-      if (text[pos] === '{') { skipGroup('{', '}'); skipWs(); }
-      while (text[pos] === '[') { skipGroup('[', ']'); skipWs(); }
-      if (text[pos] === '{') { skipGroup('{', '}'); skipWs(); }
-      while (text[pos] === '[') { skipGroup('[', ']'); skipWs(); }
       i = pos;
       re.lastIndex = pos;
     }
@@ -163,7 +246,7 @@ export function sanitizePreambleForPdflatexFragments(preamble = '') {
 
   cleaned = stripCommand(
     cleaned,
-    '\\\\(?:setmainfont|setsansfont|setmonofont|setmathfont|newfontfamily|defaultfontfeatures|addfontfeatures|setmainlanguage|setotherlanguage|setotherlanguages|setdefaultlanguage|directlua|luaexec|luadirect)\\*?(?![A-Za-z@])',
+    '\\\\(setmainfont|setsansfont|setmonofont|setmathfont|newfontfamily|defaultfontfeatures|addfontfeatures|setmainlanguage|setotherlanguage|setotherlanguages|setdefaultlanguage|directlua|luaexec|luadirect)\\*?(?![A-Za-z@])',
   );
   return cleaned;
 }

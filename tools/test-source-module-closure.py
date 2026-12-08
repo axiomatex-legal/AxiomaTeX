@@ -54,6 +54,17 @@ if(process.env.CANDIDATE) await import('./diagnostic/helper.mjs');'''})
         self.assertFalse(result['ok'])
         self.assertEqual(result['errors'][0]['missing'], 'app/space name.mjs')
 
+    def test_directory_scan_reads_utf8_modules(self):
+        with tempfile.TemporaryDirectory(prefix='axiom-esm-closure-dir-') as temp:
+            root = Path(temp)
+            (root / 'app').mkdir()
+            (root / 'app' / 'a.mjs').write_text("import './b.mjs';\nexport const dash = '— · α';\n", encoding='utf-8')
+            (root / 'app' / 'b.mjs').write_text("export const note = '✓ naïve résumé';\n", encoding='utf-8')
+            result = CLOSURE.verify(root)
+            self.assertTrue(result['ok'], result)
+            self.assertEqual(result['parsedModules'], 2)
+            self.assertEqual(result['relativeStaticImports'], 1)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

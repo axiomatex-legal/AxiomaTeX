@@ -17,19 +17,19 @@ function textBytes(source) {
   return bytes;
 }
 function readText(file,cache=null) {
-  const stat=fs.lstatSync(file);
-  if(stat.isSymbolicLink()||!stat.isFile()||stat.size>PROJECT_LIMITS.fileBytes)throw Error('A project file is not a regular file, or is larger than 2 MiB.');
+  const stat=fs.lstatSync(file,{bigint:true});
+  if(stat.isSymbolicLink()||!stat.isFile()||stat.size>BigInt(PROJECT_LIMITS.fileBytes))throw Error('A project file is not a regular file, or is larger than 2 MiB.');
   if(cache){
     const hit=cache.get(file);
-    if(hit&&hit.mtimeMs===stat.mtimeMs&&hit.size===stat.size&&hit.ino===stat.ino)return hit.value;
+    if(hit&&hit.mtimeNs===stat.mtimeNs&&hit.ctimeNs===stat.ctimeNs&&hit.size===stat.size&&hit.dev===stat.dev&&hit.ino===stat.ino)return hit.value;
   }
   const bytes=fs.readFileSync(file);
   let source;try{source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw Error('Project files must use UTF-8 text encoding.');}
   textBytes(source);
   const value={bytes,source,hash:digest(bytes)};
   if(cache){
-    if(cache.size>=256)cache.delete(cache.keys().next().value);
-    cache.set(file,{mtimeMs:stat.mtimeMs,size:stat.size,ino:stat.ino,value});
+    if(!cache.has(file)&&cache.size>=256)cache.delete(cache.keys().next().value);
+    cache.set(file,{mtimeNs:stat.mtimeNs,ctimeNs:stat.ctimeNs,size:stat.size,dev:stat.dev,ino:stat.ino,value});
   }
   return value;
 }

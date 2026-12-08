@@ -104,9 +104,21 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
     <div class="embed-dialog-actions"><button type="button" data-embed-close class="button">Cancel</button><button type="submit" class="primary-button" data-embed-save>Insert embed</button></div></form>`;
   root.append(dialog);const target=dialog.querySelector('[data-embed-target]'),selector=dialog.querySelector('[data-embed-section]'),alias=dialog.querySelector('[data-embed-alias]'),results=dialog.querySelector('.embed-results'),hint=dialog.querySelector('.embed-hint'),error=dialog.querySelector('.embed-error');
   const pickerToggle=dialog.querySelector('[data-embed-toggle-picker]'),pickerBox=dialog.querySelector('[data-embed-picker]'),sourcePicker=dialog.querySelector('[data-embed-source-picker]'),pickerStatus=dialog.querySelector('[data-embed-picker-status]'),useSelectionBtn=dialog.querySelector('[data-embed-use-selection]');
-  let captured=null,range=null,returning=null,resolver=null,choices=[],choice=-1,disposed=false,busy=false,anchor=null,operation=0;
+  let captured=null,range=null,returning=null,resolver=null,choices=[],choice=-1,disposed=false,busy=false,anchor=null,operation=0,selfTarget=false;
   const context=()=>getContext?.();
-  function currentReference(){return target.value.trim()+(selector.value==='__custom_picker__'?'':selector.value);}
+  function currentReference(){
+    const rawTarget=target.value.trim();
+    const sel=selector.value==='__custom_picker__'?'':selector.value;
+    if(!sel)return rawTarget;
+    if(rawTarget.includes('#')){
+      const check=resolver?.resolve(rawTarget,{fromNoteId:captured?.noteId});
+      if(check?.selector){
+        const hashAt=rawTarget.indexOf('#');
+        return rawTarget.slice(0,hashAt)+sel;
+      }
+    }
+    return rawTarget+sel;
+  }
   function ensureCustomSelectionOption(selFrag){
     if(!selFrag||!/^#(?:selection|excerpt|lines)=/i.test(selFrag))return;
     let opt=[...selector.options].find(o=>o.value===selFrag);
@@ -130,7 +142,14 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
   }
   function drawChoices(){results.replaceChildren(...choices.map((value,index)=>{const button=doc.createElement('button');button.type='button';button.tabIndex=-1;button.id=id+'-choice-'+index;button.dataset.embedChoice=String(index);button.setAttribute('role','option');button.setAttribute('aria-selected',String(index===choice));button.textContent=value.label;return button;}));results.hidden=!choices.length;target.setAttribute('aria-expanded',String(!!choices.length));if(choice>=0)target.setAttribute('aria-activedescendant',id+'-choice-'+choice);else target.removeAttribute('aria-activedescendant');}
   function updateHint(refreshSections=false){
-    resolver=createEmbedResolver({notes:getNotes?.()||[],attachments:getAttachments?.()||[]});const query=normalize(target.value),found=resolver.resolve(target.value,{fromNoteId:captured?.noteId});
+    resolver=createEmbedResolver({notes:getNotes?.()||[],attachments:getAttachments?.()||[]});
+    const rawTarget=target.value.trim(),query=normalize(target.value);
+    const isSelfMode=!rawTarget&&(selfTarget||selector.value.startsWith('#'));
+    let found=resolver.resolve(target.value,{fromNoteId:captured?.noteId});
+    if(isSelfMode){
+      const currentNote=captured?.noteId?resolver.note(captured.noteId):null;
+      if(currentNote)found={ok:true,kind:'note',note:currentNote,noteId:currentNote.id};
+    }
     if(refreshSections){const previous=selector.value;selector.replaceChildren();const add=(value,label)=>{const option=doc.createElement('option');option.value=value;option.textContent=label;selector.append(option);};
       add('',found.kind==='pdf'?'Page 1':found.kind==='image'?'Whole image':'Whole note');
       if(found.kind==='note'){
@@ -147,17 +166,21 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
         sourcePicker.value='';pickerToggle.hidden=true;pickerBox.hidden=true;
       }
       if(found.kind==='pdf')for(let page=2;page<=Math.min(1000,found.note.pdfDocument?.pageCount||1);page++)add('#page='+page,'Page '+page);
-      if(previous&&[...selector.options].some(option=>option.value===previous))selector.value=previous;selector.disabled=selector.options.length<=1;
+      const matchedOpt=previous&&[...selector.options].find(option=>normalize(option.value)===normalize(previous));
+      if(matchedOpt)selector.value=matchedOpt.value;
+      selector.disabled=selector.options.length<=1;
     }
+    target.required=!(selector.value&&selector.value.startsWith('#'));
     const rows=[...resolver.notes().filter(note=>note.kind!=='beamer').map(note=>({target:note.title,label:note.title+(note.kind==='pdf'?' · PDF':'')})),...resolver.attachments().map(asset=>({target:asset.path,label:asset.title||asset.path}))];
     choices=rows.filter(row=>!query||normalize(row.target).includes(query)||normalize(row.label).includes(query)).sort((a,b)=>Number(!normalize(a.target).startsWith(query))-Number(!normalize(b.target).startsWith(query))||a.label.localeCompare(b.label)).slice(0,7);choice=-1;drawChoices();
-    const resolved=resolver.resolve(currentReference(),{fromNoteId:captured?.noteId});hint.textContent=!target.value.trim()?'Choose a source from this vault.':resolved.ok?'Preview: '+resolved.label+(resolved.noteId===captured?.noteId?' · recursive references are limited.':''):resolved.message;
-    hint.classList.toggle('is-error',!!target.value.trim()&&!resolved.ok);return resolved;
+    const ref=currentReference(),resolved=resolver.resolve(ref,{fromNoteId:captured?.noteId});
+    hint.textContent=!ref?'Choose a source from this vault.':resolved.ok?'Preview: '+resolved.label+(resolved.noteId===captured?.noteId?' · recursive references are limited.':''):resolved.message;
+    hint.classList.toggle('is-error',!!ref&&!resolved.ok);return resolved;
   }
-  function selectChoice(index){const selected=choices[index];if(!selected)return;target.value=selected.target;selector.value='';updateHint(true);results.hidden=true;target.setAttribute('aria-expanded','false');selector.disabled?alias.focus({preventScroll:true}):selector.focus({preventScroll:true});}
+  function selectChoice(index){const selected=choices[index];if(!selected)return;selfTarget=false;target.value=selected.target;selector.value='';updateHint(true);results.hidden=true;target.setAttribute('aria-expanded','false');selector.disabled?alias.focus({preventScroll:true}):selector.focus({preventScroll:true});}
   const close=()=>{if(!busy&&dialog.open)dialog.close();};
   for(const button of dialog.querySelectorAll('[data-embed-close]'))button.addEventListener('click',close,{signal:events.signal});
-  target.addEventListener('input',()=>updateHint(true),{signal:events.signal});
+  target.addEventListener('input',()=>{selfTarget=false;updateHint(true);},{signal:events.signal});
   selector.addEventListener('change',()=>{
     if(selector.value==='__custom_picker__'){pickerBox.hidden=false;sourcePicker.focus({preventScroll:true});}
     updateHint();
@@ -173,7 +196,7 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
   const fileInput=dialog.querySelector('[data-embed-file]');dialog.querySelector('[data-embed-import]').addEventListener('click',()=>{if(!busy&&captured)fileInput.click();},{signal:events.signal});
   fileInput.addEventListener('change',async()=>{const file=fileInput.files?.[0];fileInput.value='';if(!file||busy||!captured||typeof importFile!=='function')return;const importing={...captured},ticket=++operation;error.hidden=true;setBusy(true);hint.textContent='Importing '+file.name+'…';try{if(!embedContextMatches(importing,context()))throw Error('The note changed. Close this chooser before importing a file.');const result=await importFile(file,importing);if(disposed||ticket!==operation)return;if(!embedContextMatches(importing,context()))throw Error('The note changed during import. Open the embed chooser again to use the imported file.');if(!result?.target)throw Error('The file was not imported.');target.value=result.target;selector.value='';for(const radio of dialog.querySelectorAll('[data-embed-pdf]'))radio.checked=false;setBusy(false);updateHint(true);results.hidden=true;target.setAttribute('aria-expanded','false');dialog.querySelector('[data-embed-pdf]').focus({preventScroll:true});}catch(failure){if(!disposed&&ticket===operation){setBusy(false);error.textContent=failure.message||'The file could not be imported.';error.hidden=false;}}},{signal:events.signal});
   dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();},{signal:events.signal});
-  dialog.addEventListener('close',()=>{if(disposed||dialog.open)return;if(returning&&embedContextMatches(captured,context()))restoreSelection?.(returning);captured=range=returning=anchor=null;operation++;},{signal:events.signal});
+  dialog.addEventListener('close',()=>{if(disposed||dialog.open)return;if(returning&&embedContextMatches(captured,context()))restoreSelection?.(returning);captured=range=returning=anchor=null;selfTarget=false;operation++;},{signal:events.signal});
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const bounds=dialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)close();},{signal:events.signal});
   function setBusy(value){busy=!!value;dialog.toggleAttribute('aria-busy',busy);for(const control of dialog.querySelectorAll('input,button,select'))control.disabled=busy;if(!busy)selector.disabled=selector.options.length<=1;}
   dialog.querySelector('form').addEventListener('submit',async event=>{
@@ -196,10 +219,13 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
     let existing=candidate?refs.find(ref=>ref.start===candidate.start&&(ref.end===candidate.end||ref.referenceEnd===candidate.end)):refs.find(ref=>selection.start>=ref.start&&selection.end<=ref.end&&selection.start<ref.end);
     if(candidate&&!existing){const slice=captured.source.slice(candidate.start,candidate.end);if(!candidate.placeholder||!/^!\[\[[ \t]*\]\]$/.test(slice)||candidate.source&&candidate.source!==slice){captured=null;return false;}existing={...candidate,source:slice,pdf:'pending'};}
     range=existing?{start:existing.start,end:existing.end}:{...selection};returning={...selection};
-    const selected=captured.source.slice(selection.start,selection.end).trim(),matched=(getNotes?.()||[]).find(note=>normalize(note.title)===normalize(selected));target.value=existing?.target||matched?.title||'';alias.value=explicitAlias(existing);selector.replaceChildren();const initial=doc.createElement('option');initial.value=existing?.fragment||'';initial.textContent=initial.value;selector.append(initial);selector.value=initial.value;
+    const selected=captured.source.slice(selection.start,selection.end).trim(),notesList=getNotes?.()||[],matched=notesList.find(note=>normalize(note.title)===normalize(selected));
+    const exactLegacyTitle=Boolean(existing?.reference&&notesList.some(note=>normalize(note.title)===normalize(existing.reference)));
+    selfTarget=Boolean(existing&&!existing.target&&existing.fragment&&!exactLegacyTitle);
+    target.value=existing?(exactLegacyTitle?existing.reference:(existing.target||'')):(matched?.title||'');alias.value=explicitAlias(existing);selector.replaceChildren();const initial=doc.createElement('option');initial.value=exactLegacyTitle?'':(existing?.fragment||'');initial.textContent=initial.value;selector.append(initial);selector.value=initial.value;
     for(const radio of dialog.querySelectorAll('[data-embed-pdf]'))radio.checked=radio.value===existing?.pdf;
     const editing=!!existing&&!existing.placeholder;dialog.querySelector('h2').textContent=editing?'Edit embedded content':'Embed current content';dialog.querySelector('[data-embed-save]').textContent=editing?'Save embed':'Insert embed';error.hidden=true;updateHint(true);
-    if(existing?.fragment&&!selector.value){target.value=(existing.reference||existing.target);updateHint(true);}
+    if(!selfTarget&&existing?.fragment&&!selector.value){target.value=(existing.reference||existing.target);updateHint(true);}
     dialog.classList.toggle('is-compact',!!options.compact);dialog.style.removeProperty('left');dialog.style.removeProperty('top');anchor={rect:options.anchorRect,element:options.anchorElement};if(!dialog.open)dialog.showModal();position();target.focus({preventScroll:true});target.select();return true;
   }
   return {open,close,dialog,get isOpen(){return dialog.open;},dispose(){disposed=true;operation++;events.abort();dialog.close();dialog.remove();}};

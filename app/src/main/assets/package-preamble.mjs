@@ -151,6 +151,7 @@ const INFERRED_PACKAGE_RULES = [
   { name: 'tensor', options: '', pattern: /\\(?:tensor|indices)(?![A-Za-z])/, commands: ['tensor', 'indices'] },
   { name: 'stmaryrd', options: '', pattern: /\\(?:llbracket|rrbracket|mapsfrom|Mapsto|Mapsfrom|lightning)\b/, commands: ['llbracket', 'rrbracket', 'mapsfrom', 'Mapsto', 'Mapsfrom', 'lightning'] },
   { name: 'bbm', options: '', pattern: /\\mathbbm\b/, commands: ['mathbbm'] },
+  { name: 'physics', options: '', pattern: /\\(?:dv|pdv|mel|ev|va|vb|vu|grad|curl|laplacian)\b/, commands: ['dv', 'pdv', 'mel', 'ev', 'va', 'vb', 'vu', 'grad', 'curl', 'laplacian'] },
   { name: 'braket', altPackages: ['physics'], options: '', pattern: /\\(?:bra|ket|braket|Bra|Ket|Braket|set|Set)\b/, commands: ['bra', 'ket', 'braket', 'Bra', 'Ket', 'Braket', 'set', 'Set'] },
   { name: 'tikz-cd', options: '', pattern: /\\begin\s*\{tikzcd\}/, commands: ['tikzcd'] },
   { name: 'tikz', options: '', pattern: /\\begin\s*\{tikzpicture\}|\\tikz\b|\\usetikzlibrary\b/, commands: ['tikzpicture', 'tikz', 'usetikzlibrary'] },
@@ -166,7 +167,6 @@ const INFERRED_PACKAGE_RULES = [
   { name: 'subcaption', options: '', pattern: /\\begin\s*\{(?:subfigure|subtable)\}|\\subcaption\b/, commands: ['subfigure', 'subtable', 'subcaption'] },
   { name: 'multicol', options: '', pattern: /\\begin\s*\{multicols\}/, commands: ['multicols'] },
   { name: 'enumitem', options: '', pattern: /\\begin\s*\{(?:enumerate|itemize|description)\}\s*\[/, commands: [] },
-  { name: 'physics', options: '', pattern: /\\(?:dv|pdv|mel|ev|va|vb|vu|grad|curl|laplacian)\b/, commands: ['dv', 'pdv', 'mel', 'ev', 'va', 'vb', 'vu', 'grad', 'curl', 'laplacian'] },
   { name: 'listings', options: '', pattern: /\\begin\s*\{lstlisting\}|\\lstinline\b/, commands: ['lstlisting', 'lstinline'] },
   { name: 'algorithm', options: '', pattern: /\\begin\s*\{algorithm\}/, commands: ['algorithm'] },
   { name: 'algpseudocode', options: '', pattern: /\\begin\s*\{algorithmic\}/, commands: ['algorithmic'] },
@@ -214,7 +214,7 @@ export function inferredUsedPackageEntries(source, extraPreamble = '') {
     existing.add(rule.name);
     entries.push(rule);
   }
-  return entries;
+  return entries.filter(rule => !(rule.altPackages && rule.altPackages.some(pkg => pkg !== rule.name && existing.has(pkg))));
 }
 
 export function inferredUsedPackages(source, extraPreamble = '') {

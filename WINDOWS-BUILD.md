@@ -1,4 +1,4 @@
-# Build AxiomaTeX 1.21.0 for Windows
+# Build AxiomaTeX 1.21.2 for Windows
 
 The desktop uses Electron **44.2.0**, electron-builder **26.15.3**, and Node.js
 **24** for development and builds. Normal release builds use the upstream NSIS
@@ -27,7 +27,7 @@ npm run test:node
 
 The source and operational limits for Note Taking, Beamer and Render are described
 in `README.md`. The verified 1.18.0 and 1.19.0 sources remain separate releases; this source
-kit's package version and generated artifact names are 1.21.0.
+kit's package version and generated artifact names are 1.21.2.
 
 ## Build on Windows
 
@@ -37,7 +37,7 @@ After `npm ci`:
 npm run build:win
 ```
 
-The installer is written to `dist/AxiomaTeX-Setup-1.21.0-x64.exe`. The build script
+The installer is written to `dist/AxiomaTeX-Setup-1.21.2-x64.exe`. The build script
 clears the generated `dist` directory first to prevent stale payloads. Keep
 personal files outside that directory. Missing npm/runtime/toolchain downloads
 require network access unless the exact dependencies and archives are cached.
@@ -45,11 +45,11 @@ require network access unless the exact dependencies and archives are cached.
 The installer uses the current Windows user, allows selecting a destination, and
 creates Start menu and desktop shortcuts. It retains notes when uninstalled. The
 executable carries the AxiomaTeX product name, supplied icon and current version.
-By default, `signExecutable` is `false` so local builds succeed without a hardware signing token; Microsoft Store `.appx` builds (`npm run build:msstore`) are signed automatically by Microsoft upon Store certification, while direct commercial `.exe` builds can be signed with Azure Trusted Signing or an Authenticode certificate (see `docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md` and `docs/COMMERCIAL-DISTRIBUTION-GUIDE.md`).
+By default, `signExecutable` is `false` so local builds succeed without a hardware signing token; Microsoft Store `.appx` builds (`npm run build:msstore`) are signed automatically by Microsoft upon Store certification, while direct commercial `.exe` builds can be signed with Azure Trusted Signing or an Authenticode certificate.
 
 ### Upgrade and profile identity
 
-Version 1.21.0 retains the application ID `org.axiomnotes.app`, per-user scope and
+Version 1.21.2 retains the application ID `org.axiomnotes.app`, per-user scope and
 NSIS upgrade GUID `79b3cda7-901e-5580-9e51-a30b0a0bf17c`. Close the old app, make a
 portable backup, and update under the same Windows account and installation
 directory. `desktop/app-identity.cjs` pins both `userData` and Chromium
@@ -67,7 +67,7 @@ it does not establish a current Windows launch or upgrade.
 
 ```powershell
 node tools/verify-windows-package.cjs
-Get-FileHash dist/AxiomaTeX-Setup-1.21.0-x64.exe -Algorithm SHA256
+Get-FileHash dist/AxiomaTeX-Setup-1.21.2-x64.exe -Algorithm SHA256
 ```
 
 The verifier checks the strict production file allowlist against the packaged
@@ -166,10 +166,10 @@ After a successful isolated build and final documentation/evidence review:
 
 ```bash
 python3 tools/package-source.py \
-  --output /path/to/release/AxiomaTeX-Source-1.21.0.zip
+  --output /path/to/release/AxiomaTeX-Source-1.21.2.zip
 python3 tools/package-installer.py \
-  --installer /path/to/release/AxiomaTeX-Setup-1.21.0-x64.exe \
-  --output /path/to/release/AxiomaTeX-Windows-Installer-1.21.0.zip
+  --installer /path/to/release/AxiomaTeX-Setup-1.21.2-x64.exe \
+  --output /path/to/release/AxiomaTeX-Windows-Installer-1.21.2.zip
 ```
 
 The source packager includes application source/assets, `docs/`, tools, licenses,
@@ -228,7 +228,7 @@ python3 tools/build-windows-isolated.py \
 The entire prior installer must match its pinned hash before extraction. All 72
 unchanged Electron members must match the official member manifest, and the
 inherited customized executable must match its exact prior-release hash. Product
-resources and ASAR integrity hashes are regenerated for 1.21.0. The route retains
+resources and ASAR integrity hashes are regenerated for 1.21.2. The route retains
 the existing installer templates and identity and uses English to match the older
 compiler's language tables while preserving fatal warnings. The bounded reader
 in `tools/extract-nsis-uninstaller.cjs` supports Canonical's NSIS PE sections. No
@@ -244,7 +244,7 @@ The release process extracts and inspects Windows binaries. Native Windows
 installation, launch, upgrade, dialogs and uninstall have not been executed in
 this environment. No test fixture or Linux run establishes those results.
 
-AxiomaTeX source code is free and open-source software licensed under **GNU AGPL-3.0** (`LICENSE`); see also `TRADEMARKS.md`, `BRANDING-LICENSE.txt`, `CONTRIBUTING.md`, `EULA.md`, `PRIVACY-POLICY.md`, and `SUPPORT.md`. Note that `"private": true` in `package.json` is standard npm hygiene preventing accidental publication to the npm registry and does not restrict your `GNU AGPL-3.0` rights. While anyone may build AxiomaTeX locally from source for personal use, unofficial binaries or forks distributed to others **must** strip and replace all `AxiomaTeX`/`SertackerTex` names, icons, logos, Store tiles, and package identifiers per `TRADEMARKS.md` and `BRANDING-LICENSE.txt` (`AGPL-3.0 §7(b)–(e)`). Official signed builds are distributed by Juan Samuel A. Ordonio (`SertackerTex`) via Microsoft Store and authorized storefronts (see `docs/COMMERCIAL-DISTRIBUTION-GUIDE.md`). Third-party open-source component notices are in
+AxiomaTeX source code is free and open-source software licensed under **GNU AGPL-3.0** (`LICENSE`); see also `TRADEMARKS.md`, `BRANDING-LICENSE.txt`, `CONTRIBUTING.md`, `EULA.md`, `PRIVACY-POLICY.md`, and `SUPPORT.md`. Note that `"private": true` in `package.json` is standard npm hygiene preventing accidental publication to the npm registry and does not restrict your `GNU AGPL-3.0` rights. While anyone may build AxiomaTeX locally from source for personal use, unofficial binaries or forks distributed to others **must** strip and replace all `AxiomaTeX`/`SertackerTex` names, icons, logos, Store tiles, and package identifiers per `TRADEMARKS.md` and `BRANDING-LICENSE.txt` (`AGPL-3.0 §7(b)–(e)`). Official signed builds are distributed by Juan Samuel A. Ordonio (`SertackerTex`) via Microsoft Store and authorized storefronts. Third-party open-source component notices are in
 `app/src/main/assets/THIRD-PARTY-NOTICES.txt`, the in-app notices dialog and the
 installed license material (`LICENSE.AxiomaTeX.txt`, `TRADEMARKS.AxiomaTeX.txt`, and `THIRD-PARTY-NOTICES.txt`). Corresponding third-party worker/package source and licenses are under `third-party` and published on GitHub Releases (`https://github.com/axiomatex-legal/AxiomaTeX/releases` and `https://github.com/axiomatex-legal/axiomatex-legal/releases`).
 Official dependency references: [Electron releases](https://releases.electronjs.org/),

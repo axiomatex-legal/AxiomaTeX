@@ -702,18 +702,29 @@ export function buildMathPlotItems(config = {}) {
       const slope = (yPlus - yMinus) / (2 * h);
       if (Number.isFinite(x0) && Number.isFinite(y0) && Number.isFinite(slope)) {
         const spanX = (xMax - xMin) * 0.28;
-        let lx = Math.max(xMin, x0 - spanX), rx = Math.min(xMax, x0 + spanX);
-        let ly = y0 + slope * (lx - x0), ry = y0 + slope * (rx - x0);
-        // Clamp endpoints neatly inside [yMin, yMax]
-        if (Math.abs(slope) > 1e-6) {
-          if (ly < yMin) { ly = yMin; lx = x0 + (yMin - y0) / slope; }
-          else if (ly > yMax) { ly = yMax; lx = x0 + (yMax - y0) / slope; }
-          if (ry < yMin) { ry = yMin; rx = x0 + (yMin - y0) / slope; }
-          else if (ry > yMax) { ry = yMax; rx = x0 + (yMax - y0) / slope; }
+        let sMin = Math.max(-spanX, xMin - x0);
+        let sMax = Math.min(spanX, xMax - x0);
+        let visible = sMax > sMin + 1e-9;
+        if (visible) {
+          if (Math.abs(slope) <= 1e-12) {
+            visible = y0 >= yMin && y0 <= yMax;
+          } else {
+            const t1 = (yMin - y0) / slope;
+            const t2 = (yMax - y0) / slope;
+            sMin = Math.max(sMin, Math.min(t1, t2));
+            sMax = Math.min(sMax, Math.max(t1, t2));
+            visible = sMax > sMin + 1e-9;
+          }
         }
         const tanColor = config.tangent.color || '#dc2626';
-        const p1 = toScreen(lx, ly), p2 = toScreen(rx, ry);
-        items.push(wrapGroup({ id: nextId('tangent'), type: 'line', layerId, color: tanColor, thickness: 2, lineStyle: 'dashed', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }));
+        if (visible) {
+          const lx = Math.max(xMin, Math.min(xMax, x0 + sMin));
+          const rx = Math.max(xMin, Math.min(xMax, x0 + sMax));
+          const ly = Math.max(yMin, Math.min(yMax, y0 + slope * sMin));
+          const ry = Math.max(yMin, Math.min(yMax, y0 + slope * sMax));
+          const p1 = toScreen(lx, ly), p2 = toScreen(rx, ry);
+          items.push(wrapGroup({ id: nextId('tangent'), type: 'line', layerId, color: tanColor, thickness: 2, lineStyle: 'dashed', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }));
+        }
         if (x0 >= xMin && x0 <= xMax && y0 >= yMin && y0 <= yMax) {
           const pc = toScreen(x0, y0);
           items.push(wrapGroup({ id: nextId('tan-dot'), type: 'point-dot', layerId, color: tanColor, thickness: 2, x1: pc.x - 4.5, y1: pc.y - 4.5, x2: pc.x + 4.5, y2: pc.y + 4.5 }));

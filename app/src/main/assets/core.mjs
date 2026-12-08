@@ -162,7 +162,12 @@ function readBalancedGroup(source, opening) {
     if (character === '%') { index = commentEnd(source, index); continue; }
     if (character === '\\') {
       const command = readCommand(source, index);
-      index = command.name === 'verb' ? Math.max(command.end, readVerb(source, command).end) : command.end;
+      if (command.name === 'verb') {
+        index = Math.max(command.end, readVerb(source, command).end);
+      } else {
+        const literal = literalURLArgument(source, command);
+        index = literal ? Math.max(command.end, literal.end) : command.end;
+      }
       continue;
     }
     if (character === '{') stack.push('}');
@@ -198,7 +203,19 @@ function literalURLArgument(source,command) {
     if(!optional.complete)return null;
     opening=skipTrivia(source,optional.end);
   }
-  return source[opening]==='{'?{start:opening,...readLiteralBalancedGroup(source,opening,command.name==='href')}:null;
+  if(source[opening]==='{') {
+    return {start:opening,delimiter:'}',...readLiteralBalancedGroup(source,opening,command.name==='href')};
+  }
+  if(command.name!=='href'&&opening<source.length) {
+    const delimiter=source[opening];
+    if(delimiter&&!/[\sA-Za-z0-9{}[\]()$%.,;:?\\]/u.test(delimiter)) {
+      let index=opening+1;
+      while(index<source.length&&source[index]!==delimiter&&source[index]!=='\n'&&source[index]!=='\r')index++;
+      const complete=source[index]===delimiter;
+      return {start:opening,delimiter,end:index+(complete?1:0),complete};
+    }
+  }
+  return null;
 }
 
 function textArgumentOpening(source, command) {
@@ -362,7 +379,7 @@ function parseLatex(source) {
     const argument=literalURLArgument(source,command);
     if(!argument)return false;
     opaque.push({start:argument.start,end:argument.end});
-    if(!argument.complete)issue(command.start,`Close the argument to \\${command.name} with }.`);
+    if(!argument.complete)issue(command.start,`Close the argument to \\${command.name} with ${argument.delimiter||'}'}.`);
     index=argument.end;
     return true;
   }
@@ -743,30 +760,7 @@ function mergeSpans(spans) {
 
 /** Read one command argument without interpreting its contents as note links. */
 function readArgumentEnd(source, start) {
-  const opener = source[start];
-  const closer = opener === '{' ? '}' : ']';
-  const stack = [closer];
-  let index = start + 1;
-  while (index < source.length) {
-    const character = source[index];
-    if (character === '%') {
-      index = commentEnd(source, index);
-      continue;
-    }
-    if (character === '\\') {
-      const command = readCommand(source, index);
-      index = command.name === 'verb' ? Math.max(command.end, readVerb(source, command).end) : command.end;
-      continue;
-    }
-    if (character === '{') stack.push('}');
-    else if (character === '[' && stack[stack.length - 1] === ']') stack.push(']');
-    else if (character === stack[stack.length - 1]) {
-      stack.pop();
-      if (stack.length === 0) return index + 1;
-    }
-    index += 1;
-  }
-  return source.length;
+  return readBalancedGroup(source, start).end;
 }
 
 function commandSpan(source, command) {
@@ -990,13 +984,116 @@ export function formatLatexTitle(value) {
   const scanned = scanLatex(text);
   if (!scanned.complete || !scanLatex('{' + text + '}').complete) return escapeLatexText(text);
   const formatProseChunk = (chunk) => {
-    let out = chunk.replace(/(?<!\\)([%&#])/g, '\\$1').replace(/~/g, '\\textasciitilde{}');
-    if (!/\\[A-Za-z]+|(?<!\\)[_^]/.test(out)) return out;
-    out = out.replace(/\\([A-Za-z]+)(\s*(?:\{[^{}]*\}|\[[^[\]]*\])*(\s*[_^]\s*(?:\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z0-9]))*)?/g, (match, cmd) => {
-      if (TITLE_TEXT_COMMANDS.has(cmd)) return match;
-      return `\\ensuremath{${match}}`;
-    });
-    out = out.replace(/(?<![\\A-Za-z])([A-Za-z0-9]+(?:\s*[_^]\s*(?:\{[^{}]*\}|[A-Za-z0-9]))+)(?![A-Za-z0-9}])/g, (match) => `\\ensuremath{${match}}`);
+    const SPECIAL = { '%': '\\%', '&': '\\&', '#': '\\#', '~': '\\textasciitilde{}', '_': '\\_', '^': '\\textasciicircum{}' };
+    const readSafeGroup = (str, pos, open, close) => {
+      if (str[pos] !== open) return -1;
+      let depth = 1, k = pos + 1;
+      while (k < str.length && depth > 0) {
+        if (str[k] === '\\') { k = Math.min(str.length, k + 2); continue; }
+        if (str[k] === open) depth++;
+        else if (str[k] === close) depth--;
+        k++;
+      }
+      if (depth !== 0) return -1;
+      const inner = str.slice(pos + 1, k - 1);
+      for (let j = 0; j < inner.length; j++) {
+        if (inner[j] === '\\') { j++; continue; }
+        if (inner[j] === '%' || inner[j] === '&' || inner[j] === '#') return -1;
+      }
+      return k;
+    };
+    const readScriptOperand = (str, pos) => {
+      let k = pos;
+      while (k < str.length && (str[k] === ' ' || str[k] === '\t')) k++;
+      if (k >= str.length) return -1;
+      if (str[k] === '{') return readSafeGroup(str, k, '{', '}');
+      if (str[k] === '\\') {
+        const m = /^\\[A-Za-z]+/.exec(str.slice(k));
+        return m ? k + m[0].length : -1;
+      }
+      if (/[A-Za-z0-9]/.test(str[k])) {
+        if (/[A-Za-z0-9]/.test(str[k + 1] || '')) return -1;
+        return k + 1;
+      }
+      return -1;
+    };
+    const readScriptTail = (str, pos) => {
+      let k = pos, seenSub = false, seenSup = false, count = 0;
+      while (k < str.length) {
+        let s = k;
+        while (s < str.length && (str[s] === ' ' || str[s] === '\t')) s++;
+        const op = str[s];
+        if (op !== '_' && op !== '^') break;
+        if (op === '_' && seenSub) return -1;
+        if (op === '^' && seenSup) return -1;
+        const after = readScriptOperand(str, s + 1);
+        if (after < 0) return -1;
+        if (op === '_') seenSub = true; else seenSup = true;
+        k = after;
+        count++;
+      }
+      return count > 0 ? k : -1;
+    };
+    let out = '', i = 0;
+    while (i < chunk.length) {
+      const ch = chunk[i];
+      if (ch === '\\') {
+        if (i + 1 >= chunk.length) { out += '\\textbackslash{}'; i++; continue; }
+        if (!/[A-Za-z]/.test(chunk[i + 1])) { out += chunk.slice(i, i + 2); i += 2; continue; }
+        const m = /^\\([A-Za-z]+)/.exec(chunk.slice(i));
+        const cmd = m[1];
+        if (TITLE_TEXT_COMMANDS.has(cmd)) {
+          out += m[0];
+          i += m[0].length;
+          continue;
+        }
+        let end = i + m[0].length;
+        if (chunk[end] === '*') end++;
+        while (end < chunk.length) {
+          let s = end;
+          while (s < chunk.length && (chunk[s] === ' ' || chunk[s] === '\t')) s++;
+          if (chunk[s] === '{') {
+            const gEnd = readSafeGroup(chunk, s, '{', '}');
+            if (gEnd < 0) break;
+            end = gEnd;
+          } else if (chunk[s] === '[') {
+            const gEnd = readSafeGroup(chunk, s, '[', ']');
+            if (gEnd < 0) break;
+            end = gEnd;
+          } else break;
+        }
+        const tailEnd = readScriptTail(chunk, end);
+        if (tailEnd > end) end = tailEnd;
+        out += `\\ensuremath{${chunk.slice(i, end)}}`;
+        i = end;
+        continue;
+      }
+      if (/[A-Za-z0-9]/.test(ch)) {
+        let baseEnd = i + 1;
+        while (baseEnd < chunk.length && /[A-Za-z0-9]/.test(chunk[baseEnd])) baseEnd++;
+        let look = baseEnd;
+        while (look < chunk.length && (chunk[look] === ' ' || chunk[look] === '\t')) look++;
+        if (chunk[look] === '_' || chunk[look] === '^') {
+          const tailEnd = readScriptTail(chunk, baseEnd);
+          if (tailEnd > baseEnd) {
+            out += `\\ensuremath{${chunk.slice(i, tailEnd)}}`;
+            i = tailEnd;
+            continue;
+          }
+          let runEnd = baseEnd;
+          while (runEnd < chunk.length && /[A-Za-z0-9_^]/.test(chunk[runEnd])) runEnd++;
+          for (let k = i; k < runEnd; k++) out += SPECIAL[chunk[k]] || chunk[k];
+          i = runEnd;
+          continue;
+        }
+        out += chunk.slice(i, baseEnd);
+        i = baseEnd;
+        continue;
+      }
+      if (SPECIAL[ch]) { out += SPECIAL[ch]; i++; continue; }
+      out += ch;
+      i++;
+    }
     return out;
   };
   return scanned.tokens.map((token) => {

@@ -10,6 +10,21 @@ const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|t
 // shadowed by TL 2020 copies from tex-bundle.bin.
 const BUSYTEX_SKIP_BRIDGE = new Set(['mathtools', 'bm', 'slashed']);
 
+function stripTexLineComments(source) {
+  return String(source ?? '').replace(/(^|[^\\])((?:\\\\)*)%[^\r\n]*/g, '$1$2');
+}
+
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function toZeroCopyUint8Array(value) {
+  if (value instanceof Uint8Array) return value;
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  return null;
+}
+
 function toUint8Array(value) {
   if (value instanceof Uint8Array) return value;
   if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
@@ -46,12 +61,15 @@ class SharedBusyTexHost {
     this.bundleProvider = bundleProvider;
     this.native = native;
     this.worker = null;
+    this.workerGen = 0;
+    this._activeInit = null;
     this.readyPromise = null;
     this.ready = false;
     this.queue = Promise.resolve();
     this.nextId = 1;
     this.pending = new Map();
     this.bridgeCache = new Map();
+    this.bridgeExtracted = false;
     this.bundlePromise = null;
   }
 
@@ -85,90 +103,123 @@ class SharedBusyTexHost {
   async load() {
     if (this.ready && this.worker) return;
     if (this.readyPromise) return this.readyPromise;
-    this.readyPromise = (async () => {
-      const dataUrl = await this._resolveDataPackageUrl();
-      const workerUrl = new URL('axiom-busytex-worker.js', this.baseUrl).href;
-      const busytexJs = new URL('busytex.js', this.baseUrl).href;
-      const busytexWasm = new URL('busytex.wasm', this.baseUrl).href;
-      const dataPackageJs = new URL('texlive-recommended.js', this.baseUrl).href;
+    const gen = ++this.workerGen;
+    const initState = { gen, timer: null, reject: null };
+    this._activeInit = initState;
+    let loadPromise = null;
+    loadPromise = (async () => {
+      try {
+        const dataUrl = await this._resolveDataPackageUrl();
+        if (gen !== this.workerGen) throw new Error('BusyTeX worker terminated.');
+        const workerUrl = new URL('axiom-busytex-worker.js', this.baseUrl).href;
+        const busytexJs = new URL('busytex.js', this.baseUrl).href;
+        const busytexWasm = new URL('busytex.wasm', this.baseUrl).href;
+        const dataPackageJs = new URL('texlive-recommended.js', this.baseUrl).href;
 
-      const worker = new Worker(workerUrl);
-      this.worker = worker;
+        const worker = new Worker(workerUrl);
+        if (gen !== this.workerGen) {
+          try { worker.terminate(); } catch {}
+          throw new Error('BusyTeX worker terminated.');
+        }
+        this.worker = worker;
 
-      await new Promise((resolve, reject) => {
-        let settled = false;
-        const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          this.terminate('BusyTeX initialization timed out.');
-          reject(new Error('BusyTeX initialization timed out.'));
-        }, this.initTimeoutMs);
-
-        worker.onmessage = (event) => {
-          const msg = event.data;
-          if (!msg || typeof msg !== 'object') return;
-          if (msg.cmd === 'ready') {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              this.ready = true;
-              resolve();
-            }
-            return;
-          }
-          if (msg.cmd === 'init-error') {
-            const err = new Error(msg.error || 'BusyTeX failed to initialize.');
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              this.terminate(err.message);
-              reject(err);
-            }
-            return;
-          }
-          if (msg.cmd === 'compile') {
-            const entry = this.pending.get(msg.id);
-            if (!entry) return;
-            this.pending.delete(msg.id);
-            clearTimeout(entry.timer);
-            entry.resolve(msg);
-          }
-        };
-
-        worker.onerror = (event) => {
-          const message = event?.message || 'BusyTeX worker crashed unexpectedly.';
-          if (!settled) {
+        await new Promise((resolve, reject) => {
+          let settled = false;
+          const finishError = (err, shouldTerminate) => {
+            if (settled) return;
             settled = true;
             clearTimeout(timer);
-            this.terminate(message);
-            reject(new Error(message));
-          } else {
-            this.terminate(message);
-          }
-        };
+            if (this._activeInit === initState) this._activeInit = null;
+            if (shouldTerminate && gen === this.workerGen && this.worker === worker) {
+              this.terminate(err.message);
+            }
+            reject(err);
+          };
 
-        worker.postMessage({
-          cmd: 'init',
-          busytexJs,
-          busytexWasm,
-          dataPackageJs,
-          dataPackageUrl: dataUrl,
+          const timer = setTimeout(() => {
+            if (settled || gen !== this.workerGen || this.worker !== worker) return;
+            finishError(new Error('BusyTeX initialization timed out.'), true);
+          }, this.initTimeoutMs);
+          initState.timer = timer;
+          initState.reject = (err) => finishError(err, false);
+
+          worker.onmessage = (event) => {
+            if (gen !== this.workerGen || this.worker !== worker) return;
+            const msg = event.data;
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.cmd === 'ready') {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                if (this._activeInit === initState) this._activeInit = null;
+                this.ready = true;
+                resolve();
+              }
+              return;
+            }
+            if (msg.cmd === 'init-error') {
+              const err = new Error(msg.error || 'BusyTeX failed to initialize.');
+              finishError(err, true);
+              return;
+            }
+            if (msg.cmd === 'compile') {
+              const entry = this.pending.get(msg.id);
+              if (!entry) return;
+              this.pending.delete(msg.id);
+              clearTimeout(entry.timer);
+              entry.resolve(msg);
+            }
+          };
+
+          worker.onerror = (event) => {
+            if (gen !== this.workerGen || this.worker !== worker) return;
+            const message = event?.message || 'BusyTeX worker crashed unexpectedly.';
+            if (!settled) {
+              finishError(new Error(message), true);
+            } else {
+              this.terminate(message);
+            }
+          };
+
+          try {
+            worker.postMessage({
+              cmd: 'init',
+              busytexJs,
+              busytexWasm,
+              dataPackageJs,
+              dataPackageUrl: dataUrl,
+            });
+          } catch (postErr) {
+            finishError(postErr instanceof Error ? postErr : new Error(String(postErr || 'BusyTeX failed to start.')), true);
+          }
         });
-      });
+      } finally {
+        if (this._activeInit === initState) this._activeInit = null;
+      }
     })().catch(error => {
-      this.readyPromise = null;
+      if (this.readyPromise === loadPromise) this.readyPromise = null;
       throw error;
     });
-    return this.readyPromise;
+    this.readyPromise = loadPromise;
+    return loadPromise;
   }
 
   terminate(reason = 'BusyTeX worker terminated.') {
+    this.workerGen++;
+    const init = this._activeInit;
+    this._activeInit = null;
     const w = this.worker;
     this.worker = null;
     this.ready = false;
     this.readyPromise = null;
+    this.bundlePromise = null;
     if (w) {
+      try { w.onmessage = null; w.onerror = null; } catch {}
       try { w.terminate(); } catch {}
+    }
+    if (init) {
+      clearTimeout(init.timer);
+      try { init.reject?.(new Error(reason)); } catch {}
     }
     for (const [id, entry] of this.pending) {
       clearTimeout(entry.timer);
@@ -179,44 +230,58 @@ class SharedBusyTexHost {
 
   async _extractBridgedAddons(source, mountedKeys) {
     if (!this.bundleProvider) return [];
+    const stripped = stripTexLineComments(source);
     const wanted = new Set();
     for (const [pkg, files] of Object.entries(SAFE_BUNDLED_BRIDGE_FILES)) {
       if (BUSYTEX_SKIP_BRIDGE.has(pkg)) continue;
-      if (source.includes(pkg) || source.includes(pkg + '.sty')) {
+      const esc = escapeRegex(pkg);
+      const pkgRe = new RegExp(`\\\\(?:usepackage|RequirePackage)\\s*(?:\\[[^\\]]*\\]\\s*)?\\{[^}]*\\b${esc}\\b|\\b${esc}\\.sty\\b`);
+      if (pkgRe.test(stripped)) {
         for (const name of files) {
           if (!mountedKeys.has(name)) wanted.add(name);
         }
       }
     }
     if (!wanted.size) return [];
+    let needsExtract = false;
+    for (const name of wanted) {
+      if (!this.bridgeCache.has(name)) {
+        needsExtract = true;
+        break;
+      }
+    }
+    if (needsExtract && !this.bridgeExtracted) {
+      const load = this.bundlePromise || (this.bundlePromise = Promise.resolve().then(() => this.bundleProvider()));
+      try {
+        const resolved = await load;
+        const bytes = toZeroCopyUint8Array(resolved?.bundle);
+        const index = resolved?.index;
+        if (bytes && index && typeof index === 'object') {
+          const decoder = new TextDecoder('utf-8');
+          for (const [pkg, files] of Object.entries(SAFE_BUNDLED_BRIDGE_FILES)) {
+            if (BUSYTEX_SKIP_BRIDGE.has(pkg)) continue;
+            for (const name of files) {
+              if (this.bridgeCache.has(name)) continue;
+              const entry = index[name];
+              if (!Array.isArray(entry) || entry.length < 2) continue;
+              const [offset, length] = entry;
+              if (offset >= 0 && length > 0 && offset + length <= bytes.byteLength) {
+                this.bridgeCache.set(name, decoder.decode(bytes.subarray(offset, offset + length)));
+              }
+            }
+          }
+          if (bytes.byteLength > 0) this.bridgeExtracted = true;
+        }
+      } catch {
+        // Keep bridgeExtracted false so a subsequent compile may retry cleanly.
+      } finally {
+        if (this.bundlePromise === load) this.bundlePromise = null;
+      }
+    }
     const out = [];
-    const missing = [];
     for (const name of wanted) {
       if (this.bridgeCache.has(name)) out.push({ path: name, contents: this.bridgeCache.get(name) });
-      else missing.push(name);
     }
-    if (!missing.length) return out;
-    try {
-      if (!this.bundlePromise) {
-        this.bundlePromise = Promise.resolve(this.bundleProvider()).catch(err => {
-          this.bundlePromise = null;
-          throw err;
-        });
-      }
-      const { bundle, index } = await this.bundlePromise;
-      const bytes = new Uint8Array(bundle);
-      const decoder = new TextDecoder('utf-8');
-      for (const name of missing) {
-        const entry = index?.[name];
-        if (!Array.isArray(entry) || entry.length < 2) continue;
-        const [offset, length] = entry;
-        if (offset >= 0 && length > 0 && offset + length <= bytes.byteLength) {
-          const text = decoder.decode(bytes.subarray(offset, offset + length));
-          this.bridgeCache.set(name, text);
-          out.push({ path: name, contents: text });
-        }
-      }
-    } catch {}
     return out;
   }
 
@@ -250,7 +315,9 @@ class SharedBusyTexHost {
           metrics: { engine: driverName },
         };
       }
-      if (!isCurrent() || !this.worker) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
+      const worker = this.worker;
+      const gen = this.workerGen;
+      if (!isCurrent() || !worker || !this.ready) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
 
       const text = String(source ?? '');
       const files = [{ path: 'main.tex', contents: text }];
@@ -291,6 +358,9 @@ class SharedBusyTexHost {
       }
 
       const addons = await this._extractBridgedAddons(text, mountedKeys);
+      if (!isCurrent() || !this.worker || this.worker !== worker || this.workerGen !== gen) {
+        return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
+      }
       for (const item of addons) {
         if (!mountedKeys.has(item.path)) {
           files.push(item);
@@ -303,6 +373,10 @@ class SharedBusyTexHost {
       const response = await new Promise(resolve => {
         const timer = setTimeout(() => {
           this.pending.delete(id);
+          if (this.workerGen !== gen || this.worker !== worker) {
+            resolve({ status: -254, pdf: null, aux: '', positions: '', log: '' });
+            return;
+          }
           this.terminate(`${driverName === 'lualatex' ? 'LuaLaTeX' : 'XeLaTeX'} timed out after ${Math.round(timeoutMs / 1000)} s.`);
           resolve({
             status: 124,
@@ -313,14 +387,26 @@ class SharedBusyTexHost {
           });
         }, timeoutMs);
         this.pending.set(id, { resolve, timer });
-        this.worker.postMessage({
-          cmd: 'compile',
-          id,
-          files,
-          mainTexPath: 'main.tex',
-          driver,
-          bibtex: hasBibFile ? null : false,
-        });
+        try {
+          worker.postMessage({
+            cmd: 'compile',
+            id,
+            files,
+            mainTexPath: 'main.tex',
+            driver,
+            bibtex: hasBibFile ? null : false,
+          });
+        } catch (postErr) {
+          clearTimeout(timer);
+          this.pending.delete(id);
+          resolve({
+            status: -254,
+            pdf: null,
+            aux: '',
+            positions: '',
+            log: String(postErr?.message || postErr || 'BusyTeX worker unavailable.'),
+          });
+        }
       });
 
       const pdf = response?.pdf ? new Uint8Array(response.pdf) : null;

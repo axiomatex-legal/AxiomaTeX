@@ -157,9 +157,9 @@ function textareaCaretRect(element,mirror) {
 export function bindTextareaPreview({element,getSource=()=>element.value,getPreamble=()=>'',getRenderContext=()=>undefined,getCache=()=>new Map(),onNeedRender=()=>{},isSuppressed=()=>false,getError=()=>''}) {
   const preview=new EquationPreview(element,{isSuppressed}),abort=new AbortController();
   const mirror=element.ownerDocument.createElement('div');mirror.className='equation-preview-caret-mirror';mirror.setAttribute('aria-hidden','true');element.ownerDocument.body.append(mirror);
-  let timer=null,lastRequested=null,disposed=false;
+  let timer=null,lastRequested=null,disposed=false,composing=false;
   const refresh=()=>{
-    clearTimeout(timer);if(disposed)return;
+    clearTimeout(timer);if(disposed||composing)return;
     if(element.ownerDocument.activeElement!==element){preview.hide(true);return;}
     const token=closedTokenAt(getSource(),{start:element.selectionStart,end:element.selectionEnd},getPreamble(),getRenderContext(),{isSuppressed});
     if(!token){preview.hide(true);lastRequested=null;return;}
@@ -167,8 +167,10 @@ export function bindTextareaPreview({element,getSource=()=>element.value,getPrea
     preview.update(token,cached,textareaCaretRect(element,mirror),{pendingText:error?'Preview unavailable · edit the LaTeX':'Updating…',error});
     if(!cached&&!error&&lastRequested!==token.renderKey){lastRequested=token.renderKey;onNeedRender(token);}
   };
-  const schedule=()=>{clearTimeout(timer);timer=setTimeout(refresh,260);};
+  const schedule=event=>{if(composing||event?.isComposing){clearTimeout(timer);preview.hide();return;}clearTimeout(timer);timer=setTimeout(refresh,260);};
   for(const event of ['input','select','keyup','click','focus'])element.addEventListener(event,schedule,{signal:abort.signal});
-  element.addEventListener('blur',()=>{clearTimeout(timer);preview.hide(true);},{signal:abort.signal});
-  return {preview,refresh,dismiss:()=>preview.dismiss(),destroy(){disposed=true;clearTimeout(timer);abort.abort();preview.destroy();mirror.remove();}};
+  element.addEventListener('compositionstart',()=>{composing=true;clearTimeout(timer);preview.hide();},{signal:abort.signal});
+  element.addEventListener('compositionend',()=>{composing=false;schedule();},{signal:abort.signal});
+  element.addEventListener('blur',()=>{composing=false;clearTimeout(timer);preview.hide(true);},{signal:abort.signal});
+  return {preview,refresh,dismiss:()=>preview.dismiss(),destroy(){disposed=true;composing=false;clearTimeout(timer);abort.abort();preview.destroy();mirror.remove();}};
 }

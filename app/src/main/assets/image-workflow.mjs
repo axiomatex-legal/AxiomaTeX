@@ -531,7 +531,7 @@ export function createImageWorkflow({root, liveElement, sourceElement, getContex
   async function commit(converted) {
     if (!state || state.busy || !state.prepared || !valid(state.id)) return;
     if (converted && !$('latex').value.trim()) { message('Review or enter the LaTeX before inserting it.', true); $('latex').focus(); return; }
-    const id = state.id, context = state.context, prepared = state.prepared, caption = $('caption').value, latex = $('latex').value, widthPercent=Number($('width').value);
+    const id = state.id, context = state.context, prepared = state.prepared, drawingId = state.drawingId, editingFigure = state.editingFigure, onFigureUpdated = state.onFigureUpdated, caption = $('caption').value, latex = $('latex').value, widthPercent=Number($('width').value);
     state.busy = true; message('Saving the image in this vault…'); refresh();
     let savedPath = null;
     try {
@@ -541,12 +541,12 @@ export function createImageWorkflow({root, liveElement, sourceElement, getContex
       savedPath = safeAttachmentPath(result.path);
       // A native write may finish after closing the dialog. Notify the vault
       // regardless, while keeping insertion strictly tied to the original note.
-      await onAttachmentsChanged({vaultToken: context.vaultToken, path: savedPath, name: result.name || prepared.name, converted, ...(state.drawingId ? {drawingId: state.drawingId} : {})});
+      await onAttachmentsChanged({vaultToken: context.vaultToken, path: savedPath, name: result.name || prepared.name, converted, ...(drawingId ? {drawingId} : {})});
       if (!valid(id)) return;
       let inserted = false, updatedExisting = false, updatedRecord = null;
-      if (!converted && state.editingFigure) {
+      if (!converted && editingFigure) {
         const figures = findAttachmentFigures(context.source);
-        const matchFig = figures.find(f => f.start === state.editingFigure.start && f.path === state.editingFigure.path) || figures.find(f => f.path === state.editingFigure.path);
+        const matchFig = figures.find(f => f.start === editingFigure.start && f.path === editingFigure.path) || figures.find(f => f.path === editingFigure.path);
         if (matchFig) {
           const replacement = updatedFigureCommand(matchFig, savedPath, widthPercent);
           inserted = await insertSource(replacement, {context: {...context, caret: {start: matchFig.start, end: matchFig.end}}, ensureGraphics: true, attachmentPath: savedPath, kind: 'figure-size'});
@@ -560,7 +560,7 @@ export function createImageWorkflow({root, liveElement, sourceElement, getContex
       }
       if (!alive(id)) return;
       if (inserted === false) throw new Error('The note changed before insertion. Your image is saved in attachments; close this dialog and insert it in the intended note.');
-      if (updatedRecord && typeof state.onFigureUpdated === 'function') state.onFigureUpdated(updatedRecord);
+      if (updatedRecord && typeof onFigureUpdated === 'function') onFigureUpdated(updatedRecord);
       close();refreshFigureButton();toast(converted ? 'Reviewed LaTeX inserted. Original image saved in attachments.' : updatedExisting ? 'Figure updated in note and saved in attachments.' : 'Centered figure inserted and saved in attachments.');
     } catch (error) {
       if (alive(id)) message(`${error?.message || 'The image could not be inserted.'}${savedPath ? ` Saved attachment: ${savedPath}` : ''}`, true);

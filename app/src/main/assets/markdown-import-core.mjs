@@ -149,13 +149,17 @@ function scanTexEnvironmentBlock(lines,startIndex,envName){
   return {body,nextIndex:i,closed};
 }
 function tableCells(line){return line.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(value=>value.trim().replace(/\\\|/g,'|'));}
+function emitCodeBlock(output,body){
+  if(body.some(value=>/\\end\s*\{\s*verbatim\s*\}/.test(value)))output.push(...body.map(value=>'\\noindent\\texttt{'+escapeMarkdownText(value)+'}\\par'));
+  else output.push('\\begin{verbatim}',...body,'\\end{verbatim}');
+}
 function convertBlocks(lines,context,level=0){
   if(level>12)return lines.map(escapeMarkdownText).join('\n');
   const output=[];let i=0;
   while(i<lines.length){const line=lines[i];
     if(!line.trim()){output.push('');i++;continue;}
     const fence=/^\s{0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if(fence){const body=[];i++;while(i<lines.length&&!new RegExp('^\\s{0,3}'+fence[1][0]+'{'+fence[1].length+',}\\s*$').test(lines[i]))body.push(lines[i++]);if(i<lines.length)i++;else context.warning('An unfinished code fence was closed during conversion; original Markdown is kept.');if(body.some(value=>value.includes('\\end{verbatim}'))){output.push(...body.map(value=>'\\noindent\\texttt{'+escapeMarkdownText(value)+'}\\par'));}else output.push('\\begin{verbatim}',...body,'\\end{verbatim}');continue;}
+    if(fence){const body=[];i++;while(i<lines.length&&!new RegExp('^\\s{0,3}'+fence[1][0]+'{'+fence[1].length+',}\\s*$').test(lines[i]))body.push(lines[i++]);if(i<lines.length)i++;else context.warning('An unfinished code fence was closed during conversion; original Markdown is kept.');emitCodeBlock(output,body);continue;}
     const tex=/^\s*\\begin\s*\{([\w*@]+)\}/.exec(line);
     if(tex){const scanned=scanTexEnvironmentBlock(lines,i,tex[1]),body=scanned.body;i=scanned.nextIndex;const last=stripBlockId(body.at(-1));if(scanned.closed&&last.id)body[body.length-1]=last.text;output.push(...body,...(scanned.closed&&last.id?[blockMarker(last.id)]:[]));continue;}
     if(/^\s*(?:\$\$|\\\[)/.test(line)){const closing=line.trim().startsWith('$$')?'$$':'\\]',opening=line.indexOf(closing==='$$'?'$$':'\\['),body=[line];i++;if(line.indexOf(closing,opening+2)<0)while(i<lines.length){body.push(lines[i++]);if(body.at(-1).includes(closing))break;}const last=stripBlockId(body.at(-1));if(last.id&&last.text.includes(closing))body[body.length-1]=last.text;output.push(...body,...(last.id&&last.text.includes(closing)?[blockMarker(last.id)]:[]));continue;}
@@ -176,7 +180,7 @@ function convertBlocks(lines,context,level=0){
       const rows=[tableCells(line)],cols=rows[0].length,alignment=tableCells(lines[i+1]).map(cell=>cell.startsWith(':')&&cell.endsWith(':')?'centering':cell.endsWith(':')?'raggedleft':'raggedright');i+=2;while(i<lines.length&&lines[i].includes('|')&&lines[i].trim())rows.push(tableCells(lines[i++]));
       const width=(.98/cols).toFixed(4);output.push('\\begin{center}','\\begin{tabular}{'+Array(cols).fill('p{\\dimexpr'+width+'\\linewidth-2\\tabcolsep\\relax}').join('')+'}','\\hline');rows.forEach((row,index)=>{if(row.length>cols){context.warning('A table row had extra separators; the extra cells were retained in its last column. Escape a literal table pipe as \\|.');row=[...row.slice(0,cols-1),row.slice(cols-1).join(' | ')];}output.push(row.concat(Array(Math.max(0,cols-row.length)).fill('')).map((cell,column)=>'{\\'+(alignment[column]||'raggedright')+' '+convertInline(cell,context)+'\\par}').join(' & ')+' \\\\'+(index===0?' \\hline':''));});output.push('\\hline','\\end{tabular}','\\end{center}');continue;
     }
-    if(/^ {4}|^\t/.test(line)){const body=[];while(i<lines.length&&(/^ {4}|^\t/.test(lines[i])||!lines[i].trim()))body.push(lines[i++].replace(/^(?: {4}|\t)/,''));output.push('\\begin{verbatim}',...body,'\\end{verbatim}');continue;}
+    if(/^ {4}|^\t/.test(line)){const body=[];while(i<lines.length&&(/^ {4}|^\t/.test(lines[i])||!lines[i].trim()))body.push(lines[i++].replace(/^(?: {4}|\t)/,''));emitCodeBlock(output,body);continue;}
     const standalone=/^\s{0,3}\^([A-Za-z0-9][A-Za-z0-9_-]*)\s*$/.exec(line);
     if(standalone){output.push(blockMarker(standalone[1]));i++;continue;}
     // HTML/plugin directives are shown as literal text, never discarded or executed.

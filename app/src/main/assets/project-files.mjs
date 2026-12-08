@@ -253,17 +253,24 @@ export async function restoreVaultProjectFiles(store,files){
   applyRevision(store,result.revision||'',{notify:true});return result;
 }
 
-function template(name,beamer=false){
-  const stem=name.replace(/\.[^.]+$/,'');const base=beamer?'beamer':'article';
-  if(name.endsWith('.sty'))return `\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{${stem}}[Custom note style]\n\n% Add your packages and commands here.\n\\RequirePackage{amsmath,amssymb}\n\\newcommand{\\Rspace}{\\mathbb{R}}\n`;
-  if(name.endsWith('.cls'))return `\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesClass{${stem}}[Custom document class]\n\\DeclareOption*{\\PassOptionsToClass{\\CurrentOption}{${base}}}\n\\ProcessOptions\\relax\n\\LoadClass{${base}}\n\n% Add your document defaults here.\n`;
+function resolveProjectExt(name,defaultExt=''){
+  const m=/\.(sty|cls|bib|bst)$/i.exec(String(name||'').trim());
+  return m?m[1].toLowerCase():String(defaultExt||'').toLowerCase();
+}
+function projectStem(name){
+  return String(name||'').trim().replace(/\.(sty|cls|bib|bst)$/i,'').replace(/\.+$/,'');
+}
+function template(name,beamer=false,defaultExt='sty'){
+  const stem=projectStem(name),ext=resolveProjectExt(name,defaultExt),base=beamer?'beamer':'article';
+  if(ext==='sty')return `\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{${stem}}[Custom note style]\n\n% Add your packages and commands here.\n\\RequirePackage{amsmath,amssymb}\n\\newcommand{\\Rspace}{\\mathbb{R}}\n`;
+  if(ext==='cls')return `\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesClass{${stem}}[Custom document class]\n\\DeclareOption*{\\PassOptionsToClass{\\CurrentOption}{${base}}}\n\\ProcessOptions\\relax\n\\LoadClass{${base}}\n\n% Add your document defaults here.\n`;
   return '@book{sample2026,\n  author = {First Last},\n  title = {Book Title},\n  publisher = {Publisher},\n  year = {2026}\n}\n';
 }
-export function projectFileUsage(name){
-  const stem=String(name).replace(/\.[^.]+$/,'');
-  if(name.endsWith('.sty'))return {code:`\\usepackage{${stem}}`,hint:`Add this declaration in Source’s preamble, or enter “${stem}” in Packages.`};
-  if(name.endsWith('.cls'))return {code:`\\documentclass{${stem}}`,hint:'Use this declaration in a complete Source document. For a presentation class, base your class on beamer. A custom class determines its own layout.'};
-  if(name.endsWith('.bst'))return {code:`\\bibliographystyle{${stem}}`,hint:'Add this before the bibliography command in the note or presentation source.'};
+export function projectFileUsage(name,defaultExt=''){
+  const stem=projectStem(name),ext=resolveProjectExt(name,defaultExt);
+  if(ext==='sty')return {code:`\\usepackage{${stem}}`,hint:`Add this declaration in Source’s preamble, or enter “${stem}” in Packages.`};
+  if(ext==='cls')return {code:`\\documentclass{${stem}}`,hint:'Use this declaration in a complete Source document. For a presentation class, base your class on beamer. A custom class determines its own layout.'};
+  if(ext==='bst')return {code:`\\bibliographystyle{${stem}}`,hint:'Add this before the bibliography command in the note or presentation source.'};
   return {code:`\\cite{sample2026}\n\\bibliographystyle{plain}\n\\bibliography{${stem}}`,hint:'Replace sample2026 with an entry key. Place the last two commands where References should appear. PDF compilation runs BibTeX automatically; plain, unsrt, alpha, abbrv, apalike, and natbib styles are included. Biber is not included.'};
 }
 
@@ -280,14 +287,19 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
   <div class="project-files-workspace"><nav data-project="list" aria-label="Project files"></nav><form data-project="form"><label>Filename <input data-project="name" autocomplete="off" spellcheck="false" maxlength="100" placeholder="mystyle.sty"></label><label class="project-files-code-label">File content<textarea data-project="source" spellcheck="false" wrap="off" aria-label="Project file source"></textarea></label><details class="project-file-usage"><summary>How to use this file</summary><pre data-project="usage"></pre><p data-project="help"></p></details><div class="project-files-actions"><span data-project="dirty"></span><button type="button" data-project="reload">Reload file</button><button type="button" data-project="delete">Delete</button><button type="submit" data-project="save">Save file</button></div></form></div>
   <p class="project-files-status" data-project="status" role="status" aria-live="polite"></p>`;
   doc.body.append(dialog);const $=name=>dialog.querySelector(`[data-project="${name}"]`);
-  let token='',files=[],current=null,original='',initialName='',pending=false,disposed=false,generated=false;
+  let token='',files=[],current=null,original='',initialName='',pending=false,disposed=false,generated=false,activeExt='sty',activeBeamer=false;
   const dirty=()=>$('source').value!==original||$('name').value!==initialName;
   function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('is-error',error);}
   function controls(){const stale=token!==store.info.token;$('source').disabled=pending;$('name').disabled=pending;for(const button of dialog.querySelectorAll('button'))button.disabled=pending&&button!==$('close');$('save').disabled=pending||stale;for(const name of ['delete','reload'])$(name).disabled=pending||!current||stale;for(const name of ['new','import','refresh'])$(name).disabled=pending||stale;$('dirty').textContent=dirty()?'Unsaved changes':'';}
-  function usage(){const value=projectFileUsage($('name').value);$('usage').textContent=value.code;$('help').textContent=value.hint;}
+  function usage(){const value=projectFileUsage($('name').value,activeExt);$('usage').textContent=value.code;$('help').textContent=value.hint;}
   function renderList(){const fragment=doc.createDocumentFragment();for(const file of files){const button=doc.createElement('button');button.type='button';button.textContent=file.name;button.title=`${file.bytes.toLocaleString()} bytes`;button.className=current?.name===file.name?'is-current':'';button.addEventListener('click',()=>select(file.name));fragment.append(button);}if(!files.length){const empty=doc.createElement('p');empty.textContent='No project files yet.';fragment.append(empty);}$('list').replaceChildren(fragment);}
   function confirmDiscard(){return !dirty()||window.confirm('Discard your unsaved project-file changes?');}
-  function reset(file=null){current=file;initialName=file?.name||'';original=file?.source||'';$('name').value=initialName;$('name').readOnly=!!file;$('source').value=original;generated=false;usage();renderList();controls();}
+  function reset(file=null){
+    current=file;initialName=file?.name||'';original=file?.source||'';
+    if(file?.name){activeExt=resolveProjectExt(file.name,'sty')||'sty';activeBeamer=false;}
+    else{const kind=$('kind').value;activeExt=kind==='beamer-cls'?'cls':kind;activeBeamer=kind==='beamer-cls';}
+    $('name').value=initialName;$('name').readOnly=!!file;$('source').value=original;generated=false;usage();renderList();controls();
+  }
   async function operation(action){if(pending||disposed)return null;pending=true;controls();try{assertCurrent(store,token);const result=await action();assertCurrent(store,token);if(!result?.ok){if(result?.cancelled)return null;throw Error(result?.error||'The project-file operation failed.');}return result;}catch(error){status(error.message,true);onError(error.message);return null;}finally{pending=false;if(!disposed)controls();}}
   function announce(result){applyRevision(store,result.revision||'',{notify:true});onChanged({revision:result.revision||'',vaultToken:token});}
   async function list({notify=false}={}){const result=await operation(()=>listVaultProjectFiles(store));if(!result)return;files=result.files;renderList();if(notify)announce(result);else applyRevision(store,result.revision||'');status(`${files.length} file${files.length===1?'':'s'} · ${Math.round(result.totalBytes/1024)} KiB`);}
@@ -298,7 +310,7 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
     const kind=$('kind').value,extension=kind==='beamer-cls'?'cls':kind,stem=kind==='beamer-cls'?'myslides':extension==='sty'?'mystyle':extension==='cls'?'myclass':'references';
     let name=stem+'.'+extension,index=2;
     while(files.some(file=>file.name.toLowerCase()===name.toLowerCase()))name=stem+(index++)+'.'+extension;
-    reset();$('name').value=name;$('name').readOnly=false;$('source').value=template(name,$('kind').value==='beamer-cls');generated=true;usage();controls();
+    reset();activeExt=extension;activeBeamer=kind==='beamer-cls';$('name').value=name;$('name').readOnly=false;$('source').value=template(name,activeBeamer,activeExt);generated=true;usage();controls();
     status('Choose a filename and save to make this file available to every note in this vault.');$('name').focus();$('name').select();
   }
   async function open(options={}){
@@ -322,9 +334,10 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
   function close(){if(pending)return;if(confirmDiscard())dialog.close();}
   $('close').addEventListener('click',close,{signal:events.signal});dialog.addEventListener('cancel',event=>{event.preventDefault();close();},{signal:events.signal});
   $('new').addEventListener('click',()=>startNewFile(),{signal:events.signal});
-  $('name').addEventListener('input',()=>{if(generated)$('source').value=template($('name').value,$('kind').value==='beamer-cls');usage();controls();},{signal:events.signal});
+  $('kind').addEventListener('change',()=>{if(!current&&!dirty()){const kind=$('kind').value;activeExt=kind==='beamer-cls'?'cls':kind;activeBeamer=kind==='beamer-cls';usage();}},{signal:events.signal});
+  $('name').addEventListener('input',()=>{if(generated)$('source').value=template($('name').value,activeBeamer,activeExt);usage();controls();},{signal:events.signal});
   $('source').addEventListener('input',()=>{generated=false;controls();},{signal:events.signal});
-  $('form').addEventListener('submit',async event=>{event.preventDefault();const result=await operation(()=>saveVaultProjectFile(store,{name:$('name').value.trim(),source:$('source').value,expectedHash:current?.hash||null}));if(result){reset(result.file);announce(result);await list();status('Saved. Open notes and slides will recompile with this file.');}},{signal:events.signal});
+  $('form').addEventListener('submit',async event=>{event.preventDefault();const result=await operation(()=>saveVaultProjectFile(store,{name:$('name').value.trim(),source:$('source').value,expectedHash:current?.hash||null,defaultExt:activeExt}));if(result){reset(result.file);announce(result);await list();status('Saved. Open notes and slides will recompile with this file.');}},{signal:events.signal});
   $('reload').addEventListener('click',()=>current&&select(current.name),{signal:events.signal});
   $('delete').addEventListener('click',async()=>{if(!current||!window.confirm('Delete “'+current.name+'” from this vault? Notes that use it may no longer compile. A recovery copy is kept in the vault.'))return;const result=await operation(()=>deleteVaultProjectFile(store,{name:current.name,expectedHash:current.hash}));if(result){reset();announce(result);await list();status('Deleted. The last saved version is in .axiom/project-file-backups inside this vault.');}},{signal:events.signal});
   const filePicker=doc.createElement('input');filePicker.type='file';filePicker.accept='.sty,.cls,.bib,.bst';filePicker.multiple=true;filePicker.hidden=true;dialog.append(filePicker);

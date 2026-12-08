@@ -552,11 +552,18 @@ export function createEditorAssist({tabSize=2,latexSuite=false}={}) {
     const typed=action.text,context=latexEditContext(source,start);
     if(context.opaque==='comment'||context.opaque==='verbatim')return null;
     const unclosedWikiBefore=()=>{
-      if(start<2)return false;
+      if(start<2||context.math||context.opaque)return false;
+      const lineStartIdx=lineStart(source,start);
       const openIdx=source.lastIndexOf('[[',start-2);
-      if(openIdx<0)return false;
+      if(openIdx<lineStartIdx)return false;
       const closeIdx=source.lastIndexOf(']]',start-2);
-      return openIdx>=closeIdx;
+      if(closeIdx>=openIdx)return false;
+      if(escaped(source,openIdx)||(openIdx>0&&source[openIdx-1]==='['))return false;
+      const checkEnd=typed==='['&&source[start-1]==='['?start-1:start;
+      const between=source.slice(openIdx+2,checkEnd);
+      if(/[\[\]\\$%\r\n]/.test(between))return false;
+      const openCtx=latexEditContext(source,openIdx);
+      return !openCtx.opaque&&!openCtx.math;
     };
 
     // A backslash may start a NEW command at the end of a formula. Do not eat

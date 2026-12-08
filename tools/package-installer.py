@@ -4,10 +4,39 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import zipfile
 
 project = Path(__file__).resolve().parents[1]
-version = json.loads((project / 'package.json').read_text())['version']
+version = json.loads((project / 'package.json').read_text(encoding='utf-8'))['version']
+RELEASE_DOC_RE = re.compile(r'^RELEASE-(\d+)\.(\d+)(?:\.(\d+))?\.md$')
+
+
+def discover_release_docs(root_dir):
+    docs_dir = root_dir / 'docs'
+    found = []
+    if docs_dir.is_dir():
+        for entry in docs_dir.iterdir():
+            match = RELEASE_DOC_RE.match(entry.name)
+            if match and entry.is_file():
+                key = (int(match.group(1)), int(match.group(2)), int(match.group(3) or 0))
+                found.append((key, f'docs/{entry.name}'))
+    found.sort(key=lambda item: item[0], reverse=True)
+    return [rel for _, rel in found]
+
+
+release_docs = discover_release_docs(project)
+version_parts = version.split('.')
+major_minor = '.'.join(version_parts[:2]) if len(version_parts) >= 2 else version
+latest_release_doc = next(
+    (
+        candidate
+        for candidate in (f'docs/RELEASE-{version}.md', f'docs/RELEASE-{major_minor}.md')
+        if candidate in release_docs
+    ),
+    release_docs[0] if release_docs else None,
+)
+release_doc_clause = f'{latest_release_doc}, ' if latest_release_doc else ''
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--installer', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
@@ -21,7 +50,7 @@ with installer.open('rb') as stream:
         raise RuntimeError('This is not a Windows executable')
     stream.seek(0)
     checksum = hashlib.file_digest(stream, 'sha256').hexdigest()
-report = json.loads((project / 'tests/windows-package-verification.json').read_text())
+report = json.loads((project / 'tests/windows-package-verification.json').read_text(encoding='utf-8'))
 if checksum != report['installer']['sha256']:
     raise RuntimeError('The installer does not match the extracted-package verification report')
 instructions = f'''AXIOMATEX {version} FOR WINDOWS (OFFICIAL BUILD — GNU AGPL-3.0)
@@ -68,13 +97,13 @@ HIGHLIGHTS IN {version}
   you type, and per-note Auto compile control.
 * Rendered Live text click-caret mapping and Live/Source scrolling repairs.
 
-Read docs/ENHANCEMENTS-GUIDE.md, docs/RELEASE-1.21.md, SUPPORT.md,
+Read docs/ENHANCEMENTS-GUIDE.md, {release_doc_clause}SUPPORT.md,
 PRIVACY-POLICY.md, TRADEMARKS.md, LICENSE, and EULA.md for complete usage,
 privacy, trademark, and GNU AGPL-3.0 license terms.
 '''
 destination = args.output.resolve()
 destination.parent.mkdir(parents=True, exist_ok=True)
-included_docs = (
+base_docs = (
     'README.md',
     'VALIDATION.md',
     'READING-PRESETS.md',
@@ -85,11 +114,9 @@ included_docs = (
     'PRIVACY-POLICY.md',
     'SUPPORT.md',
     'docs/ENHANCEMENTS-GUIDE.md',
-    'docs/RELEASE-1.21.md',
-    'docs/RELEASE-1.20.md',
-    'docs/RELEASE-1.19.md',
-    'docs/MARKDOWN-COMPATIBILITY-1.18.md',
 )
+optional_compat = ('docs/MARKDOWN-COMPATIBILITY-1.18.md',) if (project / 'docs/MARKDOWN-COMPATIBILITY-1.18.md').is_file() else ()
+included_docs = base_docs + tuple(release_docs) + optional_compat
 with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_STORED) as archive:
     archive.write(installer, installer.name)
     archive.writestr('READ-ME-FIRST.txt', instructions)

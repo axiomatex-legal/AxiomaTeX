@@ -197,7 +197,7 @@ export function beamerFragileSource(value,metadata){
   if(f.fragile||!(scanLatex(f.body).tokens.some(t=>t.type==='environment'&&literal.test(t.env))||visibleCommands(f.body).some(c=>c.name==='verb'||c.name==='lstinline'||c.name==='begin'&&literal.test(group(f.body,trivia(f.body,c.end))?.value||''))))continue;
   const s=f.source,begin=command(s,0),environment=group(s,trivia(s,begin.end));let cursor=environment.end,options=null;
   for(let n=0;n<4;n++){const at=trivia(s,cursor),op=s[at];if(op!=='<'&&op!=='[')break;const g=group(s,at,op,op==='<'?'>':']');if(!g)break;if(op==='['&&!/^\s*</.test(g.value))options=g;cursor=g.end;}
-  edits.push({at:f.start+(options?options.valueStart:environment.end),text:options?'fragile,':'[fragile]'});
+  edits.push({at:f.start+(options?options.valueStart:cursor),text:options?(options.value.trim()?'fragile,':'fragile'):'[fragile]'});
  }
  let source=p.source;for(const e of edits.sort((a,b)=>b.at-a.at))source=source.slice(0,e.at)+e.text+source.slice(e.at);
  return result(source,p.beamer,p.frames.map(f=>f.id));
@@ -301,7 +301,7 @@ export function setBeamerFrameFontSize(value,metadata,id,fontSize){
  // contain braced commas, which must survive unchanged.
  const parts=[];if(options){let from=0,i=0;while(i<options.value.length){if(options.value[i]==='{'){i=group(options.value,i)?.end??options.value.length;continue;}if(options.value[i]==='\\'){i=command(options.value,i).end;continue;}if(options.value[i]===','){parts.push(options.value.slice(from,i));from=++i;}else i++;}parts.push(options.value.slice(from));}
  const kept=parts.filter(x=>!/^\s*axiomfontsize\s*=/.test(x));if(size!==null)kept.push('axiomfontsize='+size);
- const next=kept.filter(x=>x.trim()).join(','),a=f.start+(options?.start??environment.end),b=f.start+(options?.end??environment.end);
+ const next=kept.filter(x=>x.trim()).join(','),a=f.start+(options?.start??cursor),b=f.start+(options?.end??cursor);
  return result(p.source.slice(0,a)+(next?'['+next+']':'')+p.source.slice(b),p.beamer,p.frames.map(x=>x.id),id);
 }
 export function insertBeamerFrame(value,metadata,{afterId,title='New slide',body='\n  \n'}={}){const p=requireEditable(value,metadata);if(p.frames.length>=2000)throw new Error('A presentation can contain at most 2,000 editable frames.');const after=afterId?getFrame(p,afterId):p.frames.at(-1),at=after?.end??p.bodyEnd,newId=uid();const text='\n\n\\begin{frame}{'+escapeLatexText(title)+'}'+(String(body).startsWith('\n')?'':'\n')+String(body)+(String(body).endsWith('\n')?'':'\n')+'\\end{frame}';const ids=p.frames.map(x=>x.id);ids.splice(after?after.index+1:0,0,newId);return result(p.source.slice(0,at)+text+p.source.slice(at),p.beamer,ids,newId);}

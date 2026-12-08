@@ -39,7 +39,7 @@ import { exportDrawingTikZ } from './drawing-tikz-export.mjs';
 import { createDrawingLayer, updateDrawingLayer, reorderDrawingLayer, deleteDrawingLayer, duplicateDrawingLayer, drawingSelectionIds, moveDrawingSelection, groupDrawingSelection, ungroupDrawingSelection } from './drawing-layers.mjs';
 import { createDrawingSnapIndex, snapDrawingPoint, snapDrawingTranslation } from './drawing-snapping.mjs';
 import { mathLabelBounds } from './drawing-math-model.mjs';
-import { createToolbarPopover } from './toolbar-hover-menus.mjs';
+import { createToolbarPopover, positionFloatingPanel } from './toolbar-hover-menus.mjs';
 
 let serial = 0;
 let sharedClipboard = null;
@@ -527,6 +527,7 @@ export function createDrawingPanel({
   const selectionBounds = items => drawingSelectionBounds(items.map(measuredItem));
   const activeLayer = () => project.layers.find(layer => layer.id === activeLayerId) || project.layers[0];
   const editable = item => { const layer = project.layers.find(row => row.id === item.layerId); return layer?.visible && !layer.locked; };
+  const selectable = item => Boolean(item && item.type !== 'eraser' && item.type !== 'fill');
   const paintMath = (ctx, item) => mathRenderer?.paint?.(ctx, item, { allowStale: true }) || false;
   const makeId = (prefix = uid) => `${prefix}-${Date.now().toString(36)}-${++objectSerial}`;
 
@@ -535,6 +536,84 @@ export function createDrawingPanel({
   const templatesPop = createToolbarPopover({ trigger: $('templates-trigger'), panel: $('templates-menu'), root: panel, group: 'dp-top', hover: true, placement: 'bottom-start', minWidth: 260, closeOnActionClick: true });
   const exportPop = createToolbarPopover({ trigger: $('export-trigger'), panel: $('export-menu'), root: panel, group: 'dp-top', hover: true, placement: 'bottom-end', minWidth: 230, closeOnActionClick: false });
   popovers.push(arrangePop, templatesPop, exportPop);
+
+  // Split-pane-safe Top-Layer hybrid positioning for <details> popovers (Layers, Canvas, Snap)
+  const detailsPopovers = [
+    { details: $('layers-details'), popup: panel.querySelector('.dp-layers-popover'), placement: 'bottom-start', maxWidth: 340 },
+    { details: $('settings'), popup: panel.querySelector('.dp-settings-popover'), placement: 'top-start', maxWidth: 320 },
+    { details: $('snap-details'), popup: panel.querySelector('.dp-snap-popover'), placement: 'top-start', maxWidth: 255 },
+  ].filter(entry => entry.details && entry.popup);
+
+  function hideDetailsPopover(entry) {
+    if (typeof entry?.popup?.hidePopover === 'function') {
+      try { if (entry.popup.matches?.(':popover-open')) entry.popup.hidePopover(); } catch {}
+    }
+  }
+  function closeAllDetailsPopovers(except = null) {
+    for (const entry of detailsPopovers) {
+      if (entry === except) continue;
+      if (entry.details.open) entry.details.open = false;
+      hideDetailsPopover(entry);
+    }
+  }
+  function positionDetailsPopover(entry) {
+    const { details, popup, placement, maxWidth } = entry;
+    const summary = details.querySelector('summary') || details;
+    const canTopLayer = typeof popup.showPopover === 'function' && typeof popup.hidePopover === 'function';
+    if (!details.open) {
+      hideDetailsPopover(entry);
+      return;
+    }
+    if (canTopLayer) {
+      if (!popup.hasAttribute?.('popover')) popup.setAttribute?.('popover', 'manual');
+      try { if (!popup.matches?.(':popover-open')) popup.showPopover(); } catch {}
+      positionFloatingPanel(summary, popup, { placement, gap: 4, margin: 8, maxWidth });
+    } else if (typeof panel.getBoundingClientRect === 'function' && typeof details.getBoundingClientRect === 'function') {
+      const panelRect = panel.getBoundingClientRect();
+      const panelW = panelRect.width || panel.clientWidth || 0;
+      if (panelW > 0) {
+        const detailsRect = details.getBoundingClientRect();
+        const availW = Math.max(180, panelW - 16);
+        const capW = Math.min(maxWidth, availW);
+        popup.style.maxWidth = `${Math.round(capW)}px`;
+        const popRect = typeof popup.getBoundingClientRect === 'function' ? popup.getBoundingClientRect() : { width: capW };
+        const popW = Math.min(capW, Math.max(160, popRect.width || capW));
+        const minLeft = (panelRect.left + 8) - detailsRect.left;
+        const maxLeft = (panelRect.right - 8 - popW) - detailsRect.left;
+        const clampedLeft = maxLeft >= minLeft ? Math.max(minLeft, Math.min(0, maxLeft)) : minLeft;
+        popup.style.left = `${Math.round(clampedLeft)}px`;
+        popup.style.right = 'auto';
+      }
+    }
+  }
+  function syncOpenDetailsPopovers() {
+    for (const entry of detailsPopovers) {
+      if (entry.details.open) positionDetailsPopover(entry);
+      else hideDetailsPopover(entry);
+    }
+  }
+  for (const entry of detailsPopovers) {
+    if (typeof entry.popup.showPopover === 'function' && typeof entry.popup.hidePopover === 'function') {
+      entry.popup.setAttribute?.('popover', 'manual');
+    }
+    listen(entry.details, 'toggle', () => {
+      if (entry.details.open) {
+        closeAllDetailsPopovers(entry);
+        positionDetailsPopover(entry);
+      } else {
+        hideDetailsPopover(entry);
+      }
+    });
+  }
+  listen(doc, 'pointerdown', event => {
+    for (const entry of detailsPopovers) {
+      if (entry.details.open && !entry.details.contains?.(event.target)) {
+        entry.details.open = false;
+        hideDetailsPopover(entry);
+      }
+    }
+  });
+  listen(win, 'resize', syncOpenDetailsPopovers);
 
   // Offline 2D Math Function Plotter dialog (created via doc.createElement, never in innerHTML!)
   let plotter = null;
@@ -746,13 +825,16 @@ export function createDrawingPanel({
   }
 
   function selectIds(ids, primary = null, { isolate = false, regionBox = undefined } = {}) {
+    const rawSel = isolate ? new Set(ids) : drawingSelectionIds(project, ids);
+    const nextSel = new Set(project.items.filter(item => rawSel.has(item.id) && selectable(item)).map(item => item.id));
+    const nextKey = [...nextSel].sort().join(','), changed = nextKey !== selectionKey;
+    if (changed && liveStyleBase) finalizeLiveStyle();
     isolatedSelection = isolate;
-    selection = isolate ? new Set(ids) : drawingSelectionIds(project, ids);
+    selection = nextSel;
     if (!selection.size) selectionRegionBox = null;
     else if (regionBox !== undefined) selectionRegionBox = regionBox;
     selected = primary && selection.has(primary) ? primary : selection.values().next().value || null;
-    const nextKey = [...selection].sort().join(','), changed = nextKey !== selectionKey;
-    selectionKey = nextKey;
+    selectionKey = [...selection].sort().join(',');
     if (changed && tool !== 'math') mathEditorOpen = false;
     if (changed && tool !== 'text') textEditorOpen = false;
 
@@ -767,15 +849,22 @@ export function createDrawingPanel({
       if (Number.isFinite(item.thickness) && item.type !== 'image') { thickness = item.thickness; $('thickness').value = String(thickness); }
       opacity = Number.isFinite(item.opacity) ? item.opacity : 1;
       $('opacity').value = String(Math.round(opacity * 100));
-      if (item.brushType && item.type !== 'image') { brushType = item.brushType; $('brush-type').value = brushType; }
-      if (item.type === 'pen') { smoothPen = Boolean(item.smooth); $('smooth-pen').checked = smoothPen; }
-      if (item.lineStyle && item.type !== 'image') { lineStyle = item.lineStyle; $('line-style').value = lineStyle; }
+      if (item.type === 'pen') {
+        brushType = item.brushType || 'pen'; $('brush-type').value = brushType;
+        smoothPen = Boolean(item.smooth); $('smooth-pen').checked = smoothPen;
+      }
+      if (!['eraser', 'fill', 'text', 'math', 'image'].includes(item.type)) {
+        lineStyle = item.lineStyle || 'solid'; $('line-style').value = lineStyle;
+      }
       if (DRAWING_ARROWABLE_TYPES.includes(item.type)) {
         arrowStart = item.arrowStart || 'none'; $('arrow-start').value = arrowStart;
         arrowEnd = item.arrowEnd || 'none'; $('arrow-end').value = arrowEnd;
         arrowMid = item.arrowMid || 'none'; $('arrow-mid').value = arrowMid;
       }
-      if (Number.isFinite(item.sides)) { polygonSides = item.sides; $('polygon-sides').value = String(polygonSides); }
+      if (['polygon', 'star'].includes(item.type)) {
+        polygonSides = Number.isFinite(item.sides) ? item.sides : (item.type === 'star' ? 5 : 6);
+        $('polygon-sides').value = String(polygonSides);
+      }
       if (item.type === 'wave') { waveCycles = item.cycles || 1; $('wave-cycles').value = String(waveCycles); }
       if (item.type === 'spring') { springCoils = item.coils || 6; $('spring-coils').value = String(springCoils); }
       if (item.type === 'point-dot') { pointHollow = Boolean(item.hollow); $('point-hollow').checked = pointHollow; }
@@ -801,7 +890,7 @@ export function createDrawingPanel({
   }
 
   function pruneSelection() {
-    const ids = new Set(project.items.filter(item => selection.has(item.id) && editable(item)).map(item => item.id));
+    const ids = new Set(project.items.filter(item => selection.has(item.id) && editable(item) && selectable(item)).map(item => item.id));
     selectIds(ids, selected, { isolate: isolatedSelection });
   }
 
@@ -1019,10 +1108,13 @@ export function createDrawingPanel({
       : zoom;
     $('stage').style.width = `${project.width * scale}px`;
     $('stage').style.height = `${project.height * scale}px`;
-    for (const popup of panel.querySelectorAll('.dp-layers-popover,.dp-snap-popover')) {
-      popup.style.maxHeight = `${Math.max(80, viewport.clientHeight - 8)}px`;
-      popup.style.maxWidth = `${Math.max(200, panel.clientWidth - 24)}px`;
+    for (const popup of panel.querySelectorAll('.dp-layers-popover,.dp-snap-popover,.dp-settings-popover')) {
+      if (typeof popup.showPopover !== 'function') {
+        popup.style.maxHeight = `${Math.max(80, viewport.clientHeight - 8)}px`;
+        popup.style.maxWidth = `${Math.max(180, panel.clientWidth - 24)}px`;
+      }
     }
+    syncOpenDetailsPopovers();
     drawSelection();
   }
 
@@ -1264,7 +1356,9 @@ export function createDrawingPanel({
   function commit(next, { message = '' } = {}) {
     if (disposed) return false;
     try { next = normalizeDrawingProject(next); } catch (error) { fail(error); return false; }
-    const previous = project, previousLayer = activeLayerId;
+    const pendingBase = liveStyleBase && liveStyleBase.drawingId === drawingId ? liveStyleBase.project : null;
+    liveStyleBase = null;
+    const previous = pendingBase || project, previousLayer = activeLayerId;
     project = next; activeLayerId = next.activeLayerId;
     if (!notify()) { project = previous; activeLayerId = previousLayer; historyState(); paint(); return false; }
     undo.push(previous); if (undo.length > 60) undo.shift();
@@ -1335,9 +1429,9 @@ export function createDrawingPanel({
   function styleProps(type) {
     const extra = {};
     if (opacity < 1 && type !== 'eraser' && type !== 'fill') extra.opacity = opacity;
-    if (brushType !== 'pen' && type !== 'eraser' && type !== 'fill') extra.brushType = brushType;
+    if (type === 'pen' && brushType !== 'pen') extra.brushType = brushType;
     if (type === 'pen' && smoothPen) extra.smooth = true;
-    if (lineStyle !== 'solid' && type !== 'eraser' && type !== 'fill') extra.lineStyle = lineStyle;
+    if (lineStyle !== 'solid' && !['eraser', 'fill', 'text', 'math', 'image'].includes(type)) extra.lineStyle = lineStyle;
     if (['polygon', 'star'].includes(type)) extra.sides = polygonSides;
     if (type === 'wave' && waveCycles !== 1) extra.cycles = waveCycles;
     if (type === 'spring' && springCoils !== 6) extra.coils = springCoils;
@@ -1411,21 +1505,23 @@ export function createDrawingPanel({
     }
     if (g.createTool === 'axes') {
       const groupId = main.groupId || `${main.id}-group`;
+      const { arrowStart: _as, arrowEnd: _ae, arrowMid: _am, ...axisBase } = main;
       return [
-        { ...main, id: `${main.id}-x`, type: 'line', groupId, x1: main.x1, y1: main.y1, x2: main.x2, y2: main.y1, arrowEnd: 'stealth' },
-        { ...main, id: `${main.id}-y`, type: 'line', groupId, x1: main.x1, y1: main.y1, x2: main.x1, y2: main.y2, arrowEnd: 'stealth' },
+        { ...axisBase, id: `${main.id}-x`, type: 'line', groupId, x1: main.x1, y1: main.y1, x2: main.x2, y2: main.y1, arrowEnd: 'stealth' },
+        { ...axisBase, id: `${main.id}-y`, type: 'line', groupId, x1: main.x1, y1: main.y1, x2: main.x1, y2: main.y2, arrowEnd: 'stealth' },
       ];
     }
     if (g.createTool === 'coord-grid') {
       const groupId = main.groupId || `${main.id}-group`;
+      const { arrowStart: _as, arrowEnd: _ae, arrowMid: _am, ...gridBase } = main;
       const x = Math.min(main.x1, main.x2), y = Math.min(main.y1, main.y2);
       const w = Math.abs(main.x2 - main.x1), h = Math.abs(main.y2 - main.y1);
       const step = Math.max(16, Math.round(Math.min(w, h) / 6) || 24), cx = x + w / 2, cy = y + h / 2;
       const items = []; let idx = 0;
-      for (let gx = x + step; gx < x + w - 2; gx += step) items.push({ ...main, id: `${main.id}-gx-${++idx}`, type: 'line', groupId, x1: gx, y1: y, x2: gx, y2: y + h, thickness: 1, opacity: 0.3, lineStyle: 'dotted' });
-      for (let gy = y + step; gy < y + h - 2; gy += step) items.push({ ...main, id: `${main.id}-gy-${++idx}`, type: 'line', groupId, x1: x, y1: gy, x2: x + w, y2: gy, thickness: 1, opacity: 0.3, lineStyle: 'dotted' });
-      items.push({ ...main, id: `${main.id}-ax`, type: 'line', groupId, x1: x, y1: cy, x2: x + w, y2: cy, arrowEnd: 'stealth' });
-      items.push({ ...main, id: `${main.id}-ay`, type: 'line', groupId, x1: cx, y1: y + h, x2: cx, y2: y, arrowEnd: 'stealth' });
+      for (let gx = x + step; gx < x + w - 2; gx += step) items.push({ ...gridBase, id: `${main.id}-gx-${++idx}`, type: 'line', groupId, x1: gx, y1: y, x2: gx, y2: y + h, thickness: 1, opacity: 0.3, lineStyle: 'dotted' });
+      for (let gy = y + step; gy < y + h - 2; gy += step) items.push({ ...gridBase, id: `${main.id}-gy-${++idx}`, type: 'line', groupId, x1: x, y1: gy, x2: x + w, y2: gy, thickness: 1, opacity: 0.3, lineStyle: 'dotted' });
+      items.push({ ...gridBase, id: `${main.id}-ax`, type: 'line', groupId, x1: x, y1: cy, x2: x + w, y2: cy, arrowEnd: 'stealth' });
+      items.push({ ...gridBase, id: `${main.id}-ay`, type: 'line', groupId, x1: cx, y1: y + h, x2: cx, y2: y, arrowEnd: 'stealth' });
       return items;
     }
     if (g.createTool === 'curve') {
@@ -1497,7 +1593,7 @@ export function createDrawingPanel({
     }
     if (gesture || event.button !== 0 || !event.isPrimary) return;
     event.preventDefault();
-    $('settings').open = false; $('layers-details').open = false; $('snap-details').open = false;
+    closeAllDetailsPopovers();
     overlay.focus({ preventScroll: true });
     let p = point(event);
     lastPointer = p;
@@ -1514,8 +1610,9 @@ export function createDrawingPanel({
       } else {
         p = snappedPoint(p, event, { origin, angles: Boolean(origin && snapOptions.angles) });
       }
+      const downClient = { x: Number(event.clientX) || 0, y: Number(event.clientY) || 0 };
       if (!polylineDraft) {
-        polylineDraft = { points: [p], hover: p, closing: false };
+        polylineDraft = { points: [p], hover: p, closing: false, lastDownClient: downClient, lastPushedJitter: false };
       } else {
         const first = polylineDraft.points[0];
         if (polylineDraft.points.length >= 3 && Math.hypot(p.x - first.x, p.y - first.y) <= 10 / scale) {
@@ -1523,7 +1620,16 @@ export function createDrawingPanel({
           return;
         }
         const prev = polylineDraft.points.at(-1);
-        if (Math.hypot(p.x - prev.x, p.y - prev.y) > 1.5) polylineDraft.points.push(p);
+        const clientDist = polylineDraft.lastDownClient
+          ? Math.hypot(downClient.x - polylineDraft.lastDownClient.x, downClient.y - polylineDraft.lastDownClient.y)
+          : Infinity;
+        if (Math.hypot(p.x - prev.x, p.y - prev.y) > 1.5) {
+          polylineDraft.points.push(p);
+          polylineDraft.lastPushedJitter = clientDist <= 6;
+        } else {
+          polylineDraft.lastPushedJitter = false;
+        }
+        polylineDraft.lastDownClient = downClient;
         polylineDraft.hover = p;
       }
       schedulePaint();
@@ -1797,10 +1903,18 @@ export function createDrawingPanel({
         snapGuides = [];
         const lb = g.oriented.box, angle = g.oriented.angle, localDelta = rotateVector(dx, dy, -angle);
         const west = g.handle.includes('w'), east = g.handle.includes('e'), north = g.handle.includes('n'), south = g.handle.includes('s');
+        const horizOnly = (west || east) && !(north || south);
+        const vertOnly = (north || south) && !(west || east);
         const uniform = event.shiftKey || g.original[0].type === 'math' || g.original[0].type === 'text';
         let width = west || east ? Math.max(3, lb.width + (west ? -localDelta.x : localDelta.x)) : lb.width;
         let height = north || south ? Math.max(3, lb.height + (north ? -localDelta.y : localDelta.y)) : lb.height;
-        if (uniform) { const ratio = lb.width / Math.max(1, lb.height); if (width / height > ratio) height = width / ratio; else width = height * ratio; }
+        if (uniform) {
+          const ratio = lb.width / Math.max(1, lb.height);
+          if (horizOnly) { height = Math.max(1, width / ratio); width = height * ratio; }
+          else if (vertOnly) { width = Math.max(1, height * ratio); height = width * ratio; }
+          else if (width / height > ratio) height = width / ratio;
+          else width = height * ratio;
+        }
         if (g.original[0].type === 'math' && g.original[0].fontSize) {
           const minScale = 8 / g.original[0].fontSize, maxScale = 240 / g.original[0].fontSize;
           const clamped = Math.max(minScale, Math.min(maxScale, width / Math.max(1, lb.width)));
@@ -1818,10 +1932,28 @@ export function createDrawingPanel({
         if (!uniform) p = snappedPoint(p, event, { angles: false }); else snapGuides = [];
         dx = p.x - g.start.x; dy = p.y - g.start.y;
         const west = g.handle.includes('w'), east = g.handle.includes('e'), north = g.handle.includes('n'), south = g.handle.includes('s');
+        const horizOnly = (west || east) && !(north || south);
+        const vertOnly = (north || south) && !(west || east);
         let width = west || east ? Math.max(3, b.width + (west ? -dx : dx)) : b.width;
         let height = north || south ? Math.max(3, b.height + (north ? -dy : dy)) : b.height;
-        if (uniform) { const ratio = b.width / Math.max(1, b.height); if (width / height > ratio) height = width / ratio; else width = height * ratio; }
-        target = { x: west ? b.x + b.width - width : b.x, y: north ? b.y + b.height - height : b.y, width, height };
+        if (uniform) {
+          const ratio = b.width / Math.max(1, b.height);
+          if (horizOnly) { height = Math.max(1, width / ratio); width = height * ratio; }
+          else if (vertOnly) { width = Math.max(1, height * ratio); height = width * ratio; }
+          else if (width / height > ratio) height = width / ratio;
+          else width = height * ratio;
+        }
+        if (g.original.length === 1 && g.original[0].type === 'math' && g.original[0].fontSize) {
+          const minScale = 8 / g.original[0].fontSize, maxScale = 240 / g.original[0].fontSize;
+          const clamped = Math.max(minScale, Math.min(maxScale, width / Math.max(1, b.width)));
+          width = b.width * clamped; height = b.height * clamped;
+        }
+        target = {
+          x: west ? b.x + b.width - width : east ? b.x : b.x + (b.width - width) / 2,
+          y: north ? b.y + b.height - height : south ? b.y : b.y + (b.height - height) / 2,
+          width,
+          height,
+        };
         g.preview = g.original.map(item => transformDrawingItem(item, b, target));
         setHud(`${Math.round(width)} × ${Math.round(height)}`);
       }
@@ -1830,6 +1962,7 @@ export function createDrawingPanel({
   }
 
   function finishGesture(cancel = false) {
+    finalizeLiveStyle({ cancel });
     if (panGesture) {
       try { overlay.releasePointerCapture(panGesture.pointerId); } catch {}
       panGesture = null;
@@ -1927,6 +2060,7 @@ export function createDrawingPanel({
     if (!selection.size || busy) return;
     const items = copyDrawingProject(selectedItems());
     sharedClipboard = { token: getVaultToken(), items };
+    try { win.navigator?.clipboard?.writeText?.('')?.catch?.(() => {}); } catch {}
     status(`Copied ${items.length} object${items.length === 1 ? '' : 's'}. Press Ctrl+V to paste.`);
   }
 
@@ -1943,30 +2077,55 @@ export function createDrawingPanel({
     return false;
   }
 
-  // Z-Order reordering within active layers
+  // Z-Order reordering strictly within each visible, unlocked layer
   function reorderZ(direction) {
     if (!selection.size || busy) return;
     const items = project.items.slice();
     const selSet = new Set(selection);
-    if (direction === 'front') {
-      const rest = items.filter(i => !selSet.has(i.id));
-      const moved = items.filter(i => selSet.has(i.id));
-      commit({ ...project, items: [...rest, ...moved] }, { message: 'Brought to front.' });
-    } else if (direction === 'back') {
-      const moved = items.filter(i => selSet.has(i.id));
-      const rest = items.filter(i => !selSet.has(i.id));
-      commit({ ...project, items: [...moved, ...rest] }, { message: 'Sent to back.' });
-    } else if (direction === 'up') {
-      for (let i = items.length - 2; i >= 0; i--) {
-        if (selSet.has(items[i].id) && !selSet.has(items[i + 1].id)) { [items[i], items[i + 1]] = [items[i + 1], items[i]]; }
-      }
-      commit({ ...project, items }, { message: 'Brought forward.' });
-    } else if (direction === 'down') {
-      for (let i = 1; i < items.length; i++) {
-        if (selSet.has(items[i].id) && !selSet.has(items[i - 1].id)) { [items[i], items[i - 1]] = [items[i - 1], items[i]]; }
-      }
-      commit({ ...project, items }, { message: 'Sent backward.' });
+    const layerMeta = new Map((project.layers || []).map(layer => [layer.id, layer]));
+    const byLayer = new Map();
+    for (let i = 0; i < items.length; i++) {
+      const lid = items[i].layerId || 'layer-1';
+      let indices = byLayer.get(lid);
+      if (!indices) { indices = []; byLayer.set(lid, indices); }
+      indices.push(i);
     }
+    let changed = false;
+    for (const [lid, indices] of byLayer) {
+      const layer = layerMeta.get(lid);
+      if (layer && (!layer.visible || layer.locked)) continue;
+      if (!indices.some(idx => selSet.has(items[idx].id))) continue;
+      const layerItems = indices.map(idx => items[idx]);
+      let nextLayer = layerItems;
+      if (direction === 'front') {
+        nextLayer = [...layerItems.filter(i => !selSet.has(i.id)), ...layerItems.filter(i => selSet.has(i.id))];
+      } else if (direction === 'back') {
+        nextLayer = [...layerItems.filter(i => selSet.has(i.id)), ...layerItems.filter(i => !selSet.has(i.id))];
+      } else if (direction === 'up') {
+        nextLayer = layerItems.slice();
+        for (let i = nextLayer.length - 2; i >= 0; i--) {
+          if (selSet.has(nextLayer[i].id) && !selSet.has(nextLayer[i + 1].id)) {
+            [nextLayer[i], nextLayer[i + 1]] = [nextLayer[i + 1], nextLayer[i]];
+          }
+        }
+      } else if (direction === 'down') {
+        nextLayer = layerItems.slice();
+        for (let i = 1; i < nextLayer.length; i++) {
+          if (selSet.has(nextLayer[i].id) && !selSet.has(nextLayer[i - 1].id)) {
+            [nextLayer[i], nextLayer[i - 1]] = [nextLayer[i - 1], nextLayer[i]];
+          }
+        }
+      }
+      for (let k = 0; k < indices.length; k++) {
+        if (items[indices[k]] !== nextLayer[k]) {
+          items[indices[k]] = nextLayer[k];
+          changed = true;
+        }
+      }
+    }
+    if (!changed) return;
+    const message = direction === 'front' ? 'Brought to front.' : direction === 'back' ? 'Sent to back.' : direction === 'up' ? 'Brought forward.' : 'Sent backward.';
+    commit({ ...project, items }, { message });
   }
 
   // Align & Distribute (works on 2+ selected items, or aligns 1 item to canvas!)
@@ -2054,24 +2213,59 @@ export function createDrawingPanel({
     }
   }
 
+  function finalizeLiveStyle({ cancel = false } = {}) {
+    if (!liveStyleBase) return false;
+    const entry = liveStyleBase;
+    liveStyleBase = null;
+    const matches = entry.drawingId === drawingId && entry.selectionKey === selectionKey;
+    if (cancel || !matches) {
+      if (entry.drawingId === drawingId) {
+        project = entry.project;
+        paint();
+      }
+      return false;
+    }
+    const changed = project.items.length !== entry.project.items.length ||
+      project.items.some((item, idx) => JSON.stringify(item) !== JSON.stringify(entry.project.items[idx]));
+    if (!changed) {
+      project = entry.project;
+      paint();
+      return false;
+    }
+    const next = project;
+    project = entry.project;
+    const committed = commit(next);
+    if (committed && selection.size === 1 && selectedItem()?.type === 'math') updateMathInspector(true);
+    return committed;
+  }
+
   function previewSelectedStyle(update) {
     if (!selection.size || busy) return;
-    if (!liveStyleBase) liveStyleBase = copyDrawingProject(project);
-    project = { ...project, items: liveStyleBase.items.map(item => selection.has(item.id) ? { ...item, ...(typeof update === 'function' ? update(item) : update) } : item) };
+    if (liveStyleBase && (liveStyleBase.drawingId !== drawingId || liveStyleBase.selectionKey !== selectionKey)) {
+      finalizeLiveStyle({ cancel: liveStyleBase.drawingId !== drawingId });
+    }
+    if (!liveStyleBase) liveStyleBase = { project: copyDrawingProject(project), drawingId, selectionKey };
+    project = { ...project, items: liveStyleBase.project.items.map(item => selection.has(item.id) ? { ...item, ...(typeof update === 'function' ? update(item) : update) } : item) };
     schedulePaint();
   }
 
   function commitLiveStyle(update) {
     if (liveStyleBase) {
-      const base = liveStyleBase; liveStyleBase = null;
-      project = base;
+      const entry = liveStyleBase;
+      liveStyleBase = null;
+      if (entry.drawingId === drawingId && entry.selectionKey === selectionKey) {
+        project = entry.project;
+      }
     }
     updateSelected(update);
   }
 
   function updateSelected(update) {
     if (!selection.size) return;
-    const result = commit({ ...project, items: project.items.map(item => selection.has(item.id) ? { ...item, ...(typeof update === 'function' ? update(item) : update) } : item) });
+    const nextItems = project.items.map(item => selection.has(item.id) ? { ...item, ...(typeof update === 'function' ? update(item) : update) } : item);
+    const changed = nextItems.some((item, idx) => JSON.stringify(item) !== JSON.stringify(project.items[idx]));
+    if (!changed) { paint(); return; }
+    const result = commit({ ...project, items: nextItems });
     if (result && selection.size === 1 && selectedItem()?.type === 'math') updateMathInspector(true);
   }
 
@@ -2322,7 +2516,8 @@ export function createDrawingPanel({
       if (win.navigator?.clipboard?.writeText) await win.navigator.clipboard.writeText(result.code);
       else throw new Error('Clipboard access is unavailable.');
       exportPop.close();
-      status('TikZ code copied to clipboard! Paste inside your LaTeX document.');
+      const diag = result.diagnostics?.length ? ' ' + result.diagnostics.join(' ') : '';
+      status(`TikZ code copied to clipboard! Paste inside your LaTeX document.${diag}`);
     } catch (error) { fail(error); }
   }
 
@@ -2385,7 +2580,7 @@ export function createDrawingPanel({
   listen(overlay, 'dblclick', event => {
     if (tool === 'polyline' && polylineDraft) {
       event.preventDefault();
-      if (polylineDraft.points.length > 2) polylineDraft.points.pop(); // remove duplicate 2nd click vertex
+      if (polylineDraft.lastPushedJitter && polylineDraft.points.length > 2) polylineDraft.points.pop(); // remove jitter duplicate 2nd click vertex only
       commitPolylineDraft({ close: false });
       return;
     }
@@ -2495,7 +2690,7 @@ export function createDrawingPanel({
       return next;
     });
   });
-  listen($('brush-type'), 'change', () => { brushType = $('brush-type').value; updateSelected(item => !['eraser', 'fill', 'text', 'math', 'image'].includes(item.type) ? { brushType } : {}); });
+  listen($('brush-type'), 'change', () => { brushType = $('brush-type').value; updateSelected(item => item.type === 'pen' ? { brushType } : {}); });
   listen($('smooth-pen'), 'change', () => {
     smoothPen = $('smooth-pen').checked;
     updateSelected(item => {
@@ -2651,14 +2846,23 @@ export function createDrawingPanel({
   // Clipboard image paste (PNG/JPEG) + object paste
   listen(panel, 'paste', event => {
     if (event.target?.closest?.('input,textarea,select') || busy) return;
-    const files = Array.from(event.clipboardData?.items || []).filter(i => i.kind === 'file' && /^image\/(png|jpeg)$/i.test(i.type)).map(i => i.getAsFile()).filter(Boolean);
+    const fromItems = Array.from(event.clipboardData?.items || [])
+      .filter(i => i.kind === 'file' && /^image\/(png|jpeg)$/i.test(i.type))
+      .map(i => i.getAsFile())
+      .filter(Boolean);
+    const fromFiles = fromItems.length
+      ? []
+      : Array.from(event.clipboardData?.files || []).filter(f => /^image\/(png|jpeg)$/i.test(f?.type || ''));
+    const files = fromItems.length ? fromItems : fromFiles;
     if (files.length) {
       event.preventDefault();
+      event.stopPropagation?.();
       void pasteClipboardImage(files[0]);
       return;
     }
     if (clipboardItems()?.length) {
       event.preventDefault();
+      event.stopPropagation?.();
       pasteFromInternalClipboard();
     }
   });
@@ -2676,16 +2880,17 @@ export function createDrawingPanel({
     else if (command && key === 'y') { event.preventDefault(); event.stopPropagation(); changeHistory(redo, undo); }
     else if (command && key === 'd') { event.preventDefault(); event.stopPropagation(); duplicateSelected(); }
     else if (command && key === 'c' && selection.size) { event.preventDefault(); event.stopPropagation(); copySelectedToClipboard(); }
-    else if (command && key === 'v' && clipboardItems()?.length) { event.preventDefault(); event.stopPropagation(); pasteFromInternalClipboard(); }
+    else if (command && key === 'v' && !event.isTrusted && clipboardItems()?.length) { event.preventDefault(); event.stopPropagation(); pasteFromInternalClipboard(); }
     else if (command && key === 'g') { event.preventDefault(); event.stopPropagation(); editLayer(value => event.shiftKey ? ungroupDrawingSelection(value, selection) : groupDrawingSelection(value, selection)); }
-    else if (command && key === 'a') { event.preventDefault(); event.stopPropagation(); tool = 'select'; selectIds(orderedDrawingItems(project, { editable: true }).filter(item => drawingBounds(item)).map(item => item.id)); historyState(); drawSelection(); }
-    else if (command && event.shiftKey && event.key === ']') { event.preventDefault(); reorderZ('front'); }
-    else if (command && event.shiftKey && event.key === '[') { event.preventDefault(); reorderZ('back'); }
+    else if (command && key === 'a') { event.preventDefault(); event.stopPropagation(); tool = 'select'; selectIds(orderedDrawingItems(project, { editable: true }).filter(item => selectable(item) && drawingBounds(item)).map(item => item.id)); historyState(); drawSelection(); }
+    else if (command && !event.altKey && event.shiftKey && (event.key === '}' || event.key === ']' || event.code === 'BracketRight')) { event.preventDefault(); event.stopPropagation(); reorderZ('front'); }
+    else if (command && !event.altKey && event.shiftKey && (event.key === '{' || event.key === '[' || event.code === 'BracketLeft')) { event.preventDefault(); event.stopPropagation(); reorderZ('back'); }
     else if (!command && !event.altKey && event.key === ']' && selection.size) { event.preventDefault(); reorderZ('up'); }
     else if (!command && !event.altKey && event.key === '[' && selection.size) { event.preventDefault(); reorderZ('down'); }
     else if (event.key === 'Backspace' && tool === 'polyline' && polylineDraft) {
       event.preventDefault();
       polylineDraft.points.pop();
+      polylineDraft.lastPushedJitter = false;
       if (!polylineDraft.points.length) polylineDraft = null;
       schedulePaint();
     }
@@ -2695,7 +2900,7 @@ export function createDrawingPanel({
       if (polylineDraft) { polylineDraft = null; snapGuides = []; paint(); return; }
       finishGesture(true); closeAllFlyouts(); selectIds([]);
       mathEditorOpen = false; textEditorOpen = false;
-      $('settings').open = false; $('layers-details').open = false; $('snap-details').open = false;
+      closeAllDetailsPopovers();
       historyState(); drawSelection();
     }
     else if (event.key === 'Enter' && tool === 'polyline' && polylineDraft) {
@@ -2740,10 +2945,15 @@ export function createDrawingPanel({
   const unsubscribeMath = mathRenderer?.subscribe?.(refreshMath);
   syncMath(); historyState(); paint(); layout();
 
-  function setDrawingId(value) { drawingId = String(value || ''); generation++; outputController?.abort(); snapIndex = null; syncMath(); }
+  function setDrawingId(value) {
+    const nextId = String(value || '');
+    if (liveStyleBase && liveStyleBase.drawingId !== nextId) finalizeLiveStyle();
+    drawingId = nextId; generation++; outputController?.abort(); snapIndex = null; syncMath();
+  }
   function setProject(value, options = {}) {
     if (disposed) return;
     const next = normalizeDrawingProject(value);
+    liveStyleBase = null;
     finishGesture(true); polylineDraft = null; generation++; outputController?.abort();
     project = next; activeLayerId = project.activeLayerId; dpi = drawingDPI(next.dpi, DEFAULT_DRAWING_DPI);
     if (Object.hasOwn(options, 'drawingId')) drawingId = String(options.drawingId || '');
@@ -2759,6 +2969,7 @@ export function createDrawingPanel({
       if (frame != null) { win.cancelAnimationFrame(frame); frame = null; }
       if (mathAutoPreviewTimer) { clearTimeout(mathAutoPreviewTimer); mathAutoPreviewTimer = 0; }
       closeAllFlyouts();
+      closeAllDetailsPopovers();
       for (const pop of popovers) pop.close?.({ restoreFocus: false });
       return;
     }
@@ -2771,6 +2982,7 @@ export function createDrawingPanel({
     if (mathAutoPreviewTimer) clearTimeout(mathAutoPreviewTimer);
     if (frame != null) win.cancelAnimationFrame(frame);
     observer?.disconnect(); unsubscribeMath?.();
+    closeAllDetailsPopovers();
     for (const pop of popovers) pop.destroy();
     plotter?.destroy();
     for (const remove of events) remove();

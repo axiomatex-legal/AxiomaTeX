@@ -334,11 +334,14 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
   async function open(value){
     const bytes=validPDFBytes(value.bytes),closing=closeDocument(),token=generation;await closing;if(destroyed||token!==generation)return false;
     documentId=value.documentId?String(value.documentId):null;documentName=cleanPDFFileName(value.name||'Local PDF');message('Opening '+documentName+'…');scroll.classList.remove('pdf-reader-empty');input.disabled=previous.disabled=next.disabled=true;count.textContent='/ 0';password.hidden=true;
+    let task=null;
     try{
       pdfjs=await pdfLibrary();if(destroyed||token!==generation)return false;
-      loading=pdfjs.getDocument({data:bytes.slice(),isEvalSupported:false,useSystemFonts:false,disableFontFace:false,maxImageSize:50000000,cMapUrl:new URL('./vendor/cmaps/',import.meta.url).href,cMapPacked:true,standardFontDataUrl:new URL('./vendor/standard_fonts/',import.meta.url).href,wasmUrl:new URL('./vendor/wasm/',import.meta.url).href,iccUrl:new URL('./vendor/iccs/',import.meta.url).href});
-      loading.onPassword=(updatePassword,reason)=>{if(destroyed||token!==generation)return;password.hidden=false;message(reason===2?'Incorrect password. Try again.':'This PDF requires a password.');passwordInput.focus();password.onsubmit=event=>{event.preventDefault();const entered=passwordInput.value;passwordInput.value='';password.hidden=true;updatePassword(entered);};};
-      const loaded=await loading.promise;if(destroyed||token!==generation)return false;pdf=loaded;if(pdf.numPages>5000)throw new Error('This PDF has more than 5,000 pages. Open a smaller part of it.');
+      loading=task=pdfjs.getDocument({data:bytes.slice(),isEvalSupported:false,useSystemFonts:false,disableFontFace:false,maxImageSize:50000000,cMapUrl:new URL('./vendor/cmaps/',import.meta.url).href,cMapPacked:true,standardFontDataUrl:new URL('./vendor/standard_fonts/',import.meta.url).href,wasmUrl:new URL('./vendor/wasm/',import.meta.url).href,iccUrl:new URL('./vendor/iccs/',import.meta.url).href});
+      task.onPassword=(updatePassword,reason)=>{if(destroyed||token!==generation)return;password.hidden=false;message(reason===2?'Incorrect password. Try again.':'This PDF requires a password.');passwordInput.focus();password.onsubmit=event=>{event.preventDefault();const entered=passwordInput.value;passwordInput.value='';password.hidden=true;updatePassword(entered);};};
+      const loaded=await task.promise;if(destroyed||token!==generation)return false;
+      if(loaded.numPages>5000)throw new Error('This PDF has more than 5,000 pages. Open a smaller part of it.');
+      pdf=loaded;
       observer=new IntersectionObserver(entries=>{for(const entry of entries){const number=Number(entry.target.dataset.page),item=pages[number-1];if(!item)continue;if(entry.isIntersecting){visible.add(number);enqueue(item);}else{visible.delete(number);if(!selecting&&!rangeInPage(item))cancelPage(item);}}},{root:scroll,rootMargin:'600px 0px'});
       const firstPage=await pdf.getPage(1);if(destroyed||token!==generation)return false;
       const firstNatural=firstPage.getViewport({scale:1});
@@ -356,7 +359,15 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
       onDocument({name:documentName,pages:pdf.numPages,documentId});refreshAnnotations();message(pdf.numPages+' pages · Select text to '+(enabled?'highlight or annotate':'copy')+' · Original file stays unchanged');
       if(pdf.numPages>1)void discoverPageDimensions(token);
       return true;
-    }catch(error){if(!destroyed&&token===generation){message('Could not open PDF: '+error.message);onError(error.message);}return false;}
+    }catch(error){
+      if(token===generation){
+        observer?.disconnect();observer=null;queue=[];visible.clear();for(const page of pages)cancelPage(page);pages=[];
+        if(loading===task)loading=null;pdf=null;documentId=null;password.hidden=true;password.onsubmit=null;scroll.replaceChildren();refreshAnnotations();
+        if(task)await task.destroy().catch(()=>{});
+      }
+      if(!destroyed&&token===generation){message('Could not open PDF: '+error.message);onError(error.message);}
+      return false;
+    }
   }
   function pageHeight(item){return Math.max(1,item?.viewport?.height||(item?.natural?.height*(item?.scale||1))||1);}
   function captureViewState(){const item=pages[currentPage-1],padding=parseFloat(getComputedStyle(scroll).paddingTop)||0;return {generation,name:documentName,page:currentPage,offset:item?(scroll.scrollTop-item.wrapper.offsetTop+padding)/pageHeight(item):0,left:scroll.scrollLeft,originalColors:colors.checked,annotationsOpen:annotations.open,selectedId};}

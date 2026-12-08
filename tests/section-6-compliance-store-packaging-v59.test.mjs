@@ -112,10 +112,9 @@ test('6A.2: LICENSE, TRADEMARKS, EULA, PRIVACY-POLICY, SUPPORT, package.json, an
   assert.match(indexHtml, /URW Base35/);
 });
 
-test('6A.3: Microsoft Store EULA, Submission Guide, Distribution Guide, and Render tooltip are Store-clean and trademark-safe', () => {
+test('6A.3: Microsoft Store EULA, public legal docs, and Render tooltip are Store-clean and trademark-safe', () => {
+  const pkg = JSON.parse(read('package.json'));
   const storeEula = read('docs/MICROSOFT-STORE-EULA.md');
-  const storeGuide = read('docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md');
-  const distGuide = read('docs/COMMERCIAL-DISTRIBUTION-GUIDE.md');
   const fileTree = read('app/src/main/assets/render-file-tree.mjs');
 
   // Store-clean EULA: zero Gumroad / outside billing mentions
@@ -127,35 +126,20 @@ test('6A.3: Microsoft Store EULA, Submission Guide, Distribution Guide, and Rend
   assert.match(storeEula, /Republic of the Philippines/);
   assert.doesNotMatch(storeEula, /Gumroad/i, 'Microsoft Store EULA must not reference external payment processors');
 
-  // Submission guide accuracy & Policy 10/11 compliance
-  assert.match(storeGuide, /#f3f1f3/i);
-  assert.doesNotMatch(storeGuide, /#f4f2eb/i);
-  assert.match(storeGuide, /rescap:runFullTrust|runFullTrust/);
-  assert.match(storeGuide, /non-executable TeX data files|data-only/i);
-  assert.match(storeGuide, /up to 12 panes \(up to 5 visible|12\b[^.\n]*5\b/i);
-  assert.match(storeGuide, /docs\/MICROSOFT-STORE-EULA\.md/);
-  assert.match(storeGuide, /https:\/\/axiomatex-legal\.github\.io\/axiomatex-legal\/PRIVACY-POLICY/);
-  assert.match(storeGuide, /https:\/\/github\.com\/axiomatex-legal\/axiomatex-legal\/releases/);
-  assert.match(storeGuide, /Windows App Certification Kit|WACK/);
-
-  // Commercial distribution guide AGPL compliance section updated
-  assert.match(distGuide, /attachments\.mjs/);
-  assert.match(distGuide, /resources\.mjs/);
-  assert.match(distGuide, /compile-state\.mjs/);
-  assert.match(distGuide, /URW-Base35-LICENSE\.txt/);
-  assert.match(distGuide, /XZ-LICENSE\.txt/);
-  assert.match(distGuide, /https:\/\/github\.com\/axiomatex-legal\/axiomatex-legal\/releases/);
+  // Mauve Store tile background preserved in package.json
+  assert.equal(pkg.build.appx.backgroundColor.toLowerCase(), '#f3f1f3');
 
   // Zero competitor trademarks (Overleaf / Prism) in Store-facing docs & user-visible tooltip
   for (const rel of [
     'README.md',
     'LICENSE',
+    'TRADEMARKS.md',
+    'CONTRIBUTING.md',
     'EULA.md',
     'PRIVACY-POLICY.md',
     'SUPPORT.md',
     'docs/ENHANCEMENTS-GUIDE.md',
     'docs/MICROSOFT-STORE-EULA.md',
-    'docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md',
   ]) {
     const text = read(rel);
     assert.doesNotMatch(text, /\bOverleaf\b/i, `Competitor trademark 'Overleaf' found in ${rel}`);
@@ -299,15 +283,9 @@ test('6E: build:msstore wrapper, installer ZIP packaging, font license paths, do
   assert.match(packInstaller, /TRADEMARKS\.md/);
   assert.doesNotMatch(packInstaller, /\bOverleaf\b/i);
 
-  const storeGuide = read('docs/MICROSOFT-STORE-SUBMISSION-GUIDE.md');
-  assert.match(storeGuide, /node tools\/build-windows\.cjs --target=appx/);
-  assert.match(storeGuide, /Juan Samuel A\. Ordonio/);
-  assert.match(storeGuide, /SertackerTex/);
-
-  const distGuide = read('docs/COMMERCIAL-DISTRIBUTION-GUIDE.md');
-  assert.doesNotMatch(distGuide, /axiomatex-releases/i);
+  const notices = read('app/src/main/assets/THIRD-PARTY-NOTICES.txt');
   const gustRel = 'app/src/main/assets/fonts/licenses/tex-gyre/doc/fonts/tex-gyre/GUST-FONT-LICENSE.txt';
-  assert.ok(distGuide.includes(gustRel), 'COMMERCIAL-DISTRIBUTION-GUIDE.md must cite exact on-disk GUST-FONT-LICENSE.txt path');
+  assert.ok(notices.includes('GUST-FONT-LICENSE.txt'), 'THIRD-PARTY-NOTICES.txt must cite GUST-FONT-LICENSE.txt');
   for (const rel of [
     gustRel,
     'app/src/main/assets/fonts/licenses/URW-Base35-LICENSE.txt',

@@ -40,24 +40,41 @@ export function createPDFWorkspace({store,beforeAction=()=>true,onError=()=>{},o
     }
   }
   async function read(id){const token=store.info.token,doc=documentFor(id);if(!doc)throw Error('This PDF is no longer in the vault.');const result=await call('readPDFDocument',{documentId:id,variant:'original'},token);return {name:doc.pdfDocument.fileName,bytes:fromBase64(result.base64),documentId:id};}
-  async function restoreResources(resources,token){
-    const paths={},createdProjectFiles=[];if(!resources)return {paths,createdProjectFiles};
+  async function restoreResources(resources,token,createdProjectFiles=[],importedAttachments=[]){
+    const paths={};if(!resources)return {paths,createdProjectFiles,importedAttachments};
     // Support files are imported only if names are free or contents identical;
     // the native project store refuses to overwrite a conflicting style.
     if(resources.projectFiles?.length){
-      let beforeNames=new Set();
+      let beforeNames=new Set(),beforeKnown=false;
       try{
         const listed=native?.listProjectFiles?await native.listProjectFiles({vaultToken:token}):null;
-        if(listed?.ok&&Array.isArray(listed.files))beforeNames=new Set(listed.files.map(item=>String(item.name||'').toLowerCase()));
+        if(listed?.ok&&Array.isArray(listed.files)){
+          beforeNames=new Set(listed.files.map(item=>String(item.name||'').toLowerCase()));
+          beforeKnown=true;
+        }
       }catch{}
-      await restoreVaultProjectFiles(store,resources.projectFiles);check(token);
-      for(const file of resources.projectFiles){
-        const name=String(file?.name||'');
-        if(name&&!beforeNames.has(name.toLowerCase()))createdProjectFiles.push(name);
+      const restored=await restoreVaultProjectFiles(store,resources.projectFiles);
+      const restoredHashes=new Map();
+      if(Array.isArray(restored?.files)){
+        for(const item of restored.files){
+          if(item?.name&&item.hash!==undefined)restoredHashes.set(String(item.name).toLowerCase(),item.hash);
+        }
       }
+      if(beforeKnown&&restored?.imported!==0){
+        for(const file of resources.projectFiles){
+          const name=String(file?.name||'');
+          const key=name.toLowerCase();
+          if(name&&!beforeNames.has(key))createdProjectFiles.push({name,hash:restoredHashes.get(key)});
+        }
+      }
+      check(token);
     }
-    for(const file of resources.attachments||[]){const imported=await call('importAttachment',{name:file.path.split('/').at(-1),base64:file.base64},token);paths[file.path]=imported.path;}
-    return {paths,createdProjectFiles};
+    for(const file of resources.attachments||[]){
+      const imported=await call('importAttachment',{name:file.path.split('/').at(-1),base64:file.base64},token);
+      if(imported?.path)importedAttachments.push(imported.path);
+      paths[file.path]=imported.path;
+    }
+    return {paths,createdProjectFiles,importedAttachments};
   }
   function buildRecoveryRecords(ensured,id,paths={}){
     const recovered=ensured.recovery,original=recovered.document,stamp=now(),mapping=new Map([[original.id,id]]);
@@ -85,7 +102,8 @@ export function createPDFWorkspace({store,beforeAction=()=>true,onError=()=>{},o
     if(!inspected.isAnnotated){const existing=store.current.notes.find(note=>note.kind==='pdf'&&note.pdfDocument.sha256===inspected.sha256);return existing?read(existing.id):file;}
     if(!await beforeAction())throw Error(store.error||'Save the vault before importing Annotation Notes.');check(token);
     const id=uid(),ensured=await call('ensurePDFDocument',{documentId:id,name:safeName(file.name),base64:toBase64(file.bytes)},token);
-    let createdProjectFiles=[],committed=false;
+    const createdProjectFiles=[],importedAttachments=[];
+    let committed=false;
     try{
       if(!isCurrent())throw Error('This PDF pane changed while opening the file.');
       // Pre-validate vault capacity and metadata before importing any support
@@ -93,15 +111,33 @@ export function createPDFWorkspace({store,beforeAction=()=>true,onError=()=>{},o
       validateRecoveryCandidate(ensured,id);
       const stagedOriginal=await call('readPDFDocument',{documentId:id,variant:'original'},token);
       if(!isCurrent())throw Error('This PDF pane changed while opening the file.');
-      const restoredResources=await restoreResources(ensured.recovery?.resources,token);
-      createdProjectFiles=restoredResources.createdProjectFiles;
+      const restoredResources=await restoreResources(ensured.recovery?.resources,token,createdProjectFiles,importedAttachments);
       if(!isCurrent())throw Error('This PDF pane changed while importing its notes.');
       const doc=importRecovery(ensured,id,restoredResources.paths);committed=true;
       onProgress('Imported the PDF and '+ensured.recovery.notes.length+' editable Annotation Notes into '+store.info.name+'.');
       return {name:doc.pdfDocument.fileName,bytes:fromBase64(stagedOriginal.base64),documentId:id};
     }catch(error){
       if(!committed){
-        for(const name of createdProjectFiles){try{await native.deleteProjectFile?.({vaultToken:token,name});}catch{}}
+        for(const entry of createdProjectFiles){
+          const name=typeof entry==='string'?entry:entry?.name;
+          if(!name)continue;
+          let hash=typeof entry==='object'?entry.hash:undefined;
+          if(hash===undefined&&native?.readProjectFile){
+            try{
+              const info=await native.readProjectFile({vaultToken:token,name});
+              if(info?.ok&&info.file?.hash!==undefined)hash=info.file.hash;
+            }catch{}
+          }
+          try{
+            const payload=hash!==undefined?{vaultToken:token,name,expectedHash:hash}:{vaultToken:token,name};
+            await native.deleteProjectFile?.(payload);
+          }catch{}
+        }
+        if(importedAttachments.length&&native?.discardAttachments){
+          for(let i=0;i<importedAttachments.length;i+=300){
+            try{await native.discardAttachments({vaultToken:token,paths:importedAttachments.slice(i,i+300)});}catch{}
+          }
+        }
         try{await native.discardPDF?.({vaultToken:token,documentId:id});}catch{}
       }
       throw error;

@@ -23,11 +23,13 @@
 .beamer-style-presets h3{margin:0;font:inherit;font-weight:600;color:var(--ink)}
 .beamer-style-presets>.muted{margin:5px 0 9px}
 .beamer-preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
-.beamer-slide-settings .beamer-style-preset{display:flex;flex-direction:column;gap:5px;padding:6px;overflow:hidden;text-align:left;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:7px;transition:border-color 150ms ease,box-shadow 150ms ease}
+.beamer-slide-settings .beamer-style-preset{display:flex;flex-direction:column;gap:5px;padding:6px;overflow:hidden;text-align:left;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:7px;transition:background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease}
 .beamer-style-preset img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid #00000012;border-radius:3px}
 .beamer-style-preset strong{font:inherit;font-weight:600;color:var(--ink)}
 .beamer-style-preset>span{font-size:10px;line-height:1.35;color:var(--muted)}
 .beamer-slide-settings .beamer-style-preset:is(:hover,:focus-visible){border-color:var(--teal)}
+.beamer-slide-settings .beamer-style-preset:hover:not([aria-pressed=true]){background:var(--craft-hover-accent,color-mix(in srgb,var(--teal) 8%,var(--paper)))}
+.beamer-slide-settings .beamer-style-preset:active:not(:disabled){background:var(--craft-active-accent,color-mix(in srgb,var(--teal) 14%,var(--paper)))}
 .beamer-slide-settings .beamer-style-preset[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .beamer-preset-status:empty{display:none}
 @media(prefers-reduced-motion:reduce){.beamer-slide-settings .beamer-style-preset{transition:none}}

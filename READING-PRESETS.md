@@ -1,4 +1,4 @@
-# Reading presets: reasoning and sources for 1.21.0
+# Reading presets: reasoning and sources for 1.21.2
 
 The four study presets—plus the **AxiomaTeX default** card and a **Reset to default reading setup** button—are in **Appearance → Reading presets**. One click applies a complete, editable setup. The six standard appearance presets (**AxiomaTeX default**, **Default 1**, **Default 2**, **Dark 1**, **Dark 2**, and **Light**) and named custom themes remain available. The in-app introduction is “Choose what is easiest for you to read.” This document records the design reasoning and original sources; the application does not include a separate evidence panel.
 

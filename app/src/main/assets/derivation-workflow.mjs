@@ -52,7 +52,7 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
   const status=(message,error=false)=>{$('status').textContent=message;$('status').classList.toggle('is-error',error);};
   const error=value=>{const message=value?.message||String(value);status(message,true);onError(message);};
   function clearAssists(){for(const assist of assists)assist?.destroy?.();assists=[];}
-  function controls(){for(const name of ['new','manage','label','mode','preview','preview-copy','close','done','source'])$(name).disabled=busy;$('mode').disabled=busy||!!draft?.record;for(const control of $('blocks').querySelectorAll('input'))control.disabled=busy;for(const control of $('steps').querySelectorAll('input,textarea,select'))control.disabled=busy||!!draft?.lockSteps;for(const control of $('notation-content').querySelectorAll('input,select'))control.disabled=busy;$('apply').disabled=busy||!preview||token!==store.info.token;}
+  function controls(){for(const name of ['new','manage','label','mode','preview','preview-copy','close','done','source'])$(name).disabled=busy;$('mode').disabled=busy||!!draft?.record;for(const control of $('blocks').querySelectorAll('input'))control.disabled=busy;for(const control of $('steps').querySelectorAll('input,textarea,select'))control.disabled=busy||!!draft?.lockSteps;for(const control of $('retained-content').querySelectorAll('select'))control.disabled=busy;for(const control of $('notation-content').querySelectorAll('input,select'))control.disabled=busy;$('apply').disabled=busy||!preview||token!==store.info.token;}
   function invalidate(){revision++;preview?.dispose?.();preview=null;$('apply').disabled=true;$('preview-surface').hidden=true;$('preview-surface').replaceChildren();}
   function close({force=false}={}){if(busy&&!force)return;generation++;busy=false;invalidate();dialog.close();}
   const currentTarget=()=>draft&&readResearchTarget(store.current,draft.sourceTarget);
@@ -83,7 +83,7 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
   function rebuildSteps(){
     const selected=[...$('blocks').querySelectorAll('input:checked')].map(input=>Number(input.value)),before=draft.steps,next=createReplaySteps(draft.anchor.text,selected);
     for(const [index,step]of next.entries()){const previous=before.find(old=>old.start===step.start&&old.end===step.end);if(previous){Object.assign(step,copy(previous));if(previous.title==='Step '+(before.indexOf(previous)+1))step.title='Step '+(index+1);}else{const retained=before.filter(old=>old.start>=step.start&&old.start<step.end);if(retained.length){step.title=retained[0].title==='Step '+(before.indexOf(retained[0])+1)?'Step '+(index+1):retained[0].title;step.explanation=retained.map(old=>old.explanation).filter(Boolean).join('\n\n');}}}
-    draft.steps=next;$('source-label').textContent='Source: '+draft.targetTitle+' · '+draft.steps.length+' complete step'+(draft.steps.length===1?'':'s');invalidate();renderSteps();renderNotation();controls();
+    draft.steps=next;$('source-label').textContent='Source: '+draft.targetTitle+' · '+draft.steps.length+' complete step'+(draft.steps.length===1?'':'s');invalidate();renderRetained();renderSteps();renderNotation();controls();
   }
   function renderBlocks(){
     $('blocks').replaceChildren();if(draft.lockSteps){$('steps-hint').textContent='The original step boundaries still match. Updates replace generated note content only; slide titles, explanations and formatting remain as edited in the presentation.';return;}
@@ -107,12 +107,26 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
     for(const message of [...analysis.errors,...analysis.warnings]){const p=doc.createElement('p');p.textContent=message;p.className=analysis.errors.includes(message)?'is-error':'derivation-hint';container.append(p);}
     $('notation').open=analysis.conflicts.length>0||analysis.errors.length>0;
   }
+  function renderRetained({resetOpen=false}={}){
+    const show=!!draft?.record&&!draft.lockSteps;
+    $('retained').hidden=!show;
+    if(resetOpen)$('retained').open=show;
+    $('retained-content').replaceChildren();
+    if(!show)return;
+    for(const step of draft.record.steps){
+      const box=doc.createElement('section'),title=doc.createElement('strong'),text=doc.createElement('pre'),reuse=doc.createElement('select');
+      title.textContent=step.title;text.textContent=step.explanation||'(No additional explanation)';
+      const first=doc.createElement('option');first.value='';first.textContent='Copy this title and explanation to…';reuse.append(first);
+      draft.steps.forEach((candidate,index)=>{const option=doc.createElement('option');option.value=candidate.id;option.textContent='Step '+(index+1);reuse.append(option);});
+      reuse.onchange=()=>{const next=draft.steps.find(candidate=>candidate.id===reuse.value);if(next){next.title=step.title;next.explanation=step.explanation;reuse.value='';invalidate();renderSteps();renderNotation();controls();}};
+      box.append(title,text,reuse);$('retained-content').append(box);
+    }
+  }
   function renderDraft(){
     selectView('editor');$('label').value=draft.label;$('mode').value=draft.mode;$('mode').disabled=!!draft.record;$('label').readOnly=!!draft.record;
     $('source-label').textContent='Source: '+draft.targetTitle+' · '+draft.steps.length+' complete step'+(draft.steps.length===1?'':'s');
     $('comparison').hidden=!draft.record;if(draft.record){$('old-source').value=draft.record.anchor.text;$('new-source').value=draft.anchor.text;$('old-preamble').value=draft.record.sourcePreamble;$('new-preamble').value=draft.sourcePreamble;$('comparison').open=true;}
-    $('retained').hidden=!draft.record||draft.lockSteps;$('retained').open=!!draft.record&&!draft.lockSteps;$('retained-content').replaceChildren();
-    if(draft.record&&!draft.lockSteps)for(const step of draft.record.steps){const box=doc.createElement('section'),title=doc.createElement('strong'),text=doc.createElement('pre'),reuse=doc.createElement('select');title.textContent=step.title;text.textContent=step.explanation||'(No additional explanation)';const first=doc.createElement('option');first.value='';first.textContent='Copy this title and explanation to…';reuse.append(first);draft.steps.forEach((candidate,index)=>{const option=doc.createElement('option');option.value=candidate.id;option.textContent='Step '+(index+1);reuse.append(option);});reuse.onchange=()=>{const next=draft.steps.find(candidate=>candidate.id===reuse.value);if(next){next.title=step.title;next.explanation=step.explanation;invalidate();renderSteps();renderNotation();}};box.append(title,text,reuse);$('retained-content').append(box);}
+    renderRetained({resetOpen:true});
     renderBlocks();renderSteps();renderNotation();$('conflicts').hidden=true;$('conflicts').replaceChildren();$('preview-copy').hidden=!draft.record;$('preview').hidden=!!draft.requiresCopy;$('apply').textContent=draft.record?'Update linked slides':'Create presentation';controls();
   }
   function review(entry,{relink=false}={}){

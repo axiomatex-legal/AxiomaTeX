@@ -32,6 +32,55 @@ export function tokenizeLatex(value) {
           const finish=close>=0&&(line<0||close<line)?close+1:line<0?source.length:line;
           add(end,finish,'verbatim');i=finish;
         }
+      } else if(name==='url'||name==='nolinkurl'||name==='path'||name==='href') {
+        const skipUrlTrivia=()=>{
+          while(i<source.length) {
+            if(/\s/u.test(source[i])){i++;continue;}
+            if(source[i]==='%'){const endC=source.indexOf('\n',i);add(i,endC<0?source.length:endC,'comment');i=endC<0?source.length:endC;continue;}
+            break;
+          }
+        };
+        skipUrlTrivia();
+        if(name==='href'&&source[i]==='[') {
+          let depth=1,k=i+1;
+          while(k<source.length&&depth>0) {
+            if(source[k]==='\\'){k=Math.min(source.length,k+2);continue;}
+            if(source[k]==='%'){const endC=source.indexOf('\n',k);k=endC<0?source.length:endC;continue;}
+            if(source[k]==='[')depth++;else if(source[k]===']')depth--;
+            k++;
+          }
+          if(depth===0) {
+            add(i,i+1,'delimiter');
+            add(k-1,k,'delimiter');
+            i=k;
+            skipUrlTrivia();
+          }
+        }
+        if(source[i]==='{') {
+          const open=i,escapes=name==='href';
+          let depth=1,k=i+1;
+          while(k<source.length&&depth>0) {
+            if(escapes&&source[k]==='\\'){k=Math.min(source.length,k+2);continue;}
+            if(source[k]==='{')depth++;
+            else if(source[k]==='}')depth--;
+            k++;
+          }
+          add(open,open+1,'delimiter');
+          if(depth===0) {
+            add(open+1,k-1,'verbatim');
+            add(k-1,k,'delimiter');
+            i=k;
+          } else {
+            add(open+1,source.length,'verbatim');
+            i=source.length;
+          }
+        } else if(name!=='href'&&i<source.length&&!/[\sA-Za-z0-9{}[\]()$%.,;:?\\]/u.test(source[i])) {
+          const delimiter=source[i];
+          const close=source.indexOf(delimiter,i+1),line=source.indexOf('\n',i+1);
+          const finish=close>=0&&(line<0||close<line)?close+1:line<0?source.length:line;
+          add(i,finish,'verbatim');
+          i=finish;
+        }
       } else if(name==='begin'||name==='end') {
         directive.lastIndex=end;const group=directive.exec(source);
         if(group) {
