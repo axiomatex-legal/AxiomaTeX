@@ -83,7 +83,7 @@ export function createDocumentIdentityUI({root=document.body,getContext,apply,on
     set(node.dataset.field,value);update();problem('');
   });
   for(const node of dialog.querySelectorAll('[data-color-hex]'))listen(node,'input',()=>{
-    if(/^#[0-9a-fA-F]{6}$/.test(node.value)){set(node.dataset.colorHex,node.value.toLowerCase());field(node.dataset.colorHex).value=node.value;update();problem('');}
+    if(/^#[0-9a-fA-F]{6}$/.test(node.value)){const hex=node.value.toLowerCase();set(node.dataset.colorHex,hex);field(node.dataset.colorHex).value=hex;update();problem('');}
   });
   for(const node of dialog.querySelectorAll('[data-identity-close]'))listen(node,'click',()=>{if(!saving)dialog.close();});
   listen(dialog,'keydown',event=>{if(event.key==='Escape')event.stopPropagation();});

@@ -312,7 +312,7 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
         }
         const lines = [`  \\draw[${opts.join(', ')}] (${num(a.x)},${num(a.y)}) -- (${num(b.x)},${num(b.y)});`];
         if (item.arrowMid && item.arrowMid !== 'none') {
-          const midHeads = buildItemArrowheads({ ...item, arrowStart: 'none', arrowEnd: 'none' }, [{ x: item.x1, y: item.y1 }, { x: item.x2, y: item.y2 }], style.lineWidth);
+          const midHeads = buildItemArrowheads(item, [{ x: item.x1, y: item.y1 }, { x: item.x2, y: item.y2 }], style.lineWidth, { onlyMid: true });
           for (const h of midHeads.filled) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\fill[${ink}${fillOp}] ${sp};`);
           for (const h of midHeads.stroked) for (const sp of commandsToTikzPath(h, toXY)) lines.push(`  \\draw[draw=${ink}, line width=${num(lwPt)}pt, line cap=round, line join=round${drawOp}] ${sp};`);
         }

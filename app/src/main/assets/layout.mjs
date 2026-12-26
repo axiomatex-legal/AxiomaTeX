@@ -245,7 +245,7 @@ export function makeNoteDocument(value,{title='',extraPreamble='',pdfSettings,pd
   const identity=(!isFullDoc&&rawIdentity&&titleSize!=='default'&&!rawIdentity.author?.enabled)
     ?{...rawIdentity,author:{...(rawIdentity.author||{}),enabled:true,showAuthor:false,showTitle:titleSize!=='none',...(typeof titleSize==='number'?{titleSize}:{})}}
     :rawIdentity;
-  const identityPreamble=identity?documentIdentityPreamble(identity,{title,paperColor:pdfAppearance?.paperColor||'#ffffff'}):'';
+  const identityPreamble=identity?documentIdentityPreamble(identity,{title,paperColor:pdfAppearance?.paperColor||'#ffffff',compiler:engine}):'';
   if(isFullDoc) {
     if(!doc.isFullDocument||doc.preamble.length>=source.length) return diagnosticChunks([{text:source,kind:'source',line:1}],diagnostics,source,extraPreamble); // Let TeX report unfinished structure.
     const bodyContext=extractLatexContext(doc.body);
@@ -256,7 +256,7 @@ export function makeNoteDocument(value,{title='',extraPreamble='',pdfSettings,pd
     const usedTheorems=usedTheoremEnvironments(doc.body);
     const needsDefaultTheorems=!isBeamerClass&&ALL_THEOREM_NAMES.some(([name])=>(usedTheorems.has(name)&&!existingOwners.has(name))||(usedTheorems.has(name+'*')&&!existingOwners.has(name+'*')));
     const earlyCounters=!isBeamerClass?defaultTheoremCounter(fullContext):'';
-    const inferredPkgs=inferredPackagePreamble(source,extraPreamble);
+    const inferredPkgs=inferredPackagePreamble(source,extraPreamble,{isBeamer:isBeamerClass});
     const needsAmsthm=(needsDefaultTheorems||Boolean(earlyCounters)||hoistedBodySpans.some(s=>s.name==='newtheorem'||s.name==='theoremstyle'))&&!/\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^{}]*\bamsthm\b/.test(stripLatexComments(doc.preamble+'\n'+extraPreamble));
     const amsthmLine=engine==='texyon'?'\\usepackage{amsmath,amssymb,amsthm}\n\\IfFileExists{mathtools.sty}{\\usepackage{mathtools}}{}':'\\usepackage{amsmath,amssymb,amsthm,mathtools}';
     // Insert immediately before the real begin{document}, not a command in a

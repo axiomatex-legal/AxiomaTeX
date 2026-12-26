@@ -84,7 +84,7 @@ export class VaultStore {
   }
   subscribe(listener){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
   notify(origin,detail={}){for(const listener of this.listeners)listener({origin,store:this,...detail});}
-  save(origin) {
+  save(origin,{notifyOnFailure=false}={}) {
     // Explicit commands/flush remain synchronous barriers and supersede every
     // older pending acknowledgement or not-yet-dispatched typing save.
     const pendingAutosave=!!this.autosaveRunning;this.cancelAutosaves();
@@ -123,7 +123,7 @@ export class VaultStore {
       else {this.error='';this.historyWarning=this.native?.vaultInfo?.().historyWarning||'';}
     }catch(error){this.error=error.message;}
     if(ok){this.current.savedAt=timestamp;this.savedContent=content;this.savedRaw=raw;this.savedTimestamp=timestamp;this.rememberSerialized(raw);this.assumptionTargets=this.current.settings.assumptionTracking?captureAssumptionTargets(this.current):new Map();}else restoreTracking();
-    this.notify(origin,{saved:ok,savedCurrent:ok});return ok;
+    if(ok||notifyOnFailure)this.notify(origin,{saved:ok,savedCurrent:ok});return ok;
   }
   cancelAutosaves(){
     this.autosaveEpoch=(this.autosaveEpoch||0)+1;

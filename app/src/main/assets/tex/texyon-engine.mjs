@@ -8,8 +8,10 @@
 
 import {TexyonEngine} from './texyon/index.js';
 import {SAFE_BUNDLED_BRIDGE_FILES} from '../compiler-config.mjs';
+import {validCompileAliasPath} from './attachments.mjs';
 
-const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|txt)$/i;
+const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|txt|ltx|csv|dat|tsv|tikz|pgf)$/i;
+const SCAN_TEX_EXT = /\.(?:tex|sty|cls|clo|def|cfg|ltx)$/i;
 const MAX_RESIDENT_WORKERS = 2;
 const TEXYON_SKIP_BRIDGE = new Set(['bm']);
 const RAW_TEX_ENVS = new Set([
@@ -23,6 +25,27 @@ function stripTexLineComments(source) {
 
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function collectGraphicReferences(uncommentedTex) {
+  const targets = new Set();
+  for (const m of uncommentedTex.matchAll(/\\includegraphics\s*\*?(?:\s*(?:<[^<>{}\r\n]*>|\[[^\]]*\])){0,3}\s*\{([^{}\r\n]+)\}/g)) {
+    const clean = m[1].trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/^\.\/+/, '').replace(/^\/+|\/+$/g, '');
+    if (clean) targets.add(clean);
+  }
+  const hasFiguresGraphicsPath = /\\graphicspath\s*\{[^}]*figures\//i.test(uncommentedTex);
+  return { targets, hasFiguresGraphicsPath };
+}
+
+function needsFiguresAlias(uncommentedTex, refs, base, noExt) {
+  if (refs.hasFiguresGraphicsPath) return true;
+  if (refs.targets.has('figures/' + base) || (noExt && refs.targets.has('figures/' + noExt))) return true;
+  if (uncommentedTex.includes('figures/' + base) || (noExt && uncommentedTex.includes('figures/' + noExt))) return true;
+  return false;
+}
+
+function needsBareAlias(refs, base, noExt) {
+  return !base.includes('/') && (refs.targets.has(base) || (Boolean(noExt) && refs.targets.has(noExt)));
 }
 
 function findRealBeginDocumentOffset(source) {
@@ -617,9 +640,12 @@ export class TexyonEngineAdapter {
         const mountedKeys = new Set(['main.tex']);
         const activeBinaryKeys = new Set();
         const decoder = new TextDecoder('utf-8');
+        const attachmentEntries = [];
+        const canonicalStableByPath = new Map();
+        const texSources = [text];
 
-        // Vault / Render attachments (PNG/JPEG/embedded PDFs) + figures/ aliases,
-        // deduplicated by exact bytes so unchanged binaries retain identical Uint8Array refs.
+        // Vault / Render attachments (PNG/JPEG/embedded PDFs), deduplicated by
+        // exact bytes so unchanged binaries retain identical Uint8Array refs.
         if (options.files && typeof options.files === 'object') {
           for (const [relPath, rawBytes] of Object.entries(options.files)) {
             const clean = String(relPath || '').replace(/\\/g, '/').replace(/^\.\//, '');
@@ -629,16 +655,28 @@ export class TexyonEngineAdapter {
             projectFiles[clean] = stable;
             mountedKeys.add(clean);
             activeBinaryKeys.add(clean);
+            canonicalStableByPath.set(clean, stable);
             if (clean.startsWith('attachments/')) {
               const base = clean.slice('attachments/'.length);
-              const alias = 'figures/' + base;
-              if (text.includes(alias) && !mountedKeys.has(alias)) {
-                const aliasStable = this._stableBinary(slot, alias, u8);
-                projectFiles[alias] = aliasStable;
-                mountedKeys.add(alias);
-                activeBinaryKeys.add(alias);
+              if (base) {
+                const strippedExt = base.replace(/\.(?:png|jpe?g|pdf)$/i, '');
+                attachmentEntries.push({ base, noExt: strippedExt !== base ? strippedExt : '', stable });
               }
             }
+          }
+        }
+
+        // Mount explicit Render folder aliases reusing the exact cached Uint8Array ref.
+        if (options.fileAliases && typeof options.fileAliases === 'object') {
+          let aliasCount = 0;
+          for (const [alias, target] of Object.entries(options.fileAliases)) {
+            if (aliasCount >= 400) break;
+            if (!validCompileAliasPath(alias) || mountedKeys.has(alias)) continue;
+            const stable = canonicalStableByPath.get(target);
+            if (!stable) continue;
+            projectFiles[alias] = stable;
+            mountedKeys.add(alias);
+            aliasCount++;
           }
         }
 
@@ -650,7 +688,9 @@ export class TexyonEngineAdapter {
             const u8 = toUint8Array(res?.bytes ?? res?.base64);
             if (!u8) continue;
             if (TEXT_RESOURCE_EXT.test(mountPath)) {
-              projectFiles[mountPath] = decoder.decode(u8);
+              const decoded = decoder.decode(u8);
+              projectFiles[mountPath] = decoded;
+              if (SCAN_TEX_EXT.test(mountPath)) texSources.push(decoded);
             } else {
               projectFiles[mountPath] = this._stableBinary(slot, mountPath, u8, typeof res?.sha256 === 'string' ? res.sha256 : '');
               activeBinaryKeys.add(mountPath);
@@ -664,8 +704,28 @@ export class TexyonEngineAdapter {
           if (!activeBinaryKeys.has(cachedKey)) slot.binaryCache.delete(cachedKey);
         }
 
+        const combinedTexSource = texSources.length > 1 ? texSources.join('\n') : text;
+        const uncommentedAllTex = stripTexLineComments(combinedTexSource);
+
+        // Mount needed figures/ and bare basename aliases across main.tex + Render subfiles,
+        // reusing the exact cached Uint8Array reference (zero duplicate RAM, checkpoint-safe).
+        if (attachmentEntries.length) {
+          const graphicRefs = collectGraphicReferences(uncommentedAllTex);
+          for (const { base, noExt, stable } of attachmentEntries) {
+            const figAlias = 'figures/' + base;
+            if (!mountedKeys.has(figAlias) && needsFiguresAlias(uncommentedAllTex, graphicRefs, base, noExt)) {
+              projectFiles[figAlias] = stable;
+              mountedKeys.add(figAlias);
+            }
+            if (!mountedKeys.has(base) && needsBareAlias(graphicRefs, base, noExt)) {
+              projectFiles[base] = stable;
+              mountedKeys.add(base);
+            }
+          }
+        }
+
         // Bridge verified pure-LaTeX add-ons from local tex-bundle.bin when absent from texyon-pack.tar.gz.
-        const addons = await this._extractBridgedAddons(text, mountedKeys);
+        const addons = await this._extractBridgedAddons(combinedTexSource, mountedKeys);
         for (const [name, content] of Object.entries(addons)) {
           if (!mountedKeys.has(name)) {
             projectFiles[name] = content;
@@ -674,20 +734,19 @@ export class TexyonEngineAdapter {
         }
         // XeTeX reads UTF-8 and uses OpenType Latin Modern (TU/lmr) natively.
         // Traditional pdfLaTeX preambles (including Render mode's default template)
-        // commonly load inputenc, [T1]{fontenc}, and lmodern; in TeXyoN's lean
-        // XeTeX pack, 8-bit T1/OT1 lmodern TFM metrics (e.g. rm-lmr7) are absent
+        // commonly load inputenc, [T1]/[OT1,T1]{fontenc}, and lmodern; in TeXyoN's
+        // lean XeTeX pack, 8-bit T1/OT1 lmodern TFM metrics (e.g. rm-lmr7) are absent
         // while OpenType lmroman*.otf + cmr*.pfb are complete. Supply standard
         // XeTeX no-op shims unless the user mounted custom .sty overrides.
-        const uncommentedText = stripTexLineComments(text);
-        if (!mountedKeys.has('inputenc.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\binputenc\b/.test(uncommentedText)) {
+        if (!mountedKeys.has('inputenc.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\binputenc\b/.test(uncommentedAllTex)) {
           projectFiles['inputenc.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{inputenc}[2026/01/01 AxiomaTeX XeTeX UTF-8 compatibility shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('inputenc.sty');
         }
-        if (!mountedKeys.has('fontenc.sty') && /\\(?:usepackage|RequirePackage)\s*\[\s*T1\s*\]\s*\{fontenc\}/.test(uncommentedText)) {
+        if (!mountedKeys.has('fontenc.sty') && /\\(?:usepackage|RequirePackage)\s*\[[^\]]*\b(?:T1|OT1)\b[^\]]*\]\s*\{[^}]*\bfontenc\b/.test(uncommentedAllTex)) {
           projectFiles['fontenc.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{fontenc}[2026/01/01 AxiomaTeX XeTeX TU OpenType compatibility shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('fontenc.sty');
         }
-        if (!mountedKeys.has('lmodern.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\blmodern\b/.test(uncommentedText)) {
+        if (!mountedKeys.has('lmodern.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\blmodern\b/.test(uncommentedAllTex)) {
           projectFiles['lmodern.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{lmodern}[2026/01/01 AxiomaTeX XeTeX OpenType Latin Modern shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('lmodern.sty');
         }
@@ -758,8 +817,8 @@ export class TexyonEngineAdapter {
           return { pdf: null, aux: '', log: '', status: -254, superseded: true };
         }
 
-        const metrics = { ...(compiled?.stats || {}), engine: 'texyon' };
         const unsupportedPages = Number(compiled?.stats?.unsupportedPages ?? compiled?.unsupportedPages ?? 0);
+        const metrics = { ...(compiled?.stats || {}), unsupportedPages, engine: 'texyon' };
         if (!compiled || compiled.outcome === 'errors' || !compiled.published) {
           closeTexyonRasters(compiled?.rasters);
           return {
@@ -859,9 +918,10 @@ export class TexyonEngineAdapter {
           return { pdf: null, aux: '', log: '', status: -255, evicted: true, metrics: { engine: 'texyon' } };
         }
         const timedOut = error?.code === 'TIMEOUT';
-        if (isFatalSlotError(error)) {
-          await this._evictSlot(slotKey, slot, { immediate: true });
-        }
+        // Upstream texyon/index.js clears its sent-sources ledger on any thrown
+        // compile error. Evict this worker slot cleanly so removed subfiles or
+        // shims can never linger stale inside the worker on subsequent compiles.
+        await this._evictSlot(slotKey, slot, { immediate: true });
         return {
           pdf: null,
           aux: '',
@@ -985,6 +1045,18 @@ export class TexyonEngineAdapter {
           'TeXyoN PDF export',
           late => closeExportTailBitmaps(late),
         );
+        const finalPass = Array.isArray(exported?.tail) && exported.tail.length
+          ? exported.tail[exported.tail.length - 1]
+          : null;
+        if (Number.isInteger(finalPass?.pageCount) && finalPass.pageCount > 0) {
+          slot.lastPageCount = finalPass.pageCount;
+        }
+        const pageCount = Number.isInteger(finalPass?.pageCount) && finalPass.pageCount > 0
+          ? finalPass.pageCount
+          : slot.lastPageCount;
+        const pageSizes = Array.isArray(finalPass?.pageSizes) && finalPass.pageSizes.length
+          ? finalPass.pageSizes.map(s => (Array.isArray(s) && s.length >= 2 ? [Number(s[0]) || 419.53, Number(s[1]) || 595.28] : [419.53, 595.28]))
+          : null;
         closeExportTailBitmaps(exported);
         if (this.closed || slot.evicted || !checkCurrent()) {
           const evicted = this.closed || slot.evicted;
@@ -992,7 +1064,7 @@ export class TexyonEngineAdapter {
         }
         const pdf = exported?.pdf instanceof Uint8Array ? exported.pdf : (exported?.pdf ? new Uint8Array(exported.pdf) : null);
         if (!pdf || !pdf.byteLength) return { status: 1, pdf: null, log: 'TeXyoN produced no PDF output.' };
-        return { status: 0, pdf, elapsedMs: exported?.elapsedMs || 0 };
+        return { status: 0, pdf, elapsedMs: exported?.elapsedMs || 0, pageCount, pageSizes };
       } catch (error) {
         if (error?.code === 'SLOT_EVICTED') return { status: -255, evicted: true, pdf: null };
         if (!checkCurrent()) return { status: -254, superseded: true, pdf: null };

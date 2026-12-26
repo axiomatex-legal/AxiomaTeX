@@ -10,22 +10,36 @@ export function validPDFBytes(value){const bytes=value instanceof Uint8Array?val
 const safeColor=value=>/^#[0-9a-f]{6}$/i.test(value||'')?value:'#ffe66d';
 const cancelled=result=>result===false||result===null||result?.cancelled||result?.canceled||result?.ok===false;
 
+export const PDF_VIEW_MODE_ICONS=Object.freeze({
+  'continuous-width':'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="1.75" y1="2.25" x2="1.75" y2="13.75" stroke-opacity="0.55"/><line x1="14.25" y1="2.25" x2="14.25" y2="13.75" stroke-opacity="0.55"/><rect x="4" y="1.75" width="8" height="4.75" rx="1.1"/><line x1="5.75" y1="4.15" x2="10.25" y2="4.15" stroke-opacity="0.65"/><rect x="4" y="9.5" width="8" height="4.75" rx="1.1"/><line x1="5.75" y1="11.9" x2="10.25" y2="11.9" stroke-opacity="0.65"/></svg>',
+  'single-page':'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 4.5V2.5a.75.75 0 0 1 .75-.75h2M14.25 4.5V2.5a.75.75 0 0 0-.75-.75h-2M1.75 11.5v2a.75.75 0 0 0 .75.75h2M14.25 11.5v2a.75.75 0 0 1-.75.75h-2" stroke-opacity="0.72"/><rect x="4.5" y="3.25" width="7" height="9.5" rx="1.1"/><line x1="6.25" y1="6.6" x2="9.75" y2="6.6" stroke-opacity="0.65"/><line x1="6.25" y1="9.25" x2="8.9" y2="9.25" stroke-opacity="0.65"/></svg>',
+});
+export function normalizePDFViewMode(value,fallback='single-page'){
+  return value==='continuous-width'||value==='single-page'?value:fallback;
+}
+
 /** Local PDF.js reading is independent from note compilation and the TeX
  * engine. Annotation Notes open in the ordinary editor via the host callback. */
-export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocument=()=>{},onError=()=>{},getAnnotationState=()=>null,onAnnotate,onOpenAnnotation=()=>{},onUpdateAnnotation,onExport}={}){
+export function createLocalPDFViewer({root,name='',zoom=1,soloMode=false,viewMode='single-page',onViewModeChange=()=>{},onChoose=()=>{},onDocument=()=>{},onError=()=>{},getAnnotationState=()=>null,onAnnotate,onOpenAnnotation=()=>{},onUpdateAnnotation,onExport}={}){
   let destroyed=false,isVisible=true,generation=0,loading=null,pdf=null,pdfjs=null,observer=null,resizeTimer,running=0;
-  let pages=[],visible=new Set(),queue=[],currentPage=1,documentName=name,documentId=null,zoomFactor=zoom,lastWidth=0;
+  let pages=[],visible=new Set(),queue=[],currentPage=1,documentName=name,documentId=null,zoomFactor=zoom,lastWidth=0,lastHeight=0;
+  let isSolo=Boolean(soloMode),preferredViewMode=normalizePDFViewMode(viewMode,'single-page'),lastWheelStepAt=0;
   let selection=null,selectedId=null,selecting=false,pendingAction=null,annotationListKey='';
   let notebookOffset=0,notesByAnchor=new Map(),noteRevision=0;const noteRevisions=new WeakMap();
   let pointerGesture=null,highlightClickTimer=null,hoveredPage=null,activeExportController=null;
   const enabled=typeof onAnnotate==='function',abort=new AbortController(),section=document.createElement('section');section.className='local-pdf-viewer';section.setAttribute('aria-label','Local PDF reader');
+  const effectiveViewMode=()=>isSolo?preferredViewMode:'continuous-width';
   const toolbar=document.createElement('div');toolbar.className='local-pdf-toolbar';
   const choose=control('Open a local PDF file','Open PDF',onChoose),previous=control('Previous PDF page','‹',()=>goTo(currentPage-1)),next=control('Next PDF page','›',()=>goTo(currentPage+1));previous.disabled=next.disabled=true;
   const label=document.createElement('label');label.textContent='Page ';
   const input=document.createElement('input');input.type='number';input.min='1';input.value='1';input.setAttribute('aria-label','PDF page number');input.disabled=true;input.addEventListener('change',()=>goTo(Number(input.value)),{signal:abort.signal});label.append(input);
   const count=document.createElement('span');count.textContent='/ 0';
+  const viewModeGroup=document.createElement('div');viewModeGroup.className='local-pdf-view-modes';viewModeGroup.setAttribute('role','group');viewModeGroup.setAttribute('aria-label','PDF view mode');viewModeGroup.hidden=!isSolo;
+  const continuousBtn=document.createElement('button');continuousBtn.type='button';continuousBtn.className='local-pdf-view-mode-btn';continuousBtn.dataset.pdfViewMode='continuous-width';continuousBtn.title='Continuous scroll · Fit width';continuousBtn.setAttribute('aria-label','Continuous scroll, fit width');continuousBtn.innerHTML=PDF_VIEW_MODE_ICONS['continuous-width'];continuousBtn.onclick=()=>setViewMode('continuous-width',{emit:true});
+  const singlePageBtn=document.createElement('button');singlePageBtn.type='button';singlePageBtn.className='local-pdf-view-mode-btn';singlePageBtn.dataset.pdfViewMode='single-page';singlePageBtn.title='Single page · Fit page';singlePageBtn.setAttribute('aria-label','Single page, fit page');singlePageBtn.innerHTML=PDF_VIEW_MODE_ICONS['single-page'];singlePageBtn.onclick=()=>setViewMode('single-page',{emit:true});
+  viewModeGroup.append(continuousBtn,singlePageBtn);
   const original=document.createElement('label');original.className='pdf-original-colors';const colors=document.createElement('input');colors.type='checkbox';colors.addEventListener('change',()=>section.classList.toggle('original-colors',colors.checked),{signal:abort.signal});original.append(colors,'Original colors');original.title='Keep original PDF colors in a dark theme. The source file is unchanged.';
-  toolbar.append(choose,previous,label,count,next,original);
+  toolbar.append(choose,previous,label,count,next,viewModeGroup,original);
   const annotationBar=document.createElement('div');annotationBar.className='local-pdf-annotation-toolbar';annotationBar.hidden=!enabled;
   const palette=document.createElement('select');palette.setAttribute('aria-label','Annotation highlight color');palette.title='Highlight color';for(const color of HIGHLIGHT_COLORS){const option=document.createElement('option');option.value=color.value;option.textContent=color.name;palette.append(option);}
   const highlight=control('Highlight selected PDF text','Highlight',()=>annotate('highlight'));
@@ -262,10 +276,33 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
   },{signal:abort.signal});
   notePicker.addEventListener('focusout',event=>{if(!notePicker.contains(event.relatedTarget))closeNotePicker();},{signal:abort.signal});
 
+  function syncViewModeControls(){
+    const activeMode=effectiveViewMode();
+    section.dataset.pdfViewMode=activeMode;
+    section.dataset.soloMode=isSolo?'true':'false';
+    viewModeGroup.hidden=!isSolo;
+    continuousBtn.setAttribute('aria-pressed',String(activeMode==='continuous-width'));
+    continuousBtn.classList.toggle('is-active',activeMode==='continuous-width');
+    singlePageBtn.setAttribute('aria-pressed',String(activeMode==='single-page'));
+    singlePageBtn.classList.toggle('is-active',activeMode==='single-page');
+    if(pages.length){
+      previous.disabled=currentPage<=1;
+      next.disabled=currentPage>=pages.length;
+    }
+  }
+  syncViewModeControls();
+
   function cancelPage(item){item.revision++;item.task?.cancel();item.layer?.cancel();item.task=null;item.layer=null;item.canvas?.remove();item.text?.remove();item.overlay?.remove();item.overlay=null;item.canvas=null;item.text=null;item.textDivs=[];item.index=null;item.textReady=false;item.rendered=false;item.wrapper.classList.remove('rendered');try{item.page?.cleanup();}catch{}}
   async function closeDocument(){generation++;activeExportController?.abort();activeExportController=null;cancelExport.hidden=true;selection=null;selectedId=null;selecting=false;pointerGesture=null;cancelHighlightClick();closeNotePicker();clearHover();pendingAction=null;documentId=null;annotationListKey='';notebookOffset=0;notebookSearch.value='';notebookPage.value='';notebookKind.value='all';notebookOptionsSummary.textContent='Filters & help';observer?.disconnect();observer=null;queue=[];visible.clear();for(const page of pages)cancelPage(page);pages=[];const old=loading;loading=null;pdf=null;scroll.replaceChildren();refreshAnnotations();if(old)await old.destroy().catch(()=>{});}
   function dimension(item){
-    const scale=Math.max(220,scroll.clientWidth-32)/item.natural.width*zoomFactor;
+    const availW=Math.max(220,(scroll.clientWidth||640)-32);
+    let scale;
+    if(effectiveViewMode()==='single-page'){
+      const availH=Math.max(180,(scroll.clientHeight||520)-32);
+      scale=Math.max(0.2,Math.min(availW/item.natural.width,availH/item.natural.height))*zoomFactor;
+    }else{
+      scale=availW/item.natural.width*zoomFactor;
+    }
     item.scale=scale;
     if(item.page){
       item.viewport=item.page.getViewport({scale});
@@ -329,8 +366,65 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
       if(stillCurrent()&&!['RenderingCancelledException','AbortException'].includes(error?.name)){item.failed=true;message('Page '+item.number+': '+error.message);onError(error.message);}
     }
   }
-  function goTo(number){if(!pages.length)return;currentPage=Math.min(pages.length,Math.max(1,Math.round(number)||1));input.value=String(currentPage);const item=pages[currentPage-1];visible.add(item.number);enqueue(item);scroll.scrollTop=item.wrapper.offsetTop-(parseFloat(getComputedStyle(scroll).paddingTop)||0);}
-  scroll.addEventListener('scroll',()=>{cancelHighlightClick();closeNotePicker();clearHover();if(!pages.length||!scroll.clientHeight)return;const target=scroll.scrollTop+scroll.clientHeight*.5;let low=0,high=pages.length-1;while(low<high){const mid=Math.floor((low+high+1)/2);if(pages[mid].wrapper.offsetTop<=target)low=mid;else high=mid-1;}currentPage=pages[low].number;if(document.activeElement!==input)input.value=String(currentPage);},{passive:true,signal:abort.signal});
+  function goTo(number){
+    if(!pages.length)return;
+    currentPage=Math.min(pages.length,Math.max(1,Math.round(number)||1));
+    input.value=String(currentPage);
+    previous.disabled=currentPage<=1;
+    next.disabled=currentPage>=pages.length;
+    const item=pages[currentPage-1];
+    if(effectiveViewMode()==='single-page'){
+      queue=[];
+      visible.clear();
+      visible.add(item.number);
+      for(const page of pages){
+        const active=page.number===currentPage;
+        page.wrapper.hidden=!active;
+        if(!active&&!selecting&&!rangeInPage(page))cancelPage(page);
+      }
+      dimension(item);
+      enqueue(item);
+      scroll.scrollTop=0;scroll.scrollLeft=0;
+      return;
+    }
+    visible.add(item.number);enqueue(item);
+    scroll.scrollTop=item.wrapper.offsetTop-(parseFloat(getComputedStyle(scroll).paddingTop)||0);
+  }
+  scroll.addEventListener('scroll',()=>{
+    cancelHighlightClick();closeNotePicker();clearHover();
+    if(!pages.length||!scroll.clientHeight||effectiveViewMode()==='single-page')return;
+    const target=scroll.scrollTop+scroll.clientHeight*.5;let low=0,high=pages.length-1;
+    while(low<high){const mid=Math.floor((low+high+1)/2);if(pages[mid].wrapper.offsetTop<=target)low=mid;else high=mid-1;}
+    currentPage=pages[low].number;
+    previous.disabled=currentPage<=1;next.disabled=currentPage>=pages.length;
+    if(document.activeElement!==input)input.value=String(currentPage);
+  },{passive:true,signal:abort.signal});
+  scroll.addEventListener('keydown',event=>{
+    if(destroyed||!isVisible||effectiveViewMode()!=='single-page'||pages.length<=1)return;
+    if(event.ctrlKey||event.metaKey||event.altKey||event.defaultPrevented)return;
+    const tag=event.target?.nodeName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+    if(event.key==='ArrowRight'||event.key==='PageDown'||(event.key===' '&&!event.shiftKey)){event.preventDefault();goTo(currentPage+1);}
+    else if(event.key==='ArrowLeft'||event.key==='PageUp'||(event.key===' '&&event.shiftKey)){event.preventDefault();goTo(currentPage-1);}
+    else if(event.key==='Home'){event.preventDefault();goTo(1);}
+    else if(event.key==='End'){event.preventDefault();goTo(pages.length);}
+  },{signal:abort.signal});
+  scroll.addEventListener('wheel',event=>{
+    if(destroyed||!isVisible||effectiveViewMode()!=='single-page'||pages.length<=1||event.ctrlKey||event.metaKey)return;
+    if(Math.abs(event.deltaY)<12||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+    const canScrollV=scroll.scrollHeight>scroll.clientHeight+4;
+    if(canScrollV){
+      const atTop=scroll.scrollTop<=1,atBottom=scroll.scrollTop+scroll.clientHeight>=scroll.scrollHeight-2;
+      if((event.deltaY<0&&!atTop)||(event.deltaY>0&&!atBottom))return;
+    }
+    const nowMs=performance.now();
+    if(nowMs-lastWheelStepAt<180){event.preventDefault();return;}
+    const targetPage=currentPage+(event.deltaY>0?1:-1);
+    if(targetPage<1||targetPage>pages.length)return;
+    event.preventDefault();
+    lastWheelStepAt=nowMs;
+    goTo(targetPage);
+  },{passive:false,signal:abort.signal});
   async function open(value){
     const bytes=validPDFBytes(value.bytes),closing=closeDocument(),token=generation;await closing;if(destroyed||token!==generation)return false;
     documentId=value.documentId?String(value.documentId):null;documentName=cleanPDFFileName(value.name||'Local PDF');message('Opening '+documentName+'…');scroll.classList.remove('pdf-reader-empty');input.disabled=previous.disabled=next.disabled=true;count.textContent='/ 0';password.hidden=true;
@@ -345,17 +439,19 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
       observer=new IntersectionObserver(entries=>{for(const entry of entries){const number=Number(entry.target.dataset.page),item=pages[number-1];if(!item)continue;if(entry.isIntersecting){visible.add(number);enqueue(item);}else{visible.delete(number);if(!selecting&&!rangeInPage(item))cancelPage(item);}}},{root:scroll,rootMargin:'600px 0px'});
       const firstPage=await pdf.getPage(1);if(destroyed||token!==generation)return false;
       const firstNatural=firstPage.getViewport({scale:1});
-      lastWidth=scroll.clientWidth;
+      lastWidth=scroll.clientWidth;lastHeight=scroll.clientHeight;
+      const singleNow=effectiveViewMode()==='single-page';
       const fragment=document.createDocumentFragment();
       for(let number=1;number<=pdf.numPages;number++){
         const wrapper=document.createElement('div');wrapper.className='local-pdf-page';wrapper.dataset.page=String(number);wrapper.setAttribute('role','document');wrapper.setAttribute('aria-label',documentName+', page '+number);
+        if(singleNow&&number!==1)wrapper.hidden=true;
         const item={number,page:number===1?firstPage:null,pagePromise:null,wrapper,natural:firstNatural,viewport:null,scale:1,revision:0,rendered:false,busy:false,failed:false,textReady:false,textDivs:[]};
         pages.push(item);dimension(item);fragment.append(wrapper);
       }
       scroll.append(fragment);
-      for(const item of pages)observer.observe(item.wrapper);
+      if(!singleNow)for(const item of pages)observer.observe(item.wrapper);
       visible.add(1);enqueue(pages[0]);
-      input.disabled=previous.disabled=next.disabled=false;input.max=String(pdf.numPages);input.value='1';currentPage=1;count.textContent='/ '+pdf.numPages;password.hidden=true;
+      input.disabled=false;input.max=String(pdf.numPages);input.value='1';currentPage=1;count.textContent='/ '+pdf.numPages;previous.disabled=true;next.disabled=pdf.numPages<=1;password.hidden=true;syncViewModeControls();
       onDocument({name:documentName,pages:pdf.numPages,documentId});refreshAnnotations();message(pdf.numPages+' pages · Select text to '+(enabled?'highlight or annotate':'copy')+' · Original file stays unchanged');
       if(pdf.numPages>1)void discoverPageDimensions(token);
       return true;
@@ -370,14 +466,25 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
     }
   }
   function pageHeight(item){return Math.max(1,item?.viewport?.height||(item?.natural?.height*(item?.scale||1))||1);}
-  function captureViewState(){const item=pages[currentPage-1],padding=parseFloat(getComputedStyle(scroll).paddingTop)||0;return {generation,name:documentName,page:currentPage,offset:item?(scroll.scrollTop-item.wrapper.offsetTop+padding)/pageHeight(item):0,left:scroll.scrollLeft,originalColors:colors.checked,annotationsOpen:annotations.open,selectedId};}
-  function restoreViewState(state){if(destroyed||!state||state.generation!==generation||state.name!==documentName||!pages.length)return false;const item=pages[Math.max(0,Math.min(pages.length-1,state.page-1))];currentPage=item.number;input.value=String(currentPage);scroll.scrollTop=item.wrapper.offsetTop-(parseFloat(getComputedStyle(scroll).paddingTop)||0)+(Number(state.offset)||0)*pageHeight(item);scroll.scrollLeft=Number(state.left)||0;colors.checked=!!state.originalColors;section.classList.toggle('original-colors',colors.checked);annotations.open=!!state.annotationsOpen;selectedId=state.selectedId||null;visible.add(item.number);enqueue(item);return true;}
-  function setZoom(value){
+  function captureViewState(){const item=pages[currentPage-1],padding=parseFloat(getComputedStyle(scroll).paddingTop)||0;return {generation,name:documentName,page:currentPage,offset:effectiveViewMode()==='single-page'?0:(item?(scroll.scrollTop-item.wrapper.offsetTop+padding)/pageHeight(item):0),left:scroll.scrollLeft,originalColors:colors.checked,annotationsOpen:annotations.open,selectedId,viewMode:preferredViewMode};}
+  function restoreViewState(state){if(destroyed||!state||state.generation!==generation||state.name!==documentName||!pages.length)return false;const item=pages[Math.max(0,Math.min(pages.length-1,state.page-1))];currentPage=item.number;input.value=String(currentPage);previous.disabled=currentPage<=1;next.disabled=currentPage>=pages.length;if(effectiveViewMode()==='single-page'){for(const p of pages)p.wrapper.hidden=p.number!==currentPage;scroll.scrollTop=0;scroll.scrollLeft=Number(state.left)||0;visible.clear();visible.add(item.number);}else{scroll.scrollTop=item.wrapper.offsetTop-(parseFloat(getComputedStyle(scroll).paddingTop)||0)+(Number(state.offset)||0)*pageHeight(item);scroll.scrollLeft=Number(state.left)||0;visible.add(item.number);}colors.checked=!!state.originalColors;section.classList.toggle('original-colors',colors.checked);annotations.open=!!state.annotationsOpen;selectedId=state.selectedId||null;enqueue(item);return true;}
+  function reflowPages({preserveView=true}={}){
     cancelHighlightClick();closeNotePicker();clearHover();pointerGesture=null;selecting=false;
-    const view=captureViewState();zoomFactor=Math.max(.6,Math.min(2.5,Number(value)||1));
+    const view=preserveView?captureViewState():null;
     if(!pages.length||!scroll.clientWidth)return;
+    const singleNow=effectiveViewMode()==='single-page';
     queue=[];
+    if(singleNow){
+      observer?.disconnect();
+      currentPage=Math.min(pages.length,Math.max(1,currentPage));
+      visible.clear();visible.add(currentPage);
+    }else if(observer){
+      observer.disconnect();
+      for(const item of pages){item.wrapper.hidden=false;observer.observe(item.wrapper);}
+    }
     for(const item of pages){
+      if(singleNow)item.wrapper.hidden=item.number!==currentPage;
+      else item.wrapper.hidden=false;
       if(visible.has(item.number)&&item.canvas){
         item.revision++;item.task?.cancel();item.layer?.cancel();item.task=null;item.layer=null;
         item.text?.remove();item.overlay?.remove();item.text=null;item.overlay=null;
@@ -388,7 +495,38 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
         cancelPage(item);item.failed=false;dimension(item);
       }
     }
-    lastWidth=scroll.clientWidth;for(const number of visible)enqueue(pages[number-1]);restoreViewState(view);
+    lastWidth=scroll.clientWidth;lastHeight=scroll.clientHeight;
+    for(const number of visible)enqueue(pages[number-1]);
+    if(view)restoreViewState(view);
+    else if(singleNow){scroll.scrollTop=0;scroll.scrollLeft=0;}
+    else{const item=pages[currentPage-1];if(item)scroll.scrollTop=item.wrapper.offsetTop-(parseFloat(getComputedStyle(scroll).paddingTop)||0);}
+  }
+  function setSoloMode(active){
+    const nextSolo=Boolean(active);
+    const prevEffective=effectiveViewMode();
+    isSolo=nextSolo;
+    const nextEffective=effectiveViewMode();
+    syncViewModeControls();
+    if(prevEffective!==nextEffective&&pages.length)reflowPages({preserveView:false});
+  }
+  function setViewMode(nextMode,{emit=false}={}){
+    const norm=normalizePDFViewMode(nextMode,'single-page');
+    const prevEffective=effectiveViewMode();
+    const changedPref=preferredViewMode!==norm;
+    preferredViewMode=norm;
+    const nextEffective=effectiveViewMode();
+    syncViewModeControls();
+    if(prevEffective!==nextEffective&&pages.length)reflowPages({preserveView:false});
+    if(emit&&changedPref)onViewModeChange(preferredViewMode);
+  }
+  function setZoom(value){
+    zoomFactor=Math.max(.6,Math.min(2.5,Number(value)||1));
+    reflowPages({preserveView:true});
+  }
+  function needsViewportReflow(){
+    if(!scroll.clientWidth)return false;
+    if(Math.abs(scroll.clientWidth-lastWidth)>1)return true;
+    return effectiveViewMode()==='single-page'&&scroll.clientHeight>0&&Math.abs(scroll.clientHeight-lastHeight)>1;
   }
   function setVisible(value){
     const next=!!value;if(destroyed||next===isVisible)return;
@@ -397,9 +535,9 @@ export function createLocalPDFViewer({root,name='',zoom=1,onChoose=()=>{},onDocu
       clearTimeout(resizeTimer);cancelHighlightClick();closeNotePicker();clearHover();
       selecting=false;pointerGesture=null;return;
     }
-    if(scroll.clientWidth&&Math.abs(scroll.clientWidth-lastWidth)>1)setZoom(zoomFactor);
+    if(needsViewportReflow())reflowPages({preserveView:true});
     else pump();
   }
-  const resize=new ResizeObserver(()=>{if(!isVisible||destroyed)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!destroyed&&isVisible&&scroll.clientWidth&&Math.abs(scroll.clientWidth-lastWidth)>1)setZoom(zoomFactor);},140);});resize.observe(scroll);refreshAnnotations();
-  return {open,setZoom,setVisible,getName:()=>documentName,getPage:()=>currentPage,getDocumentId:()=>documentId,goTo,captureViewState,restoreViewState,refreshAnnotations,showAnnotation,getSelection:()=>selection&&selection.generation===generation?structuredClone({quote:selection.quote,segments:selection.segments}):null,destroy:()=>{destroyed=true;isVisible=false;abort.abort();resize.disconnect();clearTimeout(resizeTimer);password.onsubmit=null;closeDocument();section.remove();}};
+  const resize=new ResizeObserver(()=>{if(!isVisible||destroyed)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!destroyed&&isVisible&&needsViewportReflow())reflowPages({preserveView:true});},140);});resize.observe(scroll);refreshAnnotations();
+  return {open,setZoom,setVisible,setSoloMode,setViewMode,getViewMode:()=>effectiveViewMode(),getPreferredViewMode:()=>preferredViewMode,isSoloMode:()=>isSolo,getName:()=>documentName,getPage:()=>currentPage,getDocumentId:()=>documentId,goTo,captureViewState,restoreViewState,refreshAnnotations,showAnnotation,getSelection:()=>selection&&selection.generation===generation?structuredClone({quote:selection.quote,segments:selection.segments}):null,destroy:()=>{destroyed=true;isVisible=false;abort.abort();resize.disconnect();clearTimeout(resizeTimer);password.onsubmit=null;closeDocument();section.remove();}};
 }

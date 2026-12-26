@@ -12,7 +12,33 @@ const button=(text,label,callback)=>{const el=document.createElement('button');e
 /** Display one real, selectable PDF page at a time, including Beamer overlays. */
 export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},onOpenSource=()=>{},createSettings}) {
   let destroyed=false,displayReady=false,generation=0,pageGeneration=0,pdf=null,pdfjs=null,loading=null,renderTask=null,textLayer=null,currentPage=1,zoomFactor=zoom,shownSource='',shownSignature='',shownPageFrames=[],resizeTimer,lastBytes=null,rehearsal=null,openingResult=null,openingPromise=null;
-  let paneVisible=true,pagePaint=null,lastRendered=null,lastPageData=null,shownNavigation=null,shownNavigationError='',prefetchTimer=null;
+  let paneVisible=true,pagePaint=null,lastRendered=null,lastPageData=null,shownNavigation=null,shownNavigationError='',prefetchTimer=null,prerenderTask=null,prerenderLayer=null,prerenderGen=0;
+  const slideCache=new Map();
+  function disposeCachedEntry(entry,force=false){
+    if(!entry)return;
+    if(!force&&entry.wrapper&&stage.contains(entry.wrapper))return;
+    if(entry.canvas){entry.canvas.width=0;entry.canvas.height=0;}
+  }
+  function cancelPrerender(){
+    prerenderGen++;
+    clearTimeout(prefetchTimer);prefetchTimer=null;
+    try{prerenderTask?.cancel();}catch{}
+    try{prerenderLayer?.cancel();}catch{}
+    prerenderTask=null;prerenderLayer=null;
+  }
+  function clearSlideCache({force=false}={}){
+    cancelPrerender();
+    for(const entry of slideCache.values())disposeCachedEntry(entry,force);
+    slideCache.clear();
+  }
+  function pruneSlideCache(centerPage){
+    for(const [pageNo,entry] of slideCache){
+      if(Math.abs(pageNo-centerPage)>1){
+        disposeCachedEntry(entry);
+        slideCache.delete(pageNo);
+      }
+    }
+  }
   const abort=new AbortController(),section=document.createElement('section');section.className='beamer-preview';section.setAttribute('aria-label','Beamer slide preview');
   const toolbar=document.createElement('div');toolbar.className='beamer-preview-toolbar';
   const previous=button('‹','Previous slide page',()=>goTo(currentPage-1));const next=button('›','Next slide page',()=>goTo(currentPage+1));
@@ -62,7 +88,7 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
    showDetails.setAttribute('aria-expanded',String(errors.open));
    if(!pages){empty.textContent=!session.parsed.frames.length&&session.parsed.editable?'No slides yet. Use + in the editor to add one.':session.error?'Slides could not be compiled. Review compilation details, then click Compile.':session.busy?'Typesetting your presentation…':'Your Beamer slides will appear here.';}
   }
-  function cancelPage(){displayReady=false;section.dataset.state='loading';pageGeneration++;clearTimeout(prefetchTimer);prefetchTimer=null;renderTask?.cancel();textLayer?.cancel();renderTask=null;textLayer=null;lastPageData=null;highlighter.clearPages();pdfSync.clearPages();}
+  function cancelPage(){displayReady=false;section.dataset.state='loading';pageGeneration++;cancelPrerender();renderTask?.cancel();textLayer?.cancel();renderTask=null;textLayer=null;lastPageData=null;highlighter.clearPages();pdfSync.clearPages();}
   function updateNavigation(result){
     if(destroyed||!result||result.pdf!==lastBytes||result.signature!==shownSignature)return;
     if(shownNavigation===result.navigation&&shownNavigationError===(result.navigationError||''))return;
@@ -78,7 +104,7 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
     try{return await task;}finally{if(openingPromise===task){openingPromise=null;openingResult=null;}}
   }
   async function openDocument(result,page){
-    if(destroyed||!result?.pdf)return;displayReady=false;section.dataset.state='loading';const token=++generation;cancelPage();const old=loading;loading=null;pdf=null;
+    if(destroyed||!result?.pdf)return;displayReady=false;section.dataset.state='loading';const token=++generation;clearSlideCache();cancelPage();const old=loading;loading=null;pdf=null;
     if(old)await old.destroy().catch(()=>{});if(destroyed||token!==generation)return;
     try{
       pdfjs=await pdfLibrary();if(destroyed||token!==generation)return;
@@ -98,11 +124,69 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
     pagePaint=request;request.promise=paintPage(request);
     try{return await request.promise;}finally{if(pagePaint===request)pagePaint=null;}
   }
+  async function prerenderSlide(targetPdf,pageNumber,reqWidth,reqHeight,reqZoom,reqRatio,token,targetSignature,targetFrames){
+    if(destroyed||!paneVisible||generation!==token||pdf!==targetPdf)return;
+    if(pageNumber<1||pageNumber>targetPdf.numPages)return;
+    const existing=slideCache.get(pageNumber);
+    if(existing&&existing.pdf===targetPdf&&existing.pageSignature===targetSignature&&existing.reqWidth===reqWidth&&existing.reqHeight===reqHeight&&existing.reqZoom===reqZoom&&existing.reqRatio===reqRatio)return;
+    const myGen=++prerenderGen;
+    const alive=()=>!destroyed&&paneVisible&&generation===token&&pdf===targetPdf&&prerenderGen===myGen;
+    let page=null,canvas=null;
+    try{
+      page=await targetPdf.getPage(pageNumber);if(!alive())return;
+      const natural=page.getViewport({scale:1});
+      const width=Math.max(220,reqWidth-32),height=Math.max(130,reqHeight-32),scale=Math.min(width/natural.width,height/natural.height)*reqZoom;
+      const viewport=page.getViewport({scale}),ratio=Math.min(reqRatio||1,2,Math.sqrt(14000000/(viewport.width*viewport.height))),bitmap=page.getViewport({scale:scale*ratio});
+      const pageFrameId=targetFrames[pageNumber-1];
+      const wrapper=document.createElement('div');wrapper.className='beamer-pdf-page';wrapper.dataset.page=String(pageNumber);wrapper.setAttribute('role','document');wrapper.setAttribute('aria-label','Presentation PDF page '+pageNumber);wrapper.style.width=viewport.width+'px';wrapper.style.height=viewport.height+'px';wrapper.style.setProperty('--total-scale-factor',scale);wrapper.style.setProperty('--scale-factor',scale);
+      canvas=document.createElement('canvas');canvas.width=Math.ceil(bitmap.width);canvas.height=Math.ceil(bitmap.height);canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';canvas.setAttribute('aria-hidden','true');
+      const text=document.createElement('div');text.className='textLayer pdf-text-layer';text.setAttribute('aria-label','Selectable slide text. Double-click a word to edit its frame.');text.addEventListener('dblclick',event=>navigateToSource(event,text,{pageNumber,signature:targetSignature,frameId:pageFrameId}));wrapper.append(canvas,text);
+      const task=page.render({canvasContext:canvas.getContext('2d'),viewport:bitmap});prerenderTask=task;
+      const [,content]=await Promise.all([task.promise,page.getTextContent()]);if(prerenderTask===task)prerenderTask=null;if(!alive()){canvas.width=canvas.height=0;return;}
+      for(const [name,style] of Object.entries(content.styles))try{const font=page.commonObjs.get(name);if(font?.loadedName&&!font.isType3Font)style.fontFamily='"'+font.loadedName+'"';}catch{}
+      if(document.fonts&&document.fonts.status!=='loaded')await document.fonts.ready;if(!alive()){canvas.width=canvas.height=0;return;}
+      const layer=new pdfjs.TextLayer({textContentSource:content,container:text,viewport});prerenderLayer=layer;await layer.render();if(prerenderLayer===layer)prerenderLayer=null;if(!alive()){canvas.width=canvas.height=0;return;}
+      const prev=slideCache.get(pageNumber);if(prev)disposeCachedEntry(prev);
+      slideCache.set(pageNumber,{pdf:targetPdf,pageNumber,pageSignature:targetSignature,pageFrameId,reqWidth,reqHeight,reqZoom,reqRatio,viewport,ratio,wrapper,canvas,text,textDivs:layer.textDivs,content});
+      pruneSlideCache(currentPage);
+    }catch{if(canvas&&!stage.contains(canvas)){canvas.width=canvas.height=0;}}
+    finally{try{page?.cleanup();}catch{}}
+  }
+  function scheduleAdjacentPrerender(request,pageNumber,token,pageSignature){
+    cancelPrerender();
+    const targetPdf=request.pdf,targetFrames=shownPageFrames.slice();
+    const targets=[];
+    if(pageNumber<targetPdf.numPages)targets.push(pageNumber+1);
+    if(pageNumber>1&&!slideCache.has(pageNumber-1))targets.push(pageNumber-1);
+    if(!targets.length)return;
+    prefetchTimer=setTimeout(async()=>{
+      prefetchTimer=null;
+      for(const targetPage of targets){
+        if(destroyed||!paneVisible||generation!==token||pdf!==targetPdf)break;
+        await prerenderSlide(targetPdf,targetPage,request.width,request.height,request.zoom,request.ratio,token,pageSignature,targetFrames);
+      }
+    },40);
+  }
   async function paintPage(request){
     const token=generation;let revision=pageGeneration;const current=()=>!destroyed&&paneVisible&&pagePaint===request&&generation===token&&pageGeneration===revision&&currentPage===request.page;
     let page=null;
     try{
-      const pageNumber=currentPage,pageSignature=shownSignature,pageFrameId=shownPageFrames[pageNumber-1];page=await pdf.getPage(pageNumber);if(!current())return;const natural=page.getViewport({scale:1});
+      const pageNumber=currentPage,pageSignature=shownSignature,pageFrameId=shownPageFrames[pageNumber-1];
+      const cached=slideCache.get(pageNumber);
+      if(cached&&cached.pdf===request.pdf&&cached.pageSignature===pageSignature&&cached.reqWidth===request.width&&cached.reqHeight===request.height&&cached.reqZoom===request.zoom&&cached.reqRatio===request.ratio){
+        if(displayReady&&lastRendered?.pdf===request.pdf&&lastRendered.page===pageNumber&&lastRendered.width===cached.viewport.width&&lastRendered.height===cached.viewport.height&&lastRendered.ratio===cached.ratio)return;
+        cancelPage();revision=pageGeneration;
+        stage.replaceChildren(cached.wrapper);
+        const pageData={wrapper:cached.wrapper,textLayer:cached.text,textDivs:cached.textDivs,content:cached.content,viewport:cached.viewport,pageNumber};
+        lastPageData=pageData;highlighter.registerPage(pageData);pdfSync.registerPage(pageData,{defer:true});highlighter.refresh();
+        displayReady=true;lastRendered={pdf:request.pdf,page:pageNumber,width:cached.viewport.width,height:cached.viewport.height,ratio:cached.ratio};section.dataset.state='ready';
+        pruneSlideCache(pageNumber);
+        rehearsal?.pageDisplayed(pageNumber,pageSignature);session.emit({type:'page-displayed',page:pageNumber,frameId:pageFrameId||null,signature:pageSignature,origin:'beamer-preview'});
+        updateControls();
+        scheduleAdjacentPrerender(request,pageNumber,token,pageSignature);
+        return;
+      }
+      page=await pdf.getPage(pageNumber);if(!current())return;const natural=page.getViewport({scale:1});
       const width=Math.max(220,request.width-32),height=Math.max(130,request.height-32),scale=Math.min(width/natural.width,height/natural.height)*request.zoom;
       const viewport=page.getViewport({scale}),ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(14000000/(viewport.width*viewport.height))),bitmap=page.getViewport({scale:scale*ratio});
       if(displayReady&&lastRendered?.pdf===request.pdf&&lastRendered.page===pageNumber&&lastRendered.width===viewport.width&&lastRendered.height===viewport.height&&lastRendered.ratio===ratio)return;
@@ -111,16 +195,19 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
       const canvas=document.createElement('canvas');canvas.width=Math.ceil(bitmap.width);canvas.height=Math.ceil(bitmap.height);canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';canvas.setAttribute('aria-hidden','true');
       const text=document.createElement('div');text.className='textLayer pdf-text-layer';text.setAttribute('aria-label','Selectable slide text. Double-click a word to edit its frame.');text.addEventListener('dblclick',event=>navigateToSource(event,text,{pageNumber,signature:pageSignature,frameId:pageFrameId}));wrapper.append(canvas,text);
       renderTask=page.render({canvasContext:canvas.getContext('2d'),viewport:bitmap});
-      const task=renderTask;const [,content]=await Promise.all([task.promise,page.getTextContent()]);if(renderTask===task)renderTask=null;if(!current())return;
+      const task=renderTask;const [,content]=await Promise.all([task.promise,page.getTextContent()]);if(renderTask===task)renderTask=null;if(!current()){canvas.width=canvas.height=0;return;}
       for(const [name,style] of Object.entries(content.styles))try{const font=page.commonObjs.get(name);if(font?.loadedName&&!font.isType3Font)style.fontFamily='"'+font.loadedName+'"';}catch{}
-      if(document.fonts&&document.fonts.status!=='loaded')await document.fonts.ready;if(!current())return;
-      textLayer=new pdfjs.TextLayer({textContentSource:content,container:text,viewport});const layer=textLayer;await layer.render();if(textLayer===layer)textLayer=null;if(!current())return;
+      if(document.fonts&&document.fonts.status!=='loaded')await document.fonts.ready;if(!current()){canvas.width=canvas.height=0;return;}
+      textLayer=new pdfjs.TextLayer({textContentSource:content,container:text,viewport});const layer=textLayer;await layer.render();if(textLayer===layer)textLayer=null;if(!current()){canvas.width=canvas.height=0;return;}
       // Keep the last complete page visible until its successor is ready. The
       // rehearsal clock changes buckets at this actual display boundary.
-      stage.replaceChildren(wrapper);const pageData={wrapper,textLayer:text,textDivs:layer.textDivs,content,viewport,pageNumber:pageNumber};lastPageData=pageData;highlighter.registerPage(pageData);pdfSync.registerPage(pageData,{defer:true});highlighter.refresh();displayReady=true;lastRendered={pdf:request.pdf,page:pageNumber,width:viewport.width,height:viewport.height,ratio};section.dataset.state='ready';
+      const prevCached=slideCache.get(pageNumber);if(prevCached)disposeCachedEntry(prevCached);
+      slideCache.set(pageNumber,{pdf:request.pdf,pageNumber,pageSignature,pageFrameId,reqWidth:request.width,reqHeight:request.height,reqZoom:request.zoom,reqRatio:request.ratio,viewport,ratio,wrapper,canvas,text,textDivs:layer.textDivs,content});
+      stage.replaceChildren(wrapper);pruneSlideCache(pageNumber);
+      const pageData={wrapper,textLayer:text,textDivs:layer.textDivs,content,viewport,pageNumber:pageNumber};lastPageData=pageData;highlighter.registerPage(pageData);pdfSync.registerPage(pageData,{defer:true});highlighter.refresh();displayReady=true;lastRendered={pdf:request.pdf,page:pageNumber,width:viewport.width,height:viewport.height,ratio};section.dataset.state='ready';
       rehearsal?.pageDisplayed(pageNumber,pageSignature);session.emit({type:'page-displayed',page:pageNumber,frameId:pageFrameId||null,signature:pageSignature,origin:'beamer-preview'});
       updateControls();
-      if(pageNumber<request.pdf.numPages){clearTimeout(prefetchTimer);prefetchTimer=setTimeout(()=>{if(!destroyed&&generation===token&&pdf===request.pdf)request.pdf.getPage(pageNumber+1).catch(()=>{});},60);}
+      scheduleAdjacentPrerender(request,pageNumber,token,pageSignature);
     }catch(error){if(current()&&!['RenderingCancelledException','AbortException'].includes(error?.name)){status.textContent='Could not render slide: '+error.message;onError(error.message);}}
     finally{try{page?.cleanup();}catch{}}
   }
@@ -171,7 +258,7 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
     const directions={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1};
     if(event.key in directions){event.preventDefault();goTo(currentPage+directions[event.key]);}else if(event.key==='Home'||event.key==='End'){event.preventDefault();goTo(event.key==='Home'?1:pdf?.numPages||1);}
   },{signal:abort.signal});
-  const resize=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderPage,140);});resize.observe(stage);
+  const resize=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderPage,80);});resize.observe(stage);
   const unsubscribe=session.subscribe(event=>{
     if(destroyed)return;
     if(event.type==='frame-body'){
@@ -185,7 +272,7 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
     lastFrameBodyStaleKey='';
     if(event.type==='compiled'){if(!rehearsal.isPinned()&&!rehearsal.isPreparing())open(session.result);}
     else if(event.type==='navigation-ready'){if(!rehearsal.isPinned()&&!rehearsal.isPreparing())updateNavigation(session.result);}
-    else if(event.type==='empty'){if(!rehearsal.isPinned()){generation++;cancelPage();loading?.destroy().catch(()=>{});loading=null;pdf=null;lastBytes=null;shownSignature='';shownNavigation=null;shownNavigationError='';currentPage=1;stage.replaceChildren(empty);}}
+    else if(event.type==='empty'){if(!rehearsal.isPinned()){generation++;clearSlideCache({force:true});cancelPage();loading?.destroy().catch(()=>{});loading=null;pdf=null;lastBytes=null;shownSignature='';shownNavigation=null;shownNavigationError='';currentPage=1;stage.replaceChildren(empty);}}
     else if(event.type==='selection'&&!rehearsal.isPinned()&&!rehearsal.isPreparing()){if(event.fromPage){if(session.page!==currentPage)goTo(session.page);}else{const page=shownPageFrames.indexOf(session.selectedId);if(page>=0&&page+1!==currentPage)goTo(page+1);}}
     else if(event.type==='saved')highlighter.refresh();
     updateControls();rehearsal.handleSourceEvent();
@@ -194,12 +281,12 @@ export function createBeamerPreview({root,session,store,zoom=1,onError=()=>{},on
   return{getSyncIdentity:()=>({documentId:session.noteId,kind:'beamer',role:'pdf'}),
     setVisible(value){
       const visible=!!value;if(destroyed||visible===paneVisible)return;paneVisible=visible;highlighter.setVisible(visible);rehearsal?.setPaneVisible?.(visible);
-      if(!visible){if(section.classList.contains('presenting')||section.classList.contains('presentation-window')){section.classList.remove('presenting','presentation-window');present.textContent='Present';present.setAttribute('aria-label','Present slides in full screen');present.title='Present slides in full screen';present.onclick=presentSlides;if(document.fullscreenElement===section)document.exitFullscreen().catch(()=>{});syncOverlay();}clearTimeout(resizeTimer);pagePaint=null;if(renderTask||textLayer)cancelPage();return;}
+      if(!visible){if(section.classList.contains('presenting')||section.classList.contains('presentation-window')){section.classList.remove('presenting','presentation-window');present.textContent='Present';present.setAttribute('aria-label','Present slides in full screen');present.title='Present slides in full screen';present.onclick=presentSlides;if(document.fullscreenElement===section)document.exitFullscreen().catch(()=>{});syncOverlay();}clearTimeout(resizeTimer);pagePaint=null;clearSlideCache();if(renderTask||textLayer)cancelPage();return;}
       updateControls();if(!rehearsal.isPinned()&&!rehearsal.isPreparing()&&session.result)void open(session.result);else void renderPage();
     },
     getPDFSelection:()=>{if(!displayReady||shownSignature!==session.signature){onError('Wait for the current slides to finish compiling, then select text again.');return null;}const range=pdfSync.captureSelection();return range?{...range,documentId:session.noteId,signature:session.signature}:null;},
     highlightSourceSelection:async selection=>{if(selection?.documentId!==session.noteId||selection.signature!==session.signature||shownSignature!==session.signature||!displayReady){onError('Wait for the current slides to finish compiling before locating this selection.');return false;}return pdfSync.highlightSourceRange(selection,selection.frameId);},
     isReady:()=>displayReady&&shownSignature===session.signature,getPage:()=>currentPage,goTo,downloadPDF,present:presentSlides,exitPresentation,getSession:()=>session,
     getRehearsal:()=>rehearsal.getController(),toggleRehearsal:()=>rehearsal.toggle(),isRehearsing:()=>rehearsal.isOpen(),flush:options=>rehearsal.flush(options),
-    setZoom(value){zoomFactor=Math.max(.6,Math.min(2.5,Number(value)||1));renderPage();},destroy(options){destroyed=true;generation++;rehearsal.destroy(options);cancelPage();abort.abort();resize.disconnect();clearTimeout(resizeTimer);unsubscribe();highlighter.destroy();pdfSync.destroy();loading?.destroy().catch(()=>{});if(document.fullscreenElement===section)document.exitFullscreen().catch(()=>{});section.remove();syncOverlay();}};
+    setZoom(value){const nextZoom=Math.max(.6,Math.min(2.5,Number(value)||1));if(nextZoom!==zoomFactor){zoomFactor=nextZoom;clearSlideCache();}renderPage();},destroy(options){destroyed=true;generation++;rehearsal.destroy(options);clearSlideCache({force:true});cancelPage();abort.abort();resize.disconnect();clearTimeout(resizeTimer);unsubscribe();highlighter.destroy();pdfSync.destroy();loading?.destroy().catch(()=>{});if(document.fullscreenElement===section)document.exitFullscreen().catch(()=>{});section.remove();syncOverlay();}};
 }

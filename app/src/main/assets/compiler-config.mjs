@@ -118,14 +118,43 @@ function isInLineComment(text, index) {
   return false;
 }
 
+function isPrecededByOddBackslashes(text, index) {
+  let count = 0;
+  for (let i = index - 1; i >= 0 && text[i] === '\\'; i--) count++;
+  return (count & 1) === 1;
+}
+
+function stripLuacodeEnvironments(text) {
+  const openRe = /\\begin\s*\{(luacode\*?)\}/g;
+  let out = '';
+  let cursor = 0;
+  let open;
+  while ((open = openRe.exec(text)) !== null) {
+    if (isPrecededByOddBackslashes(text, open.index) || isInLineComment(text, open.index)) continue;
+    const envName = open[1];
+    const closeRe = new RegExp(`\\\\end\\s*\\{${envName.replace('*', '\\*')}\\}`, 'g');
+    closeRe.lastIndex = openRe.lastIndex;
+    let close = null;
+    while ((close = closeRe.exec(text)) !== null) {
+      if (isPrecededByOddBackslashes(text, close.index)) continue;
+      if (envName === 'luacode' && isInLineComment(text, close.index)) continue;
+      break;
+    }
+    if (!close) break;
+    out += text.slice(cursor, open.index);
+    cursor = closeRe.lastIndex;
+    openRe.lastIndex = cursor;
+  }
+  return out + text.slice(cursor);
+}
+
 /** Remove engine-only font/Lua preamble directives before rendering Live inline
  * math fragments on the fast warm PDFLaTeX fragment worker, while preserving
  * user math macros (\newcommand, \DeclareMathOperator, etc.). */
 export function sanitizePreambleForPdflatexFragments(preamble = '') {
   const source = String(preamble ?? '');
   if (!source.trim()) return source;
-  let cleaned = source
-    .replace(/\\begin\{luacode\*?\}[\s\S]*?\\end\{luacode\*?\}/g, '')
+  let cleaned = stripLuacodeEnvironments(source)
     .replace(/\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}/g, (match, list, offset, str) => {
       if (isInLineComment(str, offset)) return match;
       const rawItems = list.replace(/(^|[^\\])((?:\\\\)*)%[^\r\n]*/g, '$1$2').split(',').map(s => s.trim()).filter(Boolean);

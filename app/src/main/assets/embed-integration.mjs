@@ -28,6 +28,15 @@ export function storeEmbedAttachments(store){
       if(key.startsWith('attachment:')){const rel=key.slice(11);if(validRel(rel))paths.add(rel);}
     }
   }
+  const renderProjects=store.current?.settings?.renderProjects;
+  if(renderProjects&&typeof renderProjects==='object'&&!Array.isArray(renderProjects)){
+    for(const proj of Object.values(renderProjects)){
+      if(!proj||typeof proj!=='object')continue;
+      if(Array.isArray(proj.attachments))for(const rel of proj.attachments)if(validRel(rel))paths.add(rel);
+      const pf=proj.fileTree?.fileFolders;
+      if(pf&&typeof pf==='object')for(const key of Object.keys(pf))if(key.startsWith('attachment:')){const rel=key.slice(11);if(validRel(rel))paths.add(rel);}
+    }
+  }
   const drawingMap=store.current?.settings?.drawingAttachments;
   if(drawingMap&&typeof drawingMap==='object'){
     for(const rel of Object.keys(drawingMap))if(validRel(rel))paths.add(rel);

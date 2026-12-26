@@ -6,13 +6,61 @@ import {documentIdentityPreamble,resolveDocumentIdentity,stripDocumentIdentityPr
 import {defaultTheorems,defaultTheoremCounter} from './layout.mjs';
 import {extractLatexContext,extractDocumentBody,renderWikiLinksToLatex,packageOptionPreamble,scanLatex,wikiLinkRanges} from './core.mjs';
 import {explicitPackages} from './package-preamble.mjs';
-import {prepareNoteResources,inferMissingPackage,sameResourceContent} from './note-resources.mjs';
+import {prepareNoteResources,inferMissingPackage,sameResourceContent,onNoteResourcesInvalidated} from './note-resources.mjs';
+import {knownAttachmentDigest} from './tex/attachments.mjs';
+import {immutableTeXDigest} from './tex/resources.mjs';
 import {beamerTexResources} from './bundled-tex-resources.mjs';
 import {expandEmbedsForPDF,mapExpandedRange} from './embed-model.mjs';
 import {sourceLimitError} from './document-limits.mjs';
 import {REHEARSAL_LIMITS} from './beamer-rehearsal-model.mjs';
 export {beamerTexResources};
 export const getBeamerResources=beamerTexResources;
+
+const beamerDeckCache=new Map();
+const BEAMER_CACHE_MAX_ENTRIES=12;
+const BEAMER_CACHE_MAX_BYTES=24*1024*1024;
+let beamerDeckCacheBytes=0;
+export function invalidateBeamerCompileCache(){beamerDeckCache.clear();beamerDeckCacheBytes=0;}
+onNoteResourcesInvalidated(invalidateBeamerCompileCache);
+function beamerBytesDigest(data){
+ if(typeof data==='string'){let h=2166136261;for(let i=0;i<data.length;i++){h^=data.charCodeAt(i);h=Math.imul(h,16777619);}return 's:'+data.length+':'+(h>>>0).toString(16);}
+ const u8=data instanceof Uint8Array?data:(data instanceof ArrayBuffer?new Uint8Array(data):null);
+ if(!u8)return '0';
+ const known=immutableTeXDigest(u8)||knownAttachmentDigest(u8);
+ if(known)return known;
+ let h=2166136261;for(let i=0;i<u8.length;i++){h^=u8[i];h=Math.imul(h,16777619);}
+ return 'b:'+u8.length+':'+(h>>>0).toString(16);
+}
+function normalizeBeamerCacheSource(plainSource,frames){
+ let normalized=String(plainSource||'').replace(/(AXIOMATEX FRAME (?:BODY|END) )frame-[a-zA-Z0-9-]+/g,'$1frame-__GUARD__');
+ if(Array.isArray(frames)){
+  for(let i=0;i<frames.length;i++){
+   const id=frames[i]?.id;
+   if(id)normalized=normalized.split(id).join('frame-__POS_'+i+'__');
+  }
+ }
+ return normalized;
+}
+function beamerDeckCacheKey(plainSource,frames,fontFamily,files,projectResources){
+ const fSig=Object.keys(files||{}).sort().map(k=>k+'='+beamerBytesDigest(files[k]));
+ const pSig=(projectResources||[]).map(r=>(r.path||'')+'='+(r.sha256||beamerBytesDigest(r.bytes||r.base64||''))).sort();
+ return JSON.stringify([normalizeBeamerCacheSource(plainSource,frames),fontFamily||'',fSig,pSig]);
+}
+function putBeamerDeckCache(key,entry){
+ const bytes=entry?.pdf?.byteLength||0;
+ if(!bytes||bytes>BEAMER_CACHE_MAX_BYTES)return;
+ const existing=beamerDeckCache.get(key);
+ if(existing){beamerDeckCacheBytes-=existing._cacheBytes||0;beamerDeckCache.delete(key);}
+ while(beamerDeckCache.size>=BEAMER_CACHE_MAX_ENTRIES||beamerDeckCacheBytes+bytes>BEAMER_CACHE_MAX_BYTES){
+  const oldestKey=beamerDeckCache.keys().next().value;
+  const oldest=beamerDeckCache.get(oldestKey);
+  if(!oldest)break;
+  beamerDeckCacheBytes-=oldest._cacheBytes||0;
+  beamerDeckCache.delete(oldestKey);
+ }
+ beamerDeckCache.set(key,{...entry,_cacheBytes:bytes});
+ beamerDeckCacheBytes+=bytes;
+}
 
 const beamerLivePreambleCache=new Map();
 /** Presentation source is not rewritten. beamerarticle interprets normal Beamer
@@ -175,19 +223,46 @@ export function beamerCompileSource(note,{extraPreamble='',mapFrames=true,mapSou
  return {source:plain,plain,tex:sourceMap?render(apply([...edits,...markedEdits])):plain,sourceMap,parsed,embedExpansion:expansion,diagnosticMap:{source:managed.source,preamble:originalExtra,parsed:originalParsed,lines:diagnosticLines(plainMapped)}};
 }
 export function beamerPageMap(log,frames=[]){const ids=new Set(frames.map(f=>f.id)),pages=[];for(const match of String(log).matchAll(/AXIOMATEX-SLIDE:(\d+):([a-zA-Z0-9-]+)/g)){const n=Number(match[1]);if(n>=1&&n<=REHEARSAL_LIMITS.pages)pages[n-1]=ids.has(match[2])?match[2]:null;}for(let i=0;i<pages.length;i++)if(!pages[i])pages[i]=null;return pages;}
-export async function compileBeamerDeck(renderer,note,{files,native=globalThis.Native,extraPreamble='',providedResources:projectResources=[],isCurrent=()=>true,embedResolver,embedExpansion,incrementalKey,includeNavigation=true,onDocumentReady,onProgress}={}){
+export async function compileBeamerDeck(renderer,note,{files,native=globalThis.Native,extraPreamble='',providedResources:projectResources=[],isCurrent=()=>true,embedResolver,embedExpansion,incrementalKey,includeNavigation=true,onDocumentReady,onProgress,useCache=true}={}){
  const managed=resolveManagedForCompile(note?.source||'',note?.beamer||{},note?.title),source=managed.source,metadata=managed.beamer,parsed=parseBeamerDeck(source,metadata);
  for(const frame of parsed.frames){const check=scanLatex(frame.body);if(!check.complete){const problem=check.errors?.[0],errorLocation=problem&&Number.isInteger(problem.start)?frameLocation(parsed,frame,problem.start,{message:problem.message}):null;return {status:-253,pdf:null,log:'! Slide '+(frame.index+1)+' ('+frame.title+')'+(errorLocation?', line '+errorLocation.frameLine:'')+': '+(check.reason||'Finish the expression in this slide.')+'\nYour slide tabs and document structure are safe.',errorFrameId:frame.id,errorLocation,pageFrames:[],source,beamer:parsed.beamer};}}
  const compiled=beamerCompileSource({...note,source,beamer:metadata},{extraPreamble,mapSource:includeNavigation,embedResolver,embedExpansion});
- const providedResources=[...await beamerTexResources(),...projectResources];
+ const currentFrameIds=compiled.parsed.frames.map(f=>f.id);
+ const cacheKey=useCache?beamerDeckCacheKey(compiled.plain,compiled.parsed.frames,parsed.settings.fontFamily,files,projectResources):'';
+ if(cacheKey&&beamerDeckCache.has(cacheKey)){
+  const cached=beamerDeckCache.get(cacheKey);
+  const sameIds=Array.isArray(cached._frameIds)&&cached._frameIds.length===currentFrameIds.length&&cached._frameIds.every((id,idx)=>id===currentFrameIds[idx]);
+  if(!includeNavigation||(sameIds&&(cached.navigation||cached.navigationError))){
+   beamerDeckCache.delete(cacheKey);beamerDeckCache.set(cacheKey,cached);
+   const pageFrames=Array.isArray(cached._pageFrameIndices)
+    ? cached._pageFrameIndices.map(idx=>idx>=0&&idx<currentFrameIds.length?currentFrameIds[idx]:null)
+    : cached.pageFrames;
+   const framePages={};pageFrames.forEach((id,i)=>{if(id)(framePages[id]??=[]).push(i+1);});
+   const hit={...cached,pageFrames,framePages,navigation:sameIds?cached.navigation:null,navigationError:sameIds?cached.navigationError:'',
+    metrics:{...(cached.metrics||{}),cacheHit:true},beamer:parsed.beamer,source,diagnostics:parsed.diagnostics,embedExpansion:compiled.embedExpansion,cached:true,
+    _navContext:cached.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:cached._mergedResources||[],incrementalKey,cacheKey}:null};
+   if(onDocumentReady&&hit.pdf){try{await Promise.resolve(onDocumentReady(hit));}catch{}}
+   return hit;
+  }
+ }
+ const baseBeamer=await beamerTexResources();
+ const providedResources=projectResources.length?[...baseBeamer,...projectResources]:baseBeamer;
  const bundledNames=new Set(providedResources.map(f=>f.path.split('/').at(-1)).filter(n=>n.endsWith('.sty')).map(n=>n.slice(0,-4)));
  const originalNames=explicitPackages(compiled.plain,compiled.embedExpansion?.preamble??extraPreamble),inferred=new Set();let result,resourceResult,mergedResources=[];
  const buildPageData=log=>{const pageFrames=beamerPageMap(log,parsed.frames),framePages={};pageFrames.forEach((id,i)=>{if(id)(framePages[id]??=[]).push(i+1);});return {pageFrames,framePages};};
  for(let attempt=0;attempt<7;attempt++){
   if(!isCurrent())return {status:-254,pdf:null,log:'The presentation changed before compilation finished.',stale:true,pageFrames:[]};
   resourceResult=await prepareNoteResources([...originalNames,...inferred].filter(n=>!bundledNames.has(n)),parsed.settings.fontFamily,{native,providedResources});
-  const merged=new Map();for(const f of [...providedResources,...resourceResult.texResources]){const old=merged.get(f.path);if(old&&!sameResourceContent(old,f))throw new Error('Conflicting Beamer TeX resources: '+f.path);merged.set(f.path,f);}
-  mergedResources=[...merged.values()];
+  // prepareNoteResources already merges providedResources + installed packages +
+  // fonts via sameResourceContent; avoid re-iterating 500+ Beamer files twice!
+  if(resourceResult.texResources.length>=providedResources.length&&(!projectResources.length&&resourceResult.texResources.length===baseBeamer.length)){
+   mergedResources=baseBeamer;
+  }else if(resourceResult.texResources.length>=providedResources.length){
+   mergedResources=resourceResult.texResources;
+  }else{
+   const merged=new Map();for(const f of [...providedResources,...resourceResult.texResources]){const old=merged.get(f.path);if(old&&!sameResourceContent(old,f))throw new Error('Conflicting Beamer TeX resources: '+f.path);merged.set(f.path,f);}
+   mergedResources=[...merged.values()];
+  }
   result=await renderer.document({plain:compiled.plain,tex:compiled.tex,sourceMap:compiled.sourceMap},{
    files,texResources:mergedResources,timeoutMs:90000,includeNavigation,isCurrent,
    ...(incrementalKey?{incrementalKey}:{}),
@@ -203,15 +278,26 @@ export async function compileBeamerDeck(renderer,note,{files,native=globalThis.N
  const {pageFrames,framePages}=buildPageData(result?.log);
  const lastFrame=[...String(result?.log||'').matchAll(/AXIOMATEX-FRAME:(frame-[a-zA-Z0-9-]+)/g)].at(-1)?.[1],errorLocation=result?.status!==0?beamerErrorLocation(result?.log,compiled):null;
  const errorFrameId=errorLocation?.kind==='frame'?errorLocation.frameId:errorLocation?.reliable?null:parsed.frames.some(f=>f.id===lastFrame)?lastFrame:null;
- return {...result,pageFrames,framePages,errorFrameId,errorLocation,beamer:parsed.beamer,packageResult:resourceResult?.packageResult,source,diagnostics:parsed.diagnostics,embedExpansion:compiled.embedExpansion,
-  _navContext:result?.status===0&&result?.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:mergedResources,incrementalKey}:null};
+ const finalOut={...result,pageFrames,framePages,errorFrameId,errorLocation,beamer:parsed.beamer,packageResult:resourceResult?.packageResult,source,diagnostics:parsed.diagnostics,embedExpansion:compiled.embedExpansion,
+  _navContext:result?.status===0&&result?.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:mergedResources,incrementalKey,cacheKey}:null};
+ if(cacheKey&&result?.status===0&&result?.pdf){
+  const frameIdxById=new Map(currentFrameIds.map((id,idx)=>[id,idx]));
+  const pageFrameIndices=pageFrames.map(id=>id&&frameIdxById.has(id)?frameIdxById.get(id):-1);
+  putBeamerDeckCache(cacheKey,{...result,pageFrames,framePages,_frameIds:currentFrameIds,_pageFrameIndices:pageFrameIndices,errorFrameId:null,errorLocation:null,packageResult:resourceResult?.packageResult,_mergedResources:mergedResources});
+ }
+ return finalOut;
 }
 export async function verifyBeamerDeckNavigation(renderer,plainResult,{isCurrent=()=>true,onProgress}={}){
  const ctx=plainResult?._navContext;
  if(!ctx||!isCurrent()||plainResult?.status!==0||!plainResult?.pdf)return plainResult;
  const marked=beamerCompileSource(ctx.note,{extraPreamble:ctx.extraPreamble,mapSource:true,embedResolver:ctx.embedResolver,embedExpansion:ctx.embedExpansion});
  if(!isCurrent()||!marked.sourceMap)return plainResult;
- return renderer.verifyNavigation({plain:marked.plain,tex:marked.tex,sourceMap:marked.sourceMap},plainResult,{
+ const verified=await renderer.verifyNavigation({plain:marked.plain,tex:marked.tex,sourceMap:marked.sourceMap},plainResult,{
   files:ctx.files,texResources:ctx.texResources,timeoutMs:90000,incrementalKey:ctx.incrementalKey,isCurrent,onProgress
  });
+ if(ctx.cacheKey&&beamerDeckCache.has(ctx.cacheKey)&&verified?.status===0){
+  const cur=beamerDeckCache.get(ctx.cacheKey);
+  if(cur&&cur.pdf===verified.pdf){cur.navigation=verified.navigation||null;cur.navigationError=verified.navigationError||'';}
+ }
+ return verified;
 }

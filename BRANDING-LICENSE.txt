@@ -14,6 +14,8 @@ brand reuse pursuant to GNU AGPL-3.0 Section 7(e) and TRADEMARKS.md:
   - desktop/icon.ico
   - desktop/icon.png
   - desktop/icon.svg
+  - app/src/main/assets/brand-icon.svg
+  - app/src/main/assets/brand-icon.png
   - desktop/appx/StoreLogo.png
   - desktop/appx/Square44x44Logo.png
   - desktop/appx/Square150x150Logo.png

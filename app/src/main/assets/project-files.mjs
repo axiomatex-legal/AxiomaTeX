@@ -13,6 +13,7 @@ function applyRevision(store,revision,{notify=false}={}){
 function nativeFor(store){return realStore(store).native||globalThis.Native;}
 function assertCurrent(store,token){if(realStore(store).info.token!==token)throw Error('The vault changed. Reopen Project files in the current vault.');}
 
+export const MAX_PROJECT_FILE_BYTES = 2 * 1024 * 1024;
 const VALID_PROJECT_NAME=/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/;
 const RESERVED_WIN=/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\./i;
 export function validProjectFileName(name){
@@ -154,7 +155,7 @@ export async function saveVaultProjectFile(store,{name,source,expectedHash,defau
   store=realStore(store);const valid=normalizeStyleFileName(name,defaultExt),text=String(source??'');
   if(text.includes('\0'))throw Error('Use a UTF-8 text file without null characters.');
   const bytes=new TextEncoder().encode(text).byteLength;
-  if(bytes>2*1024*1024)throw Error('Each project file must be no larger than 2 MiB.');
+  if(bytes>MAX_PROJECT_FILE_BYTES)throw Error('Each project file must be no larger than 2 MiB.');
   const native=nativeFor(store),token=store.info?.token;
   if(native?.writeProjectFile){
     let hash=expectedHash;
@@ -275,7 +276,7 @@ export function projectFileUsage(name,defaultExt=''){
 }
 
 /** An on-demand modal keeps file editing out of the note's reading area. */
-export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},onError=()=>{}}){
+export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},onError=()=>{},getScope=null}){
   store=realStore(store);const doc=root.ownerDocument||document,native=nativeFor(store),events=new AbortController();
   const style=new URL('./project-files.css',import.meta.url).href;
   if(!doc.querySelector('link[data-project-files-style]')){const link=doc.createElement('link');link.rel='stylesheet';link.href=style;link.dataset.projectFilesStyle='';doc.head.append(link);}
@@ -287,7 +288,8 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
   <div class="project-files-workspace"><nav data-project="list" aria-label="Project files"></nav><form data-project="form"><label>Filename <input data-project="name" autocomplete="off" spellcheck="false" maxlength="100" placeholder="mystyle.sty"></label><label class="project-files-code-label">File content<textarea data-project="source" spellcheck="false" wrap="off" aria-label="Project file source"></textarea></label><details class="project-file-usage"><summary>How to use this file</summary><pre data-project="usage"></pre><p data-project="help"></p></details><div class="project-files-actions"><span data-project="dirty"></span><button type="button" data-project="reload">Reload file</button><button type="button" data-project="delete">Delete</button><button type="submit" data-project="save">Save file</button></div></form></div>
   <p class="project-files-status" data-project="status" role="status" aria-live="polite"></p>`;
   doc.body.append(dialog);const $=name=>dialog.querySelector(`[data-project="${name}"]`);
-  let token='',files=[],current=null,original='',initialName='',pending=false,disposed=false,generated=false,activeExt='sty',activeBeamer=false;
+  let token='',scope=null,files=[],current=null,original='',initialName='',pending=false,disposed=false,generated=false,activeExt='sty',activeBeamer=false;
+  const resolveScope=()=>{try{return typeof getScope==='function'?getScope()||null:null;}catch{return null;}};
   const dirty=()=>$('source').value!==original||$('name').value!==initialName;
   function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('is-error',error);}
   function controls(){const stale=token!==store.info.token;$('source').disabled=pending;$('name').disabled=pending;for(const button of dialog.querySelectorAll('button'))button.disabled=pending&&button!==$('close');$('save').disabled=pending||stale;for(const name of ['delete','reload'])$(name).disabled=pending||!current||stale;for(const name of ['new','import','refresh'])$(name).disabled=pending||stale;$('dirty').textContent=dirty()?'Unsaved changes':'';}
@@ -301,9 +303,9 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
     $('name').value=initialName;$('name').readOnly=!!file;$('source').value=original;generated=false;usage();renderList();controls();
   }
   async function operation(action){if(pending||disposed)return null;pending=true;controls();try{assertCurrent(store,token);const result=await action();assertCurrent(store,token);if(!result?.ok){if(result?.cancelled)return null;throw Error(result?.error||'The project-file operation failed.');}return result;}catch(error){status(error.message,true);onError(error.message);return null;}finally{pending=false;if(!disposed)controls();}}
-  function announce(result){applyRevision(store,result.revision||'',{notify:true});onChanged({revision:result.revision||'',vaultToken:token});}
-  async function list({notify=false}={}){const result=await operation(()=>listVaultProjectFiles(store));if(!result)return;files=result.files;renderList();if(notify)announce(result);else applyRevision(store,result.revision||'');status(`${files.length} file${files.length===1?'':'s'} · ${Math.round(result.totalBytes/1024)} KiB`);}
-  async function select(name){if(pending||!confirmDiscard())return;const result=await operation(()=>readVaultProjectFile(store,name));if(result){reset(result.file);status('Saved in this vault.');}}
+  function announce(result){if(!scope)applyRevision(store,result.revision||'',{notify:true});onChanged({revision:result.revision||'',vaultToken:token,projectId:scope?.projectId||''});}
+  async function list({notify=false}={}){const result=await operation(()=>scope?scope.list():listVaultProjectFiles(store));if(!result)return;files=result.files;renderList();if(notify)announce(result);else if(!scope)applyRevision(store,result.revision||'');status(`${files.length} file${files.length===1?'':'s'} · ${Math.round(result.totalBytes/1024)} KiB`);}
+  async function select(name){if(pending||!confirmDiscard())return;const result=await operation(()=>scope?scope.read(name):readVaultProjectFile(store,name));if(result){reset(result.file);status(scope?'Saved in this Render project.':'Saved in this vault.');}}
   function startNewFile(kindOverride){
     if(!confirmDiscard())return;
     if(kindOverride)$('kind').value=kindOverride;
@@ -311,14 +313,16 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
     let name=stem+'.'+extension,index=2;
     while(files.some(file=>file.name.toLowerCase()===name.toLowerCase()))name=stem+(index++)+'.'+extension;
     reset();activeExt=extension;activeBeamer=kind==='beamer-cls';$('name').value=name;$('name').readOnly=false;$('source').value=template(name,activeBeamer,activeExt);generated=true;usage();controls();
-    status('Choose a filename and save to make this file available to every note in this vault.');$('name').focus();$('name').select();
+    status(scope?'Choose a filename and save to add this file to the current Render project.':'Choose a filename and save to make this file available to every note in this vault.');$('name').focus();$('name').select();
   }
   async function open(options={}){
     if(disposed)return;
     token=store.info?.token||'';
+    scope=resolveScope();
     if(!dialog.open){
-      files=[];reset();$('vault').textContent=store.info?.name||'Current vault';status('Loading project files…');dialog.showModal();
+      files=[];reset();$('vault').textContent=scope?.subtitle||store.info?.name||'Current vault';status('Loading project files…');dialog.showModal();
     }else{
+      $('vault').textContent=scope?.subtitle||store.info?.name||'Current vault';
       dialog.focus();
     }
     await list();
@@ -337,21 +341,25 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
   $('kind').addEventListener('change',()=>{if(!current&&!dirty()){const kind=$('kind').value;activeExt=kind==='beamer-cls'?'cls':kind;activeBeamer=kind==='beamer-cls';usage();}},{signal:events.signal});
   $('name').addEventListener('input',()=>{if(generated)$('source').value=template($('name').value,activeBeamer,activeExt);usage();controls();},{signal:events.signal});
   $('source').addEventListener('input',()=>{generated=false;controls();},{signal:events.signal});
-  $('form').addEventListener('submit',async event=>{event.preventDefault();const result=await operation(()=>saveVaultProjectFile(store,{name:$('name').value.trim(),source:$('source').value,expectedHash:current?.hash||null,defaultExt:activeExt}));if(result){reset(result.file);announce(result);await list();status('Saved. Open notes and slides will recompile with this file.');}},{signal:events.signal});
+  $('form').addEventListener('submit',async event=>{event.preventDefault();const payload={name:$('name').value.trim(),source:$('source').value,expectedHash:current?.hash||null,defaultExt:activeExt};const result=await operation(()=>scope?scope.save(payload):saveVaultProjectFile(store,payload));if(result){reset(result.file);announce(result);await list();status(scope?'Saved to this Render project. Recompiling…':'Saved. Open notes and slides will recompile with this file.');}},{signal:events.signal});
   $('reload').addEventListener('click',()=>current&&select(current.name),{signal:events.signal});
-  $('delete').addEventListener('click',async()=>{if(!current||!window.confirm('Delete “'+current.name+'” from this vault? Notes that use it may no longer compile. A recovery copy is kept in the vault.'))return;const result=await operation(()=>deleteVaultProjectFile(store,{name:current.name,expectedHash:current.hash}));if(result){reset();announce(result);await list();status('Deleted. The last saved version is in .axiom/project-file-backups inside this vault.');}},{signal:events.signal});
+  $('delete').addEventListener('click',async()=>{if(!current||!window.confirm(scope?'Delete “'+current.name+'” from this Render project?':'Delete “'+current.name+'” from this vault? Notes that use it may no longer compile. A recovery copy is kept in the vault.'))return;const payload={name:current.name,expectedHash:current.hash};const result=await operation(()=>scope?scope.remove(payload):deleteVaultProjectFile(store,payload));if(result){reset();announce(result);await list();status(scope?'Deleted from this Render project.':'Deleted. The last saved version is in .axiom/project-file-backups inside this vault.');}},{signal:events.signal});
   const filePicker=doc.createElement('input');filePicker.type='file';filePicker.accept='.sty,.cls,.bib,.bst';filePicker.multiple=true;filePicker.hidden=true;dialog.append(filePicker);
   filePicker.addEventListener('change',async()=>{
     const chosen=[...(filePicker.files||[])];filePicker.value='';if(!chosen.length)return;
     let imported=0,lastName='';
     for(const f of chosen){
+      if(typeof f.size==='number'&&f.size>MAX_PROJECT_FILE_BYTES){
+        const msg='Each project file must be no larger than 2 MiB.';
+        status(msg,true);onError(msg);continue;
+      }
       const text=await f.text();
-      const saved=await operation(()=>saveVaultProjectFile(store,{name:f.name,source:text}));
+      const saved=await operation(()=>scope?scope.save({name:f.name,source:text}):saveVaultProjectFile(store,{name:f.name,source:text}));
       if(saved){imported++;lastName=saved.file.name;}
     }
     if(imported){await list({notify:true});if(lastName)await select(lastName);status(`Imported ${imported} file${imported===1?'':'s'}.`);}
   },{signal:events.signal});
-  $('import').addEventListener('click',async()=>{if(!confirmDiscard())return;if(!native?.importProjectFiles){filePicker.click();return;}const result=await operation(()=>native.importProjectFiles({vaultToken:token}));if(result){reset();announce(result);files=result.files;renderList();status(`Imported ${result.imported} file${result.imported===1?'':'s'}. Select a file to edit it.`);}},{signal:events.signal});
+  $('import').addEventListener('click',async()=>{if(!confirmDiscard())return;if(scope||!native?.importProjectFiles){filePicker.click();return;}const result=await operation(()=>native.importProjectFiles({vaultToken:token}));if(result){reset();announce(result);files=result.files;renderList();status(`Imported ${result.imported} file${result.imported===1?'':'s'}. Select a file to edit it.`);}},{signal:events.signal});
   $('refresh').addEventListener('click',()=>list({notify:true}),{signal:events.signal});
   const assist=bindTextareaAssist($('source'),{latexSuite:false,signal:events.signal});
   const unsubscribe=store.subscribe?.(()=>{if(dialog.open&&token!==store.info.token){status('The vault changed. Your unsaved text is kept here; copy it if needed, then close and reopen Project files.',true);controls();}});

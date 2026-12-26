@@ -21,9 +21,14 @@ function checkedFile(root,relative){
   return {file:current,stat};
 }
 function commonLexicalRoot(files){let root=path.dirname(files[0]);for(const file of files)while(normPath(file)!==normPath(root)&&!isInsideRoot(file,root)){const parent=path.dirname(root);if(parent===root)throw Error('Choose Markdown files from the same drive.');root=parent;}return root;}
+const stripReferenceDecorators=value=>String(value).trim().replace(/^<|>$/g,'').split('#')[0].split('?')[0].trim();
+function bareImageName(reference,rootRelative){
+  const stripped=stripReferenceDecorators(reference);
+  return !stripped.includes('/')&&!stripped.includes('\\')&&rootRelative&&!rootRelative.includes('/')?rootRelative:null;
+}
 function resolvePath(value,from){
+  value=stripReferenceDecorators(value);
   try{value=decodeURIComponent(value);}catch{}
-  value=String(value).trim().replace(/^<|>$/g,'').split('#')[0].split('?')[0];
   if(!value||/^[a-z][a-z0-9+.-]*:/i.test(value)||value.startsWith('/')||value.includes('\\'))return null;
   const parts=[...from.split('/').slice(0,-1)];
   for(const part of value.split('/')){if(!part||part==='.')continue;if(part==='..'){if(!parts.length)return null;parts.pop();}else parts.push(part);}
@@ -91,9 +96,10 @@ function readMarkdownSelection({files=[],folder=null}={}){
   if(!folder){
     inventory.push(...selected);let needsSearch=false;
     for(const note of notes)for(const reference of imageReferences(note.source)){
-      const candidates=[resolvePath(reference,note.path),resolvePath(reference,'root.md')].filter(Boolean);let found=false;
+      const direct=resolvePath(reference,note.path),rootRelative=resolvePath(reference,'root.md');
+      const candidates=[direct,rootRelative].filter(Boolean);let found=false;
       for(const candidate of candidates){try{const checked=checkedFile(root,candidate);if(/\.(png|jpe?g|gif|webp|svg)$/i.test(candidate)&&checked.stat.isFile()){inventory.push(candidate);found=true;}}catch{}}
-      if(!found&&candidates.length&& !reference.includes('/')&& !reference.includes('\\'))needsSearch=true;
+      if(!found&&bareImageName(reference,rootRelative))needsSearch=true;
     }
     if(needsSearch)walk('',0);
   }
@@ -103,7 +109,8 @@ function readMarkdownSelection({files=[],folder=null}={}){
   const images=new Set();
   for(const note of notes)for(const reference of imageReferences(note.source)){
     const direct=resolvePath(reference,note.path),rootRelative=resolvePath(reference,'root.md');
-    const matches=direct||rootRelative?byName.get(key(reference.split('/').at(-1)))||[]:[];
+    const bareName=bareImageName(reference,rootRelative);
+    const matches=bareName?byName.get(key(bareName))||[]:[];
     const image=(direct&&byPath.get(key(direct)))||(rootRelative&&byPath.get(key(rootRelative)))||(matches.length===1?matches[0]:null);
     if(image&&/\.(png|jpe?g)$/i.test(image))images.add(image);
     else warnings.push((image?'Convert this image to PNG or JPEG before importing: ':'Could not import this local image: ')+reference+' ('+note.path+')');

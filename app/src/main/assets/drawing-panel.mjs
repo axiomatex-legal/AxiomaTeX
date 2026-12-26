@@ -704,12 +704,15 @@ export function createDrawingPanel({
   }
   function makeCardDraggable(card, handle) {
     if (!card || !handle) return;
+    let stopDrag = null;
+    events.push(() => { stopDrag?.(); });
     listen(handle, 'pointerdown', event => {
-      if (event.button !== 0 || event.target.closest('button,input,label')) return;
+      if (event.button !== 0 || event.target?.closest?.('button,input,label')) return;
       if (typeof card.getBoundingClientRect !== 'function') return;
       const work = panel.querySelector('.dp-workarea');
       if (typeof work?.getBoundingClientRect !== 'function') return;
       event.preventDefault();
+      stopDrag?.();
       const workRect = work.getBoundingClientRect(), cardRect = card.getBoundingClientRect();
       const startX = event.clientX, startY = event.clientY;
       const origLeft = cardRect.left - workRect.left, origTop = cardRect.top - workRect.top;
@@ -724,12 +727,18 @@ export function createDrawingPanel({
         card.style.left = `${Math.round(nl)}px`;
         card.style.top = `${Math.round(nt)}px`;
       };
-      const onUp = () => {
+      const onEnd = () => {
         win?.removeEventListener?.('pointermove', onMove);
-        win?.removeEventListener?.('pointerup', onUp);
+        win?.removeEventListener?.('pointerup', onEnd);
+        win?.removeEventListener?.('pointercancel', onEnd);
+        win?.removeEventListener?.('blur', onEnd);
+        if (stopDrag === onEnd) stopDrag = null;
       };
+      stopDrag = onEnd;
       win?.addEventListener?.('pointermove', onMove);
-      win?.addEventListener?.('pointerup', onUp);
+      win?.addEventListener?.('pointerup', onEnd);
+      win?.addEventListener?.('pointercancel', onEnd);
+      win?.addEventListener?.('blur', onEnd);
     });
   }
   makeCardDraggable($('math-wrap'), $('math-drag'));
@@ -918,7 +927,7 @@ export function createDrawingPanel({
     const item = selection.size === 1 && selectedItem()?.type === 'math' ? selectedItem() : null;
     const show = tool === 'math' || (Boolean(item) && mathEditorOpen);
     $('math-wrap').hidden = !show;
-    if (!show) { inspectedId = null; return; }
+    if (!show) { inspectedId = null; mathDraft = null; return; }
     const identity = item?.id || 'new';
     if (force || identity !== inspectedId) {
       inspectedId = identity;
@@ -1330,7 +1339,11 @@ export function createDrawingPanel({
       canvas.height = overlay.height = project.height;
       layout();
     }
-    try { renderDrawing(context, workingProject(), { paintMath }); drawSelection(); } catch (error) { fail(error); }
+    try {
+      const mathBounds = item => item?.type === 'math' ? (mathRenderer?.bounds?.(item) || rawDrawingBounds(measuredItem(item))) : null;
+      renderDrawing(context, workingProject(), { paintMath, mathBounds });
+      drawSelection();
+    } catch (error) { fail(error); }
   }
   const schedulePaint = () => { if (!isVisible) { pendingPaint = true; return; } if (frame == null) frame = win.requestAnimationFrame(paint); };
   const syncMath = () => mathRenderer?.sync?.(project, { drawingId });
@@ -2019,7 +2032,7 @@ export function createDrawingPanel({
     project = copyDrawingProject(next);
     if (!notify()) { project = current; return; }
     from.pop(); to.push(current); activeLayerId = project.activeLayerId; generation++;
-    selectIds([]); inspectedId = null; snapIndex = null; syncMath(); historyState(); paint(); status('');
+    selectIds([]); inspectedId = null; mathDraft = null; snapIndex = null; syncMath(); historyState(); paint(); status('');
   }
 
   function deleteSelected() {
@@ -2239,13 +2252,22 @@ export function createDrawingPanel({
     return committed;
   }
 
+  function mergeItemPatch(item, patch) {
+    if (!patch || typeof patch !== 'object') return item;
+    const merged = { ...item, ...patch };
+    for (const [k, v] of Object.entries(patch)) {
+      if (v === undefined) delete merged[k];
+    }
+    return merged;
+  }
+
   function previewSelectedStyle(update) {
     if (!selection.size || busy) return;
     if (liveStyleBase && (liveStyleBase.drawingId !== drawingId || liveStyleBase.selectionKey !== selectionKey)) {
       finalizeLiveStyle({ cancel: liveStyleBase.drawingId !== drawingId });
     }
     if (!liveStyleBase) liveStyleBase = { project: copyDrawingProject(project), drawingId, selectionKey };
-    project = { ...project, items: liveStyleBase.project.items.map(item => selection.has(item.id) ? { ...item, ...(typeof update === 'function' ? update(item) : update) } : item) };
+    project = { ...project, items: liveStyleBase.project.items.map(item => selection.has(item.id) ? mergeItemPatch(item, typeof update === 'function' ? update(item) : update) : item) };
     schedulePaint();
   }
 
@@ -2262,7 +2284,7 @@ export function createDrawingPanel({
 
   function updateSelected(update) {
     if (!selection.size) return;
-    const nextItems = project.items.map(item => selection.has(item.id) ? { ...item, ...(typeof update === 'function' ? update(item) : update) } : item);
+    const nextItems = project.items.map(item => selection.has(item.id) ? mergeItemPatch(item, typeof update === 'function' ? update(item) : update) : item);
     const changed = nextItems.some((item, idx) => JSON.stringify(item) !== JSON.stringify(project.items[idx]));
     if (!changed) { paint(); return; }
     const result = commit({ ...project, items: nextItems });
@@ -2355,6 +2377,7 @@ export function createDrawingPanel({
           tool = 'select';
           mathEditorOpen = false;
           inspectedId = null;
+          mathDraft = null;
           updateMathInspector(true);
         }
       } else {
@@ -2385,7 +2408,8 @@ export function createDrawingPanel({
 
   async function openMathNote() {
     const item = selection.size === 1 && selectedItem()?.type === 'math' ? selectedItem() : null;
-    const id = mathDraft?.noteId || item?.noteId;
+    const editorActive = (tool === 'math' || (Boolean(item) && mathEditorOpen)) && Boolean(mathDraft);
+    const id = editorActive ? mathDraft.noteId : item?.noteId;
     if (!id || typeof openNote !== 'function' || busy) return;
     try {
       const result = await openNote(id);
@@ -2437,7 +2461,12 @@ export function createDrawingPanel({
     if (!outputContext) throw new Error('Drawing requires a canvas-capable browser.');
     try {
       const meta = {};
-      renderDrawingExport(outputContext, snapshot, { crop, dpi: effectiveDpi, paintMath: artifactPainter(artifacts), meta });
+      const mathBounds = item => {
+        if (item?.type !== 'math') return null;
+        const artifact = artifacts?.get(item.id);
+        return artifact ? mathLabelBounds(item, artifact) : null;
+      };
+      renderDrawingExport(outputContext, snapshot, { crop, dpi: effectiveDpi, paintMath: artifactPainter(artifacts), mathBounds, meta });
       const dataUrl = embedPngDrawingProject(embedPngDPI(output.toDataURL('image/png'), effectiveDpi), snapshot, { drawingId });
       return { dataUrl, width: meta.logicalWidth, height: meta.logicalHeight, pixelWidth: output.width, pixelHeight: output.height, dpi: effectiveDpi, scale: meta.scale };
     } finally { releaseDrawingRenderer(outputContext); output.width = output.height = 1; }
@@ -2465,8 +2494,9 @@ export function createDrawingPanel({
   async function saveOutput(name, mime, bytesOrBase64, { base64 = false, vaultToken } = {}) {
     if (win.Native?.exportFile) {
       const result = await win.Native.exportFile(name, mime, base64 ? bytesOrBase64 : base64Bytes(bytesOrBase64), vaultToken);
-      if (result?.ok === false && !result.canceled) throw new Error(result.error || 'The drawing could not be exported.');
-      return !result?.canceled;
+      const wasCancelled = Boolean(result?.canceled || result?.cancelled);
+      if (result?.ok === false && !wasCancelled) throw new Error(result.error || 'The drawing could not be exported.');
+      return !wasCancelled;
     }
     const url = base64 ? `data:${mime};base64,${bytesOrBase64}` : win.URL.createObjectURL(new win.Blob([bytesOrBase64], { type: mime }));
     try { const anchor = doc.createElement('a'); anchor.href = url; anchor.download = name; doc.body.append(anchor); anchor.click(); anchor.remove(); return true; }
@@ -2539,22 +2569,35 @@ export function createDrawingPanel({
 
   async function pasteClipboardImage(file) {
     if (!file || busy || disposed || !ensureEditableLayer()) return;
+    const startGen = generation, startDrawingId = drawingId, startToken = getVaultToken?.();
+    const isStale = () => disposed || generation !== startGen || drawingId !== startDrawingId || getVaultToken?.() !== startToken;
     try {
       const bitmap = typeof win.createImageBitmap === 'function' ? await win.createImageBitmap(file) : null;
       if (!bitmap) return;
-      const maxDim = 2048;
-      const ratio = Math.min(1, maxDim / Math.max(1, bitmap.width), maxDim / Math.max(1, bitmap.height));
-      const w = Math.max(1, Math.round(bitmap.width * ratio)), h = Math.max(1, Math.round(bitmap.height * ratio));
-      const tmp = doc.createElement('canvas'); tmp.width = w; tmp.height = h;
-      const tctx = tmp.getContext('2d');
-      tctx.drawImage(bitmap, 0, 0, w, h);
-      bitmap.close?.();
-      const dataUrl = tmp.toDataURL('image/png');
-      tmp.width = tmp.height = 1;
+      let w, h, dataUrl;
+      try {
+        if (isStale()) return;
+        const maxDim = 2048;
+        const ratio = Math.min(1, maxDim / Math.max(1, bitmap.width), maxDim / Math.max(1, bitmap.height));
+        w = Math.max(1, Math.round(bitmap.width * ratio));
+        h = Math.max(1, Math.round(bitmap.height * ratio));
+        const tmp = doc.createElement('canvas'); tmp.width = w; tmp.height = h;
+        try {
+          const tctx = tmp.getContext('2d');
+          tctx.drawImage(bitmap, 0, 0, w, h);
+          dataUrl = tmp.toDataURL('image/png');
+        } finally {
+          tmp.width = tmp.height = 1;
+        }
+      } finally {
+        bitmap.close?.();
+      }
+      if (isStale()) return;
       if (dataUrl.length > 8_000_000) { fail(new Error('Pasted image is too large (> 8 MB).')); return; }
       const img = new win.Image();
       img.src = dataUrl;
       await img.decode();
+      if (isStale() || !ensureEditableLayer()) return;
       registerDrawingImageSource(dataUrl, { drawable: img, dataUrl });
       const fitScale = Math.min(1, (project.width * 0.72) / w, (project.height * 0.72) / h);
       const dw = Math.max(24, Math.round(w * fitScale)), dh = Math.max(24, Math.round(h * fitScale));
@@ -2563,7 +2606,7 @@ export function createDrawingPanel({
       if (commit({ ...project, activeLayerId, items: [...project.items, item] }, { message: `Pasted image (${w} × ${h} px).` })) {
         tool = 'select'; selectIds([item.id]); historyState(); paint();
       }
-    } catch (error) { fail(error); }
+    } catch (error) { if (!isStale()) fail(error); }
   }
 
   // Event wiring
@@ -2655,8 +2698,15 @@ export function createDrawingPanel({
     listen(sw, 'click', () => {
       stroke = sw.dataset.dpSwatch;
       $('stroke').value = stroke;
-      if ($('math-wrap') && !$('math-wrap').hidden) { $('math-color').value = stroke; draftRevision++; scheduleAutoPreview(); }
-      if (selection.size) updateSelected(item => item.type !== 'image' ? { color: stroke } : {});
+      const mathOpen = Boolean($('math-wrap') && !$('math-wrap').hidden);
+      const editingSingleMath = Boolean(mathOpen && selection.size === 1 && selectedItem()?.type === 'math');
+      if (mathOpen) {
+        $('math-color').value = stroke;
+        if (mathDraft) mathDraft.color = stroke;
+        draftRevision++;
+        scheduleAutoPreview();
+      }
+      if (selection.size && !editingSingleMath) updateSelected(item => item.type !== 'image' ? { color: stroke } : {});
       else historyState();
     });
   }
@@ -2669,25 +2719,21 @@ export function createDrawingPanel({
   listen($('filled'), 'change', () => {
     filled = $('filled').checked;
     updateSelected(item => (FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed))
-      ? (filled ? { fill, ...(fillOpacity < 0.999 ? { fillOpacity } : {}) } : { fill: 'none' })
+      ? (filled ? { fill, fillOpacity: fillOpacity < 0.999 ? fillOpacity : undefined } : { fill: 'none' })
       : {});
   });
   listen($('fill-opacity'), 'change', () => {
     fillOpacity = Math.max(0.05, Math.min(1, Number($('fill-opacity').value) || 0.25));
     updateSelected(item => {
       if (!(FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed))) return {};
-      const next = { ...item };
-      if (fillOpacity < 0.999) next.fillOpacity = fillOpacity; else delete next.fillOpacity;
-      return next;
+      return { fillOpacity: fillOpacity < 0.999 ? fillOpacity : undefined };
     });
   });
   listen($('hatch'), 'change', () => {
     hatch = $('hatch').value;
     updateSelected(item => {
       if (!(FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed))) return {};
-      const next = { ...item };
-      if (hatch !== 'none') next.hatch = hatch; else delete next.hatch;
-      return next;
+      return { hatch: hatch !== 'none' ? hatch : undefined };
     });
   });
   listen($('brush-type'), 'change', () => { brushType = $('brush-type').value; updateSelected(item => item.type === 'pen' ? { brushType } : {}); });
@@ -2695,9 +2741,7 @@ export function createDrawingPanel({
     smoothPen = $('smooth-pen').checked;
     updateSelected(item => {
       if (item.type !== 'pen') return {};
-      const next = { ...item };
-      if (smoothPen) next.smooth = true; else delete next.smooth;
-      return next;
+      return { smooth: smoothPen ? true : undefined };
     });
   });
   listen($('line-style'), 'change', () => { lineStyle = $('line-style').value; updateSelected(item => !['eraser', 'fill', 'text', 'math', 'image'].includes(item.type) ? { lineStyle } : {}); });
@@ -2722,9 +2766,7 @@ export function createDrawingPanel({
       else arrowMid = val;
       updateSelected(item => {
         if (!DRAWING_ARROWABLE_TYPES.includes(item.type) || item.closed) return {};
-        const next = { ...item };
-        if (val !== 'none') next[prop] = val; else delete next[prop];
-        return next;
+        return { [prop]: val !== 'none' ? val : undefined };
       });
     });
   }
@@ -2732,8 +2774,8 @@ export function createDrawingPanel({
   listen($('polygon-sides'), 'change', () => { polygonSides = Math.max(3, Math.min(24, Math.round(Number($('polygon-sides').value) || 6))); $('polygon-sides').value = String(polygonSides); updateSelected(item => ['polygon', 'star'].includes(item.type) ? { sides: polygonSides } : {}); });
   listen($('wave-cycles'), 'change', () => { waveCycles = Math.max(1, Math.min(12, Math.round(Number($('wave-cycles').value) || 2))); $('wave-cycles').value = String(waveCycles); updateSelected(item => item.type === 'wave' ? { cycles: waveCycles } : {}); });
   listen($('spring-coils'), 'change', () => { springCoils = Math.max(2, Math.min(20, Math.round(Number($('spring-coils').value) || 6))); $('spring-coils').value = String(springCoils); updateSelected(item => item.type === 'spring' ? { coils: springCoils } : {}); });
-  listen($('point-hollow'), 'change', () => { pointHollow = $('point-hollow').checked; updateSelected(item => { if (item.type !== 'point-dot') return {}; const n = { ...item }; if (pointHollow) n.hollow = true; else delete n.hollow; return n; }); });
-  listen($('solid-hidden'), 'change', () => { solidHiddenEdges = $('solid-hidden').checked; updateSelected(item => { if (!DRAWING_3D_SOLID_TYPES.includes(item.type)) return {}; const n = { ...item }; if (!solidHiddenEdges) n.hiddenEdges = false; else delete n.hiddenEdges; return n; }); });
+  listen($('point-hollow'), 'change', () => { pointHollow = $('point-hollow').checked; updateSelected(item => item.type === 'point-dot' ? { hollow: pointHollow ? true : undefined } : {}); });
+  listen($('solid-hidden'), 'change', () => { solidHiddenEdges = $('solid-hidden').checked; updateSelected(item => DRAWING_3D_SOLID_TYPES.includes(item.type) ? { hiddenEdges: !solidHiddenEdges ? false : undefined } : {}); });
 
   listen($('rotation-angle'), 'change', () => {
     const targetAngle = Math.max(-360, Math.min(360, Number($('rotation-angle').value) || 0));
@@ -2763,7 +2805,7 @@ export function createDrawingPanel({
   listen($('edit-math-btn'), 'click', () => { mathEditorOpen = true; updateMathInspector(true); $('math-latex').focus?.(); });
   listen($('open-linked-btn'), 'click', () => void openMathNote());
   listen($('edit-text-btn'), 'click', () => { const item = selectedItem(); textEditorOpen = true; dockFloatingCard($('text-wrap'), item?.y); historyState(); $('text').focus?.(); });
-  listen($('math-close'), 'click', () => { mathEditorOpen = false; if (tool === 'math') tool = 'select'; historyState(); });
+  listen($('math-close'), 'click', () => { mathEditorOpen = false; inspectedId = null; mathDraft = null; if (tool === 'math') tool = 'select'; historyState(); });
   listen($('text-close'), 'click', () => { textEditorOpen = false; if (tool === 'text') tool = 'select'; historyState(); });
 
   for (const chipBtn of panel.querySelectorAll('[data-dp-chip]')) {
@@ -2783,7 +2825,7 @@ export function createDrawingPanel({
 
   listen($('math-latex'), 'keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void applyMath(); }
-    else if (event.key === 'Escape') { event.preventDefault(); mathEditorOpen = false; if (tool === 'math') tool = 'select'; historyState(); }
+    else if (event.key === 'Escape') { event.preventDefault(); mathEditorOpen = false; inspectedId = null; mathDraft = null; if (tool === 'math') tool = 'select'; historyState(); }
   });
   listen($('text'), 'keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && selectedItem()?.type === 'text') { event.preventDefault(); $('apply-text').click(); }
@@ -2867,11 +2909,19 @@ export function createDrawingPanel({
     }
   });
 
+  const restOverlayCursor = () => (panGesture ? 'grabbing' : spacePanActive ? 'grab' : tool === 'select' ? 'default' : tool === 'text' || tool === 'math' ? 'text' : tool === 'eyedropper' ? 'copy' : 'crosshair');
+  function clearSpacePan() {
+    if (!spacePanActive) return;
+    spacePanActive = false;
+    overlay.style.cursor = restOverlayCursor();
+  }
+
   // Keyboard shortcuts (100% existing preserved + conflict-free new shortcuts)
   listen(panel, 'keydown', event => {
     if (event.target?.closest?.('input,textarea,select') || busy) return;
     const command = event.ctrlKey || event.metaKey, key = event.key.toLowerCase();
     if (event.code === 'Space' && !command && !event.altKey) {
+      if (event.target?.closest?.('button,summary,a,[role="button"],[role="menuitem"],[role="option"],[contenteditable="true"]')) return;
       event.preventDefault();
       if (!spacePanActive) { spacePanActive = true; overlay.style.cursor = 'grab'; }
       return;
@@ -2897,9 +2947,11 @@ export function createDrawingPanel({
     else if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); event.stopPropagation(); deleteSelected(); }
     else if (event.key === 'Escape') {
       event.preventDefault();
+      if (panGesture) finishGesture(true);
+      clearSpacePan();
       if (polylineDraft) { polylineDraft = null; snapGuides = []; paint(); return; }
       finishGesture(true); closeAllFlyouts(); selectIds([]);
-      mathEditorOpen = false; textEditorOpen = false;
+      mathEditorOpen = false; inspectedId = null; mathDraft = null; textEditorOpen = false;
       closeAllDetailsPopovers();
       historyState(); drawSelection();
     }
@@ -2933,12 +2985,14 @@ export function createDrawingPanel({
       if (next) { event.preventDefault(); changeTool(next); }
     }
   });
-  listen(panel, 'keyup', event => {
-    if (event.code === 'Space' && spacePanActive) {
-      spacePanActive = false;
-      overlay.style.cursor = tool === 'select' ? 'default' : tool === 'text' || tool === 'math' ? 'text' : tool === 'eyedropper' ? 'copy' : 'crosshair';
-    }
+  const onSpaceKeyUp = event => { if (event.code === 'Space') clearSpacePan(); };
+  listen(win, 'keyup', onSpaceKeyUp);
+  listen(panel, 'keyup', onSpaceKeyUp);
+  listen(win, 'blur', () => { if (panGesture) finishGesture(true); clearSpacePan(); });
+  listen(panel, 'focusout', event => {
+    if (!event.relatedTarget || (typeof panel.contains === 'function' && !panel.contains(event.relatedTarget))) clearSpacePan();
   });
+  listen(doc, 'visibilitychange', () => { if (doc.hidden) clearSpacePan(); });
 
   const observer = win.ResizeObserver ? new win.ResizeObserver(layout) : null;
   observer?.observe($('viewport'));
@@ -2954,7 +3008,7 @@ export function createDrawingPanel({
     if (disposed) return;
     const next = normalizeDrawingProject(value);
     liveStyleBase = null;
-    finishGesture(true); polylineDraft = null; generation++; outputController?.abort();
+    finishGesture(true); clearSpacePan(); polylineDraft = null; generation++; outputController?.abort();
     project = next; activeLayerId = project.activeLayerId; dpi = drawingDPI(next.dpi, DEFAULT_DRAWING_DPI);
     if (Object.hasOwn(options, 'drawingId')) drawingId = String(options.drawingId || '');
     undo.length = redo.length = 0; selectIds([]); inspectedId = null; mathDraft = null; mathEditorOpen = false; textEditorOpen = false; draftRevision++; snapIndex = null;
@@ -2965,7 +3019,7 @@ export function createDrawingPanel({
     if (disposed || next === isVisible) return;
     isVisible = next;
     if (!isVisible) {
-      finishGesture();
+      finishGesture(); clearSpacePan();
       if (frame != null) { win.cancelAnimationFrame(frame); frame = null; }
       if (mathAutoPreviewTimer) { clearTimeout(mathAutoPreviewTimer); mathAutoPreviewTimer = 0; }
       closeAllFlyouts();
@@ -2978,7 +3032,7 @@ export function createDrawingPanel({
   }
   function destroy() {
     if (disposed) return;
-    finishGesture(); disposed = true; isVisible = false; generation++; outputController?.abort();
+    finishGesture(); clearSpacePan(); disposed = true; isVisible = false; generation++; outputController?.abort();
     if (mathAutoPreviewTimer) clearTimeout(mathAutoPreviewTimer);
     if (frame != null) win.cancelAnimationFrame(frame);
     observer?.disconnect(); unsubscribeMath?.();

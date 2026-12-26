@@ -15,7 +15,7 @@ function normalizeTreeFolder(raw){
   if(parts.some(p=>p==='.'||p==='..'||p.length>80||/[\u0000-\u001f<>:"|?*\[\]]/u.test(p)))return '';
   return parts.join('/');
 }
-function buildAttachmentAliases(knownAttachments=[],folderMap=null){
+function buildAttachmentAliases(knownAttachments=[],folderMap=null,displayNames=null){
   const qualified=new Map(),imageOnly=new Map();
   const add=(map,key,canonical)=>{const k=String(key||'').toLowerCase();if(k&&!map.has(k))map.set(k,canonical);};
   const list=Array.isArray(knownAttachments)?knownAttachments:[];
@@ -23,19 +23,36 @@ function buildAttachmentAliases(knownAttachments=[],folderMap=null){
     const canonical=typeof item==='string'?item:item?.path;
     if(typeof canonical!=='string'||!RASTER_PATH.test(canonical))continue;
     const base=canonical.slice('attachments/'.length);
-    const noExt=base.replace(/\.(?:png|jpe?g)$/i,'');
+    const dispRaw=displayNames&&typeof displayNames==='object'&&typeof displayNames[canonical]==='string'?displayNames[canonical].trim():'';
+    const baseNames=dispRaw&&dispRaw!==base&&!/[\\/]/.test(dispRaw)?[base,dispRaw]:[base];
     const assigned=folderMap&&typeof folderMap==='object'&&Object.hasOwn(folderMap,'attachment:'+canonical)?folderMap['attachment:'+canonical]:undefined;
     const folder=assigned!==undefined?normalizeTreeFolder(assigned):'figures';
     add(qualified,canonical,canonical);
-    add(qualified,'figures/'+base,canonical);
-    if(folder&&folder.toLowerCase()!=='figures')add(qualified,folder+'/'+base,canonical);
-    for(const key of [canonical,'attachments/'+noExt,'figures/'+base,'figures/'+noExt,base,noExt])add(imageOnly,key,canonical);
-    if(folder&&folder.toLowerCase()!=='figures'){
-      add(imageOnly,folder+'/'+base,canonical);
-      add(imageOnly,folder+'/'+noExt,canonical);
+    for(const name of baseNames){
+      const noExt=name.replace(/\.(?:png|jpe?g)$/i,'');
+      add(qualified,'figures/'+name,canonical);
+      if(folder&&folder.toLowerCase()!=='figures')add(qualified,folder+'/'+name,canonical);
+      for(const key of [canonical,'attachments/'+noExt,'figures/'+name,'figures/'+noExt,name,noExt])add(imageOnly,key,canonical);
+      if(folder&&folder.toLowerCase()!=='figures'){
+        add(imageOnly,folder+'/'+name,canonical);
+        add(imageOnly,folder+'/'+noExt,canonical);
+      }
     }
   }
   return {qualified,imageOnly};
+}
+function extractGraphicsPaths(source){
+  const dirs=[];
+  const re=/\\graphicspath\s*\{([\s\S]*?)\}/g;
+  for(const match of source.matchAll(re)){
+    const inner=match[1]||'';
+    for(const grp of inner.matchAll(/\{([^{}\r\n]+)\}/g)){
+      const cleaned=cleanArgument(grp[1]).replace(/\/+$/,'');
+      const norm=normalizeTreeFolder(cleaned);
+      if(norm&&!dirs.includes(norm))dirs.push(norm);
+    }
+  }
+  return dirs;
 }
 function cleanArgument(value){
   let arg=String(value||'').trim().replace(/^\\detokenize\{([\s\S]*)\}$/,'$1').trim().split('#')[0].trim();
@@ -114,16 +131,24 @@ function pathDeclarations(source){
 /** Collect real local image uses, including Live-only file references and
  * paths inside active declarations. Prose filenames, code, comments and
  * retained original Markdown do not become required backup resources. */
-export function activeAttachmentPaths(value='',{knownAttachments=[],folderMap=null}={}){
+export function activeAttachmentPaths(value='',{knownAttachments=[],folderMap=null,displayNames=null}={}){
   const source=resourceSource(String(value||'')),paths=new Set();
   const collect=text=>{for(const path of text.match(IMAGE_PATH)||[])paths.add(path);};
   const localPath=v=>RASTER_PATH.test(v);
-  const aliases=buildAttachmentAliases(knownAttachments,folderMap);
+  const aliases=buildAttachmentAliases(knownAttachments,folderMap,displayNames);
+  const gpaths=extractGraphicsPaths(source);
   const resolveArg=(raw,{allowImageAlias=false,allowQualified=true}={})=>{
     const arg=cleanArgument(raw);
     if(!arg)return null;
     if(localPath(arg))return arg;
-    if(allowImageAlias){const hit=aliases.imageOnly.get(arg.toLowerCase());if(hit)return hit;}
+    if(allowImageAlias){
+      const hit=aliases.imageOnly.get(arg.toLowerCase());if(hit)return hit;
+      for(const dir of gpaths){
+        const prefixed=(dir+'/'+arg).toLowerCase();
+        const gpHit=aliases.imageOnly.get(prefixed)||aliases.qualified.get(prefixed);
+        if(gpHit)return gpHit;
+      }
+    }
     if(allowQualified){const hit=aliases.qualified.get(arg.toLowerCase());if(hit)return hit;}
     return null;
   };
@@ -176,14 +201,35 @@ export function activeAttachmentPaths(value='',{knownAttachments=[],folderMap=nu
 export function collectActiveAttachmentPaths(vaultOrNotes,{history,projectFiles=[],knownAttachments=[]}={}){
   const vault=Array.isArray(vaultOrNotes)?{notes:vaultOrNotes}:vaultOrNotes||{},paths=new Set();
   const folderMap=vault.settings?.renderFileTree?.fileFolders&&typeof vault.settings.renderFileTree.fileFolders==='object'?vault.settings.renderFileTree.fileFolders:null;
+  const displayNames=vault.settings?.renderFileTree?.attachmentDisplayNames&&typeof vault.settings.renderFileTree.attachmentDisplayNames==='object'?vault.settings.renderFileTree.attachmentDisplayNames:null;
+  const renderProjects=vault.settings?.renderProjects&&typeof vault.settings.renderProjects==='object'&&!Array.isArray(vault.settings.renderProjects)?vault.settings.renderProjects:null;
   const known=new Set();
-  const addKnown=candidate=>{
+  const addKnownTo=(set,candidate)=>{
     const p=typeof candidate==='string'?candidate:candidate?.path;
-    if(typeof p==='string'&&RASTER_PATH.test(p))known.add(p);
+    if(typeof p==='string'&&RASTER_PATH.test(p))set.add(p);
   };
-  const scanKnownText=text=>{if(typeof text==='string')for(const m of text.match(IMAGE_PATH)||[])addKnown(m);};
+  const addKnown=candidate=>addKnownTo(known,candidate);
+  const scanKnownTextTo=(set,text)=>{if(typeof text==='string')for(const m of text.match(IMAGE_PATH)||[])addKnownTo(set,m);};
+  const scanKnownText=text=>scanKnownTextTo(known,text);
   for(const item of knownAttachments||[])addKnown(item);
   if(folderMap)for(const key of Object.keys(folderMap))if(key.startsWith('attachment:'))addKnown(key.slice(11));
+  const projectOptionsMap=new Map();
+  if(renderProjects){
+    for(const [pid,proj] of Object.entries(renderProjects)){
+      if(!proj||typeof proj!=='object')continue;
+      const pKnown=new Set();
+      const pFolderMap=proj.fileTree?.fileFolders&&typeof proj.fileTree.fileFolders==='object'?proj.fileTree.fileFolders:null;
+      const pDisplayNames=proj.fileTree?.attachmentDisplayNames&&typeof proj.fileTree.attachmentDisplayNames==='object'?proj.fileTree.attachmentDisplayNames:null;
+      if(Array.isArray(proj.attachments))for(const att of proj.attachments){addKnown(att);addKnownTo(pKnown,att);}
+      if(pFolderMap)for(const key of Object.keys(pFolderMap))if(key.startsWith('attachment:')){const rel=key.slice(11);addKnown(rel);addKnownTo(pKnown,rel);}
+      if(pDisplayNames)for(const rel of Object.keys(pDisplayNames)){addKnown(rel);addKnownTo(pKnown,rel);}
+      if(Array.isArray(proj.projectFiles))for(const pf of proj.projectFiles){scanKnownText(pf?.source);scanKnownTextTo(pKnown,pf?.source);}
+      for(const record of vault.notes||[]){
+        if(record&&record.kind==='render'&&record.renderProjectId===pid)scanKnownTextTo(pKnown,record.source);
+      }
+      projectOptionsMap.set(pid,{knownAttachments:[...pKnown],folderMap:pFolderMap,displayNames:pDisplayNames,projectFiles:Array.isArray(proj.projectFiles)?proj.projectFiles:[]});
+    }
+  }
   const drawingMap=vault.settings?.drawingAttachments;
   if(drawingMap&&typeof drawingMap==='object')for(const key of Object.keys(drawingMap))addKnown(key);
   for(const drawing of vault.settings?.drawings||[])for(const item of drawing.project?.items||[]){
@@ -193,10 +239,18 @@ export function collectActiveAttachmentPaths(vaultOrNotes,{history,projectFiles=
   scanKnownText(vault.settings?.preamble);
   for(const snapshot of Object.values((history||vault.noteHistory)?.snapshots||{})){scanKnownText(snapshot?.note?.source);if(snapshot?.note?.kind!=='render')scanKnownText(snapshot?.note?.preamble);scanKnownText(snapshot?.effectivePreamble);}
   for(const file of projectFiles)scanKnownText(file?.source);
-  const options={knownAttachments:[...known],folderMap};
-  const collect=source=>{if(typeof source==='string')for(const path of activeAttachmentPaths(source,options))paths.add(path);};
-  const note=record=>{if(!record||typeof record!=='object')return;collect(record.source);if(record.kind!=='render')collect(record.preamble);};
+  const options={knownAttachments:[...known],folderMap,displayNames};
+  const collect=(source,opts=options)=>{if(typeof source==='string')for(const path of activeAttachmentPaths(source,opts))paths.add(path);};
+  const note=record=>{
+    if(!record||typeof record!=='object')return;
+    const projOpts=record.kind==='render'&&typeof record.renderProjectId==='string'&&projectOptionsMap.has(record.renderProjectId)?projectOptionsMap.get(record.renderProjectId):options;
+    collect(record.source,projOpts);
+    if(record.kind!=='render')collect(record.preamble,options);
+  };
   for(const record of vault.notes||[])note(record);
+  for(const projOpts of projectOptionsMap.values()){
+    for(const pf of projOpts.projectFiles)collect(pf?.source,projOpts);
+  }
   // Drawing labels can use local graphics inside their editable LaTeX, and
   // Figure Studio image items reference local attachment graphics directly.
   for(const drawing of vault.settings?.drawings||[])for(const item of drawing.project?.items||[]){

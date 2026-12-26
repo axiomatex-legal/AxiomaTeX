@@ -4,11 +4,59 @@
  * between them never duplicates the 201 MB TeX Live MEMFS image. */
 
 import {SAFE_BUNDLED_BRIDGE_FILES} from '../compiler-config.mjs';
+import {validCompileAliasPath, knownAttachmentDigest} from './attachments.mjs';
+import {immutableTeXDigest} from './resources.mjs';
 
-const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|txt)$/i;
+const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|txt|ltx|csv|dat|tsv|tikz|pgf)$/i;
+const SCAN_TEX_EXT = /\.(?:tex|sty|cls|clo|def|cfg|ltx)$/i;
 // Packages already bundled in TL 2026 texlive-recommended.data must never be
 // shadowed by TL 2020 copies from tex-bundle.bin.
 const BUSYTEX_SKIP_BRIDGE = new Set(['mathtools', 'bm', 'slashed']);
+const fastByteHashCache = new WeakMap();
+
+function fastHashString(text) {
+  const s = String(text ?? '');
+  let h1 = 2166136261, h2 = 0x9e3779b9;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = Math.imul(h2 ^ c, 2246822519);
+  }
+  return 's:' + s.length + ':' + (h1 >>> 0).toString(16) + ':' + (h2 >>> 0).toString(16);
+}
+
+function fastHashBytes(bytes) {
+  if (!(bytes instanceof Uint8Array)) return '0';
+  const known = immutableTeXDigest(bytes) || knownAttachmentDigest(bytes);
+  if (known) return known;
+  const cached = fastByteHashCache.get(bytes);
+  if (cached) return cached;
+  let h1 = 2166136261, h2 = 0x9e3779b9;
+  for (let i = 0; i < bytes.length; i++) {
+    const b = bytes[i];
+    h1 = Math.imul(h1 ^ b, 16777619);
+    h2 = Math.imul(h2 ^ b, 2246822519);
+  }
+  const digest = 'b:' + bytes.length + ':' + (h1 >>> 0).toString(16) + ':' + (h2 >>> 0).toString(16);
+  fastByteHashCache.set(bytes, digest);
+  return digest;
+}
+
+function computeBusyTexSignatures(files, preamble = '') {
+  const parts = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    if (!f || f.path === 'main.tex') continue;
+    const hash = typeof f.contents === 'string'
+      ? fastHashString(f.contents)
+      : fastHashBytes(f.contents instanceof Uint8Array ? f.contents : null);
+    parts.push(f.path + '=' + hash);
+  }
+  parts.sort();
+  const assetsSignature = fastHashString(parts.join('\n'));
+  const inputSignature = fastHashString(String(preamble ?? '') + '\0' + assetsSignature);
+  return { assetsSignature, inputSignature };
+}
 
 function stripTexLineComments(source) {
   return String(source ?? '').replace(/(^|[^\\])((?:\\\\)*)%[^\r\n]*/g, '$1$2');
@@ -16,6 +64,27 @@ function stripTexLineComments(source) {
 
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function collectGraphicReferences(uncommentedTex) {
+  const targets = new Set();
+  for (const m of uncommentedTex.matchAll(/\\includegraphics\s*\*?(?:\s*(?:<[^<>{}\r\n]*>|\[[^\]]*\])){0,3}\s*\{([^{}\r\n]+)\}/g)) {
+    const clean = m[1].trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/^\.\/+/, '').replace(/^\/+|\/+$/g, '');
+    if (clean) targets.add(clean);
+  }
+  const hasFiguresGraphicsPath = /\\graphicspath\s*\{[^}]*figures\//i.test(uncommentedTex);
+  return { targets, hasFiguresGraphicsPath };
+}
+
+function needsFiguresAlias(uncommentedTex, refs, base, noExt) {
+  if (refs.hasFiguresGraphicsPath) return true;
+  if (refs.targets.has('figures/' + base) || (noExt && refs.targets.has('figures/' + noExt))) return true;
+  if (uncommentedTex.includes('figures/' + base) || (noExt && uncommentedTex.includes('figures/' + noExt))) return true;
+  return false;
+}
+
+function needsBareAlias(refs, base, noExt) {
+  return !base.includes('/') && (refs.targets.has(base) || (Boolean(noExt) && refs.targets.has(noExt)));
 }
 
 function toZeroCopyUint8Array(value) {
@@ -65,7 +134,8 @@ class SharedBusyTexHost {
     this._activeInit = null;
     this.readyPromise = null;
     this.ready = false;
-    this.queue = Promise.resolve();
+    this._jobQueue = [];
+    this._draining = false;
     this.nextId = 1;
     this.pending = new Map();
     this.bridgeCache = new Map();
@@ -289,6 +359,7 @@ class SharedBusyTexHost {
     const isCurrent = typeof options.isCurrent === 'function' ? options.isCurrent : () => true;
     const driver = driverName === 'lualatex' ? 'luahbtex_bibtex8' : 'xetex_bibtex8_dvipdfmx';
     const timeoutMs = Number(options.timeoutMs) || (driverName === 'lualatex' ? 60000 : 45000);
+    const priority = options.priority === 'low' ? 1 : 0;
 
     const run = async () => {
       if (!isCurrent()) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
@@ -323,6 +394,9 @@ class SharedBusyTexHost {
       const files = [{ path: 'main.tex', contents: text }];
       const mountedKeys = new Set(['main.tex']);
       const decoder = new TextDecoder('utf-8');
+      const attachmentEntries = [];
+      const canonicalBytesByPath = new Map();
+      const texSources = [text];
 
       if (options.files && typeof options.files === 'object') {
         for (const [relPath, rawBytes] of Object.entries(options.files)) {
@@ -331,13 +405,27 @@ class SharedBusyTexHost {
           if (!clean || clean.includes('..') || !u8) continue;
           files.push({ path: clean, contents: u8 });
           mountedKeys.add(clean);
+          canonicalBytesByPath.set(clean, u8);
           if (clean.startsWith('attachments/')) {
             const base = clean.slice('attachments/'.length);
-            if (text.includes('figures/' + base) && !mountedKeys.has('figures/' + base)) {
-              files.push({ path: 'figures/' + base, contents: u8 });
-              mountedKeys.add('figures/' + base);
+            if (base) {
+              const strippedExt = base.replace(/\.(?:png|jpe?g|pdf)$/i, '');
+              attachmentEntries.push({ base, noExt: strippedExt !== base ? strippedExt : '', u8 });
             }
           }
+        }
+      }
+
+      if (options.fileAliases && typeof options.fileAliases === 'object') {
+        let aliasCount = 0;
+        for (const [alias, target] of Object.entries(options.fileAliases)) {
+          if (aliasCount >= 400) break;
+          if (!validCompileAliasPath(alias) || mountedKeys.has(alias)) continue;
+          const u8 = canonicalBytesByPath.get(target);
+          if (!u8) continue;
+          files.push({ path: alias, contents: u8 });
+          mountedKeys.add(alias);
+          aliasCount++;
         }
       }
 
@@ -349,15 +437,35 @@ class SharedBusyTexHost {
           const u8 = toUint8Array(res?.bytes ?? res?.base64);
           if (!u8) continue;
           if (/\.bib$/i.test(mountPath)) hasBibFile = true;
-          files.push({
-            path: mountPath,
-            contents: TEXT_RESOURCE_EXT.test(mountPath) ? decoder.decode(u8) : u8,
-          });
+          if (TEXT_RESOURCE_EXT.test(mountPath)) {
+            const decoded = decoder.decode(u8);
+            files.push({ path: mountPath, contents: decoded });
+            if (SCAN_TEX_EXT.test(mountPath)) texSources.push(decoded);
+          } else {
+            files.push({ path: mountPath, contents: u8 });
+          }
           mountedKeys.add(mountPath);
         }
       }
 
-      const addons = await this._extractBridgedAddons(text, mountedKeys);
+      const combinedTexSource = texSources.length > 1 ? texSources.join('\n') : text;
+      const uncommentedAllTex = stripTexLineComments(combinedTexSource);
+      if (attachmentEntries.length) {
+        const graphicRefs = collectGraphicReferences(uncommentedAllTex);
+        for (const { base, noExt, u8 } of attachmentEntries) {
+          const figAlias = 'figures/' + base;
+          if (!mountedKeys.has(figAlias) && needsFiguresAlias(uncommentedAllTex, graphicRefs, base, noExt)) {
+            files.push({ path: figAlias, contents: u8 });
+            mountedKeys.add(figAlias);
+          }
+          if (!mountedKeys.has(base) && needsBareAlias(graphicRefs, base, noExt)) {
+            files.push({ path: base, contents: u8 });
+            mountedKeys.add(base);
+          }
+        }
+      }
+
+      const addons = await this._extractBridgedAddons(combinedTexSource, mountedKeys);
       if (!isCurrent() || !this.worker || this.worker !== worker || this.workerGen !== gen) {
         return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
       }
@@ -370,6 +478,12 @@ class SharedBusyTexHost {
 
       const id = this.nextId++;
       const startedAt = Date.now();
+      const incrementalKey = typeof options.incrementalKey === 'string' && options.incrementalKey.length <= 4096 ? options.incrementalKey : '';
+      const seedToken = typeof options.seedToken === 'string' ? options.seedToken : '';
+      const adaptive = options.adaptive !== false;
+      const retainAuxiliary = Boolean(incrementalKey || options.retainAuxiliary === true);
+      const preambleText = typeof options.preamble === 'string' ? options.preamble : text.split('\\begin{document}')[0];
+      const { assetsSignature, inputSignature } = computeBusyTexSignatures(files, preambleText);
       const response = await new Promise(resolve => {
         const timer = setTimeout(() => {
           this.pending.delete(id);
@@ -395,6 +509,12 @@ class SharedBusyTexHost {
             mainTexPath: 'main.tex',
             driver,
             bibtex: hasBibFile ? null : false,
+            adaptive,
+            incrementalKey,
+            inputSignature,
+            assetsSignature,
+            seedToken,
+            retainAuxiliary,
           });
         } catch (postErr) {
           clearTimeout(timer);
@@ -416,13 +536,37 @@ class SharedBusyTexHost {
         positions: String(response?.positions || ''),
         log: String(response?.log || ''),
         status: Number.isInteger(response?.status) ? response.status : (pdf ? 0 : 1),
-        metrics: { engine: driverName, elapsedMs: Date.now() - startedAt },
+        ...(response?.auxiliaryToken ? { auxiliaryToken: response.auxiliaryToken } : {}),
+        metrics: { ...(response?.metrics || {}), engine: driverName, elapsedMs: Date.now() - startedAt },
       };
     };
 
-    const next = this.queue.then(run, run);
-    this.queue = next.then(() => {}, () => {});
-    return next;
+    return new Promise(resolve => {
+      const entry = { priority, run, resolve };
+      // Priority 0 (real document compiles) preempts priority 1 (background navigation).
+      if (priority === 0) {
+        const lowIdx = this._jobQueue.findIndex(item => item.priority > 0);
+        if (lowIdx >= 0) this._jobQueue.splice(lowIdx, 0, entry);
+        else this._jobQueue.push(entry);
+      } else {
+        this._jobQueue.push(entry);
+      }
+      this._drainQueue();
+    });
+  }
+
+  _drainQueue() {
+    if (this._draining) return;
+    const next = this._jobQueue.shift();
+    if (!next) return;
+    this._draining = true;
+    next.run().then(
+      result => { next.resolve(result); },
+      error => { next.resolve({ pdf: null, aux: '', positions: '', log: error?.message || String(error), status: -254 }); }
+    ).finally(() => {
+      this._draining = false;
+      this._drainQueue();
+    });
   }
 }
 

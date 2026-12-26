@@ -19,7 +19,7 @@ INTERNAL_PUBLISHER_GUIDE_RE = re.compile(
 )
 
 project = Path(__file__).resolve().parents[1]
-version = json.loads((project / 'package.json').read_text())['version']
+version = json.loads((project / 'package.json').read_text(encoding='utf-8'))['version']
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, default=project.parent / 'release' / f'AxiomaTeX-Source-{version}.zip')
 args = parser.parse_args()
@@ -73,12 +73,12 @@ with zipfile.ZipFile(destination) as archive:
     bad = archive.testzip()
     if bad:
         raise RuntimeError(f'Archive CRC check failed: {bad}')
-    frozen = json.loads((project / 'tests/frozen-production-source.json').read_text())
+    frozen = json.loads((project / 'tests/frozen-production-source.json').read_text(encoding='utf-8'))
     for name, checksum in frozen.items():
         with archive.open(f'{root}/{name}') as stream:
             if hashlib.file_digest(stream, 'sha256').hexdigest() != checksum:
                 raise RuntimeError(f'Source archive differs from the built production source: {name}')
-    build_inputs = json.loads((project / 'tests/frozen-build-inputs.json').read_text())
+    build_inputs = json.loads((project / 'tests/frozen-build-inputs.json').read_text(encoding='utf-8'))
     for name, checksum in build_inputs.items():
         with archive.open(f'{root}/{name}') as stream:
             if hashlib.file_digest(stream, 'sha256').hexdigest() != checksum:

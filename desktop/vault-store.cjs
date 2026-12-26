@@ -201,6 +201,24 @@ function collectDiskEmbedAttachments(rawSource, data) {
       }
     }
   }
+  const renderProjects = data?.settings?.renderProjects;
+  if (renderProjects && typeof renderProjects === 'object' && !Array.isArray(renderProjects)) {
+    for (const proj of Object.values(renderProjects)) {
+      if (!proj || typeof proj !== 'object') continue;
+      if (Array.isArray(proj.attachments)) {
+        for (const rel of proj.attachments) if (validRel(rel)) paths.add(rel);
+      }
+      const pf = proj.fileTree?.fileFolders;
+      if (pf && typeof pf === 'object') {
+        for (const k of Object.keys(pf)) {
+          if (k.startsWith('attachment:')) {
+            const rel = k.slice(11);
+            if (validRel(rel)) paths.add(rel);
+          }
+        }
+      }
+    }
+  }
   const drawingMap = data?.settings?.drawingAttachments;
   if (drawingMap && typeof drawingMap === 'object') {
     for (const rel of Object.keys(drawingMap)) if (validRel(rel)) paths.add(rel);
@@ -232,11 +250,13 @@ function formatManagedNoteTex(note, data = {}) {
     const doc = core.extractDocumentBody(rawSource);
     if (!doc.isFullDocument || doc.preamble.length >= rawSource.length || !notePreamble.trim()) return rawSource;
     const idx = doc.preamble.length;
+    const docPrefix = rawSource.slice(0, idx).replace(/\s*$/, '');
     const bodySegment = rawSource.slice(idx);
+    const hashTarget = docPrefix + '\n' + bodySegment;
     const assembleFull = includeRaw => {
-      const markerLine = includeRaw ? encodeRawSourceMarker(bodySegment, rawSource, {force: true}) : '';
+      const markerLine = includeRaw ? encodeRawSourceMarker(hashTarget, rawSource, {force: true}) : '';
       return [
-        rawSource.slice(0, idx).replace(/\s*$/, ''),
+        docPrefix,
         PREAMBLE_BEGIN_MARKER,
         notePreamble,
         PREAMBLE_END_MARKER,
@@ -276,7 +296,7 @@ function formatManagedNoteTex(note, data = {}) {
     : null;
   const titleText = String(note?.title || '').trim();
   const identityPreamble = identityForExport
-    ? docIdentity.documentIdentityPreamble(identityForExport, {title: titleText, paperColor: effectivePdfAppearance.paperColor})
+    ? docIdentity.documentIdentityPreamble(identityForExport, {title: titleText, paperColor: effectivePdfAppearance.paperColor, compiler: compilerId})
     : '';
   const plainTitleHeader = !titleText || titleSize === 'none'
     ? []
@@ -436,23 +456,45 @@ function unwrapManagedNoteTex(diskText) {
   else if (body.endsWith('\n')) body = body.slice(0, -1);
 
   const headerSlice = text.slice(bodySearchFrom, bodyBegin);
+  const isFullDocManaged = /^\s*\\begin\s*\{document\}/.test(body) && hasPreambleBlock && preBegin > 0 && !/\\begin\s*\{document\}/.test(headerSlice);
+  const diskPrefix = isFullDocManaged ? text.slice(0, preBegin).replace(/\s*$/, '') : '';
+  const fullCandidate = isFullDocManaged ? diskPrefix + '\n' + body : body;
+  const fullCandidateHash = hash(fullCandidate);
+  const bodyHash = isFullDocManaged ? hash(body) : fullCandidateHash;
+  const matchesLegacyFullDocPrefix = restored => {
+    const {core} = texHelpers();
+    if (!core.hasDocumentClass(restored)) return false;
+    const doc = core.extractDocumentBody(restored);
+    return doc.isFullDocument && doc.preamble.length < restored.length &&
+      restored.slice(0, doc.preamble.length).replace(/\s*$/, '') === diskPrefix;
+  };
+  const tryRestoreMarker = (expectedHash, decode) => {
+    if (fullCandidateHash === expectedHash) {
+      try {
+        return {source: decode(), ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
+      } catch {}
+    } else if (isFullDocManaged && bodyHash === expectedHash) {
+      try {
+        const restored = decode();
+        if (matchesLegacyFullDocPrefix(restored)) {
+          return {source: restored, ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
+        }
+      } catch {}
+    }
+    return null;
+  };
   const rawMatch = /^% axiom-raw-source-sha256: ([a-f0-9]{64}) ([A-Za-z0-9+/=]+)$/m.exec(headerSlice);
-  if (rawMatch && hash(body) === rawMatch[1]) {
-    try {
-      const restored = Buffer.from(rawMatch[2], 'base64').toString('utf8');
-      return {source: restored, ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
-    } catch {}
+  if (rawMatch) {
+    const restored = tryRestoreMarker(rawMatch[1], () => Buffer.from(rawMatch[2], 'base64').toString('utf8'));
+    if (restored) return restored;
   }
   const gzMatch = /^% axiom-raw-source-gz-sha256: ([a-f0-9]{64}) ([A-Za-z0-9+/=]+)$/m.exec(headerSlice);
-  if (gzMatch && gzMatch[2].length <= Math.ceil(MAX_MANAGED_TEX_BYTES * 4 / 3) + 8 && hash(body) === gzMatch[1]) {
-    try {
-      const restored = zlib.gunzipSync(Buffer.from(gzMatch[2], 'base64'), {maxOutputLength: MAX_NOTE}).toString('utf8');
-      return {source: restored, ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
-    } catch {}
+  if (gzMatch && gzMatch[2].length <= Math.ceil(MAX_MANAGED_TEX_BYTES * 4 / 3) + 8) {
+    const restored = tryRestoreMarker(gzMatch[1], () => zlib.gunzipSync(Buffer.from(gzMatch[2], 'base64'), {maxOutputLength: MAX_NOTE}).toString('utf8'));
+    if (restored) return restored;
   }
-  if (/^\s*\\begin\s*\{document\}/.test(body) && preBegin > 0) {
-    const prefix = text.slice(0, preBegin).replace(/\s*$/, '');
-    return {source: prefix + '\n' + body, ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
+  if (isFullDocManaged) {
+    return {source: fullCandidate, ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
   }
   return {source: body, ...(preamble !== undefined ? {preamble} : {}), unwrapped: true};
 }
@@ -937,7 +979,13 @@ class VaultStore {
         const rawDiskText = bytes.toString('utf8');
         const unwrapped = file.managed ? unwrapManagedNoteTex(rawDiskText) : {source: rawDiskText};
         note.source = unwrapped.source;
-        if (unwrapped.preamble !== undefined) note.preamble = unwrapped.preamble;
+        if (unwrapped.preamble !== undefined) {
+          const inheritedVaultPreamble = typeof this.state.data?.settings?.preamble === 'string' ? this.state.data.settings.preamble : '';
+          const wasInheriting = note.kind !== 'render' && note.preamble === undefined;
+          if (!wasInheriting || unwrapped.preamble !== inheritedVaultPreamble) {
+            note.preamble = unwrapped.preamble;
+          }
+        }
         note.updatedAt = new Date(mtimeMs).toISOString();
         file.hash = diskHash; this.lastError = 'External note changes were loaded from the vault folder.';
       }
@@ -1238,13 +1286,15 @@ class VaultStore {
       }
       atomicWrite(root, '.axiom/state.json', stateBytes);
       if (this.diskHash('.axiom/state.json', 2 * MAX_VAULT) !== expectedStateHash) throw new Error('The vault metadata changed while saving. Reload it before saving again.');
-      this.stateHash = expectedStateHash; this.validStateBytes = this.diskFiles.get('.axiom/state.json').bytes;
+      this.stateHash = expectedStateHash;
+      const nextValidStateBytes = this.diskFiles.get('.axiom/state.json').bytes;
       if (this.active.legacy) {
         if (this.validLegacyBytes) atomicWrite(root, 'vault.backup.json', this.validLegacyBytes);
         atomicWrite(root, 'vault.json', persistedRaw);
         if (this.diskHash('vault.json') !== expectedLegacyHash) throw new Error('The legacy vault changed while saving. Reload it before saving again.');
         this.legacyHash = expectedLegacyHash; this.validLegacyBytes = this.diskFiles.get('vault.json').bytes;
       }
+      this.validStateBytes = nextValidStateBytes;
       const priorData=this.state.data;this.state = next; this.virginLegacy = false; this.lastError = '';this.committedRaw=persistedRaw;
       for (const plan of plans) cacheManagedRender(plan.path, plan.hash, plan.source);
       this.recordActivity(this.active.id);
@@ -1256,21 +1306,49 @@ class VaultStore {
     } catch (error) { this.committedRaw=null;this.validatedSources=null;this.lastError = error.message; return false; }
   }
 
+  readAttachmentManifest(root) {
+    const full = containedPath(root, '.axiom/attachment-index.json');
+    if (!fs.existsSync(full)) return {};
+    let value;
+    try {
+      value = JSON.parse(readBounded(full, 1024 * 1024).toString('utf8'));
+    } catch {
+      throw new Error('The attachment ownership index is unreadable or corrupt. Repair or recover it before modifying attachments.');
+    }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      throw new Error('The attachment ownership index is invalid. Existing attachments were preserved.');
+    }
+    return value;
+  }
+
   importAttachment({vaultToken, name, base64}) {
     this.assertToken(vaultToken);
     const image = imageData(base64), root = this.active.path;
+    const manifest = this.readAttachmentManifest(root);
     containedPath(root, 'attachments', {createParents: true, directory: true});
     const stem = safeStem(path.basename(String(name || 'image'), path.extname(String(name || ''))));
     const relative = this.uniquePath(stem, image.extension, 'attachments/');
     // Exclusive creation prevents replacement even if another process adds an
     // attachment after filename selection.
     const full = containedPath(root, relative, {createParents: true});
+    let written = false;
     const fd = fs.openSync(full, 'wx', 0o600);
-    try { fs.writeFileSync(fd, image.bytes); fsyncSafeSync(fd); } finally { fs.closeSync(fd); }
-    let manifest = {};
-    try { const value=JSON.parse(readBounded(containedPath(root,'.axiom/attachment-index.json'),1024*1024).toString('utf8'));if(value&&typeof value==='object'&&!Array.isArray(value))manifest=value; } catch {}
-    manifest[relative] = {hash: hash(image.bytes)};
-    atomicWrite(root,'.axiom/attachment-index.json',JSON.stringify(manifest,null,2));
+    try {
+      fs.writeFileSync(fd, image.bytes);
+      fsyncSafeSync(fd);
+      written = true;
+    } finally {
+      fs.closeSync(fd);
+      if (!written) { try { unlinkWithRetrySync(full); } catch {} }
+    }
+    const digest = hash(image.bytes);
+    manifest[relative] = {hash: digest};
+    try {
+      atomicWrite(root, '.axiom/attachment-index.json', JSON.stringify(manifest, null, 2));
+    } catch (error) {
+      try { if (fs.existsSync(full) && hash(fs.readFileSync(full)) === digest) unlinkWithRetrySync(full); } catch {}
+      throw error;
+    }
     return {ok: true, path: relative, name: path.basename(relative), mime: image.mime, base64: image.bytes.toString('base64'), width: image.width, height: image.height};
   }
 
@@ -1334,16 +1412,25 @@ class VaultStore {
     if (this.recoveryRequired) throw new Error('Recover or export this vault before deleting its managed files.');
     if (this.diskHash('.axiom/state.json',2*MAX_VAULT)!==this.stateHash || (this.active.legacy&&this.diskHash('vault.json')!==this.legacyHash)) throw new Error('The vault changed in another application. Reload it before deleting.');
     const root=this.active.path,files=new Map();let bytes=0,managedNoteFiles=0,attachmentCount=0,projectFileCount=0,pdfDocumentCount=0;
+    const fileKey=value=>{const normalized=String(value).replace(/\\/g,'/');return process.platform==='win32'?normalized.toLowerCase():normalized;};
     const add=(relative,{expected,kind='metadata',limit=2*MAX_VAULT}={})=>{
-      const full=containedPath(root,relative);if(!fs.existsSync(full)||files.has(relative))return;
+      const key=fileKey(relative),full=containedPath(root,relative);if(!fs.existsSync(full))return;
+      if(files.has(key)){
+        if(expected&&files.get(key).hash!==expected)throw new Error('A vault file changed outside Axiom. Reload the vault before deleting it.');
+        return;
+      }
       const content=readBounded(full,limit),digest=hash(content);
       if(expected&&digest!==expected)throw new Error('A vault file changed outside Axiom. Reload the vault before deleting it.');
       bytes+=content.length;if(bytes>MAX_DELETION_BACKUP_BYTES)throw new Error('This vault is too large for automatic deletion. Copy the vault folder as a backup and manage its files in Windows Explorer.');
-      files.set(relative,{path:relative,hash:digest,bytes:content.length,kind});if(kind==='note')managedNoteFiles++;if(kind==='attachment')attachmentCount++;if(kind==='project')projectFileCount++;
+      files.set(key,{path:relative,hash:digest,bytes:content.length,kind});if(kind==='note')managedNoteFiles++;if(kind==='attachment')attachmentCount++;if(kind==='project')projectFileCount++;
     };
-    for(const file of Object.values(this.state.files))if(file.managed&&!file.missing)add(file.path,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES});
+    const activeFileKeys=new Set();
+    for(const file of Object.values(this.state.files)){
+      if(!file.missing&&file.path)activeFileKeys.add(fileKey(file.path));
+      if(file.managed&&!file.missing)add(file.path,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES});
+    }
     const retired=this.state.retiredManaged;
-    if(retired&&typeof retired==='object'&&!Array.isArray(retired))for(const [relative,file] of Object.entries(retired))if(safeRelative(relative)&&/\.tex$/i.test(relative)&&file&&/^[a-f0-9]{64}$/.test(file.hash))add(relative,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES});
+    if(retired&&typeof retired==='object'&&!Array.isArray(retired))for(const [relative,file] of Object.entries(retired))if(safeRelative(relative)&&/\.tex$/i.test(relative)&&file&&/^[a-f0-9]{64}$/.test(file.hash)&&!activeFileKeys.has(fileKey(relative)))add(relative,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES});
     const noteIds=new Set([...Object.keys(this.state.files),...Object.values(retired||{}).map(value=>value?.id).filter(value=>typeof value==='string')]);
     for(const id of noteIds)add('.axiom/backups/'+hash(id).slice(0,24)+'.tex',{limit:MAX_MANAGED_TEX_BYTES});
     let manifest={};try { manifest=JSON.parse(readBounded(containedPath(root,'.axiom/attachment-index.json'),1024*1024).toString('utf8')); } catch {}
@@ -1456,19 +1543,22 @@ class VaultStore {
     this.assertToken(vaultToken);
     if (!Array.isArray(paths) || paths.length > 300) throw new Error('Too many attachments were requested.');
     const root = this.active.path;
-    let manifest = {};
-    try {
-      const value = JSON.parse(readBounded(containedPath(root, '.axiom/attachment-index.json'), 1024 * 1024).toString('utf8'));
-      if (value && typeof value === 'object' && !Array.isArray(value)) manifest = value;
-    } catch {}
+    const manifest = this.readAttachmentManifest(root);
     let removed = 0, manifestChanged = false;
     for (const relative of [...new Set(paths)]) {
       if (!safeRelative(relative) || !/^attachments\/[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpe?g)$/i.test(relative)) continue;
       if (!Object.prototype.hasOwnProperty.call(manifest, relative)) continue;
+      const expectedHash = typeof manifest[relative]?.hash === 'string' && /^[a-f0-9]{64}$/i.test(manifest[relative].hash)
+        ? manifest[relative].hash.toLowerCase()
+        : null;
+      if (!expectedHash) continue;
       try {
         const full = containedPath(root, relative);
         const stat = fs.lstatSync(full);
-        if (stat.isFile() && !stat.isSymbolicLink()) { unlinkWithRetrySync(full); removed++; }
+        if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 20 * 1024 * 1024) continue;
+        if (hash(fs.readFileSync(full)) !== expectedHash) continue;
+        unlinkWithRetrySync(full);
+        removed++;
       } catch (error) {
         if (error?.code !== 'ENOENT') throw error;
       }
@@ -1520,7 +1610,56 @@ class VaultStore {
     // are copied beside it so the exported .tex is a portable document.
     containedPath(root, filename);
     const pattern = texAttachmentPattern();
+    const generalGraphicsPattern = () => /\\includegraphics\s*\*?\s*(?:(?:<[^<>{}\r\n]*>|\[[^\]]*\])\s*){0,3}\{([^{}\r\n]+)\}/gi;
+    const renderFolderLookup = new Map();
+    const indexRenderTree = (tree, extraAttachments = []) => {
+      if (!tree || typeof tree !== 'object') return;
+      const folderMap = tree.fileFolders && typeof tree.fileFolders === 'object' ? tree.fileFolders : {};
+      const displayNames = tree.attachmentDisplayNames && typeof tree.attachmentDisplayNames === 'object' ? tree.attachmentDisplayNames : {};
+      const seenCanon = new Set();
+      const indexEntry = (canonical, folderVal) => {
+        if (seenCanon.has(canonical)) return;
+        if (!safeRelative(canonical) || !/^attachments\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g)$/i.test(canonical)) return;
+        seenCanon.add(canonical);
+        const folder = typeof folderVal === 'string' ? folderVal.trim().replace(/^\/+|\/+$/g, '') : '';
+        const diskBase = canonical.slice(12);
+        const disp = typeof displayNames[canonical] === 'string' && displayNames[canonical].trim() ? displayNames[canonical].trim() : diskBase;
+        for (const baseName of new Set([diskBase, disp])) {
+          const fullAlias = folder ? `${folder}/${baseName}` : baseName;
+          const noExt = fullAlias.replace(/\.(?:png|jpe?g)$/i, '');
+          if (!renderFolderLookup.has(fullAlias.toLowerCase())) renderFolderLookup.set(fullAlias.toLowerCase(), canonical);
+          if (!renderFolderLookup.has(noExt.toLowerCase())) renderFolderLookup.set(noExt.toLowerCase(), canonical);
+        }
+      };
+      for (const [key, folderVal] of Object.entries(folderMap)) {
+        if (!key.startsWith('attachment:')) continue;
+        indexEntry(key.slice(11), folderVal);
+      }
+      for (const canonical of Array.isArray(extraAttachments) ? extraAttachments : []) {
+        if (typeof canonical === 'string') indexEntry(canonical, 'figures');
+      }
+    };
+    const renderProjects = this.state.data?.settings?.renderProjects;
+    const strippedSource = source.replace(/^\s*%\s*!TEX\s+program\s*=[^\r\n]*\r?\n/i, '');
+    const matchingRenderNote = (Array.isArray(this.state.data?.notes) ? this.state.data.notes : []).find(
+      n => n && n.kind === 'render' && typeof n.renderProjectId === 'string' && n.renderProjectId && (n.source === source || n.source === strippedSource)
+    ) || (Array.isArray(this.state.data?.notes) ? this.state.data.notes : []).find(
+      n => n && n.kind === 'render' && n.id === this.state.data?.settings?.renderActiveId && typeof n.renderProjectId === 'string' && n.renderProjectId
+    );
+    const primaryProjectId = matchingRenderNote?.renderProjectId || '';
+    if (primaryProjectId && renderProjects && typeof renderProjects === 'object' && renderProjects[primaryProjectId]) {
+      const primaryProj = renderProjects[primaryProjectId];
+      indexRenderTree(primaryProj.fileTree, primaryProj.attachments);
+    }
+    indexRenderTree(this.state.data?.settings?.renderFileTree);
+    if (renderProjects && typeof renderProjects === 'object' && !Array.isArray(renderProjects)) {
+      for (const [pid, proj] of Object.entries(renderProjects)) {
+        if (pid === primaryProjectId || !proj || typeof proj !== 'object') continue;
+        indexRenderTree(proj.fileTree, proj.attachments);
+      }
+    }
     const rawRefs = [...new Set([...source.matchAll(pattern)].map(match => match[1]))];
+    const extraRefs = [...new Set([...source.matchAll(generalGraphicsPattern())].map(match => match[1]))];
     const rawToCanonical = new Map(), rasterCanonicals = new Set();
     for (const rawRef of rawRefs) {
       const cleaned = rawRef.replace(/^\.\/+/, '');
@@ -1529,7 +1668,7 @@ class VaultStore {
         continue;
       }
       if (/^figures\//i.test(cleaned)) {
-        const canonical = 'attachments/' + cleaned.slice(8);
+        const canonical = renderFolderLookup.get(cleaned.toLowerCase()) || ('attachments/' + cleaned.slice(8));
         if (safeRelative(canonical)) {
           try {
             const existing = containedPath(this.active.path, canonical);
@@ -1543,6 +1682,21 @@ class VaultStore {
       }
       rawToCanonical.set(rawRef, cleaned);
       rasterCanonicals.add(cleaned);
+    }
+    if (renderFolderLookup.size) {
+      for (const rawRef of extraRefs) {
+        if (rawToCanonical.has(rawRef)) continue;
+        const unquoted = rawRef.trim().replace(/^"+|"+$/g, '').replace(/^\.\/+/, '');
+        const canonical = renderFolderLookup.get(unquoted.toLowerCase());
+        if (!canonical) continue;
+        try {
+          const existing = containedPath(this.active.path, canonical);
+          if (fs.existsSync(existing)) {
+            rawToCanonical.set(rawRef, canonical);
+            rasterCanonicals.add(canonical);
+          }
+        } catch {}
+      }
     }
     const files = [...this.readAttachments({vaultToken: token, paths: [...rasterCanonicals]}).files, ...managed];
     const canonicalRemap = new Map(), copies = [], reserved = new Set();
@@ -1565,7 +1719,7 @@ class VaultStore {
       const chosen = canonicalRemap.get(canonical);
       if (chosen) remap.set(rawRef, chosen);
     }
-    const output = source.replace(pattern, (whole, relative) => whole.replace(relative, remap.get(relative) || relative));
+    const output = source.replace(generalGraphicsPattern(), (whole, relative) => remap.has(relative) ? whole.replace(relative, remap.get(relative)) : whole);
     return {root, filename, copies, output, attachmentCount: files.length};
   }
 

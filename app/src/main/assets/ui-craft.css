@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AxiomaTeX UI Craft & Presentation Polish Layer (v1.21.2)
+   AxiomaTeX UI Craft & Presentation Polish Layer (v1.22.0)
    Strictly presentation-layer only: derives every hairline, hover/press wash,
    focus ring, and scrollbar thumb dynamically from existing theme CSS tokens
    without altering any base theme palette, syntax highlight color, or feature.
@@ -932,6 +932,11 @@ html:root body .modular-workspace .workspace-pane .pane-body .formula-tools butt
   color: var(--teal);
 }
 
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools button[data-language-open][data-language-state="issues"],
+html:root body .modular-workspace .workspace-pane .pane-body .formula-tools button[data-language-open][data-language-state="issues"]:hover:not(:disabled) {
+  border-color: var(--language-issues-border, var(--error-ink));
+}
+
 html:root body .modular-workspace .workspace-pane .pane-body .formula-tools .editor-tool-buttons {
   display: inline-flex;
   align-items: center;
@@ -1708,15 +1713,6 @@ html:root body .minimized-panes {
   font-size: calc(10.5px * var(--ui-scale, 1));
 }
 
-html:root body .minimized-panes .minimized-label {
-  font-size: calc(9.5px * var(--ui-scale, 1));
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.72;
-  margin-right: 2px;
-}
-
 html:root body .minimized-panes button {
   min-height: 22px;
   height: auto;
@@ -1785,7 +1781,7 @@ html:root body .modular-workspace .workspace-pane .workspace-pane-toolbar .pane-
 }
 
 .workspace-menu {
-  top: 42px;
+  top: var(--workspace-menu-top, 42px);
   right: 12px;
   padding: 10px;
   gap: 6px;

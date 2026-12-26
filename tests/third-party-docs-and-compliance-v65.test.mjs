@@ -171,7 +171,7 @@ test('65.3: README, SUPPORT, ENHANCEMENTS-GUIDE, RELEASE-1.21, TEX-ENGINE, TEX-P
   assert.match(pkgNotice, /desktop\/tex-engines\.cjs/);
   assert.match(texEngine, /pplib/);
   assert.match(texEngine, /fflate/);
-  assert.match(validation, /v33`–`v6[56]/);
+  assert.match(validation, /v33`–`v(?:6[5-9]|[7-9]\d|\d{3,})/);
   assert.doesNotMatch(validation, /TeXyoN[^|\n]*Poppler/i, 'VALIDATION.md must not list Poppler under TeXyoN');
 
   // Zero competitor trademarks across all docs

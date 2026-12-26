@@ -35,6 +35,7 @@ The following names, logos, identifiers, and brand assets (collectively, the **"
    - Any confusingly similar variations, misspellings, or compound names implying official affiliation (such as *"AxiomaTeX Pro"*, *"AxiomaTeX Plus"*, *"AxiomaTeX Official"*, or *"SertackerTex Studio"*).
 2. **Logos, Application Icons & Store Artwork** (also governed by [`BRANDING-LICENSE.txt`](BRANDING-LICENSE.txt)):
    - `desktop/icon.ico`, `desktop/icon.png`, `desktop/icon.svg`
+   - `app/src/main/assets/brand-icon.svg`, `app/src/main/assets/brand-icon.png` (shipped in-app topbar marks)
    - All Microsoft Store tile assets in `desktop/appx/` (`StoreLogo.png`, `Square44x44Logo.png`, `Square150x150Logo.png`, `Wide310x150Logo.png`, `LargeTile.png`)
    - Official Store promotional artwork, Box Art, Poster Art, and official marketing screenshots.
 3. **Official Package & Platform Identities:**
@@ -52,7 +53,7 @@ Without explicit prior written authorization from **Juan Samuel A. Ordonio**, yo
 
 1. **Distribute or Sell Unofficial Binaries Under the AxiomaTeX Brand:** Compile, package, upload, host, distribute, or sell any **modified or unmodified** executable, installer (`.exe`, `.msi`), Store package (`.appx`, `.msix`), portable archive, or web/cloud service using the **AxiomaTeX** or **SertackerTex** names, logos, icons, or Store identities—whether on the Microsoft Store, Steam, Apple App Store, Mac App Store, Google Play, Polar.sh, Gumroad, itch.io, GitHub Releases, or any other storefront or download site.
 2. **Impersonate Official Releases or Imply Endorsement:** Publish listings, websites, domains, social-media accounts, or advertisements that could reasonably confuse users into believing an unofficial build, fork, plugin, or service is built, verified, endorsed, or supported by Juan Samuel A. Ordonio or SertackerTex.
-3. **Reuse Official Brand Assets in Third-Party Products:** Include `desktop/icon.*`, `desktop/appx/*`, or official Store artwork inside any redistributed third-party software package or listing.
+3. **Reuse Official Brand Assets in Third-Party Products:** Include `desktop/icon.*`, `app/src/main/assets/brand-icon.*`, `desktop/appx/*`, or official Store artwork inside any redistributed third-party software package or listing.
 4. **Register Conflicting Marks or Domains:** Register trademarks, company names, package IDs, or domain names incorporating `AxiomaTeX` or `SertackerTex`.
 
 ---
@@ -62,7 +63,7 @@ Without explicit prior written authorization from **Juan Samuel A. Ordonio**, yo
 If you exercise your rights under **GNU AGPL-3.0** to build and redistribute a fork or unofficial version of the software, you **must** complete **every** item below before distributing binaries or publishing a store listing:
 
 - [ ] **Change Product Name:** Replace `"productName": "AxiomaTeX"`, `"name": "axiomatex"`, window titles, shortcuts, and visible UI/About titles with your own completely distinct brand name that does not include *"AxiomaTeX"*, *"SertackerTex"*, or *"Axiom Notes"*.
-- [ ] **Replace All Icons & Artwork:** Replace `desktop/icon.ico`, `desktop/icon.png`, `desktop/icon.svg`, every PNG inside `desktop/appx/`, and all Store screenshots/artwork with your own original graphics.
+- [ ] **Replace All Icons & Artwork:** Replace `desktop/icon.ico`, `desktop/icon.png`, `desktop/icon.svg`, `app/src/main/assets/brand-icon.svg`, `app/src/main/assets/brand-icon.png`, every PNG inside `desktop/appx/`, and all Store screenshots/artwork with your own original graphics.
 - [ ] **Change All Package & Upgrade Identifiers:** Replace `build.appId` (`org.axiomnotes.app`), `build.nsis.guid` (`79b3cda7-901e-5580-9e51-a30b0a0bf17c`), `build.appx.identityName` (`SertackerTex.AxiomaTeX`), `build.appx.publisher`, `build.appx.publisherDisplayName` (`SertackerTex`), and `%APPDATA%\Axiom Notes` profile isolation paths so your fork never overwrites or collides with official AxiomaTeX installations.
 - [ ] **Update Support & Privacy Contacts:** Replace `jaordonioaxiomatex@gmail.com` and `axiomatex-legal.github.io` with your own support contact and privacy policy so users know who operates your build.
 - [ ] **Satisfy All GNU AGPL-3.0 Obligations:** Retain all existing copyright notices (`Copyright (c) 2026 Juan Samuel A. Ordonio`), prominently mark your modifications and dates (`AGPL-3.0 §5(a)`), license your entire work under `GNU AGPL-3.0` (`AGPL-3.0 §5(c)`), display Appropriate Legal Notices (`AGPL-3.0 §5(d)`), and provide complete Corresponding Source (`AGPL-3.0 §6(d)` and `§13` if hosted over a network).

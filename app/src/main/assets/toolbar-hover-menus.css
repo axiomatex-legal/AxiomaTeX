@@ -65,11 +65,6 @@
   border-bottom: 1px solid var(--craft-hairline, var(--line));
   background: var(--paper);
 }
-.pane-body .note-header-row:has(.note-title-preview:not([hidden])) {
-  align-items: flex-start;
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
 .pane-body .note-header-row > .note-heading {
   flex: 1 1 160px;
   min-width: 0;
@@ -88,10 +83,6 @@
   padding: 1px 0;
   min-height: 24px;
   text-overflow: ellipsis;
-}
-.pane-body .note-header-row > .note-heading .note-title-preview {
-  padding: 2px 0 2px;
-  font-size: clamp(13.5px, 1.15vw, 16px);
 }
 .pane-body .note-header-row > .pane-toolbar {
   display: flex;

@@ -40,7 +40,7 @@ def sha(path):
 
 
 def production_manifest(project):
-    metadata = json.loads((project / 'package.json').read_text())
+    metadata = json.loads((project / 'package.json').read_text(encoding='utf-8'))
     records = {}
     for name in metadata['build']['files']:
         if name == 'app/src/main/assets/**/*':
@@ -64,7 +64,7 @@ def build_input_manifest(project):
     including the Windows ICO and the tools which prepare and verify the build.
     """
     project = Path(project).resolve()
-    metadata = json.loads((project / 'package.json').read_text())
+    metadata = json.loads((project / 'package.json').read_text(encoding='utf-8'))
     resources_name = metadata.get('build', {}).get('directories', {}).get('buildResources', 'build')
     if not isinstance(resources_name, str) or not resources_name:
         raise RuntimeError('Invalid configured build-resource directory')
@@ -112,7 +112,7 @@ def run_logged(command, cwd, env, log):
     with log.open('wb') as output:
         result = subprocess.run(command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT)
     if result.returncode:
-        print(log.read_text(errors='replace')[-24000:], flush=True)
+        print(log.read_text(encoding='utf-8', errors='replace')[-24000:], flush=True)
         raise RuntimeError(f'Command failed ({result.returncode}); log: {log}')
 
 
@@ -182,7 +182,7 @@ def main():
         env.update({'AXIOM_ELECTRON_DIST': str(electron), 'ELECTRON_BUILDER_NSIS_DIR': str(nsis),
                     'ELECTRON_BUILDER_NSIS_RESOURCES_DIR': str(nsis), 'ELECTRON_BUILDER_7ZIP_PATH': str(seven)})
         provenance = {'mode': 'official-distributions', 'electronArchiveSha256': sha(electron)}
-    version = json.loads((project / 'package.json').read_text())['version']
+    version = json.loads((project / 'package.json').read_text(encoding='utf-8'))['version']
     installer_name = f'AxiomaTeX-Setup-{version}-x64.exe'
     verify_frozen_inputs(PROJECT, project, frozen, frozen_build_inputs, 'before building')
     print(f'Building the frozen production source and build inputs in {work}', flush=True)
@@ -197,10 +197,10 @@ def main():
                project, env, evidence / 'windows-payload-extraction.log')
     run_logged(['node', 'tools/verify-windows-package.cjs', str(payload), str(unpacked_installer)], project, env,
                evidence / 'windows-package-verification-summary.json')
-    report = json.loads((evidence / 'windows-package-verification.json').read_text())
+    report = json.loads((evidence / 'windows-package-verification.json').read_text(encoding='utf-8'))
     verify_frozen_inputs(PROJECT, project, frozen, frozen_build_inputs,
                          'during build; the installer will not be released')
-    lock = json.loads((project / 'package-lock.json').read_text())
+    lock = json.loads((project / 'package-lock.json').read_text(encoding='utf-8'))
     provenance['npm'] = {'dependencySource': 'Project node_modules copied into the isolated build',
                          'packageLockSha256': sha(project / 'package-lock.json'),
                          'electronBuilder': {key: lock['packages']['node_modules/electron-builder'][key]
@@ -208,9 +208,9 @@ def main():
     provenance['windowsExecutionPerformed'] = False
     provenance['verifiedAt'] = report['verifiedAt']
     provenance.pop('environment', None)
-    (evidence / 'build-toolchain-integrity.json').write_text(json.dumps(provenance, indent=2) + '\n')
-    (evidence / 'frozen-production-source.json').write_text(json.dumps(frozen, indent=2) + '\n')
-    (evidence / 'frozen-build-inputs.json').write_text(json.dumps(frozen_build_inputs, indent=2) + '\n')
+    (evidence / 'build-toolchain-integrity.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
+    (evidence / 'frozen-production-source.json').write_text(json.dumps(frozen, indent=2) + '\n', encoding='utf-8')
+    (evidence / 'frozen-build-inputs.json').write_text(json.dumps(frozen_build_inputs, indent=2) + '\n', encoding='utf-8')
     args.output.mkdir(parents=True, exist_ok=True)
     destination = args.output.resolve() / installer_name
     shutil.copyfile(installer, destination)
@@ -219,7 +219,7 @@ def main():
         raise RuntimeError('Verified installer copy changed; do not release it')
     for file in evidence.iterdir():
         shutil.copyfile(file, PROJECT / 'tests' / file.name)
-    (PROJECT / 'INSTALLER-SHA256.txt').write_text(f'{verify_sha}  {installer_name}\n')
+    (PROJECT / 'INSTALLER-SHA256.txt').write_text(f'{verify_sha}  {installer_name}\n', encoding='utf-8')
     print(json.dumps({'installer': str(destination), 'bytes': destination.stat().st_size, 'sha256': verify_sha,
                        'matchedProductionFiles': report['matchedProductionFiles'],
                        'matchedBuildInputs': len(frozen_build_inputs),

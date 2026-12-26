@@ -434,7 +434,7 @@ test('Round 2 (3): Normal notes and Annotation notes support LaTeX in titles and
   const appSrc = fs.readFileSync(new URL('../app/src/main/assets/app.mjs', import.meta.url), 'utf8');
   assert.match(appSrc, /download-name-modal/);
   assert.match(appSrc, /promptDownloadFilename/);
-  assert.match(appSrc, /note-title-preview/);
+  assert.doesNotMatch(appSrc, /note-title-preview/);
 });
 
 test('Round 2 (4): Rendering speed and typing smoothness optimizations in Live and Source modes', () => {

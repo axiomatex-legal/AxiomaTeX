@@ -78,8 +78,9 @@ function commandAt(source,start,end,beamer=false) {
   if(!/[A-Za-z@]/.test(source[at]||''))return {name:source[at]||'',start,end:Math.min(end,at+1),groups:[]};
   while(at<end&&/[A-Za-z@]/.test(source[at]))at++;
   const name=source.slice(start+1,at);
-  if(source[at]==='*')at++;
+  if(at<end&&source[at]==='*')at++;
   const commandEnd=at,groups=[];
+  if(name==='verb')return {name,start,end:commandEnd,commandEnd,groups};
   // Known prose commands have fixed required-argument counts. A following
   // independent {...} group is content, not a replacement for their real
   // argument. Unknown macros keep the conservative generic contract below.
@@ -244,7 +245,7 @@ export function instrumentNavigation(value,{beamer=false,idOffset=0,preamble='',
       if(char==='\\') {
         const command=commandAt(source,at,last,beamer);
         if(command.name==='verb') {
-          let delimiter=command.commandEnd;if(source[delimiter]==='*')delimiter++;
+          const delimiter=command.commandEnd;
           const delimChar=delimiter<last?source[delimiter]:'';
           if(!delimChar||delimChar==='\n'||delimChar==='\r'){at=Math.min(last,delimiter+1);continue;}
           const lineEnd=source.indexOf('\n',delimiter+1),bound=lineEnd>=0&&lineEnd<last?lineEnd:last;

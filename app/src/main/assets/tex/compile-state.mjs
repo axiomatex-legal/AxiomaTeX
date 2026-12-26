@@ -24,7 +24,7 @@ export function bibliographyFingerprint(files) {
   return requested?parts.join('\n\n'):'';
 }
 export function requestsAnotherPass(log) {
-  return /Rerun to get (?:cross-references|citations|outlines)|Label\(s\) may have changed|Please (?:re)?run (?:LaTeX|pdfLaTeX)|rerunfilecheck Warning:[^\n]*has changed/i.test(String(log||''));
+  return /Rerun to get (?:(?:the )?(?:cross-references|citations|outlines|page labels|bookmarks|positions|layout|tables|references)|\/PageLabels entry|[^\r\n]{1,48}positions right)|Label\(s\) may have changed|Citation\(s\) may have changed|Table widths have changed\.?\s*Rerun|Please (?:re)?run (?:LaTeX|pdfLaTeX|XeLaTeX|LuaLaTeX)|rerunfilecheck Warning:[^\n]*has changed/i.test(String(log||''));
 }
 export class AuxiliaryCache {
   constructor(limits=AUXILIARY_LIMITS){this.limits=limits;this.entries=new Map();this.next=1;this.bytes=0;}

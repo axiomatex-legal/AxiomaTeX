@@ -27,7 +27,7 @@ export function validTeXResourcePath(path) {
   if(typeof path!=='string'||path.length>300||!path.startsWith('texmf/'))return false;
   const pieces=path.split('/');
   if(pieces.length<3||pieces.length>18||pieces.some(x=>!x||x==='.'||x==='..'||!/^[A-Za-z0-9_+.-]+$/.test(x)))return false;
-  return /\.(?:sty|tex|cls|clo|def|fd|cfg|ltx|dtx|ldf|bbx|cbx|lbx|bst|bib|tfm|vf|pfb|pfa|enc|map|ttf|otf|pro|eps|png|jpe?g|pdf|icc|dat|csv|pat|hyp)$/i.test(path);
+  return /\.(?:sty|tex|cls|clo|def|fd|cfg|ltx|dtx|ldf|bbx|cbx|lbx|bst|bib|tfm|vf|pfb|pfa|enc|map|ttf|otf|pro|eps|png|jpe?g|pdf|icc|dat|csv|tsv|txt|tikz|pgf|pat|hyp)$/i.test(path);
 }
 /** Snapshot inputs now, so a queued compile cannot see later mutations. */
 export function normalizeTeXResources(input,copy=true) {

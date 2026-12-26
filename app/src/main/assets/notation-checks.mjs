@@ -130,7 +130,7 @@ function prepareInputs({incomingSource='',incomingPreamble='',incomingEffectiveP
  // Import selected top-level note declarations once, in the target preamble.
  const content=maskLatexDeclarations(incomingBody,[...bodyInfo.spans,...latexPackageDeclarations(incomingBody)]);
  const targetDoc=extractDocumentBody(String(targetSource)),targetSetup=[targetDoc.isFullDocument?targetDoc.preamble:'',targetEffectivePreamble===undefined?[String(targetPreamble),String(targetExtraPreamble)].filter(Boolean).join('\n'):String(targetEffectivePreamble)].filter(Boolean).join('\n');
- const targetInfo=inspectNotation(targetSetup,{location:'Target preamble'}),targetBody=inspectNotation(targetDoc.isFullDocument?targetDoc.body:String(targetSource),{location:'Target content'});
+ const targetInfo=inspectNotation(targetSetup,{location:'Target preamble'}),targetBody=inspectNotation(targetDoc.isFullDocument?targetDoc.body:String(targetSource),{location:'Target content',initialTheoremStyle:targetInfo.lastTheoremStyle});
  const incoming={...preInfo,declarations:[...preInfo.declarations,...bodyInfo.declarations],packages:[...preInfo.packages,...bodyInfo.packages],unsafe:unique([...preInfo.unsafe,...bodyInfo.unsafe])};
  const target={...targetInfo,declarations:[...targetInfo.declarations,...targetBody.declarations],packages:[...targetInfo.packages,...targetBody.packages],unsafe:unique([...targetInfo.unsafe,...targetBody.unsafe])};
  return {originalIncoming,content,incoming,target,targetBeamer:targetBeamer||hasBeamerDocumentClass((targetDoc.isFullDocument?targetDoc.preamble:String(targetSource))+'\n'+String(targetPreamble)),targetPreamble:String(targetPreamble),targetSource:String(targetSource),targetExtraPreamble:String(targetExtraPreamble)};

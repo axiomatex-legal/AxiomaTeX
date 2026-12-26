@@ -1,6 +1,6 @@
 {
   "name": "axiomatex",
-  "version": "1.21.2",
+  "version": "1.22.0",
   "private": true,
   "description": "Offline LaTeX studio for connected notes, Beamer presentations, and multi-file Render documents with local PDFLaTeX, XeLaTeX, LuaLaTeX, and experimental TeXyoN",
   "author": "Juan Samuel A. Ordonio",

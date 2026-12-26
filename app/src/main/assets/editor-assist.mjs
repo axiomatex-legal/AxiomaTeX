@@ -9,6 +9,7 @@ const VERBATIM_ENVIRONMENTS=new Set('verbatim Verbatim BVerbatim LVerbatim SaveV
 const TEXT_COMMANDS=new Set('text mbox hbox textrm textsf texttt textnormal textup textit textsl textsc textbf textmd intertext shortintertext fbox'.split(' '));
 const DECLARATIONS=new Set('newcommand renewcommand providecommand DeclareRobustCommand newenvironment renewenvironment provideenvironment def gdef edef xdef'.split(' '));
 const LEFT_DELIMITERS=new Map([['(',')'],['[',']'],['<','>'],['|','|'],['.','.'],['\\{','\\}'],['\\|','\\|'],['\\langle','\\rangle'],['\\lvert','\\rvert'],['\\lVert','\\rVert'],['\\vert','\\vert'],['\\Vert','\\Vert'],['\\lfloor','\\rfloor'],['\\lceil','\\rceil']]);
+const SIZED_DELIMITERS=new Map([['(',')'],['[',']'],['\\{','\\}']]);
 const rangeOf=(range,length)=>{
   const a=Math.max(0,Math.min(length,Number(range?.start)||0)),b=Math.max(0,Math.min(length,Number(range?.end??a)||0));
   return {start:Math.min(a,b),end:Math.max(a,b)};
@@ -148,6 +149,11 @@ export function latexEditContext(value,offset) {
         const directive=ENV_DIRECTIVE_RE.exec(source);
         const end=directive?ENV_DIRECTIVE_RE.lastIndex:command.end;
         if(end+1>maxLookahead)maxLookahead=end+1;
+        if(!directive){
+          let probe=command.end;
+          while(probe<source.length&&/\s/u.test(source[probe]))probe++;
+          if(probe+1>maxLookahead)maxLookahead=probe+1;
+        }
         if(directive&&end<=limit) {
           const name=directive[1],base=name.replace(/\*$/,'');
           if(command.name==='begin') {
@@ -306,6 +312,158 @@ function rightAhead(source,position,openingStart) {
         else if(scope().lefts)scope().lefts--;
         else if(i>=position&&scope()===target)return true;
         i=delimiterEnd(command.end);continue;
+      }
+      if(command.name==='('||command.name==='[')push('math','\\'+command.name,'\\'+command.name);
+      else if(command.name===')'||command.name===']')popTo('math',command.name===')'?'\\(':'\\[');
+      else if(command.name==='begingroup'||command.name==='bgroup')push('explicit','group');
+      else if(command.name==='endgroup'||command.name==='egroup')popTo('explicit','group');
+      else if(TEXT_COMMANDS.has(command.name)) {let opening=command.end;while(opening<source.length&&/\s/u.test(source[opening]))opening++;if(source[opening]==='{')textOpening=opening;}
+      i=command.end;continue;
+    }
+    if(c==='{')push('group','brace',i===textOpening?null:scope().math);
+    else if(c==='}')popTo('group','brace');
+    else if(c==='$') {
+      const delimiter=source[i+1]==='$'?'$$':'$';
+      if(scope().math===delimiter)popTo('math',delimiter);
+      else if(!scope().math)push('math',delimiter,delimiter);
+      i+=delimiter.length;continue;
+    }
+    i++;
+  }
+  return false;
+}
+
+/** Scope-aware check for a surplus standalone \\rangle (not owned by \\right)
+ * ahead of a newly typed standalone \\langle in the same group/math/environment. */
+function rangleAhead(source,position,openingStart) {
+  const frames=[{kind:'root',math:null,angles:0}],scope=()=>frames.at(-1);
+  let target=null,textOpening=-1;
+  const push=(kind,name,math=scope().math)=>frames.push({kind,name,math,angles:0});
+  const popTo=(kind,name)=>{
+    let index=frames.length-1;
+    while(index>0&&(frames[index].kind!==kind||frames[index].name!==name))index--;
+    if(index)frames.length=index;
+  };
+  const delimiterEnd=index=>{
+    while(index<source.length&&/\s/u.test(source[index]))index++;
+    return source[index]==='\\'?commandAt(source,index)?.end||index+1:Math.min(source.length,index+1);
+  };
+  for(let i=0;i<source.length;) {
+    if(target&&!frames.includes(target))return false;
+    if(i===openingStart){target=scope();i=position;continue;}
+    const c=source[i];
+    if(c==='%'){const end=source.indexOf('\n',i);i=end<0?source.length:end+1;continue;}
+    if(c==='\\') {
+      const command=commandAt(source,i);if(!command){i++;continue;}
+      if(DECLARATIONS.has(command.name)){i=declarationEnd(source,i,command);continue;}
+      if(command.name==='verb') {
+        let begin=command.end;if(source[begin]==='*')begin++;
+        const delimiter=source[begin],end=delimiter?source.indexOf(delimiter,begin+1):-1,newline=source.indexOf('\n',begin+1);
+        i=end>=0&&(newline<0||end<newline)?end+1:newline>=0?newline+1:source.length;continue;
+      }
+      if(command.name==='begin'||command.name==='end') {
+        const directive=/^\s*\{\s*([A-Za-z][A-Za-z0-9*@:_-]*)\s*\}/.exec(source.slice(command.end));
+        if(directive) {
+          const name=directive[1],base=name.replace(/\*$/,''),end=command.end+directive[0].length;
+          if(command.name==='begin') {
+            if(VERBATIM_ENVIRONMENTS.has(base)) {
+              const closer='\\end{'+name+'}',closing=source.indexOf(closer,end);i=closing<0?source.length:closing+closer.length;continue;
+            }
+            push('environment',name,MATH_ENVIRONMENTS.has(base)?'environment':scope().math);
+          }else popTo('environment',name);
+          i=end;continue;
+        }
+      }
+      if(command.name==='left'||command.name==='right'||/^[bB]igg?[lr]?$/.test(command.name)) {
+        i=delimiterEnd(command.end);continue;
+      }
+      if(command.name==='langle'){scope().angles++;i=command.end;continue;}
+      if(command.name==='rangle') {
+        if(scope().angles)scope().angles--;
+        else if(i>=position&&scope()===target)return true;
+        i=command.end;continue;
+      }
+      if(command.name==='('||command.name==='[')push('math','\\'+command.name,'\\'+command.name);
+      else if(command.name===')'||command.name===']')popTo('math',command.name===')'?'\\(':'\\[');
+      else if(command.name==='begingroup'||command.name==='bgroup')push('explicit','group');
+      else if(command.name==='endgroup'||command.name==='egroup')popTo('explicit','group');
+      else if(TEXT_COMMANDS.has(command.name)) {let opening=command.end;while(opening<source.length&&/\s/u.test(source[opening]))opening++;if(source[opening]==='{')textOpening=opening;}
+      i=command.end;continue;
+    }
+    if(c==='{')push('group','brace',i===textOpening?null:scope().math);
+    else if(c==='}')popTo('group','brace');
+    else if(c==='$') {
+      const delimiter=source[i+1]==='$'?'$$':'$';
+      if(scope().math===delimiter)popTo('math',delimiter);
+      else if(!scope().math)push('math',delimiter,delimiter);
+      i+=delimiter.length;continue;
+    }
+    i++;
+  }
+  return false;
+}
+
+/** Scope-aware check for a surplus closing \\big/\\Big/\\bigg/\\Bigg (or \\bigr/\\Bigr/\\biggr/\\Biggr)
+ * delimiter ahead in the same group/math/environment scope so repairing an opener
+ * never duplicates an already-written closing command. */
+function sizedDelimAhead(source,position,openingStart,sizeBase,openDelim,closeDelim) {
+  const frames=[{kind:'root',math:null,count:0}],scope=()=>frames.at(-1);
+  let target=null,textOpening=-1;
+  const push=(kind,name,math=scope().math)=>frames.push({kind,name,math,count:0});
+  const popTo=(kind,name)=>{
+    let index=frames.length-1;
+    while(index>0&&(frames[index].kind!==kind||frames[index].name!==name))index--;
+    if(index)frames.length=index;
+  };
+  const readDelim=index=>{
+    while(index<source.length&&/\s/u.test(source[index]))index++;
+    if(index>=source.length)return {token:'',end:index};
+    if(source[index]==='\\'){
+      const cmd=commandAt(source,index);
+      return cmd?{token:'\\'+cmd.name,end:cmd.end}:{token:'\\',end:index+1};
+    }
+    return {token:source[index],end:index+1};
+  };
+  for(let i=0;i<source.length;) {
+    if(target&&!frames.includes(target))return false;
+    if(i===openingStart){target=scope();i=position;continue;}
+    const c=source[i];
+    if(c==='%'){const end=source.indexOf('\n',i);i=end<0?source.length:end+1;continue;}
+    if(c==='\\') {
+      const command=commandAt(source,i);if(!command){i++;continue;}
+      if(DECLARATIONS.has(command.name)){i=declarationEnd(source,i,command);continue;}
+      if(command.name==='verb') {
+        let begin=command.end;if(source[begin]==='*')begin++;
+        const delimiter=source[begin],end=delimiter?source.indexOf(delimiter,begin+1):-1,newline=source.indexOf('\n',begin+1);
+        i=end>=0&&(newline<0||end<newline)?end+1:newline>=0?newline+1:source.length;continue;
+      }
+      if(command.name==='begin'||command.name==='end') {
+        const directive=/^\s*\{\s*([A-Za-z][A-Za-z0-9*@:_-]*)\s*\}/.exec(source.slice(command.end));
+        if(directive) {
+          const name=directive[1],base=name.replace(/\*$/,''),end=command.end+directive[0].length;
+          if(command.name==='begin') {
+            if(VERBATIM_ENVIRONMENTS.has(base)) {
+              const closer='\\end{'+name+'}',closing=source.indexOf(closer,end);i=closing<0?source.length:closing+closer.length;continue;
+            }
+            push('environment',name,MATH_ENVIRONMENTS.has(base)?'environment':scope().math);
+          }else popTo('environment',name);
+          i=end;continue;
+        }
+      }
+      if(command.name===sizeBase||command.name===sizeBase+'l'||command.name===sizeBase+'r') {
+        const delim=readDelim(command.end);
+        if((command.name===sizeBase||command.name===sizeBase+'l')&&delim.token===openDelim) {
+          scope().count++;i=delim.end;continue;
+        }
+        if((command.name===sizeBase||command.name===sizeBase+'r')&&delim.token===closeDelim) {
+          if(scope().count)scope().count--;
+          else if(i>=position&&scope()===target)return true;
+          i=delim.end;continue;
+        }
+        i=delim.end;continue;
+      }
+      if(command.name==='left'||command.name==='right') {
+        i=readDelim(command.end).end;continue;
       }
       if(command.name==='('||command.name==='[')push('math','\\'+command.name,'\\'+command.name);
       else if(command.name===')'||command.name===']')popTo('math',command.name===')'?'\\(':'\\[');
@@ -629,6 +787,31 @@ export function createEditorAssist({tabSize=2,latexSuite=false}={}) {
           if(rightAhead(source,end,leftAbs))return null;
           return pair(source,range,typed,'\\right'+LEFT_DELIMITERS.get(left[1]),{kind:'left-right',openStart:leftAbs,openText:leftWin.slice(left.index)});
         }
+      }
+    }
+    // Finishing a \\big/\\Big/\\bigg/\\Bigg (or \\bigl/\\Bigl/\\biggl/\\Biggl) delimiter
+    // for (, [, or \\{ adds its matching closing command centered around the caret.
+    if((typed==='('||typed==='['||typed==='{')&&start>=4) {
+      const sizedWinStart=Math.max(0,start-32);
+      const sizedWin=source.slice(sizedWinStart,start)+typed;
+      const sized=/\\([bB]igg?)(l)?\s*(\\\{|\[|\()$/.exec(sizedWin);
+      if(sized) {
+        const sizedAbs=sizedWinStart+sized.index,sizeBase=sized[1],isLeftForm=Boolean(sized[2]),openDelim=sized[3];
+        if(!escaped(source,sizedAbs)&&!latexEditContext(source,sizedAbs).opaque&&SIZED_DELIMITERS.has(openDelim)) {
+          const closeCmd=isLeftForm?sizeBase+'r':sizeBase,closeDelim=SIZED_DELIMITERS.get(openDelim);
+          if(sizedDelimAhead(source,end,sizedAbs,sizeBase,openDelim,closeDelim))return null;
+          return pair(source,range,typed,'\\'+closeCmd+closeDelim,{kind:'sized-delim',openStart:sizedAbs,openText:sizedWin.slice(sized.index)});
+        }
+      }
+    }
+    // Finishing a standalone \\langle adds its matching \\rangle with the cursor centered.
+    if(collapsed&&typed==='e'&&start>=6&&source.slice(start-6,start)==='\\langl'&&
+      !escaped(source,start-6)&&!/[A-Za-z@]/.test(source[end]||'')&&!latexEditContext(source,start-6).opaque) {
+      const angleStart=start-6,prefixWinStart=Math.max(0,angleStart-32),prefixWin=source.slice(prefixWinStart,angleStart);
+      const sizedPrefix=/\\(?:left|right|[bB]igg?[lr]?)\s*$/.exec(prefixWin);
+      const hasSizedPrefix=sizedPrefix&&!escaped(source,prefixWinStart+sizedPrefix.index);
+      if(!hasSizedPrefix&&!rangleAhead(source,end,angleStart)) {
+        return pair(source,range,'e','\\rangle',{kind:'angle-command',openStart:angleStart,openText:'\\langle'});
       }
     }
     if((typed==='['||typed==='(')&&start>0&&source[start-1]==='\\'&&!escaped(source,start-1)&&!context.math) {

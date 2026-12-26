@@ -758,17 +758,19 @@ test('70.4 (L2a + L2b + L2c): TeXyoN skips commented/verbatim/macro \\begin{docu
     scrollRoot.append(container);
     dom.doc.body.append(scrollRoot);
     const evictedKeys = [];
+    const previewErrors = [];
     let releaseTail;
     const typesetter = {
       async continueTeXyoNTail() {
         await new Promise(res => { releaseTail = res; });
         return {status: -255, evicted: true, result: null};
       },
-      async rasterTeXyoN() { return {status: 0, rasters: []}; },
+      async rasterTeXyoNPages() { return {status: 0, rasters: []}; },
     };
     const preview = createTexyonLivePreview({
       typesetter, container, scrollRoot,
       onEvicted: key => evictedKeys.push(key),
+      onError: err => previewErrors.push(err),
     });
     try {
       // Active frame eviction fires onEvicted
@@ -796,6 +798,7 @@ test('70.4 (L2a + L2b + L2c): TeXyoN skips commented/verbatim/macro \\begin{docu
       releaseTail?.();
       await new Promise(r => setTimeout(r, 25));
       assert.deepEqual(evictedKeys, [], 'stale note-A tail eviction never triggers onEvicted after switching to note-B');
+      assert.deepEqual(previewErrors, [], 'createTexyonLivePreview must complete with zero swallowed runtime errors');
     } finally {
       preview.destroy();
     }
@@ -803,9 +806,10 @@ test('70.4 (L2a + L2b + L2c): TeXyoN skips commented/verbatim/macro \\begin{docu
 
   // L2c: Aborted multi-pass TeXyoN exportPdf closes EVERY ImageBitmap from pass 1 & aborted pass 2 with 0 edits to vendored index.js
   const prov = JSON.parse(readRoot('third-party', 'texyon-provenance.json'));
-  const indexProv = (prov.files || []).find(f => f.path === 'app/src/main/assets/tex/texyon/index.js') || prov['app/src/main/assets/tex/texyon/index.js'];
+  const indexProv = prov.runtimeFiles?.['app/src/main/assets/tex/texyon/index.js'];
+  assert.ok(indexProv?.sha256, 'texyon-provenance.json must record runtimeFiles sha256 for app/src/main/assets/tex/texyon/index.js');
   const actualIndexSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ASSETS, 'tex', 'texyon', 'index.js'))).digest('hex');
-  if (indexProv?.sha256) assert.equal(actualIndexSha, indexProv.sha256, 'vendored tex/texyon/index.js remains 100% byte-identical');
+  assert.equal(actualIndexSha, indexProv.sha256, 'vendored tex/texyon/index.js remains 100% byte-identical');
 
   const closedBitmaps = [];
   const makeFakeBitmap = id => ({id, width: 10, height: 10, closed: false, close() { this.closed = true; closedBitmaps.push(id); }});

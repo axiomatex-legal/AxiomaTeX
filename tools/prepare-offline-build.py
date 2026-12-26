@@ -17,8 +17,8 @@ import tempfile
 import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-PROVENANCE = json.loads((PROJECT / 'tools/electron-recovered-provenance.json').read_text())
-MANIFEST = json.loads((PROJECT / 'tools/electron-windows-dist-manifest.json').read_text())
+PROVENANCE = json.loads((PROJECT / 'tools/electron-recovered-provenance.json').read_text(encoding='utf-8'))
+MANIFEST = json.loads((PROJECT / 'tools/electron-windows-dist-manifest.json').read_text(encoding='utf-8'))
 PACKAGES = {
     '7zip.deb': {
         'sha256': '0f79450d81e64326a862a8645ae1613890e486115101e51e41ca07d929388d87',
@@ -94,7 +94,7 @@ def prepare(downloads, installer_zip, destination):
             'ELECTRON_BUILDER_7ZIP_PATH': str(seven),
         },
     }
-    (destination / 'toolchain-provenance.json').write_text(json.dumps(report, indent=2) + '\n')
+    (destination / 'toolchain-provenance.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     return report
 
 

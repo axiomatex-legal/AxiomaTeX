@@ -264,9 +264,9 @@ export function pathArrowAnchors(samples) {
 }
 
 /** Collect all arrowhead stroke & filled paths for an arrowable item. */
-export function buildItemArrowheads(item, samples, strokeWidth = 2.5) {
-  const hasStart = item.arrowStart && item.arrowStart !== 'none';
-  const hasEnd = item.arrowEnd && item.arrowEnd !== 'none';
+export function buildItemArrowheads(item, samples, strokeWidth = 2.5, { onlyMid = false } = {}) {
+  const hasStart = !onlyMid && item.arrowStart && item.arrowStart !== 'none';
+  const hasEnd = !onlyMid && item.arrowEnd && item.arrowEnd !== 'none';
   const hasMid = item.arrowMid && item.arrowMid !== 'none';
   if (!hasStart && !hasEnd && !hasMid) return { filled: [], stroked: [], shortenStart: 0, shortenEnd: 0 };
   const anchors = pathArrowAnchors(samples);

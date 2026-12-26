@@ -1,7 +1,7 @@
 /* Axiom Notes offline PDFLaTeX adapter. SPDX-License-Identifier: AGPL-3.0-only */
-import {normalizeCompileFiles, knownAttachmentDigest, registerAttachmentDigest} from './attachments.mjs';
+import {normalizeCompileFiles, normalizeCompileFileAliases, knownAttachmentDigest, registerAttachmentDigest} from './attachments.mjs';
 import {normalizeTeXResources,immutableTeXDigest} from './resources.mjs';
-export {normalizeCompileFiles, validAttachmentPath, COMPILE_ATTACHMENT_LIMITS, registerAttachmentDigest, knownAttachmentDigest} from './attachments.mjs';
+export {normalizeCompileFiles, normalizeCompileFileAliases, validCompileAliasPath, validAttachmentPath, COMPILE_ATTACHMENT_LIMITS, registerAttachmentDigest, knownAttachmentDigest} from './attachments.mjs';
 export {normalizeTeXResources, validTeXResourcePath, TEX_RESOURCE_LIMITS, registerImmutableTeXBytes, immutableTeXDigest} from './resources.mjs';
 
 /** Runs actual pdfTeX + LaTeX in a dedicated worker with local resource files. */
@@ -21,6 +21,7 @@ export class AxiomTeXEngine {
     this._generation = 0;
     this._queueEpoch = 0;
     this._syncedResourceSignature = null;
+    this._syncedFilesSignature = null;
   }
 
   isReady() { return !!this.worker && this._ready === true; }
@@ -43,6 +44,7 @@ export class AxiomTeXEngine {
     this.worker = worker;
     this._ready = false;
     this._syncedResourceSignature = null;
+    this._syncedFilesSignature = null;
     const boot = new Promise((resolve, reject) => { this._boot = {resolve, reject}; });
     boot.catch(() => {}); // Mark cancellation while fetching assets as handled.
     const timer = setTimeout(() => {
@@ -132,8 +134,8 @@ export class AxiomTeXEngine {
     const epoch = this._queueEpoch;
     const isCurrent = typeof options.isCurrent === 'function' ? options.isCurrent : null;
     const priority = options.priority === 'low' ? 1 : 0;
-    let sourceText,files,texResources,attachmentError;
-    try { sourceText=String(source);files=normalizeCompileFiles(options.files);texResources=normalizeTeXResources(options.texResources); } catch(error) { attachmentError=error; }
+    let sourceText,files,fileAliases,texResources,attachmentError;
+    try { sourceText=String(source);files=normalizeCompileFiles(options.files);fileAliases=normalizeCompileFileAliases(options.fileAliases,files);texResources=normalizeTeXResources(options.texResources); } catch(error) { attachmentError=error; }
     return new Promise(resolve => {
       const entry = {
         priority,
@@ -147,37 +149,46 @@ export class AxiomTeXEngine {
             if(isCurrent&&!isCurrent())return {pdf: null, aux: '', log: 'Compilation superseded.', status: -254, superseded: true};
             const incrementalKey=typeof options.incrementalKey==='string'&&options.incrementalKey.length<=4096?options.incrementalKey:'';
             const adaptive=options.adaptive===true||!!incrementalKey||!!options.seedToken;
-            const resourceSignature=await compileResourceSignature(texResources);
+            const [resourceSignature,filesSignature]=await Promise.all([
+              compileResourceSignature(texResources),
+              compileFilesSignature(files,fileAliases),
+            ]);
             if(epoch!==this._queueEpoch)throw new Error('The PDFLaTeX engine was closed.');
             if(isCurrent&&!isCurrent())return {pdf: null, aux: '', log: 'Compilation superseded.', status: -254, superseded: true};
-            const fingerprints=adaptive||options.seedToken||options.retainAuxiliary?await compileInputSignatures(files,texResources,typeof options.preamble==='string'?options.preamble:sourceText):null;
+            const fingerprints=adaptive||options.seedToken||options.retainAuxiliary?await compileInputSignatures(files,texResources,typeof options.preamble==='string'?options.preamble:sourceText,fileAliases):null;
             if(epoch!==this._queueEpoch)throw new Error('The PDFLaTeX engine was closed.');
             if(isCurrent&&!isCurrent())return {pdf: null, aux: '', log: 'Compilation superseded.', status: -254, superseded: true};
             const generation = this._generation, worker = this.worker;
             const reuseResources=Boolean(resourceSignature&&resourceSignature===this._syncedResourceSignature);
-            const runCompileRequest = reuse => this._request('axiom-compile', {
+            const reuseFiles=Boolean(filesSignature&&filesSignature===this._syncedFilesSignature);
+            const runCompileRequest = (reuseRes,reuseAtt) => this._request('axiom-compile', {
               source: sourceText,
               passes: options.passes === 1 ? 1 : 2,
               aux: typeof options.aux === 'string' ? options.aux : '',
-              files,
-              ...(reuse?{reuseResources:true,resourceSignature}:{reuseResources:false,resourceSignature:resourceSignature||'',texResources}),
+              ...(reuseAtt?{reuseFiles:true,filesSignature}:{reuseFiles:false,filesSignature:filesSignature||'',files,fileAliases}),
+              ...(reuseRes?{reuseResources:true,resourceSignature}:{reuseResources:false,resourceSignature:resourceSignature||'',texResources}),
               ...(fingerprints?{adaptive,incrementalKey,seedToken:typeof options.seedToken==='string'?options.seedToken:'',
                 retainAuxiliary:!!incrementalKey||options.retainAuxiliary===true,...fingerprints}:{}),
             }, options.timeoutMs || this.timeoutMs, [], options.onProgress);
             let result;
             try {
-              result = await runCompileRequest(reuseResources);
+              result = await runCompileRequest(reuseResources,reuseFiles);
               if (this._generation === generation && this.worker === worker) {
                 this._syncedResourceSignature = typeof result.resourceSignature === 'string' && result.resourceSignature ? result.resourceSignature : null;
+                this._syncedFilesSignature = typeof result.filesSignature === 'string' && result.filesSignature ? result.filesSignature : null;
               }
-              if (reuseResources && result.resourceOutOfSync && epoch === this._queueEpoch && (!isCurrent || isCurrent()) && this._generation === generation && this.worker === worker) {
-                result = await runCompileRequest(false);
+              if ((reuseResources && result.resourceOutOfSync || reuseFiles && result.filesOutOfSync) && epoch === this._queueEpoch && (!isCurrent || isCurrent()) && this._generation === generation && this.worker === worker) {
+                result = await runCompileRequest(reuseResources && !result.resourceOutOfSync, reuseFiles && !result.filesOutOfSync);
                 if (this._generation === generation && this.worker === worker) {
                   this._syncedResourceSignature = typeof result.resourceSignature === 'string' && result.resourceSignature ? result.resourceSignature : null;
+                  this._syncedFilesSignature = typeof result.filesSignature === 'string' && result.filesSignature ? result.filesSignature : null;
                 }
               }
             } catch (reqError) {
-              if (this._generation === generation && this.worker === worker) this._syncedResourceSignature = null;
+              if (this._generation === generation && this.worker === worker) {
+                this._syncedResourceSignature = null;
+                this._syncedFilesSignature = null;
+              }
               throw reqError;
             }
             return {pdf: result.pdf ? new Uint8Array(result.pdf) : null, aux: result.aux || '', positions: result.positions || '', log: result.log || '', status: result.status,
@@ -221,6 +232,7 @@ export class AxiomTeXEngine {
     this.worker = null;
     this._ready = false;
     this._syncedResourceSignature = null;
+    this._syncedFilesSignature = null;
     this._loading = null;
     this._boot?.reject(error);
     this._boot = null;
@@ -256,13 +268,35 @@ async function digestTextShared(text) {
   return cacheStringDigest(key,await digestBytesShared(new TextEncoder().encode(key)));
 }
 
+const frozenResourceSigCache=new WeakMap();
 /** Content-addressed fingerprint for a worker's mounted /texres resource set. */
 export async function compileResourceSignature(resources=[]) {
   if(!resources?.length)return 'empty';
   if(!globalThis.crypto?.subtle)return null;
+  if(Object.isFrozen(resources)&&frozenResourceSigCache.has(resources))return frozenResourceSigCache.get(resources);
   const rows=resources.map(({path,bytes})=>({path,bytes})).sort((a,b)=>a.path.localeCompare(b.path));
   const inputs=[];
   for(let start=0;start<rows.length;start+=64)inputs.push(...await Promise.all(rows.slice(start,start+64).map(async row=>[row.path,await digestBytesShared(row.bytes)])));
+  const sig=await digestTextShared(JSON.stringify(inputs));
+  if(Object.isFrozen(resources))frozenResourceSigCache.set(resources,sig);
+  return sig;
+}
+
+/** Content-addressed fingerprint for a worker's preserved attachment & alias set. */
+export async function compileFilesSignature(files={},fileAliases=null) {
+  const entries=Object.entries(files||{});
+  const aliasEntries=fileAliases&&typeof fileAliases==='object'?Object.entries(fileAliases):[];
+  if(!entries.length&&!aliasEntries.length)return 'empty';
+  if(!globalThis.crypto?.subtle)return null;
+  entries.sort((a,b)=>a[0].localeCompare(b[0]));
+  const inputs=[];
+  for(let start=0;start<entries.length;start+=32){
+    inputs.push(...await Promise.all(entries.slice(start,start+32).map(async ([path,bytes])=>['f:'+path,await digestBytesShared(bytes)])));
+  }
+  if(aliasEntries.length){
+    aliasEntries.sort((a,b)=>a[0].localeCompare(b[0]));
+    for(const [alias,target] of aliasEntries)inputs.push(['a:'+alias,String(target)]);
+  }
   return digestTextShared(JSON.stringify(inputs));
 }
 
@@ -271,13 +305,17 @@ export async function compileResourceSignature(resources=[]) {
  * auxiliary reuse even if its path and byte length stay the same. If WebCrypto
  * is unavailable the original isolated multipass path remains available.
  */
-export async function compileInputSignatures(files,resources,preamble='') {
+export async function compileInputSignatures(files,resources,preamble='',fileAliases=null) {
   if(!globalThis.crypto?.subtle)return null;
   const rows=[...Object.entries(files).map(([path,bytes])=>({path:'attachment:'+path,bytes})),...resources.map(({path,bytes})=>({path:'resource:'+path,bytes}))].sort((a,b)=>a.path.localeCompare(b.path));
   const inputs=[];
   // Bound outstanding native digest allocations when a project provides many
   // small resource files. The job snapshots themselves remain immutable.
   for(let start=0;start<rows.length;start+=64)inputs.push(...await Promise.all(rows.slice(start,start+64).map(async row=>[row.path,await digestBytesShared(row.bytes)])));
+  if(fileAliases&&typeof fileAliases==='object'){
+    const aliasEntries=Object.entries(fileAliases).sort((a,b)=>a[0].localeCompare(b[0]));
+    for(const [alias,target] of aliasEntries)inputs.push(['alias:'+alias,String(target)]);
+  }
   const assets=await digestTextShared(JSON.stringify(inputs));
   return {assetsSignature:assets,inputSignature:await digestTextShared(JSON.stringify([String(preamble),assets]))};
 }

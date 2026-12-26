@@ -4,7 +4,7 @@ import {normalizeCompiler, sanitizePreambleForPdflatexFragments, tokenRequiresNo
 import {renderWikiLinksToLatex, DEFAULT_MATH_PACKAGES, packageOptionPreamble, extractDocumentBody} from './core.mjs';
 import {defaultTheorems,defaultTheoremCounter} from './layout.mjs';
 import {navigationRegions, locatePDFSource, pdfRunWords, bindNavigationWords} from './pdf-navigation.mjs';
-import {renderFragmentWikiLinks, fragmentLinkRegions} from './fragment-links.mjs';
+import {renderFragmentWikiLinks, fragmentLinkRegions, fragmentHeadingContentRange} from './fragment-links.mjs';
 import {liveRenderContext} from './live-source.mjs';
 import {createFragmentCursorMap} from './fragment-cursor.mjs';
 
@@ -19,6 +19,7 @@ export class Typesetter {
     this.fragmentEngine = usePool
       ? acquirePooledEngine('fragment', {timeoutMs: 25000, initTimeoutMs: 60000})
       : null;
+    this.fragmentEngine2 = null;
     this.compilerEngines = new Map();
     this.lazyEngine = !!lazyEngine;
     this.pdfjs = null;
@@ -35,14 +36,23 @@ export class Typesetter {
     }
     return lease;
   }
+  _fragmentEngineFor(workerSlot = 1) {
+    if (workerSlot === 2 && this.usePool) {
+      if (!this.fragmentEngine2) {
+        this.fragmentEngine2 = acquirePooledEngine('fragment-2', {timeoutMs: 25000, initTimeoutMs: 60000});
+      }
+      return this.fragmentEngine2;
+    }
+    return this.fragmentEngine || this.engine;
+  }
   async load() {
     if(this.disposed)throw new Error('This note pane was closed.');
     const [pdfjs] = await Promise.all([import('./vendor/pdf.mjs'), ...(this.lazyEngine ? [] : [this.engine.load()])]);
-    if(this.disposed){this.engine.close();this.fragmentEngine?.close();for(const lease of this.compilerEngines.values())lease.close();this.compilerEngines.clear();throw new Error('This note pane was closed.');}
+    if(this.disposed){this.engine.close();this.fragmentEngine?.close();this.fragmentEngine2?.close();for(const lease of this.compilerEngines.values())lease.close();this.compilerEngines.clear();throw new Error('This note pane was closed.');}
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.mjs', import.meta.url).href;
     this.pdfjs = pdfjs;
   }
-  async document(source, {files,texResources,timeoutMs,incrementalKey,includeNavigation=true,isCurrent,onDocumentReady,onProgress,compiler='pdflatex',previewOnly=false,viewport,scale}={}) {
+  async document(source, {files,fileAliases,texResources,timeoutMs,incrementalKey,includeNavigation=true,isCurrent,onDocumentReady,onProgress,compiler='pdflatex',previewOnly=false,viewport,scale}={}) {
     if(this.disposed||(isCurrent&&!isCurrent()))return {status:-254,pdf:null,aux:'',log:'This note pane was closed.'};
     const engineId = normalizeCompiler(compiler);
     const targetEngine = this._engineFor(engineId);
@@ -52,17 +62,20 @@ export class Typesetter {
     // Closed/stale panes apply their existing generation guards in callbacks.
     const notify=(callback,value)=>{try{Promise.resolve(callback?.(value)).catch(()=>{});}catch{}};
     const progress=(phase,value={})=>notify(onProgress,{...value,phase});
+    const isBusyTex = engineId === 'xelatex' || engineId === 'lualatex';
     const incremental = typeof incrementalKey === 'string' && incrementalKey
       ? (engineId === 'pdflatex'
           ? {incrementalKey:JSON.stringify([incrementalKey,'document']),preamble:extractDocumentBody(plain).preamble,adaptive:true,retainAuxiliary:true}
-          : {incrementalKey:JSON.stringify([incrementalKey,engineId])})
+          : isBusyTex
+            ? {incrementalKey:JSON.stringify([incrementalKey,engineId,'document']),preamble:extractDocumentBody(plain).preamble,adaptive:true,retainAuxiliary:true}
+            : {incrementalKey:JSON.stringify([incrementalKey,engineId])})
       : {};
     const texyonPreviewOpts = engineId === 'texyon' && previewOnly
       ? {previewOnly: true, ...(viewport !== undefined ? {viewport} : {}), ...(scale !== undefined ? {scale} : {})}
       : {};
     progress('compile');
     if(this.disposed||(isCurrent&&!isCurrent()))return {status:-254,pdf:null,aux:'',log:'This note pane was closed.'};
-    const result=await targetEngine.compile(plain, {passes:2,files,texResources,...incremental,...texyonPreviewOpts,...(timeoutMs?{timeoutMs}:{}),...(isCurrent?{isCurrent}:{}),priority:'high',onProgress:value=>progress('compile',value)});
+    const result=await targetEngine.compile(plain, {passes:2,files,...(fileAliases?{fileAliases}:{}),texResources,...incremental,...texyonPreviewOpts,...(timeoutMs?{timeoutMs}:{}),...(isCurrent?{isCurrent}:{}),priority:'high',onProgress:value=>progress('compile',value)});
     result.compiler = engineId;
     const hasTexyonOutput = engineId==='texyon'&&result.status===0&&Boolean(result.pdf||result.preview);
     if(hasTexyonOutput&&result.synctex){
@@ -87,7 +100,7 @@ export class Typesetter {
     }
     if(this.disposed||!includeNavigation||engineId==='texyon'||(isCurrent&&!isCurrent()))return result;
     if(mapped&&(source.sourceMap||typeof source.buildMarked==='function')&&result.status===0&&result.pdf) {
-      await this.verifyNavigation(source,result,{files,texResources,timeoutMs,incrementalKey,isCurrent,onProgress,compiler:engineId});
+      await this.verifyNavigation(source,result,{files,fileAliases,texResources,timeoutMs,incrementalKey,isCurrent,onProgress,compiler:engineId});
     }
     return result;
   }
@@ -121,7 +134,7 @@ export class Typesetter {
     if (!engine || typeof engine.cancel !== 'function') return;
     return engine.cancel(slotKey);
   }
-  async verifyNavigation(source, result, {files,texResources,timeoutMs,incrementalKey,isCurrent,onProgress,compiler='pdflatex'}={}) {
+  async verifyNavigation(source, result, {files,fileAliases,texResources,timeoutMs,incrementalKey,isCurrent,onProgress,compiler='pdflatex'}={}) {
     const alive=()=>!this.disposed&&(!isCurrent||isCurrent());
     const engineId = normalizeCompiler(compiler);
     if(engineId==='texyon')return result;
@@ -133,13 +146,17 @@ export class Typesetter {
     progress('navigation');
     if(!alive())return result;
     const targetEngine = this._engineFor(engineId);
+    const isBusyTex = engineId === 'xelatex' || engineId === 'lualatex';
     const navigationOptions=incrementalKey
       ? (engineId==='pdflatex'
           ? {adaptive:true,incrementalKey:JSON.stringify([incrementalKey,'navigation']),preamble:extractDocumentBody(resolved.tex).preamble,
              ...(result.auxiliaryToken?{seedToken:result.auxiliaryToken}:{}),retainAuxiliary:true}
-          : {incrementalKey:JSON.stringify([incrementalKey,engineId,'navigation'])})
+          : isBusyTex
+            ? {adaptive:true,incrementalKey:JSON.stringify([incrementalKey,engineId,'navigation']),preamble:extractDocumentBody(resolved.tex).preamble,
+               ...(result.auxiliaryToken?{seedToken:result.auxiliaryToken}:{}),retainAuxiliary:true}
+            : {incrementalKey:JSON.stringify([incrementalKey,engineId,'navigation'])})
       : {};
-    const marked=await targetEngine.compile(resolved.tex,{passes:2,files,texResources,...navigationOptions,
+    const marked=await targetEngine.compile(resolved.tex,{passes:2,files,...(fileAliases?{fileAliases}:{}),texResources,...navigationOptions,
       ...(timeoutMs?{timeoutMs}:{}),...(isCurrent?{isCurrent}:{}),priority:'low',onProgress:value=>progress('navigation',value)});
     if(!alive()||marked?.superseded)return result;
     if(result.metrics&&marked.metrics)result.metrics={...result.metrics,navigation:marked.metrics};
@@ -206,7 +223,7 @@ export class Typesetter {
       iccUrl: new URL('./vendor/iccs/', import.meta.url).href,
     }).promise;
   }
-  async fragmentImages(tokens, preamble = '', aux = '', {files,texResources,ink='#000000',widthEm,lineHeight,retainVector=false,compiler='pdflatex'}={}) {
+  async fragmentImages(tokens, preamble = '', aux = '', {files,fileAliases,texResources,ink='#000000',widthEm,lineHeight,retainVector=false,compiler='pdflatex',workerSlot=1}={}) {
     if(this.disposed)throw new Error('This note pane was closed.');
     if (!tokens.length) return new Map();
     const engineId = normalizeCompiler(compiler);
@@ -218,11 +235,19 @@ export class Typesetter {
     // Avoid TeX's maximum dimension before we can measure a very long bold or
     // italic paragraph. Ordinary short commands still get the inline fast path.
     const wrapped=activeTokens.map(token=>token.type==='format'&&token.source.length>1000);
-    let result;
-    const fragEngine = this.fragmentEngine || this.engine;
+    let result, forceFullPackages = false;
+    const fragEngine = this._fragmentEngineFor(workerSlot);
     for (let attempt = 0; attempt < 3; attempt++) {
-      result = await fragEngine.compile(fragmentDocument(activeTokens, activePreamble, widths,{ink,contexts,wrapped}), {passes: 1, aux, files,texResources,priority:'high'});
+      result = await fragEngine.compile(fragmentDocument(activeTokens, activePreamble, widths,{ink,contexts,wrapped,forceFullPackages}), {passes: 1, aux, files,...(fileAliases?{fileAliases}:{}),texResources,priority:'high'});
       if(this.disposed)throw new Error('This note pane was closed.');
+      const canRetryFull = !forceFullPackages && !result.superseded && result.status !== 124 && result.status >= 0;
+      if ((result.status !== 0 || !result.pdf) && canRetryFull) {
+        // Transparent safety retry with the complete default package set when a
+        // custom user macro or uncommon symbol wasn't detected by the lean scan.
+        forceFullPackages = true;
+        attempt--;
+        continue;
+      }
       if (result.status !== 0 || !result.pdf) throw new Error(result.log || 'The expression could not be typeset.');
       if(/There were undefined citations|Citation [^\n]*(?:\n[^\n]*){0,2}\bundefined/.test(result.log))throw new Error('This expression has an unresolved citation. Compile the complete note with a matching bibliography entry before previewing the citation.\n'+result.log);
       if(/There were undefined references|LaTeX Warning: Reference .* undefined/.test(result.log))throw new Error('This expression has an unresolved reference. Compile a complete note with a matching \\label before previewing the reference.\n'+result.log);
@@ -248,49 +273,83 @@ export class Typesetter {
     }
     const metrics=fragmentMetrics(result.log,activeTokens.length);
     const pdf = await this.openPDF(result.pdf), map = new Map();
+    const measureCanvas = window.document.createElement('canvas');
+    const measureCtx = measureCanvas.getContext('2d');
+    const pixelsPerEm = 12 * (72 / 72.27) * 2.5;
     try {
       if (pdf.numPages !== activeTokens.length) throw new Error('This environment needs the full PDF view.');
-      for (let i = 0; i < activeTokens.length; i++) {
+      const processPage = async i => {
         if(this.disposed)throw new Error('This note pane was closed.');
+        const token = activeTokens[i];
         const page = await pdf.getPage(i + 1);
-        const viewport = page.getViewport({scale: 2.5});
-        if (viewport.width * viewport.height > 14000000) throw new Error('This expression is too large for a live preview. Open PDF view.');
         const canvas = window.document.createElement('canvas');
-        canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
-        const ctx = canvas.getContext('2d', {willReadFrequently: true});
-        // PDF.js ordinarily paints opaque white even on an alpha canvas. Leave
-        // the page transparent so the editor's cream surface shows through.
-        // Explicit LaTeX colors and colorboxes are still painted faithfully.
-        await page.render({canvasContext: ctx, viewport, background: 'rgba(0,0,0,0)'}).promise;
-        let crop = {canvas, left: 0, top: 0};
-        // Block environments have a fixed line width. Crop only the outer blank
-        // canvas, preserving every symbol, equation number, and internal gap.
-        const isInline=activeTokens[i].type==='inline'||activeTokens[i].type==='format'&&!wrapped[i];
-        if (!isInline) crop = cropInk(canvas);
-        const image = crop.canvas;
-        const pixelsPerEm = 12 * (72 / 72.27) * 2.5;
-        const links = fragmentLinkRegions(await page.getAnnotations({intent: 'display'}), viewport, activeTokens[i].source, crop, pixelsPerEm);
-        const content=await page.getTextContent();
-        const cursorMap=createFragmentCursorMap(activeTokens[i].source,content,{preamble:activePreamble,scale:viewport.scale,cropLeft:crop.left,cropTop:crop.top,width:image.width,height:image.height,
-          projectPoint:(x,y)=>viewport.convertToViewportPoint(x,y),measure:(item,value)=>{
-            let family=content.styles[item.fontName]?.fontFamily||'serif';
-            try{const font=page.commonObjs.get(item.fontName);if(font?.loadedName)family='"'+font.loadedName+'"';}catch{}
-            ctx.font=Math.hypot(item.transform[2],item.transform[3])+'px '+family;return ctx.measureText(value).width;
-          }});
-        const depth=metrics[i]?.depth;
-        map.set(activeTokens[i].renderKey??activeTokens[i].source, {url: image.toDataURL('image/png'),
-          widthEm:image.width/pixelsPerEm,heightEm:image.height/pixelsPerEm,
-          ...(isInline&&Number.isFinite(depth)?{baselineEm:(depth+2)/12}:{}),
-          wrapped:wrapped[i],renderBaseKey:activeTokens[i].renderBaseKey,renderContext:contexts[i],links,cursorMap,
-          // Drawing export retains the actual vector page produced by TeX. All
-          // fragments in this batch share the bytes; coordinates match the
-          // existing raster crop in PDF.js top-left scale-one points exactly.
-          ...(retainVector?{vector:{pdfBytes:result.pdf,pageIndex:i,
-            pageWidthPt:viewport.width/viewport.scale,pageHeightPt:viewport.height/viewport.scale,
-            crop:{x:crop.left/viewport.scale,y:crop.top/viewport.scale,width:image.width/viewport.scale,height:image.height/viewport.scale}}}:{})});
-        page.cleanup(); canvas.width = canvas.height = 0;
+        let croppedCanvas = null;
+        try {
+          if(this.disposed)throw new Error('This note pane was closed.');
+          const viewport = page.getViewport({scale: 2.5});
+          if (viewport.width * viewport.height > 14000000) throw new Error('This expression is too large for a live preview. Open PDF view.');
+          canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+          const ctx = canvas.getContext('2d', {willReadFrequently: true});
+          // PDF.js ordinarily paints opaque white even on an alpha canvas. Leave
+          // the page transparent so the editor's cream surface shows through.
+          // Explicit LaTeX colors and colorboxes are still painted faithfully.
+          const needsAnnotations = String(token.source || '').includes('[[');
+          const [, annotations, content] = await Promise.all([
+            page.render({canvasContext: ctx, viewport, background: 'rgba(0,0,0,0)'}).promise,
+            needsAnnotations ? page.getAnnotations({intent: 'display'}) : Promise.resolve(null),
+            page.getTextContent(),
+          ]);
+          if(this.disposed)throw new Error('This note pane was closed.');
+          let crop = {canvas, left: 0, top: 0};
+          // Block environments have a fixed line width. Crop only the outer blank
+          // canvas, preserving every symbol, equation number, and internal gap.
+          const isInline=token.type==='inline'||token.type==='format'&&!wrapped[i];
+          if (!isInline) {
+            crop = cropInk(canvas);
+            if (crop.canvas !== canvas) croppedCanvas = crop.canvas;
+          }
+          const image = crop.canvas;
+          const headingRange = fragmentHeadingContentRange(token);
+          const links = needsAnnotations
+            ? fragmentLinkRegions(annotations, viewport, token.source, crop, pixelsPerEm, headingRange ? {sliceStart: headingRange.start, sliceEnd: headingRange.end} : undefined)
+            : [];
+          const cursorMap=createFragmentCursorMap(token.source,content,{preamble:activePreamble,scale:viewport.scale,cropLeft:crop.left,cropTop:crop.top,width:image.width,height:image.height,
+            projectPoint:(x,y)=>viewport.convertToViewportPoint(x,y),measure:(item,value)=>{
+              let family=content.styles[item.fontName]?.fontFamily||'serif';
+              try{const font=page.commonObjs.get(item.fontName);if(font?.loadedName)family='"'+font.loadedName+'"';}catch{}
+              measureCtx.font=Math.hypot(item.transform[2],item.transform[3])+'px '+family;return measureCtx.measureText(value).width;
+            }});
+          const depth=metrics[i]?.depth;
+          return [token.renderKey??token.source, {url: image.toDataURL('image/png'),
+            widthEm:image.width/pixelsPerEm,heightEm:image.height/pixelsPerEm,
+            ...(isInline&&Number.isFinite(depth)?{baselineEm:(depth+2)/12}:{}),
+            wrapped:wrapped[i],renderBaseKey:token.renderBaseKey,renderContext:contexts[i],links,cursorMap,
+            // Drawing export retains the actual vector page produced by TeX. All
+            // fragments in this batch share the bytes; coordinates match the
+            // existing raster crop in PDF.js top-left scale-one points exactly.
+            ...(retainVector?{vector:{pdfBytes:result.pdf,pageIndex:i,
+              pageWidthPt:viewport.width/viewport.scale,pageHeightPt:viewport.height/viewport.scale,
+              crop:{x:crop.left/viewport.scale,y:crop.top/viewport.scale,width:image.width/viewport.scale,height:image.height/viewport.scale}}}:{})}];
+        } finally {
+          page.cleanup();
+          canvas.width = canvas.height = 0;
+          if (croppedCanvas) croppedCanvas.width = croppedCanvas.height = 0;
+        }
+      };
+      const PAGE_CONCURRENCY = 4;
+      for (let start = 0; start < activeTokens.length; start += PAGE_CONCURRENCY) {
+        if(this.disposed)throw new Error('This note pane was closed.');
+        const batch = [];
+        for (let i = start; i < Math.min(activeTokens.length, start + PAGE_CONCURRENCY); i++) {
+          batch.push(processPage(i));
+        }
+        const entries = await Promise.all(batch);
+        for (const [key, value] of entries) map.set(key, value);
       }
-    } finally { await pdf.destroy(); }
+    } finally {
+      measureCanvas.width = measureCanvas.height = 0;
+      await pdf.destroy();
+    }
     return map;
   }
   destroy() {
@@ -298,6 +357,7 @@ export class Typesetter {
     this.cancelPages();
     this.engine.close();
     this.fragmentEngine?.close();
+    this.fragmentEngine2?.close();
     for(const lease of this.compilerEngines.values())lease.close();
     this.compilerEngines.clear();
   }
@@ -508,18 +568,65 @@ export function fragmentMetrics(log,count) {
   return result;
 }
 
-export function fragmentDocument(tokens, extraPreamble = '', widths = [], {ink='#000000',contexts=[],wrapped=[]}={}) {
+const FRAGMENT_NEEDS_XCOLOR = /\\(?:color|textcolor|colorbox|fcolorbox|pagecolor|definecolor|colorlet|rowcolor|cellcolor|columncolor|PassOptionsToPackage)\b|xcolor|tikz|pgf|tcolorbox/i;
+const FRAGMENT_NEEDS_GRAPHICX = /\\(?:includegraphics|resizebox|scalebox|rotatebox|reflectbox|graphicspath|DeclareGraphics|adjustbox|PassOptionsToPackage)\b|graphicx|tikz|pgf|pdfpages|wrapfig|subfig|subcaption/i;
+const FRAGMENT_NEEDS_AMS = /\\begin\s*\{|\\(?:text|mbox|mathbb|mathfrak|mathscr|mathsf|mathtt|boldsymbol|operatorname|DeclareMathOperator|eqref|tag|notag|nonumber|substack|overset|underset|boxed|tfrac|dfrac|cfrac|binom|tbinom|dbinom|implies|impliedby|iff|mod|bmod|pmod|pod|dots|cdots|ldots|vdots|ddots|dotsb|dotsc|dotsi|dotsm|dotso|xrightarrow|xleftarrow|intertext|raisetag|shoveleft|shoveright|displaybreak|allowdisplaybreaks|sideset|limits|nolimits|idotsint|iint|iiint|iiiint|hdotsfor|genfrac|overleftarrow|overrightarrow|overleftrightarrow|underleftarrow|underrightarrow|underleftrightarrow|lvert|rvert|lVert|rVert|colon|big|Big|bigg|Bigg|bigl|bigr|Bigl|Bigr|biggl|biggr|Biggl|Biggr|bigm|Bigm|biggm|Biggm|var[A-Z]|leqslant|geqslant|lesssim|gtrsim|subsetneq|supsetneq|therefore|because|triangleq|square|blacksquare|lozenge|complement|varnothing|measuredangle|sphericalangle|pitchfork|blacktriangle|triangledown|checkmark|maltese|circledS|hbar|hslash|eth|beth|gimel|daleth|digamma|varkappa|backepsilon|smallsetminus|Bbbk|nexists|nless|ngtr|nleq|ngeq|ncong|nsim|nmid|nparallel|nsubseteq|nsupseteq|nrightarrow|nleftarrow|nRightarrow|nLeftarrow|nleftrightarrow|nLeftrightarrow|twoheadrightarrow|twoheadleftarrow|hookrightarrow|hookleftarrow|looparrowright|looparrowleft|curvearrowright|curvearrowleft|upharpoonright|upharpoonleft|downharpoonright|downharpoonleft|rightleftharpoons|leftrightharpoons|Rrightarrow|Lleftarrow|rightsquigarrow|leftrightsquigarrow|multimap|boxplus|boxminus|boxtimes|boxdot|divideontimes|ltimes|rtimes|leftthreetimes|rightthreetimes|curlywedge|curlyvee|circleddash|circledast|circledcirc|centerdot|intercal|barwedge|doublebarwedge|veebar|dotplus|Cap|Cup|Subset|Supset|sqsubset|sqsupset|preccurlyeq|succcurlyeq|curlyeqprec|curlyeqsucc|precsim|succsim|precapprox|succapprox|approxeq|thicksim|thickapprox|backsim|backsimeq|bumpeq|Bumpeq|doteqdot|fallingdotseq|risingdotseq|eqcirc|circeq|triangleq|vDash|Vdash|Vvdash|nvdash|nvDash|nVdash|nVDash|shortmid|shortparallel|between|pitchfork|propto|varpropto|blacklozenge|blacktriangledown|blacktriangleleft|blacktriangleright|bigstar|sphericalangle|measuredangle|diagup|diagdown|Finv|Game|mho|ulcorner|urcorner|llcorner|lrcorner)\b/;
+const FRAGMENT_NEEDS_AMSTHM = /\\(?:newtheorem|theoremstyle|qed|qedhere|proof)\b|\\begin\s*\{(?:proof|theorem|lemma|proposition|corollary|definition|remark|example|claim|conjecture|assumption|axiom|notation|exercise|problem|solution)\b/;
+const FRAGMENT_NEEDS_MATHTOOLS = /\\(?:coloneqq|eqqcolon|Coloneqq|Eqqcolon|coloneq|eqcolon|dblcolon|vcentcolon|DeclarePairedDelimiter|mathtoolsset|shortintertext|mathclap|mathllap|mathrlap|clap|llap|rlap|xleftrightarrow|xLeftarrow|xRightarrow|xLeftrightarrow|xhookleftarrow|xhookrightarrow|xmapsto|xrightharpoondown|xrightharpoonup|xleftharpoondown|xleftharpoonup|xrightleftharpoons|xleftrightharpoons|underbracket|overbracket|lparen|rparen|prescript|splitfrac|splitdfrac|adjustlimits|Aboxed|ArrowBetweenLines|shoveleft|shoveright|MoveEqLeft|cramped|crampedclap|crampedllap|crampedrlap|smashoperator|newtagform|renewtagform|usetagform|showonlyrefs)\b|\\begin\s*\{(?:dcases|rcases|drcases|multlined|lgathered|rgathered|cases\*|matrix\*|pmatrix\*|bmatrix\*|Bmatrix\*|vmatrix\*|Vmatrix\*|smallmatrix\*|psmallmatrix|bsmallmatrix|Bsmallmatrix|vsmallmatrix|Vsmallmatrix)\b/;
+const FRAGMENT_NEEDS_BM = /\\(?:bm|hm)\b/;
+const FRAGMENT_NEEDS_CANCEL = /\\(?:cancel|bcancel|xcancel|cancelto)\b/;
+const FRAGMENT_NEEDS_BRAKET = /\\(?:bra|ket|braket|set|Bra|Ket|Braket|Set)\b/;
+const FRAGMENT_NEEDS_SLASHED = /\\(?:slashed|declareslashed)\b/;
+const FRAGMENT_NEEDS_ESINT = /\\(?:iint|iiint|iiiint|idotsint|oint|oiint|varoiint|sqint|sqiint|fint|landupint|landdownint|ointctrclockwise|ointclockwise|varointclockwise|varointctrclockwise)\b/;
+const FRAGMENT_NEEDS_TENSOR = /\\(?:tensor|indices|nuclide)\b/;
+const FRAGMENT_NEEDS_STMARYRD = /\\(?:llbracket|rrbracket|mapsfrom|longmapsfrom|shortrightarrow|shortleftarrow|bigsqcap|lightning|Yleft|Yright|varoast|varotimes|obar|obslash|olessthan|ogreaterthan|interleave|talloblong|fatsemi|sslash|bbslash|moo|merge|owedge|ovee|boxempty|boxdot|boxslash|boxbslash|boxast|boxbar|boxbox|textlbrackdbl|textrbrackdbl)\b/;
+const FRAGMENT_NEEDS_SHIMS = /\\(?:degree|textlbrackdbl|textrbrackdbl|ce|pu)\b/;
+const FRAGMENT_HAS_EXTERNAL_PKGS = /\\(?:usepackage|RequirePackage|input|include)\b/;
+
+export function fragmentDocument(tokens, extraPreamble = '', widths = [], {ink='#000000',contexts=[],wrapped=[],forceFullPackages=false}={}) {
   const tokenText = tokens.map(t => t.source || '').join('\n');
   const theoremContext = extraPreamble + '\n' + tokenText;
-  const preamble = '\\documentclass[12pt]{article}\n' + packageOptionPreamble(extraPreamble) + String.raw`
+  const theoremCounter = defaultTheoremCounter(theoremContext);
+  const pkgOpts = packageOptionPreamble(extraPreamble);
+  const resolvedInks = tokens.map(t => (/^#[0-9a-f]{6}$/i.test(t.renderInk) ? t.renderInk : (/^#[0-9a-f]{6}$/i.test(ink) ? ink : '#000000')).toLowerCase());
+  const needsNonBlackInk = resolvedInks.some(c => c !== '#000000');
+  const full = Boolean(forceFullPackages || FRAGMENT_HAS_EXTERNAL_PKGS.test(extraPreamble));
+  const needAmsthm = full || Boolean(theoremCounter) || FRAGMENT_NEEDS_AMSTHM.test(theoremContext);
+  const theorems = needAmsthm ? defaultTheorems(theoremContext, false) : '';
+  const useXcolor = full || needsNonBlackInk || FRAGMENT_NEEDS_XCOLOR.test(theoremContext) || pkgOpts.includes('xcolor');
+  const useGraphicx = full || FRAGMENT_NEEDS_GRAPHICX.test(theoremContext) || pkgOpts.includes('graphicx');
+  const basePkgs = ['lmodern'];
+  if (useXcolor) basePkgs.push('xcolor');
+  if (useGraphicx) basePkgs.push('graphicx');
+  let mathPackages;
+  if (full) {
+    mathPackages = DEFAULT_MATH_PACKAGES;
+  } else {
+    const pkgs = [];
+    const needMathtools = FRAGMENT_NEEDS_MATHTOOLS.test(theoremContext);
+    const needAms = needMathtools || needAmsthm || extraPreamble.trim().length > 0 || FRAGMENT_NEEDS_AMS.test(theoremContext);
+    if (needAms) pkgs.push('amsmath', 'amssymb');
+    if (needAmsthm) pkgs.push('amsthm');
+    if (needMathtools) pkgs.push('mathtools');
+    if (FRAGMENT_NEEDS_BM.test(theoremContext)) pkgs.push('bm');
+    if (FRAGMENT_NEEDS_CANCEL.test(theoremContext)) pkgs.push('cancel');
+    if (FRAGMENT_NEEDS_BRAKET.test(theoremContext)) pkgs.push('braket');
+    if (FRAGMENT_NEEDS_SLASHED.test(theoremContext)) pkgs.push('slashed');
+    if (FRAGMENT_NEEDS_ESINT.test(theoremContext)) pkgs.push('esint');
+    if (FRAGMENT_NEEDS_TENSOR.test(theoremContext)) pkgs.push('tensor');
+    if (FRAGMENT_NEEDS_STMARYRD.test(theoremContext)) pkgs.push('stmaryrd');
+    mathPackages = (pkgs.length ? '\\usepackage{' + pkgs.join(',') + '}' : '')
+      + (FRAGMENT_NEEDS_SHIMS.test(theoremContext) ? '\\AtBeginDocument{\\providecommand{\\degree}{\\ensuremath{^{\\circ}}}\\providecommand{\\textlbrackdbl}{\\llbracket}\\providecommand{\\textrbrackdbl}{\\rrbracket}\\providecommand{\\ce}[1]{\\mathrm{#1}}\\providecommand{\\pu}[1]{\\mathrm{#1}}}' : '');
+  }
+  const preamble = '\\documentclass[12pt]{article}\n' + pkgOpts + String.raw`
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,xcolor,graphicx}
+\usepackage{` + basePkgs.join(',') + String.raw`}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newbox\AxiomBox
 `;
-  let source = preamble + '\n' + DEFAULT_MATH_PACKAGES + '\n' + defaultTheoremCounter(theoremContext) + '\n' + extraPreamble + '\n' + defaultTheorems(theoremContext,false) + String.raw`
+  let source = preamble + (mathPackages ? '\n' + mathPackages : '') + (theoremCounter ? '\n' + theoremCounter : '') + (extraPreamble ? '\n' + extraPreamble : '') + (theorems ? '\n' + theorems : '') + String.raw`
 % Live previews box each fragment. Keep figures and captions in that box instead
 % of asking TeX to float them to another page. Full PDFs retain normal floats.
 \makeatletter
@@ -539,19 +646,24 @@ export function fragmentDocument(tokens, extraPreamble = '', widths = [], {ink='
 `;
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
-    const fragmentInk=/^#[0-9a-f]{6}$/i.test(token.renderInk)?token.renderInk:ink;
-    const color='\\color[HTML]{'+(/^#[0-9a-f]{6}$/i.test(fragmentInk)?fragmentInk.slice(1):'000000')+'}';
+    const fragmentInk = resolvedInks[i];
+    const color = useXcolor ? '\\color[HTML]{' + fragmentInk.slice(1) + '}' : '';
     // Headings in Live show their content and hierarchy. Numbering remains the
     // full document's responsibility, like the unnumbered Live math preview.
-    let literal=token.source;
-    if(token.type==='heading'&&Number.isInteger(token.contentStart)&&Number.isInteger(token.contentEnd)) {
-      literal='\\'+token.command+'*{'+token.source.slice(token.contentStart-token.start,token.contentEnd-token.start)+'}';
-    }
+    const headingRange=fragmentHeadingContentRange(token);
     const declarations=({normal:'\\mdseries\\upshape ',bold:'\\bfseries\\upshape ',italic:'\\mdseries\\itshape ','bold-italic':'\\bfseries\\itshape '})[token.renderStyle]||'';
-    // Apply the chosen body style after a theorem/proof opens, where its native
-    // environment style would otherwise replace the explicit local override.
-    if(declarations)literal=literal.replace(/^(\\begin\s*\{[^{}]+\}(?:\[[^\]]*\])?)/,'$1'+declarations);
-    const tex = declarations+unnumberedFragment(renderFragmentWikiLinks(literal));
+    let texBody;
+    if(headingRange) {
+      const content=token.source.slice(headingRange.start,headingRange.end);
+      texBody='\\'+token.command+'*{'+renderFragmentWikiLinks(content)+'}';
+    } else {
+      let literal=token.source;
+      // Apply the chosen body style after a theorem/proof opens, where its native
+      // environment style would otherwise replace the explicit local override.
+      if(declarations)literal=literal.replace(/^(\\begin\s*\{[^{}]+\}(?:\[[^\]]*\])?)/,'$1'+declarations);
+      texBody=renderFragmentWikiLinks(literal);
+    }
+    const tex = declarations+unnumberedFragment(texBody);
     const context=liveRenderContext(contexts[i]||token.renderContext);
     // Reserve the bitmap's 2pt ink safety margin on both sides. Otherwise a
     // perfectly wrapped paragraph gains a small unnecessary horizontal scroll.

@@ -113,8 +113,8 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
     if(rawTarget.includes('#')){
       const check=resolver?.resolve(rawTarget,{fromNoteId:captured?.noteId});
       if(check?.selector){
-        const hashAt=rawTarget.indexOf('#');
-        return rawTarget.slice(0,hashAt)+sel;
+        const baseTarget=check.reference?.target??rawTarget.slice(0,rawTarget.indexOf('#'));
+        return baseTarget+sel;
       }
     }
     return rawTarget+sel;
@@ -220,12 +220,16 @@ export function createEmbedWorkflow({root,getContext,getNotes,getAttachments=()=
     if(candidate&&!existing){const slice=captured.source.slice(candidate.start,candidate.end);if(!candidate.placeholder||!/^!\[\[[ \t]*\]\]$/.test(slice)||candidate.source&&candidate.source!==slice){captured=null;return false;}existing={...candidate,source:slice,pdf:'pending'};}
     range=existing?{start:existing.start,end:existing.end}:{...selection};returning={...selection};
     const selected=captured.source.slice(selection.start,selection.end).trim(),notesList=getNotes?.()||[],matched=notesList.find(note=>normalize(note.title)===normalize(selected));
+    const initResolver=existing?.reference?createEmbedResolver({notes:notesList,attachments:getAttachments?.()||[]}):null;
+    const initResolved=initResolver?initResolver.resolve(existing,{fromNoteId:captured.noteId}):null;
+    const resolvedTarget=initResolved?.reference?.target;
+    const resolvedFragment=initResolved?.ok?(initResolved.selector||''):(initResolved?.reference?.fragment||'');
     const exactLegacyTitle=Boolean(existing?.reference&&notesList.some(note=>normalize(note.title)===normalize(existing.reference)));
-    selfTarget=Boolean(existing&&!existing.target&&existing.fragment&&!exactLegacyTitle);
-    target.value=existing?(exactLegacyTitle?existing.reference:(existing.target||'')):(matched?.title||'');alias.value=explicitAlias(existing);selector.replaceChildren();const initial=doc.createElement('option');initial.value=exactLegacyTitle?'':(existing?.fragment||'');initial.textContent=initial.value;selector.append(initial);selector.value=initial.value;
+    selfTarget=Boolean(existing&&!(resolvedTarget??existing.target)&&(resolvedFragment||existing.fragment)&&!exactLegacyTitle);
+    target.value=existing?(exactLegacyTitle?existing.reference:(resolvedTarget??existing.target??'')):(matched?.title||'');alias.value=explicitAlias(existing);selector.replaceChildren();const initial=doc.createElement('option');initial.value=exactLegacyTitle?'':(resolvedFragment||(existing?.fragment||''));initial.textContent=initial.value;selector.append(initial);selector.value=initial.value;
     for(const radio of dialog.querySelectorAll('[data-embed-pdf]'))radio.checked=radio.value===existing?.pdf;
     const editing=!!existing&&!existing.placeholder;dialog.querySelector('h2').textContent=editing?'Edit embedded content':'Embed current content';dialog.querySelector('[data-embed-save]').textContent=editing?'Save embed':'Insert embed';error.hidden=true;updateHint(true);
-    if(!selfTarget&&existing?.fragment&&!selector.value){target.value=(existing.reference||existing.target);updateHint(true);}
+    if(!selfTarget&&!initResolved?.ok&&initResolved?.code!=='missing-anchor'&&initResolved?.code!=='pdf-page'&&existing?.fragment&&!selector.value){target.value=(existing.reference||existing.target);updateHint(true);}
     dialog.classList.toggle('is-compact',!!options.compact);dialog.style.removeProperty('left');dialog.style.removeProperty('top');anchor={rect:options.anchorRect,element:options.anchorElement};if(!dialog.open)dialog.showModal();position();target.focus({preventScroll:true});target.select();return true;
   }
   return {open,close,dialog,get isOpen(){return dialog.open;},dispose(){disposed=true;operation++;events.abort();dialog.close();dialog.remove();}};

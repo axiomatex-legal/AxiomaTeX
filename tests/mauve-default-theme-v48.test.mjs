@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import {
   DEFAULT_APPEARANCE,
@@ -122,27 +123,72 @@ test('LaTeX source code syntax highlighting colors remain 100% unchanged across 
   assert.doesNotMatch(css, /data-appearance\s*=\s*"mauve"/);
 });
 
-test('Logo vector artwork uses the hand-constructed Euclidean Compass Pivot Point A in Tailwind v4.2 Mauve colors with PNG/ICO parity', () => {
+test('Logo vector artwork uses the transparent Editorial Flat Linework Euclidean Compass & Paper-Tooth Pencil Arc A in Mauve colors with PNG/ICO/MSIX parity', () => {
   const desktopSvg = readAsset('desktop/icon.svg');
   const assetSvg = readAsset('app/src/main/assets/brand-icon.svg');
   assert.equal(desktopSvg, assetSvg);
-  // Canonical 4C-3 Compass Pivot Point vector structure & Mauve tokens
-  assert.match(desktopSvg, /<rect width="256" height="256" rx="56" fill="#463947"\/>/);
-  assert.match(desktopSvg, /<mask id="axiomatex-compass-pivot">/);
-  assert.match(desktopSvg, /<g fill="#d7d0d7">[\s\S]*?<\/g>/);
-  assert.match(desktopSvg, /<g fill="#fafafa" mask="url\(#axiomatex-compass-pivot\)">[\s\S]*?<\/g>/);
-  const dashedBlock = desktopSvg.match(/<g fill="#d7d0d7">([\s\S]*?)<\/g>/)?.[1] || '';
-  const solidBlock = desktopSvg.match(/<g fill="#fafafa" mask="url\(#axiomatex-compass-pivot\)">([\s\S]*?)<\/g>/)?.[1] || '';
-  assert.equal((dashedBlock.match(/<path\b/g) || []).length, 5, 'Expected 5 dashed compass arc segments');
-  assert.equal((solidBlock.match(/<path\b/g) || []).length, 2, 'Expected 2 solid hand-ruled straightedge strokes');
 
-  // Desktop & app brand PNGs match byte-for-byte at 512x512 RGBA
+  // Transparent background (no opaque full-bleed rounded-square badge) & strict zero-gradient flat illustration
+  assert.doesNotMatch(desktopSvg, /<rect width="256" height="256" rx="56"/);
+  assert.doesNotMatch(desktopSvg, /<(?:linear|radial)Gradient\b/i);
+  assert.doesNotMatch(desktopSvg, /<ellipse\b/i);
+
+  // Helper to extract a balanced <g id="...">...</g> block accurately even with nested <g> children
+  const extractGroup = (svg, id) => {
+    const startMatch = new RegExp(`<g id="${id}"[^>]*>`).exec(svg);
+    assert.ok(startMatch, `Expected <g id="${id}">`);
+    const tagRe = /<\/?g\b[^>]*>/g;
+    tagRe.lastIndex = startMatch.index;
+    let depth = 0;
+    let m;
+    while ((m = tagRe.exec(svg))) {
+      if (m[0].startsWith('</g')) {
+        depth -= 1;
+        if (depth === 0) return svg.slice(startMatch.index, tagRe.lastIndex);
+      } else if (!m[0].endsWith('/>')) {
+        depth += 1;
+      }
+    }
+    assert.fail(`Unbalanced <g id="${id}">`);
+  };
+
+  // Canonical editorial flat linework layers, masks, and userSpaceOnUse bounds
+  const pencilArcBlock = extractGroup(desktopSvg, 'axiomatex-pencil-arc');
+  const shadowBlock = extractGroup(desktopSvg, 'axiomatex-compass-shadow');
+  const compassBlock = extractGroup(desktopSvg, 'axiomatex-compass');
+  assert.ok(compassBlock.length > 0, 'Expected #axiomatex-compass content');
+  assert.match(desktopSvg, /<mask id="axiomatex-compass-pivot" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">/);
+  assert.match(desktopSvg, /<mask id="axiomatex-compass-bar-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">/);
+
+  // Pencil arc stays strictly crisp zero-blur flat vector; shadow uses solid #463947 layered opacity
+  assert.doesNotMatch(pencilArcBlock, /\bfilter=/i, 'Pencil arc must remain zero-blur flat vector');
+  assert.match(shadowBlock, /fill="#463947"/);
+  assert.match(shadowBlock, /opacity="0\.16"/);
+  assert.match(shadowBlock, /opacity="0\.34"/);
+  assert.match(shadowBlock, /opacity="0\.22"/);
+  const filters = [...desktopSvg.matchAll(/<filter\b[^>]*>/g)].map(m => m[0]);
+  assert.ok(filters.length >= 1, 'Expected crisp shadow filter definitions');
+  for (const flt of filters) {
+    assert.match(flt, /filterUnits="userSpaceOnUse"/);
+  }
+
+  // Desktop & app brand PNGs match byte-for-byte at 512x512 32-bit RGBA with transparent top-left corner (alpha === 0)
   const desktopPng = fs.readFileSync(new URL('../desktop/icon.png', import.meta.url));
   const assetPng = fs.readFileSync(new URL('../app/src/main/assets/brand-icon.png', import.meta.url));
   assert.ok(desktopPng.equals(assetPng));
   assert.equal(desktopPng.readUInt32BE(16), 512);
   assert.equal(desktopPng.readUInt32BE(20), 512);
   assert.equal(desktopPng[25], 6);
+  const idats = [];
+  for (let off = 8; off < desktopPng.length;) {
+    const len = desktopPng.readUInt32BE(off);
+    const type = desktopPng.toString('ascii', off + 4, off + 8);
+    if (type === 'IDAT') idats.push(desktopPng.subarray(off + 8, off + 8 + len));
+    off += 12 + len;
+  }
+  const inflated = zlib.inflateSync(Buffer.concat(idats));
+  // First scanline filter byte is inflated[0], first pixel RGBA is inflated[1..4]; alpha must be 0
+  assert.equal(inflated[4], 0, 'Expected transparent top-left pixel (alpha === 0) on desktop/icon.png');
 
   // Windows ICO parses cleanly via resedit with all 7 expected sizes
   const require = createRequire(import.meta.url);
@@ -153,10 +199,25 @@ test('Logo vector artwork uses the hand-constructed Euclidean Compass Pivot Poin
     [16, 24, 32, 48, 64, 128, 256],
   );
 
-  // Brand identity concept document exists and documents the Euclidean Compass Pivot design
+  // All 5 Microsoft Store MSIX tiles exist with exact RGBA dimensions
+  for (const [name, w, h] of [
+    ['StoreLogo.png', 50, 50],
+    ['Square44x44Logo.png', 44, 44],
+    ['Square150x150Logo.png', 150, 150],
+    ['Wide310x150Logo.png', 310, 150],
+    ['LargeTile.png', 310, 310],
+  ]) {
+    const tile = fs.readFileSync(new URL(`../desktop/appx/${name}`, import.meta.url));
+    assert.equal(tile.readUInt32BE(16), w, `${name} width`);
+    assert.equal(tile.readUInt32BE(20), h, `${name} height`);
+    assert.equal(tile[25], 6, `${name} RGBA colorType=6`);
+  }
+
+  // Brand identity concept document exists and documents the transparent Editorial Flat Linework Euclidean design
   const brandDoc = readAsset('docs/BRAND-IDENTITY.md');
   assert.match(brandDoc, /Euclid/);
-  assert.match(brandDoc, /Compass Pivot Point/);
+  assert.match(brandDoc, /Editorial Flat Linework/);
+  assert.match(brandDoc, /Cold-Press/i);
   assert.match(brandDoc, /#463947/);
 });
 

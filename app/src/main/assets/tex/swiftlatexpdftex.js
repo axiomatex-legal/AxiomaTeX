@@ -8,7 +8,7 @@
  */
 var Module=typeof Module!=="undefined"?Module:{};const TEXCACHEROOT="/tex";const WORKROOT="/work";var Module={};self.memlog="";self.initmem=undefined;self.mainfile="main.tex";self.texlive_endpoint="";Module["print"]=function(a){self.memlog+=a+"\n"};Module["printErr"]=function(a){self.memlog+=a+"\n";console.log(a)};Module["preRun"]=function(){FS.mkdir(TEXCACHEROOT);FS.mkdir(WORKROOT)};function dumpHeapMemory(){var src=wasmMemory.buffer;var dst=new Uint8Array(src.byteLength);dst.set(new Uint8Array(src));return dst}function restoreHeapMemory(){if(self.initmem){var dst=new Uint8Array(wasmMemory.buffer);dst.set(self.initmem)}}function closeFSStreams(){for(var i=0;i<FS.streams.length;i++){var stream=FS.streams[i];if(!stream||stream.fd<=2){continue}FS.close(stream)}}function prepareExecutionContext(){self.memlog="";restoreHeapMemory();closeFSStreams();FS.chdir(WORKROOT)}Module["postRun"]=function(){self.postMessage({"result":"ok"});self.initmem=dumpHeapMemory()};function cleanDir(dir){let l=FS.readdir(dir);for(let i in l){let item=l[i];if(item==="."||item===".."){continue}item=dir+"/"+item;let fsStat=undefined;try{fsStat=FS.stat(item)}catch(err){console.error("Not able to fsstat "+item);continue}if(FS.isDir(fsStat.mode)){cleanDir(item)}else{try{FS.unlink(item)}catch(err){console.error("Not able to unlink "+item)}}}if(dir!==WORKROOT){try{FS.rmdir(dir)}catch(err){console.error("Not able to top level "+dir)}}}Module["onAbort"]=function(){self.memlog+="Engine crashed";self.postMessage({"result":"failed","status":-254,"log":self.memlog,"cmd":"compile"});return};function compileLaTeXRoutine(){prepareExecutionContext();const setMainFunction=cwrap("setMainEntry","number",["string"]);setMainFunction(self.mainfile);let status=_compileLaTeX();if(status===0){let pdfArrayBuffer=null;/* Bibliography is not run implicitly for ordinary notes. */try{let pdfurl=WORKROOT+"/"+self.mainfile.substr(0,self.mainfile.length-4)+".pdf";pdfArrayBuffer=FS.readFile(pdfurl,{encoding:"binary"})}catch(err){console.error("Fetch content failed.");status=-253;self.postMessage({"result":"failed","status":status,"log":self.memlog,"cmd":"compile"});return}self.postMessage({"result":"ok","status":status,"log":self.memlog,"pdf":pdfArrayBuffer.buffer,"cmd":"compile"},[pdfArrayBuffer.buffer])}else{console.error("Compilation failed, with status code "+status);self.postMessage({"result":"failed","status":status,"log":self.memlog,"cmd":"compile"})}}function compileFormatRoutine(){prepareExecutionContext();let status=_compileFormat();if(status===0){let pdfArrayBuffer=null;try{let pdfurl=WORKROOT+"/pdflatex.fmt";pdfArrayBuffer=FS.readFile(pdfurl,{encoding:"binary"})}catch(err){console.error("Fetch content failed.");status=-253;self.postMessage({"result":"failed","status":status,"log":self.memlog,"cmd":"compile"});return}self.postMessage({"result":"ok","status":status,"log":self.memlog,"pdf":pdfArrayBuffer.buffer,"cmd":"compile"},[pdfArrayBuffer.buffer])}else{console.error("Compilation format failed, with status code "+status);self.postMessage({"result":"failed","status":status,"log":self.memlog,"cmd":"compile"})}}function mkdirRoutine(dirname){try{FS.mkdir(WORKROOT+"/"+dirname);self.postMessage({"result":"ok","cmd":"mkdir"})}catch(err){console.error("Not able to mkdir "+dirname);self.postMessage({"result":"failed","cmd":"mkdir"})}}function writeFileRoutine(filename,content){try{FS.writeFile(WORKROOT+"/"+filename,content);self.postMessage({"result":"ok","cmd":"writefile"})}catch(err){console.error("Unable to write mem file");self.postMessage({"result":"failed","cmd":"writefile"})}}function setTexliveEndpoint(url){if(url){if(!url.endsWith("/")){url+="/"}self.texlive_endpoint=url}}self["onmessage"]=function(ev){let data=ev["data"];let cmd=data["cmd"];if(cmd==="compilelatex"){compileLaTeXRoutine()}else if(cmd==="compileformat"){compileFormatRoutine()}else if(cmd==="settexliveurl"){setTexliveEndpoint(data["url"])}else if(cmd==="mkdir"){mkdirRoutine(data["url"])}else if(cmd==="writefile"){writeFileRoutine(data["url"],data["src"])}else if(cmd==="setmainfile"){self.mainfile=data["url"]}else if(cmd==="grace"){console.error("Gracefully Close");self.close()}else if(cmd==="flushcache"){cleanDir(WORKROOT)}else{console.error("Unknown command "+cmd)}};// Axiom Notes: immutable built-ins and isolated installed resources.
 const TEXRESOURCEROOT="/texres";
-var axiomIndex=Object.create(null),axiomBundle=null,axiomAttachmentNames=new Set(),axiomAttachmentAliases=Object.create(null),axiomResourceNames=Object.create(null),axiomResourceSignature=null,axiomRenderDirs=[];
+var axiomIndex=Object.create(null),axiomBundle=null,axiomAttachmentNames=new Set(),axiomAttachmentAliases=Object.create(null),axiomResourceNames=Object.create(null),axiomResourceSignature=null,axiomFilesSignature=null,axiomRenderDirs=[];
 var axiomExtractedTex=new Set(),axiomResourceWritten=new Set(),axiomKpseTexCache=Object.create(null);
 const LM_EC_FALLBACKS={
  rm:['lmr','LMRoman#-Regular',[5,6,7,8,9,10,12,17]],
@@ -201,6 +201,33 @@ function normalizeCompileFiles(files, copy=true) {
   return normalized;
 }
 
+function validCompileAliasPath(path) {
+  if(typeof path!=='string'||!path||path.length>240||path.startsWith('/')||path.endsWith('/')||path.includes('\\')||/[\u0000-\u001f\u007f"{}]/.test(path))return false;
+  const pieces=path.split('/');
+  if(pieces.length<1||pieces.length>8)return false;
+  if(pieces.some(piece=>!piece||piece==='.'||piece==='..'||piece.length>120||/^[. ]|[. ]$/.test(piece)))return false;
+  return /\.(?:png|jpe?g|pdf)$/i.test(path);
+}
+
+/** Validate zero-copy Render folder virtual paths mapped strictly to already
+ * normalized canonical attachment paths inside attachments/. */
+function normalizeCompileFileAliases(aliases, normalizedFiles) {
+  const result=Object.create(null);
+  if(aliases===undefined||aliases===null)return result;
+  if(!(aliases instanceof Map)&&(typeof aliases!=='object'||Array.isArray(aliases)||ArrayBuffer.isView(aliases)||aliases instanceof ArrayBuffer))return result;
+  const entries=aliases instanceof Map?[...aliases.entries()]:Object.entries(aliases);
+  let count=0;
+  for(const [alias, target] of entries) {
+    if(count>=400)break;
+    if(typeof alias!=='string'||typeof target!=='string'||alias===target)continue;
+    if(!validCompileAliasPath(alias))continue;
+    if(!normalizedFiles||!Object.prototype.hasOwnProperty.call(normalizedFiles,target))continue;
+    result[alias]=target;
+    count++;
+  }
+  return result;
+}
+
 
 /* Installed TeX/font resources; deliberately separate from user attachments. */
 const TEX_RESOURCE_LIMITS=Object.freeze({count:5000,fileBytes:20*1024*1024,totalBytes:128*1024*1024});
@@ -231,7 +258,7 @@ function validTeXResourcePath(path) {
   if(typeof path!=='string'||path.length>300||!path.startsWith('texmf/'))return false;
   const pieces=path.split('/');
   if(pieces.length<3||pieces.length>18||pieces.some(x=>!x||x==='.'||x==='..'||!/^[A-Za-z0-9_+.-]+$/.test(x)))return false;
-  return /\.(?:sty|tex|cls|clo|def|fd|cfg|ltx|dtx|ldf|bbx|cbx|lbx|bst|bib|tfm|vf|pfb|pfa|enc|map|ttf|otf|pro|eps|png|jpe?g|pdf|icc|dat|csv|pat|hyp)$/i.test(path);
+  return /\.(?:sty|tex|cls|clo|def|fd|cfg|ltx|dtx|ldf|bbx|cbx|lbx|bst|bib|tfm|vf|pfb|pfa|enc|map|ttf|otf|pro|eps|png|jpe?g|pdf|icc|dat|csv|tsv|txt|tikz|pgf|pat|hyp)$/i.test(path);
 }
 /** Snapshot inputs now, so a queued compile cannot see later mutations. */
 function normalizeTeXResources(input,copy=true) {
@@ -284,7 +311,7 @@ function bibliographyFingerprint(files) {
   return requested?parts.join('\n\n'):'';
 }
 function requestsAnotherPass(log) {
-  return /Rerun to get (?:cross-references|citations|outlines)|Label\(s\) may have changed|Please (?:re)?run (?:LaTeX|pdfLaTeX)|rerunfilecheck Warning:[^\n]*has changed/i.test(String(log||''));
+  return /Rerun to get (?:(?:the )?(?:cross-references|citations|outlines|page labels|bookmarks|positions|layout|tables|references)|\/PageLabels entry|[^\r\n]{1,48}positions right)|Label\(s\) may have changed|Citation\(s\) may have changed|Table widths have changed\.?\s*Rerun|Please (?:re)?run (?:LaTeX|pdfLaTeX|XeLaTeX|LuaLaTeX)|rerunfilecheck Warning:[^\n]*has changed/i.test(String(log||''));
 }
 class AuxiliaryCache {
   constructor(limits=AUXILIARY_LIMITS){this.limits=limits;this.entries=new Map();this.next=1;this.bytes=0;}
@@ -317,6 +344,7 @@ function captureAuxiliaryFiles(){
    if(name==='.'||name==='..'||(!prefix&&(name==='texmf'||name==='attachments')))continue;
    const path=directory+'/'+name,relative=prefix+name,stat=FS.stat(path);
    if(FS.isDir(stat.mode)){if(relative.split('/').length<8)visit(path,relative+'/');else tooLarge=true;continue;}
+   if(axiomAttachmentNames.has(relative))continue;
    if(!auxiliaryPath(relative)){
     // Packages may invent auxiliary extensions. An unrecognized generated
     // dependency disables reuse instead of assuming it has no effect on TeX.
@@ -341,6 +369,44 @@ function resetResourceRoot(){
  if(FS.analyzePath(TEXRESOURCEROOT).exists)cleanDir(TEXRESOURCEROOT);
  if(!FS.analyzePath(TEXRESOURCEROOT).exists)FS.mkdir(TEXRESOURCEROOT);
 }
+function cleanWorkPreservingAttachments(preserveSet){
+ if(!preserveSet||!preserveSet.size){cleanDir(WORKROOT);return;}
+ function visit(dir,prefix){
+  let kept=false;
+  for(const item of FS.readdir(dir)){
+   if(item==='.'||item==='..')continue;
+   const full=dir+'/'+item,rel=prefix?prefix+'/'+item:item;
+   let st;try{st=FS.stat(full);}catch{continue;}
+   if(FS.isDir(st.mode)){
+    if(visit(full,rel))kept=true;
+    else{try{FS.rmdir(full);}catch{}}
+   }else if(preserveSet.has(rel)){
+    kept=true;
+   }else{
+    try{FS.unlink(full);}catch{}
+   }
+  }
+  return kept;
+ }
+ visit(WORKROOT,'');
+}
+function preExtractCoreTexAssets(){
+ if(!axiomBundle||!axiomIndex)return;
+ for(const name of ['swiftlatexpdftex.fmt','pdftex.map']){
+  if(axiomExtractedTex.has(name))continue;
+  const entry=Object.prototype.hasOwnProperty.call(axiomIndex,name)&&axiomIndex[name];
+  if(!entry)continue;
+  const file=TEXCACHEROOT+'/'+name;
+  try{
+   if(!FS.analyzePath(file).exists){
+    const slice=new Uint8Array(axiomBundle,entry[0],entry[1]);
+    FS.writeFile(file,name==='pdftex.map'?buildAugmentedPdftexMap(slice):slice);
+    FS.chmod(file,292);
+   }
+   axiomExtractedTex.add(name);
+  }catch{}
+ }
+}
 self.onmessage=function(event){
  const data=event.data||{};
  if((typeof ABORT!=='undefined'&&ABORT)||axiomAborted){
@@ -349,15 +415,25 @@ self.onmessage=function(event){
  if(data.cmd==='axiom-init'){
   axiomIndex=data.index;axiomBundle=data.bundle;auxiliaryCache.clear();
   axiomExtractedTex.clear();axiomResourceWritten.clear();axiomKpseTexCache=Object.create(null);
-  axiomResourceSignature=null;axiomResourceNames=Object.create(null);axiomRenderDirs=[];resetResourceRoot();
+  axiomResourceSignature=null;axiomFilesSignature=null;axiomAttachmentNames.clear();axiomAttachmentAliases=Object.create(null);
+  axiomResourceNames=Object.create(null);axiomRenderDirs=[];resetResourceRoot();
+  preExtractCoreTexAssets();
   self.postMessage({cmd:'axiom-init',id:data.id,result:'ok'});return;
  }
  if(data.cmd==='axiom-compile'){
-  let status=-254,pdf=null,log='',aux='',positions='',bibliographyLog='',bibliographyStatus=null,auxiliaryToken=null,fatal=false,resourceOutOfSync=false;
-  const adaptive=data.adaptive===true,started=performance.now(),metrics={passes:0,bibliographyRuns:0,reusedAuxiliary:false,reusedResources:false,converged:null,compileMs:0};
+  let status=-254,pdf=null,log='',aux='',positions='',bibliographyLog='',bibliographyStatus=null,auxiliaryToken=null,fatal=false,resourceOutOfSync=false,filesOutOfSync=false;
+  const adaptive=data.adaptive===true,started=performance.now(),metrics={passes:0,bibliographyRuns:0,reusedAuxiliary:false,reusedResources:false,reusedFiles:false,converged:null,compileMs:0};
   const progress=phase=>self.postMessage({cmd:'axiom-progress',id:data.id,progress:{phase,pass:metrics.passes,maximumPasses:adaptive?AUXILIARY_LIMITS.passes:3}});
   try{
-   cleanDir(WORKROOT);axiomAttachmentNames.clear();axiomAttachmentAliases=Object.create(null);
+   const requestedFilesSig=typeof data.filesSignature==='string'?data.filesSignature:'';
+   const canReuseFiles=data.reuseFiles===true&&!!requestedFilesSig&&requestedFilesSig===axiomFilesSignature;
+   if(data.reuseFiles===true&&!canReuseFiles){filesOutOfSync=true;throw new Error('The TeX attachment cache was out of sync. Recompile to refresh attachments.');}
+   if(canReuseFiles){
+    metrics.reusedFiles=true;
+    cleanWorkPreservingAttachments(axiomAttachmentNames);
+   }else{
+    cleanDir(WORKROOT);axiomAttachmentNames.clear();axiomAttachmentAliases=Object.create(null);axiomFilesSignature=null;
+   }
    const requestedResourceSig=typeof data.resourceSignature==='string'?data.resourceSignature:'';
    const canReuseResources=data.reuseResources===true&&!!requestedResourceSig&&requestedResourceSig===axiomResourceSignature;
    if(data.reuseResources===true&&!canReuseResources){resourceOutOfSync=true;throw new Error('The TeX resource cache was out of sync. Recompile to refresh resources.');}
@@ -410,18 +486,30 @@ self.onmessage=function(event){
      }
     }
    }
-   const attachments=normalizeCompileFiles(data.files,false);
-   for(const [name,bytes] of Object.entries(attachments)){
-    const pieces=name.split('/');let directory=WORKROOT;
-    for(const piece of pieces.slice(0,-1)){directory+='/'+piece;if(!FS.analyzePath(directory).exists)FS.mkdir(directory);}
-    FS.writeFile(WORKROOT+'/'+name,bytes);axiomAttachmentNames.add(name);
-    if(name.startsWith('attachments/')){
-     const base=name.slice('attachments/'.length);
-     if(base){
-      if(!axiomAttachmentNames.has('figures/'+base)&&!axiomAttachmentAliases['figures/'+base])axiomAttachmentAliases['figures/'+base]=name;
-      if(!axiomAttachmentNames.has(base)&&!axiomAttachmentAliases[base])axiomAttachmentAliases[base]=name;
+   if(!canReuseFiles){
+    const attachments=normalizeCompileFiles(data.files,false);
+    for(const [name,bytes] of Object.entries(attachments)){
+     const pieces=name.split('/');let directory=WORKROOT;
+     for(const piece of pieces.slice(0,-1)){directory+='/'+piece;if(!FS.analyzePath(directory).exists)FS.mkdir(directory);}
+     FS.writeFile(WORKROOT+'/'+name,bytes);FS.chmod(WORKROOT+'/'+name,292);axiomAttachmentNames.add(name);
+     if(name.startsWith('attachments/')){
+      const base=name.slice('attachments/'.length);
+      if(base){
+       if(!axiomAttachmentNames.has('figures/'+base)&&!axiomAttachmentAliases['figures/'+base])axiomAttachmentAliases['figures/'+base]=name;
+       if(!axiomAttachmentNames.has(base)&&!axiomAttachmentAliases[base])axiomAttachmentAliases[base]=name;
+      }
      }
     }
+    const fileAliases=normalizeCompileFileAliases(data.fileAliases,attachments);
+    for(const [alias,target] of Object.entries(fileAliases)){
+     const bytes=attachments[target];if(!bytes)continue;
+     axiomAttachmentAliases[alias]=target;
+     const pieces=alias.split('/');let directory=WORKROOT;
+     for(const piece of pieces.slice(0,-1)){directory+='/'+piece;if(!FS.analyzePath(directory).exists)FS.mkdir(directory);}
+     FS.writeFile(WORKROOT+'/'+alias,bytes);FS.chmod(WORKROOT+'/'+alias,292);
+     axiomAttachmentNames.add(alias);
+    }
+    if(requestedFilesSig)axiomFilesSignature=requestedFilesSig;
    }
    const seed=adaptive&&!data.aux?(auxiliaryCache.get({key:data.incrementalKey,signature:data.inputSignature,assets:data.assetsSignature})||auxiliaryCache.get({token:data.seedToken,assets:data.assetsSignature})):null;
    if(seed){restoreAuxiliaryFiles(seed.files);metrics.reusedAuxiliary=true;}
@@ -457,7 +545,7 @@ self.onmessage=function(event){
     }
     if(adaptive){
      const mustRerun=requestsAnotherPass(log);
-     const hasNewSecondary=!seed&&finalFiles&&Object.keys(finalFiles).some(name=>/\.(?:toc|lof|lot|nav|snm|out|thm|loa|loe)$/i.test(name)&&finalFiles[name].length>0&&(!previous?.[name]||previous[name].length===0));
+     const hasNewSecondary=!seed&&finalFiles&&Object.keys(finalFiles).some(name=>/\.(?:toc|lof|lot|nav|snm|out|thm|loa|loe|lol)$/i.test(name)&&finalFiles[name].length>0&&(!previous?.[name]||previous[name].length===0));
      const stable=auxiliaryEqual(previous,finalFiles)||(pass===0&&!seed&&!requested&&!mustRerun&&!hasNewSecondary&&!!finalFiles);
      if(!finalFiles)minimum=Math.max(minimum,2);
      else if(pass===0&&!seed&&stable)minimum=1;
@@ -480,10 +568,10 @@ self.onmessage=function(event){
   }catch(error){
    status=-254;log=self.memlog+'\n'+String(error);
    fatal=Boolean((typeof ABORT!=='undefined'&&ABORT)||axiomAborted||(typeof WebAssembly!=='undefined'&&error instanceof WebAssembly.RuntimeError));
-   if(fatal){axiomAborted=true;axiomResourceSignature=null;}
+   if(fatal){axiomAborted=true;axiomResourceSignature=null;axiomFilesSignature=null;}
   }
   metrics.compileMs=performance.now()-started;
-  self.postMessage({cmd:'axiom-compile',id:data.id,status,log,aux,positions,bibliographyLog,bibliographyStatus,auxiliaryToken,resourceSignature:fatal?'':(axiomResourceSignature||''),fatal,resourceOutOfSync,metrics,pdf:pdf?pdf.buffer:null},pdf?[pdf.buffer]:[]);
+  self.postMessage({cmd:'axiom-compile',id:data.id,status,log,aux,positions,bibliographyLog,bibliographyStatus,auxiliaryToken,resourceSignature:fatal?'':(axiomResourceSignature||''),filesSignature:fatal?'':(axiomFilesSignature||''),fatal,resourceOutOfSync,filesOutOfSync,metrics,pdf:pdf?pdf.buffer:null},pdf?[pdf.buffer]:[]);
   return;
  }
  // The application only exposes the two commands above.

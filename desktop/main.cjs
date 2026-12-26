@@ -56,6 +56,39 @@ async function atomicWriteAbsolute(filePath, bytes) {
   }
 }
 
+function sanitizeExportFilename(rawFilename) {
+  const cleaned = String(rawFilename || 'AxiomaTeX-note').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim();
+  const rawExt = path.extname(cleaned);
+  const validExt = /^\.[A-Za-z0-9]{1,12}$/.test(rawExt) ? rawExt : '';
+  const rawStem = validExt ? cleaned.slice(0, -validExt.length) : cleaned;
+  let cut = Math.min(rawStem.length, Math.max(1, 180 - validExt.length));
+  if (cut > 0 && rawStem.charCodeAt(cut - 1) >= 0xD800 && rawStem.charCodeAt(cut - 1) <= 0xDBFF) cut--;
+  const stem = rawStem.slice(0, cut).replace(/[. ]+$/g, '') || 'AxiomaTeX-note';
+  return {name: stem + validExt, extension: validExt.slice(1).toLowerCase()};
+}
+
+async function runVaultDelete({vaultStore, pdfStore, confirmDelete, token, targetId, closeSearch = closeSearchIndex}) {
+  closeSearch(vaultStore);
+  await pdfStore.pause(token);
+  let result = null, resumeWarning = '';
+  try {
+    const plan = vaultStore.deletionPlan(token, targetId);
+    const confirmed = await confirmDelete(plan);
+    if (!confirmed) return {ok: false, cancelled: true};
+    vaultStore.assertToken(token);
+    result = vaultStore.deleteVault(token, plan.id);
+  } finally {
+    if (vaultStore.info().token === token) {
+      try { pdfStore.resume(token); }
+      catch (error) {
+        resumeWarning = 'PDF copies need attention: ' + (error?.message || 'Could not resume PDF copies.');
+        vaultStore.lastError = resumeWarning;
+      }
+    }
+  }
+  return resumeWarning && result && typeof result === 'object' ? {...result, warning: resumeWarning} : result;
+}
+
 async function shutdownWorkers() {
   if (vaultStore) closeSearchIndex(vaultStore);
   if (pdfStore) {
@@ -151,18 +184,19 @@ function installBridge() {
   handle('axiom:vault-delete',async payload=>{
     const token=typeof payload==='string'?payload:payload?.vaultToken;
     const targetId=typeof payload==='object'&&payload!==null?payload.id:undefined;
-    closeSearchIndex(vaultStore);
-    await pdfStore.pause(token);
-    try{
-    const plan=vaultStore.deletionPlan(token,targetId);
-    const choice=await dialog.showMessageBox(win,{type:'warning',title:'Delete this vault',
-      message:'Delete the vault “'+plan.name+'”?',
-      detail:plan.path+'\n\nThis removes '+plan.noteCount+' managed notes, '+plan.attachmentCount+' attachments, '+plan.projectFileCount+' project files, '+plan.pdfDocumentCount+' vault PDF copies, and their saved version history. Incoming links in this vault will also be removed. Imported original files, unrelated files, and the folder itself are kept. A recovery copy of managed content will be saved in '+plan.backupParent+'.',
-      buttons:['Cancel','Delete vault'],defaultId:0,cancelId:0,noLink:true});
-    if(choice.response!==1)return {ok:false,cancelled:true};
-    vaultStore.assertToken(token);
-    return vaultStore.deleteVault(token,plan.id);
-    }finally{if(vaultStore.info().token===token)pdfStore.resume(token);}
+    return runVaultDelete({
+      vaultStore,
+      pdfStore,
+      token,
+      targetId,
+      confirmDelete: async plan => {
+        const choice=await dialog.showMessageBox(win,{type:'warning',title:'Delete this vault',
+          message:'Delete the vault “'+plan.name+'”?',
+          detail:plan.path+'\n\nThis removes '+plan.noteCount+' managed notes, '+plan.attachmentCount+' attachments, '+plan.projectFileCount+' project files, '+plan.pdfDocumentCount+' vault PDF copies, and their saved version history. Incoming links in this vault will also be removed. Imported original files, unrelated files, and the folder itself are kept. A recovery copy of managed content will be saved in '+plan.backupParent+'.',
+          buttons:['Cancel','Delete vault'],defaultId:0,cancelId:0,noLink:true});
+        return choice.response===1;
+      },
+    });
   });
   handle('axiom:vault-reveal',async payload=>{
     const id=typeof payload==='string'?payload:payload?.id;
@@ -254,13 +288,12 @@ function installBridge() {
     if(!allowedSender(event))return {ok:false,error:'Export request rejected.'};
     try{
       vaultStore.assertToken(payload?.vaultToken);
-      const limit=/\.json$/i.test(String(payload?.filename))?MAX_PDF_FILE:MAX_FILE;
+      const {name,extension}=sanitizeExportFilename(payload?.filename);
+      const limit=extension==='json'?MAX_PDF_FILE:MAX_FILE;
       if(!payload||typeof payload.base64!=='string'||payload.base64.length>limit*4/3+8)throw new Error('This export is larger than '+limit/1024/1024+' MiB.');
       const bytes=Buffer.from(payload.base64,'base64');if(bytes.length>limit)throw new Error('This export is larger than '+limit/1024/1024+' MiB.');
-      const name=String(payload.filename||'AxiomaTeX-note').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,180);
-      const extension=path.extname(name).slice(1).toLowerCase();
       const choice=await dialog.showSaveDialog(win,{title:'Export from AxiomaTeX',defaultPath:path.join(app.getPath('documents'),name),filters:[{name:extension==='pdf'?'PDF document':extension==='svg'?'SVG drawing':extension==='png'?'PNG image':extension==='json'?'AxiomaTeX backup':extension==='md'?'Markdown note':'LaTeX document',extensions:[extension||'txt']}],properties:['showOverwriteConfirmation','createDirectory']});
-      if(choice.canceled||!choice.filePath)return {ok:false,error:'Export cancelled.'};
+      if(choice.canceled||!choice.filePath)return {ok:false,cancelled:true,canceled:true,error:'Export cancelled.'};
       vaultStore.assertToken(payload.vaultToken);
       if(extension==='tex'){
         const source=bytes.toString('utf8'),managedPDFs=await vaultStore.readManagedPDFsForExport(source,payload.vaultToken,request=>pdfStore.read(request));

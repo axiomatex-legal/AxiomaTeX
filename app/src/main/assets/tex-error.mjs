@@ -71,6 +71,10 @@ export function compilerError(value, diagnostics = null) {
     const bangIsFatal=bangAt>=0&&/^!\s*==>\s*Fatal error occurred/i.test(log.slice(bangAt));
     if(bangIsFatal||/\n(?:stack traceback:|l\.\d+\b)/.test(luaSlice))first=luaAt;
   }
+  if(first<0){
+    const unprefixed=/^(?:(?:x?dvipdfmx|kpathsea):.*fatal:|I couldn't open (?:database|style) file\b|I found no \\(?:bibstyle|bibdata) command\b|Syntax error\b|Illegal,\s+another\s+\\bib|[^\r\n]*:\s*fatal error:)/im.exec(log);
+    if(unprefixed)first=unprefixed.index;
+  }
   const prefix=first<0?'':log.slice(0,first),after=first<0?log:log.slice(first);
   const stack=[];
   for(let at=0;at<prefix.length;at++){

@@ -42,3 +42,16 @@
 /* Keep the search and first entry visible in a narrow PDF pane. Extra filters
    and the full instructions remain available through native disclosure. */
 .pdf-notebook-options{flex:none;min-width:0;font-size:10px}.pdf-notebook-options>summary{cursor:pointer;padding:8px 0;white-space:nowrap;color:var(--muted)}.pdf-notebook-options[open]{flex:1 0 100%}.pdf-notebook-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px}.pdf-notebook-filters input[type=number]{flex:0 1 75px;width:75px}.pdf-notebook-filters select{flex:1;min-width:0;width:0}.pdf-notebook-filters .local-pdf-annotations-help{flex:1 0 100%;padding:4px 0 0}.pdf-notebook-tools:has(.pdf-notebook-options[open]){position:static}
+
+/* Solo-pane PDF View Mode switcher (Continuous Fit Width / Single Page Fit Page) */
+.local-pdf-view-modes{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:2px;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-sm,5px);background:var(--bg)}
+.local-pdf-view-modes[hidden]{display:none}
+.local-pdf-toolbar .local-pdf-view-mode-btn,.compiled-pdf-solo-controls .local-pdf-view-mode-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;padding:0;border:1px solid transparent;border-radius:calc(var(--craft-r-sm,5px) - 1px);background:transparent;color:var(--muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}
+.local-pdf-toolbar .local-pdf-view-mode-btn:hover,.compiled-pdf-solo-controls .local-pdf-view-mode-btn:hover{background:var(--craft-hover-accent,color-mix(in srgb,var(--teal) 10%,var(--paper)));color:var(--ink)}
+.local-pdf-toolbar .local-pdf-view-mode-btn[aria-pressed="true"],.compiled-pdf-solo-controls .local-pdf-view-mode-btn[aria-pressed="true"]{background:var(--paper);border-color:color-mix(in srgb,var(--teal) 48%,var(--craft-border,var(--line)));color:var(--teal);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
+.local-pdf-toolbar .local-pdf-view-mode-btn:focus-visible,.compiled-pdf-solo-controls .local-pdf-view-mode-btn:focus-visible{outline:2px solid var(--craft-focus-ring,var(--teal));outline-offset:1px}
+.local-pdf-view-mode-btn svg{display:block;width:15px;height:15px;pointer-events:none}
+.local-pdf-viewer[data-pdf-view-mode="single-page"] .local-pdf-scroll{gap:0;padding:16px}
+.local-pdf-viewer[data-pdf-view-mode="single-page"] .local-pdf-page{margin:auto}
+.local-pdf-viewer[data-pdf-view-mode="single-page"] .local-pdf-page[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.local-pdf-toolbar .local-pdf-view-mode-btn,.compiled-pdf-solo-controls .local-pdf-view-mode-btn{transition:none}}

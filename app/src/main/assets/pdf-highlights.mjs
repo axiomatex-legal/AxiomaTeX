@@ -248,7 +248,7 @@ export function selectedDivOffsets(range,div){
 export function createPDFHighlighter({container,toolbar,getState,onChange=()=>{},onError=()=>{},onPageRequest}){
   if(!container||!toolbar||typeof getState!=='function')throw TypeError('PDF highlights need a page container, toolbar, and note state.');
   if(!document.querySelector('link[data-pdf-highlights],link[href$="pdf-highlights.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./pdf-highlights.css',import.meta.url).href;link.dataset.pdfHighlights='true';document.head.append(link);}
-  let indexingTimer=null,index=null,documentBytes=null,documentId=null,documentSource='',generation=0,indexPromise=null,selectionRange=null,selectedId=null,destroyed=false,visible=true;
+  let indexingTimer=null,index=null,documentBytes=null,documentId=null,documentSource='',generation=0,indexPromise=null,indexFailed=false,indexFailedAt=0,selectionRange=null,selectedId=null,destroyed=false,visible=true;
   const pages=new Map(),abort=new AbortController(),details=document.createElement('details');details.className='pdf-highlights-controls';
   const summary=document.createElement('summary');summary.textContent='Highlights';summary.title='Highlight selected PDF text; colors are retained when exported.';
   const controls=document.createElement('div');controls.className='pdf-highlights-actions';
@@ -292,7 +292,14 @@ export function createPDFHighlighter({container,toolbar,getState,onChange=()=>{}
       return;
     }
     const selected=document.getSelection();
-    if(!active()){if(selected?.rangeCount&&container.contains(selected.anchorNode)&&!selected.isCollapsed)ensureIndex().then(()=>{if(active())captureSelection();});return;}if(!selected?.rangeCount||selected.isCollapsed){if(selectionRange&&!details.contains(document.activeElement)){selectionRange=null;updateControls();}return;}
+    if(!active()){
+      if(selected?.rangeCount&&container.contains(selected.anchorNode)&&!selected.isCollapsed){
+        const deliberate=event?.type==='pointerup'||event?.type==='keyup';
+        const allowRetry=deliberate&&(!indexFailed||Date.now()-indexFailedAt>=2000);
+        if(!indexFailed||allowRetry)ensureIndex({retry:allowRetry}).then(()=>{if(active())captureSelection();});
+      }
+      return;
+    }if(!selected?.rangeCount||selected.isCollapsed){if(selectionRange&&!details.contains(document.activeElement)){selectionRange=null;updateControls();}return;}
     const range=selected.getRangeAt(0);if(!container.contains(range.startContainer)||!container.contains(range.endContainer))return;
     let start=Infinity,end=-1;
     for(const [number,view] of pages){
@@ -314,7 +321,7 @@ export function createPDFHighlighter({container,toolbar,getState,onChange=()=>{}
   list.addEventListener('change',async()=>{
     selectedId=list.value||null;selectionRange=null;const token=generation,id=selectedId;paint();
     if(onPageRequest&&id){
-      await ensureIndex();if(destroyed||token!==generation||id!==selectedId||!active())return;
+      await ensureIndex({retry:true});if(destroyed||token!==generation||id!==selectedId||!active())return;
       const record=records().find(record=>record.id===id),range=record&&resolveHighlightRecord(record,index,documentSource),page=range&&highlightQuadrilaterals(index,range)[0]?.page;
       if(page&&!pages.has(page))await onPageRequest(page);
       if(destroyed||token!==generation||id!==selectedId)return;paint();
@@ -322,17 +329,19 @@ export function createPDFHighlighter({container,toolbar,getState,onChange=()=>{}
     const target=[...pages.values()].flatMap(view=>[...view.overlay.querySelectorAll('[data-highlight-id]')]).find(node=>node.dataset.highlightId===selectedId);target?.closest('.pdf-page,.local-pdf-page,[data-page]')?.scrollIntoView({block:'nearest'});
   },{signal:abort.signal});
   document.addEventListener('selectionchange',captureSelection,{signal:abort.signal});container.addEventListener('pointerup',captureSelection,{signal:abort.signal});container.addEventListener('keyup',captureSelection,{signal:abort.signal});
-  function ensureIndex(){
+  function ensureIndex({retry=false}={}){
     if(destroyed||!documentBytes)return Promise.resolve(null);
     if(indexPromise)return indexPromise;
+    if(indexFailed&&!retry)return Promise.resolve(null);
     clearTimeout(indexingTimer);indexingTimer=null;const token=generation,bytes=documentBytes;
+    indexFailed=false;
     status.textContent='Preparing PDF highlights…';
-    indexPromise=buildPDFHighlightIndex(bytes,{isCurrent:()=>!destroyed&&token===generation}).then(result=>{if(destroyed||token!==generation)return null;index=result;paint();return result;}).catch(error=>{if(!destroyed&&token===generation){status.textContent='Highlights unavailable: '+error.message;onError(error.message);}return null;});return indexPromise;
+    indexPromise=buildPDFHighlightIndex(bytes,{isCurrent:()=>!destroyed&&token===generation}).then(result=>{if(destroyed||token!==generation)return null;index=result;indexFailed=false;indexFailedAt=0;paint();return result;}).catch(error=>{if(!destroyed&&token===generation){indexPromise=null;indexFailed=true;indexFailedAt=Date.now();status.textContent='Highlights unavailable: '+error.message;onError(error.message);}return null;});return indexPromise;
   }
-  details.addEventListener('toggle',()=>{if(details.open)ensureIndex();},{signal:abort.signal});
+  details.addEventListener('toggle',()=>{if(details.open)ensureIndex({retry:true});},{signal:abort.signal});
   async function setDocument({bytes,source='',id='',defer=false}){
-    const next=String(id);if(sameBytes(documentBytes,bytes)&&documentSource===source&&documentId===next)return defer?index:ensureIndex();
-    ++generation;clearTimeout(indexingTimer);indexingTimer=null;clearPages();documentBytes=bytes;documentId=next;documentSource=String(source);index=null;indexPromise=null;selectionRange=null;selectedId=null;paint();
+    const next=String(id);if(sameBytes(documentBytes,bytes)&&documentSource===source&&documentId===next)return defer?index:ensureIndex({retry:true});
+    ++generation;clearTimeout(indexingTimer);indexingTimer=null;clearPages();documentBytes=bytes;documentId=next;documentSource=String(source);index=null;indexPromise=null;indexFailed=false;indexFailedAt=0;selectionRange=null;selectedId=null;paint();
     if(!bytes)return null;
     // Unannotated documents can show their first page without indexing every
     // page or measuring every text prefix. Selection starts indexing on demand;
@@ -350,7 +359,7 @@ export function createPDFHighlighter({container,toolbar,getState,onChange=()=>{}
   }
   updateControls();
   return {setDocument,clearPages,registerPage,unregisterPage,refresh:paint,setVisible:value=>{visible=!!value;details.hidden=!visible;if(!visible)selectionRange=null;updateControls();},getResolved:()=>active()?records().map(record=>({record,range:resolveHighlightRecord(record,index,documentSource)})):[],
-    exportPDF:async(bytes,options={})=>{const current={...state(),...options},cached=sameBytes(bytes,documentBytes)&&String(current.id??'')===documentId&&String(current.source??'')===documentSource?await indexPromise:null;return exportPDFHighlights(bytes,{source:current.source,highlights:current.highlights,index:cached});},
+    exportPDF:async(bytes,options={})=>{const current={...state(),...options},sameDoc=sameBytes(bytes,documentBytes)&&String(current.id??'')===documentId&&String(current.source??'')===documentSource;const cached=sameDoc?(index||(indexPromise?await indexPromise:null)):null;return exportPDFHighlights(bytes,{source:current.source,highlights:current.highlights,index:cached});},
     destroy:()=>{destroyed=true;generation++;clearTimeout(indexingTimer);abort.abort();clearPages();details.remove();index=null;documentBytes=null;},
   };
 }

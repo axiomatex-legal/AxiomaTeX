@@ -77,3 +77,30 @@ export function normalizeCompileFiles(files, copy=true) {
   }
   return normalized;
 }
+
+export function validCompileAliasPath(path) {
+  if(typeof path!=='string'||!path||path.length>240||path.startsWith('/')||path.endsWith('/')||path.includes('\\')||/[\u0000-\u001f\u007f"{}]/.test(path))return false;
+  const pieces=path.split('/');
+  if(pieces.length<1||pieces.length>8)return false;
+  if(pieces.some(piece=>!piece||piece==='.'||piece==='..'||piece.length>120||/^[. ]|[. ]$/.test(piece)))return false;
+  return /\.(?:png|jpe?g|pdf)$/i.test(path);
+}
+
+/** Validate zero-copy Render folder virtual paths mapped strictly to already
+ * normalized canonical attachment paths inside attachments/. */
+export function normalizeCompileFileAliases(aliases, normalizedFiles) {
+  const result=Object.create(null);
+  if(aliases===undefined||aliases===null)return result;
+  if(!(aliases instanceof Map)&&(typeof aliases!=='object'||Array.isArray(aliases)||ArrayBuffer.isView(aliases)||aliases instanceof ArrayBuffer))return result;
+  const entries=aliases instanceof Map?[...aliases.entries()]:Object.entries(aliases);
+  let count=0;
+  for(const [alias, target] of entries) {
+    if(count>=400)break;
+    if(typeof alias!=='string'||typeof target!=='string'||alias===target)continue;
+    if(!validCompileAliasPath(alias))continue;
+    if(!normalizedFiles||!Object.prototype.hasOwnProperty.call(normalizedFiles,target))continue;
+    result[alias]=target;
+    count++;
+  }
+  return result;
+}

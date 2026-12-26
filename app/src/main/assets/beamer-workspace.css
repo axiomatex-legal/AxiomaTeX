@@ -123,3 +123,13 @@
 .beamer-source-editor-wrap:focus-within{border-color:var(--teal)}
 :root .beamer-modal .beamer-source-dialog .beamer-source-editor-wrap>textarea{flex:1 1 auto;width:100%;height:auto;min-height:0;margin:0;border:0;border-radius:0;background-color:transparent;color:var(--ink);resize:none;white-space:pre;tab-size:2;font-family:monospace;font-size:13px;line-height:1.6;padding:12px;outline-offset:-2px;transition:none}
 .beamer-source-position{margin-top:6px;font-size:calc(11px * var(--ui-scale,1));color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Secondary Beamer dialog action buttons & selects (Deck Source, Speaker Notes, Slide Font Size) */
+.beamer-font-size-dialog{width:min(440px,94vw)}
+.beamer-font-size-dialog form{display:flex;flex-direction:column;gap:12px}
+.beamer-font-size-dialog label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.beamer-modal .modal select{font:inherit;font-size:12px;color:var(--ink);background-color:var(--bg);border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-sm,5px);padding:7px 26px 7px 9px;min-height:32px;box-sizing:border-box;width:100%;min-width:0}
+.beamer-modal .modal select:focus{border-color:var(--teal)}
+.beamer-modal .modal > button,.beamer-modal .modal form > button{align-self:flex-start;margin-top:6px;border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-sm,5px);background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:500;padding:7px 14px;cursor:pointer}
+.beamer-modal .modal > button:hover:not(:disabled),.beamer-modal .modal form > button:hover:not(:disabled){border-color:var(--craft-border-hover,var(--teal));background:var(--craft-hover-accent,var(--bg));color:var(--teal)}
+.beamer-modal .modal > button:disabled,.beamer-modal .modal form > button:disabled{opacity:.45;cursor:default}

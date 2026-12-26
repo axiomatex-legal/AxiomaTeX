@@ -58,9 +58,10 @@ const digest=value=>{let hash=2166136261;for(let i=0;i<value.length;i++)hash=Mat
 const plain=value=>String(value).replace(/\\(?:textbf|textit|emph|textrm|textsf|texttt)\s*\{([^{}]*)\}/g,'$1').replace(/\\([%&#_$])/g,'$1').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
 const safeImage=path=>/^attachments\/[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:png|jpe?g)$/i.test(path||'');
 const safePDFId=id=>/^[A-Za-z0-9_-]{1,100}$/.test(id||'')?id:digest(String(id));
-const withoutComments=value=>String(value).replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,'$1');
+const withoutComments=value=>String(value).replace(/(^|[^\\])((?:\\\\)*)%[^\r\n]*/g,'$1$2');
 const escaped=(source,index)=>{let count=0;while(index>0&&source[--index]==='\\')count++;return count%2===1;};
-function splitReference(value){const reference=String(value||'').trim(),at=reference.indexOf('#'),target=at<0?reference:reference.slice(0,at).trim(),fragment=at<0?'':reference.slice(at);let anchor=fragment.slice(1);try{anchor=decodeURIComponent(anchor);}catch{}const isSelection=/^(?:selection|excerpt)=\d+-\d+$/i.test(anchor)||/^lines=L?\d+-L?\d+$/i.test(anchor);return {reference,target,fragment,anchorKind:anchor.startsWith('^')?'block':isSelection?'selection':anchor?'heading':null,anchor:anchor.replace(/^\^/,'')};}
+function splitReferenceAt(reference,at){const target=at<0?reference:reference.slice(0,at).trim(),fragment=at<0?'':reference.slice(at);let anchor=fragment.slice(1);try{anchor=decodeURIComponent(anchor);}catch{}const isSelection=/^(?:selection|excerpt)=\d+-\d+$/i.test(anchor)||/^lines=L?\d+-L?\d+$/i.test(anchor);return {reference,target,fragment,anchorKind:anchor.startsWith('^')?'block':isSelection?'selection':anchor?'heading':null,anchor:anchor.replace(/^\^/,'')};}
+function splitReference(value){const reference=String(value||'').trim();return splitReferenceAt(reference,reference.indexOf('#'));}
 export function embedRanges(value=''){
   const source=String(value),result=[];
   for(const link of wikiLinkRanges(source)){
@@ -156,27 +157,48 @@ export function createEmbedResolver({notes=[],attachments=[],defaultPreamble='',
   function noteFingerprint(note){return digest(JSON.stringify([note.id,note.title,note.source,note.preamble,note.callouts,note.markdownImport?.path,note.pdfDocument,getPreamble?getPreamble(note):typeof defaultPreamble==='function'?defaultPreamble(note):defaultPreamble]));}
   function fingerprint(dependencies=[]){return digest(dependencies.map(dependency=>{const id=typeof dependency==='string'?dependency:dependency.id;const note=byId.get(id);if(note)return noteFingerprint(note);const asset=assets.find(asset=>asset.path===(dependency.path||id));return JSON.stringify(asset?[asset.path,asset.revision,asset.sha256,asset.byteLength]:['missing',id]);}).join('\n'));}
   function resolve(reference,{fromNoteId}={}){
-    const parsed=typeof reference==='string'?splitReference(reference):{...splitReference(reference?.reference||reference?.target||''),...reference},from=byId.get(fromNoteId),fail=(code,message,candidates=[])=>({ok:false,kind:'unresolved',code,message,reference:parsed,candidates,dependencies:[]});
-    const full=titles.get(key(parsed.reference)),direct=titles.get(key(parsed.target));let candidates=full?.length?full:direct;
-    let selector=full?.length?{...parsed,fragment:'',anchor:'',anchorKind:null}:parsed;
-    if(!parsed.target&&parsed.fragment&&from)candidates=[from];
-    if(!candidates?.length){const local=relativePath(parsed.target,from?.markdownImport?.path||''),root=relativePath(parsed.target),qualified=parsed.target.includes('/')&&!/^\.\.?\//.test(parsed.target);candidates=(qualified?paths.get(key(root))||paths.get(key(local)):paths.get(key(local))||paths.get(key(root)))||names.get(key(parsed.target));}
-    if(candidates?.length>1)return fail('ambiguous','More than one note matches “'+parsed.target+'”. Use its full title or imported folder path.',candidates.map(note=>({id:note.id,title:note.title})));
+    const rawReference=typeof reference==='string'?String(reference).trim():String(reference?.reference||(String(reference?.target||'')+String(reference?.fragment||''))).trim();
+    const parsed=typeof reference==='string'?splitReference(rawReference):{...splitReference(rawReference),...reference,reference:rawReference},from=byId.get(fromNoteId);
+    const lookupCandidates=target=>{
+      if(!target)return null;
+      const byTitle=titles.get(key(target));
+      if(byTitle?.length)return byTitle;
+      const local=relativePath(target,from?.markdownImport?.path||''),root=relativePath(target),qualified=target.includes('/')&&!/^\.\.?\//.test(target);
+      return (qualified?paths.get(key(root))||paths.get(key(local)):paths.get(key(local))||paths.get(key(root)))||names.get(key(target))||null;
+    };
+    let candidates=titles.get(key(rawReference)),selector=splitReferenceAt(rawReference,-1);
+    if(!candidates?.length){
+      const exact=lookupCandidates(rawReference);
+      if(exact?.length){candidates=exact;selector=splitReferenceAt(rawReference,-1);}
+    }
+    if(!candidates?.length){
+      for(let at=rawReference.lastIndexOf('#');at>0;at=rawReference.lastIndexOf('#',at-1)){
+        const attempt=splitReferenceAt(rawReference,at),found=lookupCandidates(attempt.target);
+        if(found?.length){candidates=found;selector=attempt;break;}
+      }
+    }
+    if(!candidates?.length){
+      selector=splitReference(rawReference);
+      if(!selector.target&&selector.fragment&&from)candidates=[from];
+    }
+    const resolvedRef={...parsed,...selector};
+    const fail=(code,message,candidates=[])=>({ok:false,kind:'unresolved',code,message,reference:resolvedRef,candidates,dependencies:[]});
+    if(candidates?.length>1)return fail('ambiguous','More than one note matches “'+selector.target+'”. Use its full title or imported folder path.',candidates.map(note=>({id:note.id,title:note.title})));
     const note=candidates?.[0];
     if(note?.kind==='pdf'){
       const page=selector.fragment?/^#page(?:=|\s+)(\d+)$/i.exec(selector.fragment)?.[1]:1;if(!page||Number(page)<1||Number(page)>note.pdfDocument?.pageCount)return fail('pdf-page','Choose a PDF page from 1 to '+(note.pdfDocument?.pageCount||1)+' using #page=1.');
-      return {ok:true,kind:'pdf',noteId:note.id,note,title:note.title,label:note.title+' · page '+page,page:Number(page),path:'attachments/embed-'+safePDFId(note.id)+'.pdf',source:'',preamble:'',callouts:[],nested:[],selector:selector.fragment,reference:parsed,dependencies:[{id:note.id,kind:'pdf',sha256:note.pdfDocument.sha256}]};
+      return {ok:true,kind:'pdf',noteId:note.id,note,title:note.title,label:note.title+' · page '+page,page:Number(page),path:'attachments/embed-'+safePDFId(note.id)+'.pdf',source:'',preamble:'',callouts:[],nested:[],selector:selector.fragment,reference:resolvedRef,dependencies:[{id:note.id,kind:'pdf',sha256:note.pdfDocument.sha256}]};
     }
     if(!note){
-      const asset=assets.find(asset=>key(asset.path)===key(parsed.target))||assets.filter(asset=>key(asset.name||asset.path?.split('/').at(-1))===key(parsed.target));const matches=Array.isArray(asset)?asset:asset?[asset]:[];
+      const asset=assets.find(asset=>key(asset.path)===key(selector.target))||assets.filter(asset=>key(asset.name||asset.path?.split('/').at(-1))===key(selector.target));const matches=Array.isArray(asset)?asset:asset?[asset]:[];
       if(matches.length>1)return fail('ambiguous-file','More than one file matches. Use its attachments/ path.');
       const path=matches[0]?.path;
-      if(path&&safeImage(path)&&!parsed.fragment)return {ok:true,kind:'image',path,title:matches[0].title||path.split('/').at(-1),label:matches[0].title||path.split('/').at(-1),source:'',preamble:'',callouts:[],nested:[],reference:parsed,asset:matches[0],dependencies:[{id:path,path,kind:'image'}]};
-      if(/\.[A-Za-z0-9]{1,8}$/.test(parsed.target))return fail(path?'unsupported-file':'missing-file',path?'This file type cannot be embedded yet. Import a PNG, JPEG or managed PDF.':'Import this file into the vault before embedding it: '+parsed.target);
-      return fail('missing-note','The embedded note “'+parsed.target+'” is unavailable.');
+      if(path&&safeImage(path)&&!selector.fragment)return {ok:true,kind:'image',path,title:matches[0].title||path.split('/').at(-1),label:matches[0].title||path.split('/').at(-1),source:'',preamble:'',callouts:[],nested:[],reference:resolvedRef,asset:matches[0],dependencies:[{id:path,path,kind:'image'}]};
+      if(/\.[A-Za-z0-9]{1,8}$/.test(selector.target))return fail(path?'unsupported-file':'missing-file',path?'This file type cannot be embedded yet. Import a PNG, JPEG or managed PDF.':'Import this file into the vault before embedding it: '+selector.target);
+      return fail('missing-note','The embedded note “'+selector.target+'” is unavailable.');
     }
     if(note.kind==='beamer')return fail('unsupported-note','Embed an ordinary note or a managed PDF; a presentation needs a selected slide export.');
-    const stamp=noteFingerprint(note),cacheKey=note.id+'|'+stamp+'|'+selector.fragment;let found=fragmentCache.get(cacheKey);if(found)return {...found,reference:parsed};
+    const stamp=noteFingerprint(note),cacheKey=note.id+'|'+stamp+'|'+selector.fragment;let found=fragmentCache.get(cacheKey);if(found)return {...found,reference:resolvedRef};
     const text=String(note.source||''),document=extractDocumentBody(text);let start=document.isFullDocument?document.offset:0,end=document.isFullDocument?document.endOffset:text.length,title=note.title;
     if(selector.fragment){
       if(selector.anchorKind==='selection'){
@@ -219,7 +241,7 @@ export function createEmbedResolver({notes=[],attachments=[],defaultPreamble='',
       }
     }
     const context=extractLatexContext(text,start),base=getPreamble?getPreamble(note):[typeof defaultPreamble==='function'?defaultPreamble(note):defaultPreamble,note.preamble||''].filter(Boolean).join('\n'),preamble=[base,context.preamble,context.definitions].filter(Boolean).join('\n'),source=text.slice(start,end);
-    found={ok:true,kind:'note',noteId:note.id,note,title:note.title,label:title,source,preamble,range:{start,end},selector:selector.fragment,callouts:(note.callouts||[]).filter(row=>row.start>=start&&row.end<=end).map(row=>({...row,start:row.start-start,end:row.end-start})),nested:embedRanges(source),dependencies:[{id:note.id,kind:'note'}],fingerprint:stamp};fragmentCache.set(cacheKey,found);while(fragmentCache.size>128)fragmentCache.delete(fragmentCache.keys().next().value);return {...found,reference:parsed};
+    found={ok:true,kind:'note',noteId:note.id,note,title:note.title,label:title,source,preamble,range:{start,end},selector:selector.fragment,callouts:(note.callouts||[]).filter(row=>row.start>=start&&row.end<=end).map(row=>({...row,start:row.start-start,end:row.end-start})),nested:embedRanges(source),dependencies:[{id:note.id,kind:'note'}],fingerprint:stamp};fragmentCache.set(cacheKey,found);while(fragmentCache.size>128)fragmentCache.delete(fragmentCache.keys().next().value);return {...found,reference:resolvedRef};
   }
   const api={resolve,refresh,fingerprint,note:id=>byId.get(id),notes:()=>records,attachments:()=>assets};refresh();return api;
 }

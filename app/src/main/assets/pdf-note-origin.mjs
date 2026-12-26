@@ -40,7 +40,7 @@ export function createPDFNoteOrigin({root,store,getNote,onRename,onAddStyle}){
     const pdf=link&&store.current.notes.find(item=>item.id===link.documentId&&item.kind==='pdf'),anchor=pdf?.pdfDocument?.annotations?.find(item=>item.id===link.anchorId);
     if(link){
       const nextPoll=JSON.stringify([store.info?.token,note?.id,note?.updatedAt,note?.source,note?.preamble,link.documentId,link.anchorId,pdf?.updatedAt,projectFilesRevision(store)]);
-      if(timer===null&&(nextPoll!==pollSignature||lastCopyState!=='ready')){pollSignature=nextPoll;timer=setTimeout(copyStatus,600);}
+      if(timer===null&&(nextPoll!==pollSignature||(lastCopyState!=='ready'&&lastCopyState!=='error'))){pollSignature=nextPoll;timer=setTimeout(copyStatus,600);}
     }
     const next=JSON.stringify([note?.id,link,pdf?.title,anchor?.quote,anchor?.segments?.map(s=>s.page)]);if(signature===next)return;signature=next;
     section.hidden=!link;if(!link)return;

@@ -49,6 +49,13 @@ function fsyncSafeSync(fd){try{fs.fsyncSync(fd);}catch(error){if(!['EINVAL','EPE
 function unlinkWithRetrySync(file){for(let attempt=0;;attempt++){try{fs.unlinkSync(file);return;}catch(error){if(process.platform!=='win32'||(error?.code!=='EPERM'&&error?.code!=='EBUSY')||attempt>=RENAME_RETRY_DELAYS.length)throw error;sleepSync(RENAME_RETRY_DELAYS[attempt]);}}}
 function atomic(root,relative,bytes){const full=contained(root,relative,{parents:true}),temp=path.join(path.dirname(full),'.tmp-'+randomUUID().slice(0,12));let fd;try{fd=fs.openSync(temp,'wx',0o600);fs.writeFileSync(fd,bytes);fsyncSafeSync(fd);fs.closeSync(fd);fd=undefined;contained(root,relative,{parents:true});renameWithRetrySync(temp,full);}finally{if(fd!==undefined)try{fs.closeSync(fd);}catch{}try{unlinkWithRetrySync(temp);}catch{}}}
 function validIndex(value,noteId){return value?.schemaVersion===1&&typeof value.noteId==='string'&&(!noteId||value.noteId===noteId)&&Array.isArray(value.versions)&&value.versions.length<=600&&value.versions.every(v=>v&&uuid.test(v.id)&&hex.test(v.fileHash)&&hex.test(v.signature)&&typeof v.title==='string'&&typeof v.name==='string'&&v.name.length<=120&&['automatic','checkpoint','recovery','deleted','external'].includes(v.reason)&&Number.isFinite(v.time)&&Number.isFinite(v.bytes)&&v.bytes>=0&&v.bytes<=MAX_SNAPSHOT_BYTES)&&new Set(value.versions.map(v=>v.id)).size===value.versions.length;}
+function boundedHistoryName(value,max=120){
+  const text=String(value||'').trim();
+  if(text.length<=max)return text;
+  let cut=max-1;
+  if(cut>0&&text.charCodeAt(cut-1)>=0xD800&&text.charCodeAt(cut-1)<=0xDBFF)cut--;
+  return text.slice(0,cut).trimEnd()+'…';
+}
 
 class NoteHistory{
   constructor({getVault,assertToken,getData,assertCurrent=()=>{},clock=Date.now}={}){if(!getVault||!assertToken||!getData)throw Error('Version history needs a vault adapter.');Object.assign(this,{getVault,assertToken,getData,assertCurrent,clock});this.editActivity=new Map();this.activityToken=null;}
@@ -125,7 +132,7 @@ class NoteHistory{
     if(asNew){candidate.id=randomUUID();candidate.title=(candidate.title.slice(0,1978)+' (recovered)').slice(0,2000);candidate.createdAt=candidate.updatedAt;}
     if(asOrdinary){if(!asNew||candidate.kind!=='annotation')throw Error('Only a recovered annotation copy can become an ordinary note.');candidate.annotationRecovery={sourceNoteId:noteId,pdfAnnotation:clone(candidate.pdfAnnotation),recoveredAt:candidate.updatedAt};delete candidate.pdfAnnotation;delete candidate.kind;}
     snapshotOf(candidate,{preamble:snapshot.effectivePreamble});
-    if(current&&!asNew)this.capture(current,this.getData()?.settings,{vaultToken,reason:'recovery',name:'Before restoring '+(entry.name||new Date(entry.time).toLocaleDateString('en-US')),force:true});
+    if(current&&!asNew)this.capture(current,this.getData()?.settings,{vaultToken,reason:'recovery',name:boundedHistoryName('Before restoring '+(entry.name||new Date(entry.time).toLocaleDateString('en-US'))),force:true});
     this.context(vaultToken,{current:true});this.checkSignature(noteId,expectedSignature);
     return {ok:true,note:candidate,noteId,expectedSignature,versionId,asNew:!!asNew,asOrdinary:!!asOrdinary,previousExists:!!current,warning:'Restore the candidate through the normal vault save transaction. No source was changed by this operation.'};
   }

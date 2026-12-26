@@ -39,23 +39,51 @@ async function engineBuiltinSet(compiler){
   return set;
 }
 
+const SHA256_HEX=/^[a-f0-9]{64}$/i;
+
+function resourceBytes(entry){
+  if(!entry||typeof entry!=='object')return null;
+  if(entry.bytes instanceof Uint8Array)return entry.bytes;
+  if(ArrayBuffer.isView(entry.bytes))return new Uint8Array(entry.bytes.buffer,entry.bytes.byteOffset,entry.bytes.byteLength);
+  if(entry.bytes instanceof ArrayBuffer)return new Uint8Array(entry.bytes);
+  if(typeof entry.base64==='string'){
+    try{
+      const raw=atob(entry.base64);
+      const out=new Uint8Array(raw.length);
+      for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+      return out;
+    }catch{
+      return null;
+    }
+  }
+  return null;
+}
+
 export function sameResourceContent(a,b){
   if(a===b)return true;
   if(!a||!b)return false;
-  if(typeof a.sha256==='string'&&typeof b.sha256==='string')return a.sha256===b.sha256;
-  if(a.bytes instanceof Uint8Array&&b.bytes instanceof Uint8Array){
-    if(a.bytes.length!==b.bytes.length)return false;
-    for(let i=0;i<a.bytes.length;i++)if(a.bytes[i]!==b.bytes[i])return false;
-    return true;
+  if(typeof a.sha256==='string'&&typeof b.sha256==='string'&&SHA256_HEX.test(a.sha256)&&SHA256_HEX.test(b.sha256)){
+    return a.sha256.toLowerCase()===b.sha256.toLowerCase();
   }
-  if(typeof a.base64==='string'&&typeof b.base64==='string')return a.base64===b.base64;
-  return false;
+  if(typeof a.base64==='string'&&typeof b.base64==='string'&&a.base64===b.base64)return true;
+  const bytesA=resourceBytes(a);
+  const bytesB=resourceBytes(b);
+  if(!bytesA||!bytesB||bytesA.length!==bytesB.length)return false;
+  for(let i=0;i<bytesA.length;i++)if(bytesA[i]!==bytesB[i])return false;
+  return true;
 }
 
 function mergeResources(groups){
   const result=new Map();
   for(const group of groups)for(const file of group||[]){
-    if(result.has(file.path)&&!sameResourceContent(result.get(file.path),file))throw new Error('Conflicting TeX resource: '+file.path);
+    if(result.has(file.path)){
+      const existing=result.get(file.path);
+      if(!sameResourceContent(existing,file))throw new Error('Conflicting TeX resource: '+file.path);
+      const existingRich=existing.bytes instanceof Uint8Array||(typeof existing.sha256==='string'&&SHA256_HEX.test(existing.sha256));
+      const nextRich=file.bytes instanceof Uint8Array||(typeof file.sha256==='string'&&SHA256_HEX.test(file.sha256));
+      if(!existingRich&&nextRich)result.set(file.path,file);
+      continue;
+    }
     result.set(file.path,file);
   }
   return [...result.values()];

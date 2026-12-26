@@ -9,8 +9,28 @@ const DIRECT_COORDINATE_THRESHOLD = 4000;
 const CURVE_EDGE_THRESHOLD = 500;
 const COLLISION_NODE_THRESHOLD = 280;
 const SPRING_REST_LENGTH = 136;
+const MAX_PIN_COORD = 1e6;
+const MAX_GRAPH_PINS = 10000;
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const roundPin = value => Math.round(clamp(Number(value), -MAX_PIN_COORD, MAX_PIN_COORD) * 100) / 100;
 let nextInstance = 0;
+
+export function normalizeGraphPins(raw, {maxEntries = MAX_GRAPH_PINS} = {}) {
+  const result = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
+  let count = 0;
+  for (const [key, value] of Object.entries(raw)) {
+    if (count >= maxEntries) break;
+    if (typeof key !== 'string' || !key || key.length > 240) continue;
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+    if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+    const x = Number(value.x), y = Number(value.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    result[key] = {x: roundPin(x), y: roundPin(y)};
+    count++;
+  }
+  return result;
+}
 
 export const GRAPH_CSS = `
 .axiom-graph { position:relative; width:100%; height:100%; min-height:140px; overflow:hidden;
@@ -132,7 +152,7 @@ export const GRAPH_CSS = `
   color:var(--muted,#79697b); }
 .axiom-graph .ag-inspector-meta { display:flex; align-items:center; gap:6px; font-size:10.5px; color:var(--muted,#79697b); font-variant-numeric:tabular-nums; }
 .axiom-graph .ag-inspector-hint { margin-top:3px; font-size:10px; color:color-mix(in srgb,var(--muted,#79697b) 88%,transparent); }
-.axiom-graph .ag-inspector.is-delete .ag-inspector-hint { color:#b23d36; font-weight:500; }
+.axiom-graph .ag-inspector.is-delete .ag-inspector-hint { color:var(--error-ink,#b23d36); font-weight:500; }
 .axiom-graph .ag-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
   padding:28px; text-align:center; color:var(--muted,#79697b); font:13px/1.65 var(--ui-font,system-ui,-apple-system,sans-serif);
   pointer-events:none; white-space:pre-line; }
@@ -305,7 +325,7 @@ function applyLabelCollision(points, radii, labelHalfWidths, dragIndex, strength
  * setInteractionMode(mode), setVisible(boolean), getPerformanceStats(), destroy()
  */
 export class GraphView {
-  constructor(container, {onOpen = () => {}, onZoomChange = () => {}, onFilterState = () => {}} = {}) {
+  constructor(container, {onOpen = () => {}, onZoomChange = () => {}, onFilterState = () => {}, initialPins = null, onPinsChange = () => {}} = {}) {
     if (!container || typeof container.appendChild !== 'function') {
       throw new TypeError('GraphView requires a DOM container.');
     }
@@ -314,6 +334,8 @@ export class GraphView {
     this.onOpen = onOpen;
     this.onZoomChange = onZoomChange;
     this.onFilterState = onFilterState;
+    this.onPinsChange = typeof onPinsChange === 'function' ? onPinsChange : () => {};
+    this._savedPins = new Map(Object.entries(normalizeGraphPins(initialPins)));
 
     // Canonical full dataset (getData() always returns full cleaned graph)
     this._allNodes = [];
@@ -512,6 +534,7 @@ export class GraphView {
       if (!pos.pinned) this._reheat(0.32);
       this._styleNode(id);
       if (this._spotlightId === id) this._positionInspector(id);
+      this._emitPinsChange();
     });
     if (this.window.ResizeObserver) {
       this._observer = new this.window.ResizeObserver(() => this._resize());
@@ -629,6 +652,11 @@ export class GraphView {
     const established = new Set(this.positions.keys());
     const sorted = this.nodes.filter(node => !this.positions.has(node.id)).sort((a, b) => a.id.localeCompare(b.id));
     sorted.forEach((node, index) => {
+      const savedPin = this._savedPins.get(node.id);
+      if (savedPin) {
+        this.positions.set(node.id, {x:savedPin.x, y:savedPin.y, vx:0, vy:0, pinned:true});
+        return;
+      }
       const seed = hash(node.id);
       const angle = index * 2.399963229728653 + (seed % 628) / 100;
       const radius = 58 + 28 * Math.sqrt(established.size + index + 1);
@@ -898,7 +926,7 @@ export class GraphView {
     this.inspector.classList.toggle('is-delete', deleting);
     this._inspHint.textContent = deleting
       ? (node.missing ? 'Not yet created' : 'Click once to delete · Undo available')
-      : (node.missing ? 'Click to create · Drag to arrange' : 'Click to open · Drag to arrange · Right-click to pin');
+      : (node.missing ? (pinned ? 'Click to create · Drag to reposition · Right-click to unpin' : 'Click to create · Drag to arrange · Right-click to pin') : (pinned ? 'Click to open · Drag to reposition · Right-click to unpin' : 'Click to open · Drag to arrange · Right-click to pin'));
     this.inspector.hidden = false;
     const cardW = this.inspector.offsetWidth || 210;
     const cardH = this.inspector.offsetHeight || 62;
@@ -961,10 +989,54 @@ export class GraphView {
 
   getLocalDepth() { return this._localDepth; }
 
+  getPinnedPositions() {
+    const out = {};
+    for (const [id, pin] of this._savedPins) out[id] = {x: roundPin(pin.x), y: roundPin(pin.y)};
+    for (const [id, pos] of this.positions) {
+      if (pos.pinned) out[id] = {x: roundPin(pos.x), y: roundPin(pos.y)};
+      else delete out[id];
+    }
+    return normalizeGraphPins(out);
+  }
+
+  _emitPinsChange() {
+    if (this._destroyed) return;
+    const next = this.getPinnedPositions();
+    this._savedPins = new Map(Object.entries(next));
+    try { this.onPinsChange(next); } catch {}
+  }
+
+  setPinnedPositions(pins) {
+    if (this._destroyed) return;
+    const clean = normalizeGraphPins(pins);
+    this._savedPins = new Map(Object.entries(clean));
+    let anyUnpinned = false, anyMoved = false;
+    for (const [id, pos] of this.positions) {
+      const saved = this._savedPins.get(id);
+      if (saved) {
+        if (!pos.pinned || Math.abs(pos.x - saved.x) > 0.01 || Math.abs(pos.y - saved.y) > 0.01) {
+          pos.x = saved.x; pos.y = saved.y; pos.vx = 0; pos.vy = 0; pos.pinned = true;
+          anyMoved = true;
+          this._styleNode(id);
+          if (this.nodeById.has(id)) this._draw(id);
+        }
+      } else if (pos.pinned) {
+        pos.pinned = false;
+        anyUnpinned = true;
+        this._styleNode(id);
+      }
+    }
+    if (anyUnpinned) this._reheat(0.32);
+    if ((anyMoved || anyUnpinned) && this._spotlightId) this._positionInspector(this._spotlightId);
+  }
+
   rebalance() {
     if (this._destroyed || !this.nodes.length) return;
+    const hadPins = this._savedPins.size > 0 || [...this.positions.values()].some(pos => pos.pinned);
+    this._savedPins.clear();
     for (const pos of this.positions.values()) { pos.pinned = false; pos.vx = 0; pos.vy = 0; }
     for (const node of this.nodes) this._styleNode(node.id);
+    if (hadPins) this._emitPinsChange();
     this._userView = false;
     this._reheat(0.88, {fitOnSettle:true});
   }
@@ -1057,7 +1129,16 @@ export class GraphView {
   setVisible(visible) {
     const changed = this._visible !== Boolean(visible);
     this._visible = Boolean(visible);
-    if (this._visible) this._resize(changed);
+    if (!this._visible) {
+      const prevDrag = this._dragNode;
+      this._dragNode = null;
+      this._pointers?.clear?.();
+      this._gesture = null;
+      this.svg?.classList?.remove?.('is-moving');
+      if (prevDrag) this._styleNode(prevDrag);
+    } else {
+      this._resize(changed);
+    }
     this._ensureLoop();
   }
 
@@ -1500,7 +1581,9 @@ export class GraphView {
       anchor:{x:(midpoint.x - this.transform.x) / this.transform.scale,
         y:(midpoint.y - this.transform.y) / this.transform.scale},
     };
+    const prevDrag = this._dragNode;
     this._dragNode = null;
+    if (prevDrag) this._styleNode(prevDrag);
   }
 
   _pointerDown(event) {
@@ -1619,7 +1702,9 @@ export class GraphView {
           this._open(gesture.id);
         } else if (gesture.moved) {
           const pos = this.positions.get(gesture.id);
-          if (pos && !pos.pinned) {
+          if (pos && pos.pinned) {
+            this._emitPinsChange();
+          } else if (pos && !pos.pinned) {
             pos.vx = clamp(gesture.velX / Math.max(0.25, this.transform.scale) * 0.28, -5, 5);
             pos.vy = clamp(gesture.velY / Math.max(0.25, this.transform.scale) * 0.28, -5, 5);
           }
@@ -1701,6 +1786,7 @@ export class GraphView {
     this._listeners = [];
     this._pointers.clear();
     this.positions.clear();
+    this._savedPins.clear();
     this.nodeElements.clear();
     this.nodeById.clear(); this.adjacency.clear(); this._allAdjacency.clear();
     this._nodeParts.clear(); this._edgeParts.clear(); this._incidentEdges.clear();

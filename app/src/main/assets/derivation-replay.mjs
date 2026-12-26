@@ -180,9 +180,14 @@ export function normalizeDerivationReplays(value) {
 
 function generatedRange(body,replayId,stepId) {
   const beginning=marker(replayId,stepId,'BEGIN'),ending=marker(replayId,stepId,'END');
-  const starts=occurrences(body,beginning+'\n'),ends=occurrences(body,ending);
-  if(starts.length!==1||ends.length!==1)return null;const start=starts[0]+beginning.length+1,end=ends[0];
-  if(end<start||(starts[0]&&body[starts[0]-1]!=='\n')||(end&&body[end-1]!=='\n')||(body[end+ending.length]&&body[end+ending.length]!=='\r'&&body[end+ending.length]!=='\n'))return null;
+  const starts=occurrences(body,beginning),ends=occurrences(body,ending);
+  if(starts.length!==1||ends.length!==1)return null;
+  const afterBegin=starts[0]+beginning.length;
+  const beginEol=body[afterBegin]==='\n'?1:(body[afterBegin]==='\r'&&body[afterBegin+1]==='\n'?2:0);
+  if(!beginEol)return null;
+  const start=afterBegin+beginEol,end=ends[0];
+  const afterEnd=end+ending.length;
+  if(end<start||(starts[0]&&body[starts[0]-1]!=='\n')||(end&&body[end-1]!=='\n')||(body[afterEnd]&&body[afterEnd]!=='\r'&&body[afterEnd]!=='\n'))return null;
   return {start,end,source:body.slice(start,end)};
 }
 function generatedStep(record,step,transform=value=>value) {
@@ -229,7 +234,7 @@ export function planDerivationUpdate(deck,record,{anchor,steps=remapReplaySteps(
   for(const ref of record.frameRefs){const frame=parsed.frames.find(frame=>frame.id===ref.frameId);if(!frame)return {ok:false,requiresCopy:true,error:'A linked frame was deleted. Create an updated copy.'};const ranges=[];
     for(const stepId of ref.stepIds){const old=record.steps.find(step=>step.id===stepId),step=updatedRecord.steps.find(step=>step.id===stepId),range=generatedRange(frame.body,record.id,stepId);if(!range)return {ok:false,requiresCopy:true,error:'A generated source marker was removed or duplicated. Create an updated copy to preserve the current slide.'};
       const replacement=normalizedBody(transformSource(anchor.text.slice(step.start,step.end)));step.generated=replacement;
-      if(range.source!==old.generated)conflicts.push({frameId:frame.id,frameTitle:frame.title,stepId,title:old.title,previous:old.generated,current:range.source,incoming:replacement});
+      if(range.source.replace(/\r\n/g,'\n')!==old.generated.replace(/\r\n/g,'\n'))conflicts.push({frameId:frame.id,frameTitle:frame.title,stepId,title:old.title,previous:old.generated,current:range.source,incoming:replacement});
       ranges.push({...range,text:replacement});
     }
     let body=frame.body;for(const range of ranges.sort((a,b)=>b.start-a.start))body=body.slice(0,range.start)+range.text+body.slice(range.end);patches.push({frameId:frame.id,body});

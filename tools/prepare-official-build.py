@@ -109,7 +109,7 @@ def prepare(destination, cache=None):
             'ELECTRON_BUILDER_7ZIP_PATH': str(seven_root / '7za'),
         },
     }
-    (destination / 'toolchain-provenance.json').write_text(json.dumps(result, indent=2) + '\n')
+    (destination / 'toolchain-provenance.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
 

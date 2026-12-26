@@ -85,7 +85,9 @@ export class DeckSession {
     this.store=store;this.noteId=noteId;this.onError=onError;this.references=0;this.listeners=new Set();this.beforeChange=new Set();this.generation=0;this.page=1;this.result=null;this.status='Preparing slides…';this.destroyed=false;this.busy=false;this.renderer=null;this.timer=null;this.selectedId=null;
     this.views=new Map();this.compilePending=false;this._navTimer=null;this._navPromise=null;this._navTarget=null;
     this._needsStructuralSync=false;this._dirtyWhileHidden=false;this._stagingFastEdit=false;
-    this.refresh();this.colorKey=JSON.stringify(this.themeColors());queueMicrotask(()=>{if(this.destroyed)return;if(this.migrationDirty){this.store.save('beamer-automatic-setup');this.migrationDirty=false;}if(!this.parsed.settings.followAppearance)return;const colors=this.themeColors();if(Object.entries(colors).some(([key,value])=>this.parsed.settings[key]!==value))this.mutate((source,metadata)=>updateBeamerSettings(source,metadata,colors),{origin:'beamer-theme'});});
+    this.refresh();this.colorKey=JSON.stringify(this.themeColors());
+    void beamerTexResources().catch(()=>{});
+    queueMicrotask(()=>{if(this.destroyed)return;if(this.migrationDirty){this.store.save('beamer-automatic-setup');this.migrationDirty=false;}if(!this.parsed.settings.followAppearance)return;const colors=this.themeColors();if(Object.entries(colors).some(([key,value])=>this.parsed.settings[key]!==value))this.mutate((source,metadata)=>updateBeamerSettings(source,metadata,colors),{origin:'beamer-theme'});});
     this.unsubscribe=store.subscribe(({origin,saved,savedCurrent})=>{
       if(this.destroyed||this._stagingFastEdit)return;
       const note=this.note;if(!note)return;
@@ -214,7 +216,7 @@ export class DeckSession {
       if(this.compilePending||this.result?.signature!==this.signature)this.schedule(0);
     }
   }
-  schedule(delay=300){clearTimeout(this.timer);this.timer=null;if(this.destroyed)return;this.compilePending=true;if(this.hasVisibleView())this.timer=setTimeout(()=>{this.timer=null;this.compilePending=false;this.compile();},delay);}
+  schedule(delay=120){clearTimeout(this.timer);this.timer=null;if(this.destroyed)return;this.compilePending=true;if(this.hasVisibleView())this.timer=setTimeout(()=>{this.timer=null;this.compilePending=false;this.compile();},delay);}
   scheduleBackgroundNavigation(delay=450){
     clearTimeout(this._navTimer);this._navTimer=null;
     if(this.destroyed||!this._navTarget)return;
@@ -264,7 +266,7 @@ export class DeckSession {
   async compile(force=false) {
     if(this.destroyed)return null;
     if(!force&&!this.hasVisibleView()){this.compilePending=true;return null;}
-    if(this.busy){this.schedule(180);return null;}
+    if(this.busy){this.schedule(90);return null;}
     clearTimeout(this.timer);this.timer=null;this.compilePending=false;
     clearTimeout(this._navTimer);this._navTimer=null;
     if(!this.flushEditors())return null;
@@ -287,7 +289,8 @@ export class DeckSession {
       const result=await compileBeamerDeck(this.renderer,note,{
         files:embedded.files,providedResources:project.texResources,native:this.store.native,extraPreamble,embedExpansion:embedded.expansion,isCurrent,
         incrementalKey:`${token}:${note.id}:beamer`,
-        includeNavigation:false
+        includeNavigation:false,
+        useCache:!force
       });
       if(!isCurrent())return null;
       if(result.status!==0||!result.pdf){this.errorFrameId=result.errorFrameId||null;this.errorLocation=result.errorLocation?{...result.errorLocation,signature}:null;throw new Error(result.log||'The Beamer document did not compile.');}
@@ -310,7 +313,7 @@ export class DeckSession {
       this.busy=false;
       if(!this.destroyed){
         this.emit({type:'status'});
-        if(this.generation!==generation)this.schedule(120);
+        if(this.generation!==generation)this.schedule(40);
         else if(navTarget)this.scheduleBackgroundNavigation(force?0:450);
       }
     }
@@ -553,7 +556,7 @@ function openTitlePage(session,parent,onError){
 
 function openFrameFontSize(session,parent){
  if(!session.flushEditors()||!session.frame)return;
- const frame=session.frame,original=session.note.source,{panel,close}=modal(parent,'Font size for this slide');
+ const frame=session.frame,original=session.note.source,{panel,close}=modal(parent,'Font size for this slide');panel.classList.add('beamer-font-size-dialog');
  const help=document.createElement('p');help.className='muted';help.textContent='Applies to this slide and all its overlays, including the exported PDF. Titles and smaller text scale with the body. Live keeps your reading preferences.';
  const form=document.createElement('form'),choice=document.createElement('select');choice.setAttribute('aria-label','Slide font size');
  choice.add(new Option('Use presentation default ('+session.parsed.settings.fontSize+' pt)',''));

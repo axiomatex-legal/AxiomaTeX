@@ -753,5 +753,5 @@ export function createImageWorkflow({root, liveElement, sourceElement, getContex
   }
   if(sourceElement)listen(sourceElement,'input',scheduleFigureRefresh);
   const figureObserver=figureButton&&liveElement&&win.MutationObserver?new win.MutationObserver(scheduleFigureRefresh):null;figureObserver?.observe(liveElement,{childList:true,subtree:true,characterData:true});refreshFigureButton();
-  return {open,openDataURL,openFigureSize,openFigureEditor,openSettings,dispose() { if (disposed) return; close();closeFigureSize();disposed = true;clearTimeout(figureTimer);figureTimer=null;figureObserver?.disconnect();figureButton?.remove();editFigureButton?.remove();for (const remove of events) remove();dialog.remove();sizeDialog.remove(); }};
+  return {open,openDataURL,openFigureSize,openFigureEditor,openSettings,refreshFigureButtons:refreshFigureButton,scheduleFigureRefresh,dispose() { if (disposed) return; close();closeFigureSize();disposed = true;clearTimeout(figureTimer);figureTimer=null;figureObserver?.disconnect();figureButton?.remove();editFigureButton?.remove();for (const remove of events) remove();dialog.remove();sizeDialog.remove(); }};
 }

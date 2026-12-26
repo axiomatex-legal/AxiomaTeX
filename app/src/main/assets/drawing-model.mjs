@@ -969,11 +969,11 @@ export function drawingStrokeStyle(item) {
   const airbrushBlur=brush==='airbrush'&&item?.type!=='eraser'&&item?.type!=='image'?Math.max(2,thickness*1.4):0;
   return {brush,alpha,thickness,lineWidth,lineCap,lineJoin,dash,airbrushBlur};
 }
-export function paintDrawingItem(context,item,{paintMath,paintImage,pixelScale=1,pixelOffset={x:0,y:0}}={}) {
+export function paintDrawingItem(context,item,{paintMath,paintImage,mathBounds,pixelScale=1,pixelOffset={x:0,y:0}}={}) {
   if(item.type==='math'){
     const mathAlpha=item.opacity!=null&&Number.isFinite(Number(item.opacity))?Math.max(0.02,Math.min(1,Number(item.opacity))):1;
     if(item.rotation||mathAlpha<1){
-      const b=rawDrawingBounds(item),cx=b.x+b.width/2,cy=b.y+b.height/2;
+      const b=(typeof mathBounds==='function'&&mathBounds(item))||rawDrawingBounds(item),cx=b.x+b.width/2,cy=b.y+b.height/2;
       context.save();
       if(mathAlpha<1)context.globalAlpha=mathAlpha;
       if(item.rotation){context.translate(cx,cy);context.rotate(item.rotation*Math.PI/180);context.translate(-cx,-cy);}
@@ -1145,7 +1145,7 @@ function drawingScratch(context,width,height,createCanvas){
   return surface;
 }
 export function releaseDrawingRenderer(context){const surface=drawingSurfaces.get(context);if(surface){surface.canvas.width=surface.canvas.height=1;drawingSurfaces.delete(context);}}
-export function renderDrawing(context,project,{background=true,paintMath,paintImage,createCanvas,pixelScale=1,pixelOffset={x:0,y:0}}={}) {
+export function renderDrawing(context,project,{background=true,paintMath,paintImage,mathBounds,createCanvas,pixelScale=1,pixelOffset={x:0,y:0}}={}) {
   context.save();
   try{
     const targetW=context.canvas.width,targetH=context.canvas.height;
@@ -1156,7 +1156,7 @@ export function renderDrawing(context,project,{background=true,paintMath,paintIm
     const layers=visibleLayers.filter(layer=>byLayer.get(layer.id).length);
     if(layers.length===1){
       applyTransform(context);
-      for(const item of byLayer.get(layers[0].id))paintDrawingItem(context,item,{paintMath,paintImage,pixelScale,pixelOffset});
+      for(const item of byLayer.get(layers[0].id))paintDrawingItem(context,item,{paintMath,paintImage,mathBounds,pixelScale,pixelOffset});
     }else if(layers.length){
       const surface=drawingScratch(context,targetW,targetH,createCanvas);
       for(const layer of layers){
@@ -1166,7 +1166,7 @@ export function renderDrawing(context,project,{background=true,paintMath,paintIm
         layerContext.setTransform(1,0,0,1,0,0);
         const previous=surface.inkBounds;if(previous)layerContext.clearRect(previous.x,previous.y,previous.width,previous.height);else layerContext.clearRect(0,0,targetW,targetH);
         applyTransform(layerContext);
-        for(const item of items)paintDrawingItem(layerContext,item,{paintMath,paintImage,pixelScale,pixelOffset});
+        for(const item of items)paintDrawingItem(layerContext,item,{paintMath,paintImage,mathBounds,pixelScale,pixelOffset});
         context.setTransform(1,0,0,1,0,0);
         context.drawImage(surface.canvas,bounds.x,bounds.y,bounds.width,bounds.height,bounds.x,bounds.y,bounds.width,bounds.height);surface.inkBounds=bounds;
       }
@@ -1323,7 +1323,7 @@ export function readPngDrawingProject(input){
 }
 /** Use a separate output canvas: cropping must never resize the editable
  * canvas or transform project objects. Empty output retains the full canvas. */
-export function renderDrawingExport(context,project,{crop=true,padding=DRAWING_EXPORT_PADDING,dpi,paintMath,paintImage,createCanvas,meta=null}={}) {
+export function renderDrawingExport(context,project,{crop=true,padding=DRAWING_EXPORT_PADDING,dpi,paintMath,paintImage,mathBounds,createCanvas,meta=null}={}) {
   const targetDpi=dpi!==undefined?drawingDPI(dpi):project.dpi!==undefined?drawingDPI(project.dpi):96;
   const canvas=context.canvas;canvas.width=project.width;canvas.height=project.height;
   const recordMeta=(region,scale)=>{
@@ -1331,7 +1331,7 @@ export function renderDrawingExport(context,project,{crop=true,padding=DRAWING_E
   };
   let region={x:0,y:0,width:project.width,height:project.height};
   if(crop){
-    renderDrawing(context,project,{background:false,paintMath,paintImage,createCanvas});
+    renderDrawing(context,project,{background:false,paintMath,paintImage,mathBounds,createCanvas});
     const pixels=context.getImageData(0,0,canvas.width,canvas.height),bounds=drawingPixelBounds(pixels,{padding});
     if(bounds)region=bounds;
     if(targetDpi===96){
@@ -1345,7 +1345,7 @@ export function renderDrawingExport(context,project,{crop=true,padding=DRAWING_E
       return canvas;
     }
   }else if(targetDpi===96){
-    renderDrawing(context,project,{paintMath,paintImage,createCanvas});
+    renderDrawing(context,project,{paintMath,paintImage,mathBounds,createCanvas});
     recordMeta(region,1);
     return canvas;
   }
@@ -1360,7 +1360,7 @@ export function renderDrawingExport(context,project,{crop=true,padding=DRAWING_E
   if(fullRenderForCrop){
     const fullW=Math.max(1,Math.round(project.width*scale)),fullH=Math.max(1,Math.round(project.height*scale));
     canvas.width=fullW;canvas.height=fullH;
-    renderDrawing(context,project,{background:true,paintMath,paintImage,createCanvas,pixelScale:scale,pixelOffset:{x:0,y:0}});
+    renderDrawing(context,project,{background:true,paintMath,paintImage,mathBounds,createCanvas,pixelScale:scale,pixelOffset:{x:0,y:0}});
     const sx=Math.max(0,Math.min(fullW-1,Math.round(region.x*scale)));
     const sy=Math.max(0,Math.min(fullH-1,Math.round(region.y*scale)));
     const cw=Math.max(1,Math.min(fullW-sx,Math.round(region.width*scale)));
@@ -1371,7 +1371,7 @@ export function renderDrawingExport(context,project,{crop=true,padding=DRAWING_E
   }else{
     canvas.width=Math.max(1,Math.round(region.width*scale));
     canvas.height=Math.max(1,Math.round(region.height*scale));
-    renderDrawing(context,project,{background:true,paintMath,paintImage,createCanvas,pixelScale:scale,pixelOffset:{x:region.x,y:region.y}});
+    renderDrawing(context,project,{background:true,paintMath,paintImage,mathBounds,createCanvas,pixelScale:scale,pixelOffset:{x:region.x,y:region.y}});
   }
   recordMeta(region,scale);
   return canvas;

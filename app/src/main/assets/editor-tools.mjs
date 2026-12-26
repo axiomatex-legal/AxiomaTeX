@@ -13,17 +13,21 @@ const escaped=(source,index)=>{let count=0;while(index>0&&source[--index]==='\\'
 /** Non-overlapping UTF-16 ranges. The scanner is deliberately lexical: a
  * malformed command is still source and cannot trigger a rewrite. */
 export function tokenizeLatex(value) {
-  const source=String(value??''),tokens=[],command=/\\([A-Za-z@:_]+|[^\r\n])/uy;
+  const source=String(value??''),tokens=[],commandStd=/\\([A-Za-z@]+|[^\r\n])/uy,commandExpl=/\\([A-Za-z@:_]+|[^\r\n])/uy;
   const directive=/\s*\{(\s*)([A-Za-z][A-Za-z0-9*@:_-]*)(\s*)\}/uy;
   const add=(start,end,type,extra)=>{if(end>start)tokens.push({start,end,type,...extra});};
+  let inExplSyntax=false;
   for(let i=0;i<source.length;) {
     const c=source[i];
     if(c==='%'){const end=source.indexOf('\n',i);add(i,end<0?source.length:end,'comment');i=end<0?source.length:end;continue;}
     if(c==='\\') {
+      const command=inExplSyntax?commandExpl:commandStd;
       command.lastIndex=i;const match=command.exec(source);
       if(!match){i++;continue;}
       const end=command.lastIndex,name=match[1];
       add(i,end,['[',']','(',')'].includes(name)?'delimiter':'command',{name});i=end;
+      if(name==='ExplSyntaxOn'&&source[end]!=='_'&&source[end]!==':')inExplSyntax=true;
+      else if(name==='ExplSyntaxOff')inExplSyntax=false;
       if(name==='verb') {
         if(source[i]==='*')i++;
         const delimiter=source[i];
@@ -99,6 +103,21 @@ export function tokenizeLatex(value) {
     i++;
   }
   return tokens;
+}
+
+function isInExplSyntax(source,offset,tokens) {
+  if(!source||offset<=0)return false;
+  const first=source.indexOf('\\ExplSyntaxOn');
+  if(first<0||first>=offset)return false;
+  const lexical=tokens||tokenizeLatex(source);
+  let active=false;
+  for(const token of lexical) {
+    if(token.start>=offset)break;
+    if(token.type!=='command')continue;
+    if(token.name==='ExplSyntaxOn'&&source[token.end]!=='_'&&source[token.end]!==':')active=true;
+    else if(token.name==='ExplSyntaxOff')active=false;
+  }
+  return active;
 }
 
 function searchExpression(query,options) {
@@ -229,16 +248,19 @@ function buildDelimiterIndex(source,tokens) {
   const lexical=tokens||tokenizeLatex(source);
   const skip=[];
   for(const token of lexical)if(token.type==='comment'||token.type==='verbatim')skip.push(token);
-  const delimiters=[],commandRe=/\\([A-Za-z@:_]+|[^\r\n])/uy;
-  let skipIdx=0;
+  const delimiters=[],commandStd=/\\([A-Za-z@]+|[^\r\n])/uy,commandExpl=/\\([A-Za-z@:_]+|[^\r\n])/uy;
+  let skipIdx=0,inExplSyntax=false;
   for(let i=0;i<source.length;) {
     while(skipIdx<skip.length&&skip[skipIdx].end<=i)skipIdx++;
     if(skipIdx<skip.length&&i>=skip[skipIdx].start&&i<skip[skipIdx].end){i=skip[skipIdx].end;continue;}
     const c=source[i];
     if(c==='\\') {
+      const commandRe=inExplSyntax?commandExpl:commandStd;
       commandRe.lastIndex=i;const match=commandRe.exec(source);
       if(!match){i++;continue;}
-      const end=commandRe.lastIndex,raw=source.slice(i,end);
+      const end=commandRe.lastIndex,name=match[1],raw=source.slice(i,end);
+      if(name==='ExplSyntaxOn'&&source[end]!=='_'&&source[end]!==':')inExplSyntax=true;
+      else if(name==='ExplSyntaxOff')inExplSyntax=false;
       const openInfo=DELIMITER_OPENERS.get(raw),closeInfo=DELIMITER_CLOSERS.get(raw);
       if(openInfo)delimiters.push({start:i,end,token:raw,role:'open',family:openInfo.family,expected:openInfo.close});
       else if(closeInfo)delimiters.push({start:i,end,token:raw,role:'close',family:closeInfo.family,expected:closeInfo.open});
@@ -382,8 +404,13 @@ export function collectCommandUsage(values) {
   const addSignature=(name,sig)=>{if(!sig)return;let set=signatures.get(name);if(!set){set=new Set();signatures.set(name,set);}set.add(sig);};
   for(const rawValue of Array.isArray(values)?values:[values]) {
     const value=String(rawValue??'');
+    let inExplSyntax=false;
     for(const token of tokenizeLatex(value)) {
-      if(token.type==='command'&&/^[A-Za-z@:_]+$/.test(token.name)) {
+      if(token.type==='command') {
+        if(token.name==='ExplSyntaxOn'&&value[token.end]!=='_'&&value[token.end]!==':')inExplSyntax=true;
+        else if(token.name==='ExplSyntaxOff')inExplSyntax=false;
+      }
+      if(token.type==='command'&&(inExplSyntax?/^[A-Za-z@:_]+$/:/^[A-Za-z@]+$/).test(token.name)) {
         commands.set(token.name,(commands.get(token.name)||0)+1);
         const tail=value.slice(token.end,token.end+120);
         if(token.name==='label') {
@@ -403,7 +430,7 @@ export function collectCommandUsage(values) {
           }
         }
         if(['newcommand','renewcommand','providecommand','DeclareRobustCommand'].includes(token.name)) {
-          const macro=/^\*?\s*(?:\{\s*\\([A-Za-z@:_]+)\s*\}|\\([A-Za-z@:_]+))\s*(?:\[\s*([1-9])\s*\])?\s*(\[[^\]]*\])?/.exec(tail);
+          const macro=(inExplSyntax?/^\*?\s*(?:\{\s*\\([A-Za-z@:_]+)\s*\}|\\([A-Za-z@:_]+))\s*(?:\[\s*([1-9])\s*\])?\s*(\[[^\]]*\])?/:/^\*?\s*(?:\{\s*\\([A-Za-z@]+)\s*\}|\\([A-Za-z@]+))\s*(?:\[\s*([1-9])\s*\])?\s*(\[[^\]]*\])?/).exec(tail);
           if(macro) {
             const macroName=macro[1]||macro[2],argCount=Number(macro[3]||0),hasDefault=Boolean(macro[4]);
             commands.set(macroName,(commands.get(macroName)||0)+1);
@@ -417,7 +444,7 @@ export function collectCommandUsage(values) {
             }
           }
         } else if(token.name==='DeclareMathOperator') {
-          const op=/^\*?\s*(?:\{\s*\\([A-Za-z@:_]+)\s*\}|\\([A-Za-z@:_]+))/.exec(tail);
+          const op=(inExplSyntax?/^\*?\s*(?:\{\s*\\([A-Za-z@:_]+)\s*\}|\\([A-Za-z@:_]+))/:/^\*?\s*(?:\{\s*\\([A-Za-z@]+)\s*\}|\\([A-Za-z@]+))/).exec(tail);
           if(op) {
             const opName=op[1]||op[2];
             commands.set(opName,(commands.get(opName)||0)+1);
@@ -485,14 +512,16 @@ export function createCommandUsageIndex() {
 }
 /** The cheap caret check is shared by the UI and the source-only API. Ordinary
  * prose and selections need no document tokenization or frequency indexing. */
-function completionPrefix(source,selection) {
+function completionPrefix(source,selection,tokens) {
   const range=normalizedRange(selection,source.length);if(range.start!==range.end)return null;
   const cursor=range.start,prefix=source.slice(Math.max(0,cursor-240),cursor);
   const labelRef=/\\(eqref|ref|pageref|autoref|cref|Cref|labelcref|vref)\*?\s*\{\s*([^{}\\\r\n]*)$/.exec(prefix);
-  const environment=/\\(begin|end)\s*\{\s*([A-Za-z0-9*@:_-]*)$/.exec(prefix),command=/\\([A-Za-z@:_]*)$/.exec(prefix);
+  const environment=/\\(begin|end)\s*\{\s*([A-Za-z0-9*@:_-]*)$/.exec(prefix);
+  const expl=isInExplSyntax(source,cursor,tokens);
+  const command=(expl?/\\([A-Za-z@:_]*)$/:/\\([A-Za-z@]*)$/).exec(prefix);
   const context=labelRef||environment||command;if(!context)return null;
   const opener=cursor-prefix.length+context.index;if(escaped(source,opener))return null;
-  return {cursor,labelRef,environment,command,opener};
+  return {cursor,labelRef,environment,command,opener,expl};
 }
 function commandVariations(name,localSignatures) {
   const builtIn=COMMAND_ARG_SIGNATURES[name];
@@ -513,8 +542,8 @@ function firstArgumentOffset(commandPrefix,signature) {
  * `{}` + `[]{}`) and place the caret inside the first argument group when accepted,
  * as well as predictive equation/environment label completion inside `\eqref{...}` and `\ref{...}`. */
 export function commandCompletions(value,selection,{sources=[],labelSources=null,usage=new Map(),index,limit=12,tokens}={}) {
-  const source=String(value??''),context=completionPrefix(source,selection);if(!context)return [];
-  const {cursor,labelRef,environment,command,opener}=context;
+  const source=String(value??''),context=completionPrefix(source,selection,tokens);if(!context)return [];
+  const {cursor,labelRef,environment,command,opener,expl}=context;
   const lexical=tokens||tokenizeLatex(source);
   if(lexical.some(token=>token.start<=opener&&token.end>opener&&(token.type==='comment'||token.type==='verbatim')))return [];
   if(labelRef) {
@@ -565,7 +594,7 @@ export function commandCompletions(value,selection,{sources=[],labelSources=null
   const local=index||collectCommandUsage(sources.length?sources:[source]);
   const kind=environment?'environment':'command',typed=environment?environment[2]:command[1];
   const start=environment?cursor-typed.length:opener;
-  let end=cursor;const character=environment?/[A-Za-z0-9*@:_-]/:/[A-Za-z@:_]/;
+  let end=cursor;const character=environment?/[A-Za-z0-9*@:_-]/:(expl?/[A-Za-z@:_]/:/[A-Za-z@]/);
   while(end<source.length&&character.test(source[end]))end++;
   let envCloseEnd=end;
   if(environment)while(envCloseEnd<source.length&&(source[envCloseEnd]===' '||source[envCloseEnd]==='\t'))envCloseEnd++;
@@ -1030,7 +1059,7 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
   }
   function updateCompletion() {
     completionTimer=0;const editor=surface();if(destroyed||!active||composing||!editor||doc.activeElement!==editor||editor.readOnly||editor.disabled){clearCompletion();return;}
-    const value=source(),selection=adapter.getSelection();if(!selection||!completionPrefix(value,selection)){clearCompletion();return;}
+    const value=source(),selection=adapter.getSelection();if(!selection||!completionPrefix(value,selection,value===indexValue?indexTokens:undefined)){clearCompletion();return;}
     const signature=getContextKey()+'|'+selection.start+'|'+value;if(signature===dismissed){clearCompletion();return;}
     const sources=getCommandSources();const nextSources=Array.isArray(sources)&&sources.length?sources:[value];
     if(nextSources.length!==indexSources.length||nextSources.some((item,index)=>item!==indexSources[index])){indexSources=[...nextSources];if(!commandUsageIndex)commandIndex=collectCommandUsage(nextSources);}
@@ -1040,7 +1069,7 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
       // Local preamble declarations may not be part of a vault note's source.
       const declarations=collectCommandUsage(nextSources.filter(item=>item!==value));
       for(const kind of ['commands','environments'])for(const [name,count] of declarations[kind])ranking[kind].set(name,(ranking[kind].get(name)||0)+count);
-      if(declarations.signatures)for(const [name,set] of declarations.signatures){let target=ranking.signatures.get(name);if(!target){target=new Set();ranking.signatures.set(name,target);}for(const sig of set)target.add(sig);}
+      if(declarations.signatures)for(const [name,set] of declarations.signatures){const existing=ranking.signatures.get(name),target=new Set(existing||[]);for(const sig of set)target.add(sig);ranking.signatures.set(name,target);}
     }
     if(value!==indexValue){indexValue=value;indexTokens=tokenizeLatex(value);}
     const labelSources=typeof getLabelSources==='function'?getLabelSources():[value];
@@ -1064,11 +1093,13 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
     usageSaveTimer=win.setTimeout(flushUsageStorage,1500);
   }
   function prepareTypedUsage(boundary) {
-    if(composing||!boundary||/^[A-Za-z@:_]+$/.test(boundary))return;
+    if(composing||!boundary||/^[A-Za-z@]+$/.test(boundary))return;
     const value=source(),selection=adapter.getSelection();if(!selection||selection.start!==selection.end)return;
     const cursor=selection.start,prefix=value.slice(Math.max(0,cursor-240),cursor);
+    const expl=isInExplSyntax(value,cursor,value===indexValue?indexTokens:undefined);
+    if(expl&&/^[A-Za-z@:_]+$/.test(boundary))return;
     const environment=boundary==='}'?/\\(?:begin|end)\s*\{\s*([A-Za-z][A-Za-z0-9*@:_-]*)$/.exec(prefix):null;
-    const command=/\\([A-Za-z@:_]+)$/.exec(prefix),match=environment||command;if(!match)return;
+    const command=(expl?/\\([A-Za-z@:_]+)$/:/\\([A-Za-z@]+)$/).exec(prefix),match=environment||command;if(!match)return;
     const start=cursor-prefix.length+match.index;if(escaped(value,start))return;
     const tokens=value===indexValue?indexTokens:tokenizeLatex(value);
     if(tokens.some(token=>token.start<=start&&token.end>start&&['comment','verbatim'].includes(token.type)))return;

@@ -33,7 +33,7 @@ export async function getSharedBundle(baseUrl, {copy = true} = {}) {
 const sharedEngines = new Map();
 
 function getSharedEngine(role = 'document', options = {}) {
-  const key = role === 'fragment' ? 'fragment' : 'document';
+  const key = role === 'fragment-2' ? 'fragment-2' : (role === 'fragment' ? 'fragment' : 'document');
   let engine = sharedEngines.get(key);
   if (!engine) {
     engine = new AxiomTeXEngine({
@@ -180,6 +180,20 @@ export function getExistingCompilerEngine(compiler = 'pdflatex') {
   const id = normalizeCompiler(compiler);
   if (id === 'pdflatex') return sharedEngines.get('document') || null;
   return sharedCompilerEngines.get(id) || null;
+}
+
+/** Eagerly warm a compiler worker in the background without blocking callers or
+ * throwing unhandled rejections when an optional pack is not installed yet. */
+export function prewarmCompilerEngine(compiler = 'pdflatex', options = {}) {
+  const id = normalizeCompiler(compiler);
+  if (id === 'pdflatex') {
+    const engine = getSharedEngine('document', options);
+    if (!engine.isReady()) void engine.load().catch(() => {});
+    return;
+  }
+  const existing = sharedCompilerEngines.get(id);
+  if (existing?.isReady()) return;
+  void getSharedCompilerEngine(id, options).then(engine => engine.load()).catch(() => {});
 }
 
 export function destroyAllPooledEngines() {

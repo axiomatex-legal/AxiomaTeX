@@ -16,11 +16,13 @@ export function normalizeDocumentIdentity(value){
  const v=value&&typeof value==='object'?value:{},a=v.author&&typeof v.author==='object'?v.author:{},w=v.watermark&&typeof v.watermark==='object'?v.watermark:{};
  return {author:{enabled:a.enabled===true,showAuthor:a.showAuthor!==false,names:plain(a.names),affiliation:plain(a.affiliation),date:plain(a.date,200),showTitle:a.showTitle!==false,align:['left','center','right'].includes(a.align)?a.align:'center',titleFont:font(a.titleFont),titleSize:bounded(a.titleSize,8,48,18),titleBold:a.titleBold!==false,titleItalic:a.titleItalic===true,authorFont:font(a.authorFont),authorSize:bounded(a.authorSize,6,36,12),authorBold:a.authorBold===true,authorItalic:a.authorItalic===true,colorMode:a.colorMode==='manual'?'manual':'auto',color:normalizeHex(a.color,'#000000')},watermark:{enabled:w.enabled===true,text:plain(w.text??'Draft',300).replace(/\s*\n\s*/g,' '),colorMode:w.colorMode==='manual'?'manual':'auto',color:normalizeHex(w.color,'#777777'),opacity:bounded(w.opacity,0,1,0.12,3),fontSize:bounded(w.fontSize,8,144,54),angle:bounded(w.angle,-180,180,35),pages:w.pages==='first'?'first':'all',fontFamily:font(w.fontFamily,'sans')}};
 }
+const WATERMARK_COMPILERS=new Set(['pdflatex','xelatex','lualatex','texyon']);
+const normalizeWatermarkCompiler=value=>WATERMARK_COMPILERS.has(value)?value:'pdflatex';
 function sourceMetadata(value){
  const source=String(value??''),doc=extractDocumentBody(source),prefix=doc.isFullDocument?doc.preamble:source,definitions=latexDefinitionDeclarations(prefix);
  const result=[];for(const m of prefix.matchAll(/^% AXIOMATEX DOCUMENT IDENTITY: ([^\r\n]+)$/gm)){
   if(definitions.some(s=>s.start<m.index&&s.end>m.index))continue;
-  try{const data=JSON.parse(decodeURIComponent(m[1]));if(data.version===1&&data.identity&&typeof data.identity==='object')result.push({at:m.index,data:{version:1,identity:normalizeDocumentIdentity(data.identity),title:plain(data.title,1000),paperColor:normalizeHex(data.paperColor,'#ffffff'),includeAuthor:data.includeAuthor!==false}});}catch{}
+  try{const data=JSON.parse(decodeURIComponent(m[1]));if(data.version===1&&data.identity&&typeof data.identity==='object'){const compiler=normalizeWatermarkCompiler(data.compiler);result.push({at:m.index,data:{version:1,identity:normalizeDocumentIdentity(data.identity),title:plain(data.title,1000),paperColor:normalizeHex(data.paperColor,'#ffffff'),includeAuthor:data.includeAuthor!==false,...(compiler!=='pdflatex'?{compiler}:{})}});}}catch{}
  }return result;
 }
 /** Serialized notes own this field. Exported .tex files retain it in an ASCII
@@ -46,14 +48,23 @@ export function noteHeaderTex(title,value){
  if(!fields.length)return '';
  return ['\\begingroup','\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{0pt}',alignment[a.align],...(a.colorMode==='manual'?[`\\color[HTML]{${a.color.slice(1).toUpperCase()}}`]:[]),fields.join('\n\\smallskip\n'),'\\endgroup','\\medskip'].join('\n');
 }
-function watermarkTex(w,paperColor){
- const clear=['\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]','\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]'];
+function blendHexOverPaper(fgHex,bgHex,alpha){
+ const parse=hex=>{const h=normalizeHex(hex,'#ffffff').slice(1);return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];};
+ const [fr,fg,fb]=parse(fgHex),[br,bg,bb]=parse(bgHex),a=Math.max(0,Math.min(1,Number(alpha)||0));
+ const mix=(f,b)=>Math.max(0,Math.min(255,Math.round(b+(f-b)*a))).toString(16).padStart(2,'0');
+ return (mix(fr,br)+mix(fg,bg)+mix(fb,bb)).toUpperCase();
+}
+function watermarkTex(w,paperColor,compiler='pdflatex'){
+ const engine=normalizeWatermarkCompiler(compiler);
+ const clear=[
+  '\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]',
+  '\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]',
+  ...(engine==='texyon'?['\\RemoveFromHook{shipout/background}[axiomatex-watermark]']:[]),
+ ];
  if(!w.enabled||!w.text||w.opacity===0)return clear.join('\n');
- const ink=(w.colorMode==='manual'?w.color:readableTextColor(paperColor)).slice(1).toUpperCase();
- // Private transparency resources live in a Form XObject, not page resources.
- // In particular, TikZ/PGF and the app watermark cannot replace each other's
- // /ExtGState dictionary. The foreground hook survives Beamer's canvas fill.
- return [...clear,'\\RequirePackage{graphicx,xcolor}','\\makeatletter',
+ const inkHex=w.colorMode==='manual'?w.color:readableTextColor(paperColor);
+ const ink=(engine==='texyon'?blendHexOverPaper(inkHex,paperColor,w.opacity):inkHex.slice(1).toUpperCase());
+ const commonPrefix=[...clear,'\\RequirePackage{graphicx,xcolor}','\\makeatletter',
   '\\@ifundefined{AxiomaTeXWatermarkBox}{\\newsavebox{\\AxiomaTeXWatermarkBox}}{}',
   '\\@ifundefined{AxiomaTeXWatermarkPage}{\\newcount\\AxiomaTeXWatermarkPage}{}',
   '\\makeatother',
@@ -66,6 +77,56 @@ function watermarkTex(w,paperColor){
   '  \\ifdim\\dimexpr\\ht\\AxiomaTeXWatermarkBox+\\dp\\AxiomaTeXWatermarkBox\\relax>0.78\\paperheight',
   '    \\setbox\\AxiomaTeXWatermarkBox=\\hbox{\\resizebox*{!}{0.78\\paperheight}{\\usebox\\AxiomaTeXWatermarkBox}}%',
   '  \\fi',
+ ];
+ if(engine==='texyon'){
+  // Pure LaTeX shipout/background + paper-blended color keeps TeXyoN's fast XDV
+  // rasterizer at 0 unsupportedPages while painting cleanly behind body text.
+  return [...commonPrefix,
+   '}',
+   '\\AddToHook{shipout/background}[axiomatex-watermark]{%',
+   '  \\global\\advance\\AxiomaTeXWatermarkPage by 1',
+   ...(w.pages==='first'?['  \\ifnum\\AxiomaTeXWatermarkPage=1']:[]),
+   '  \\put(0.5\\paperwidth,-0.5\\paperheight){\\makebox(0,0){\\usebox\\AxiomaTeXWatermarkBox}}%',
+   ...(w.pages==='first'?['  \\fi']:[]),
+   '}',
+   '\\DeclareHookRule{shipout/background}{axiomatex-pagecolor}{before}{axiomatex-watermark}',
+  ].join('\n');
+ }
+ if(engine==='lualatex'){
+  // LuaHBTeX Form XObject with private /ExtGState so TikZ/PGF transparency never collides.
+  return [...commonPrefix,
+   '  \\setbox\\AxiomaTeXWatermarkBox=\\hbox{\\pdfextension literal direct{q /AXWM gs}\\usebox\\AxiomaTeXWatermarkBox\\pdfextension literal direct{Q}}%',
+   `  \\saveboxresource attr{/Group << /S /Transparency /I true /K false >>} resources{/ExtGState << /AXWM << /Type /ExtGState /ca ${w.opacity} /CA ${w.opacity} >> >>}\\AxiomaTeXWatermarkBox`,
+   '  \\xdef\\AxiomaTeXWatermarkObject{\\the\\lastsavedboxresourceindex}%',
+   '}',
+   '\\AddToHook{shipout/foreground}[axiomatex-watermark]{%',
+   '  \\global\\advance\\AxiomaTeXWatermarkPage by 1',
+   ...(w.pages==='first'?['  \\ifnum\\AxiomaTeXWatermarkPage=1']:[]),
+   '  \\put(0.5\\paperwidth,-0.5\\paperheight){\\makebox(0,0){\\useboxresource\\AxiomaTeXWatermarkObject}}%',
+   ...(w.pages==='first'?['  \\fi']:[]),
+   '}',
+  ].join('\n');
+ }
+ if(engine==='xelatex'){
+  // xdvipdfmx isolated Form XObject specials with zero depth offset.
+  return [...commonPrefix,
+   '  \\setbox\\AxiomaTeXWatermarkBox=\\hbox{\\raise\\dp\\AxiomaTeXWatermarkBox\\box\\AxiomaTeXWatermarkBox}%',
+   '}',
+   '\\AddToHook{shipout/foreground}[axiomatex-watermark]{%',
+   '  \\global\\advance\\AxiomaTeXWatermarkPage by 1',
+   '  \\ifnum\\AxiomaTeXWatermarkPage=1',
+   `    \\put(0,0){\\makebox(0,0){\\special{pdf:bxobj @axwmobj width \\the\\wd\\AxiomaTeXWatermarkBox\\space height \\the\\ht\\AxiomaTeXWatermarkBox\\space depth 0pt}\\special{pdf:put @resources << /ExtGState << /AXWM << /Type /ExtGState /ca ${w.opacity} /CA ${w.opacity} >> >> >>}\\special{pdf:code q /AXWM gs}\\usebox\\AxiomaTeXWatermarkBox\\special{pdf:code Q}\\special{pdf:exobj << /Group << /S /Transparency /I true /K false >> >>}}}%`,
+   '  \\fi',
+   ...(w.pages==='first'?['  \\ifnum\\AxiomaTeXWatermarkPage=1']:[]),
+   '  \\put(0.5\\paperwidth,-0.5\\paperheight){\\makebox(0,0){\\hbox to \\wd\\AxiomaTeXWatermarkBox{\\vbox to \\ht\\AxiomaTeXWatermarkBox{\\vfil\\special{pdf:uxobj @axwmobj}}\\hfil}}}%',
+   ...(w.pages==='first'?['  \\fi']:[]),
+   '}',
+  ].join('\n');
+ }
+ // Private transparency resources live in a Form XObject, not page resources.
+ // In particular, TikZ/PGF and the app watermark cannot replace each other's
+ // /ExtGState dictionary. The foreground hook survives Beamer's canvas fill.
+ return [...commonPrefix,
   '  \\setbox\\AxiomaTeXWatermarkBox=\\hbox{\\pdfliteral direct{q /AXWM gs}\\usebox\\AxiomaTeXWatermarkBox\\pdfliteral direct{Q}}%',
   `  \\immediate\\pdfxform attr{/Group << /S /Transparency /I true /K false >>} resources{/ExtGState << /AXWM << /Type /ExtGState /ca ${w.opacity} /CA ${w.opacity} >> >>}\\AxiomaTeXWatermarkBox`,
   '  \\xdef\\AxiomaTeXWatermarkObject{\\the\\pdflastxform}%',
@@ -80,11 +141,11 @@ function watermarkTex(w,paperColor){
 }
 /** This preamble works for both article and Beamer. Beamer callers pass
  * includeAuthor:false, retaining Beamer's independent title-page author. */
-export function documentIdentityPreamble(value,{title='',paperColor='#ffffff',includeAuthor=true}={}){
- const identity=normalizeDocumentIdentity(value),data={version:1,identity,title:plain(title,1000),paperColor:normalizeHex(paperColor,'#ffffff'),includeAuthor:includeAuthor!==false};
+export function documentIdentityPreamble(value,{title='',paperColor='#ffffff',includeAuthor=true,compiler='pdflatex'}={}){
+ const identity=normalizeDocumentIdentity(value),engine=normalizeWatermarkCompiler(compiler),data={version:1,identity,title:plain(title,1000),paperColor:normalizeHex(paperColor,'#ffffff'),includeAuthor:includeAuthor!==false,...(engine!=='pdflatex'?{compiler:engine}:{})};
  return [START,META+encodeURIComponent(JSON.stringify(data)),
   ...(includeAuthor?['\\RequirePackage{xcolor}','\\providecommand{\\AxiomaTeXDocumentHeader}{}','\\renewcommand{\\AxiomaTeXDocumentHeader}{%',noteHeaderTex(data.title,identity),'%','}']:[]),
-  watermarkTex(identity.watermark,data.paperColor),END].join('\n');
+  watermarkTex(identity.watermark,data.paperColor,engine),END].join('\n');
 }
 /** Remove only unedited generated blocks. A user-edited block is kept intact;
  * newly appended settings safely replace our hooks and header definition. No

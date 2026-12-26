@@ -10,7 +10,7 @@ import {normalizeDerivationReplays,createReplayAnchor,resolveReplayAnchor} from 
 
 const id=prefix=>prefix+'-'+crypto.randomUUID();
 const clone=value=>structuredClone(value);
-const paths=/attachments\/[A-Za-z0-9_.-]+\.(?:png|jpe?g)\b/gi;
+const paths=/(?:attachments|figures)\/[A-Za-z0-9_.-]+\.(?:png|jpe?g)\b/gi;
 export function checkedBackupReplays(value){
   if(value===undefined)return [];
   if(!Array.isArray(value))throw Error('The backup has invalid linked derivation records. Keep the original backup and repair its research metadata before importing.');
@@ -23,11 +23,25 @@ export function validateBackupResearch(notes,settings={}){
   return settings.assumptionTracking===undefined?undefined:normalizeAssumptionTracking(settings.assumptionTracking);
 }
 export function backupReplaySignature(note){return JSON.stringify(checkedBackupReplays(note.derivationReplays));}
+function resolveMappedAttachmentPath(raw,map){
+  if(!map||typeof map.get!=='function')return raw;
+  if(map.has(raw))return map.get(raw);
+  if(/^figures\//i.test(raw)){
+    const canonical='attachments/'+raw.slice(8),mapped=map.get(canonical);
+    if(mapped&&mapped!==canonical&&/^attachments\//i.test(mapped))return raw.slice(0,8)+mapped.slice(12);
+  }
+  return raw;
+}
 export function rewriteBackupResearchText(value,attachmentMap=new Map(),renames=[]){
-  const text=String(value??'').replace(paths,path=>attachmentMap.get(path)||path);
+  const text=String(value??'').replace(paths,path=>resolveMappedAttachmentPath(path,attachmentMap));
   return renameWikiLinksBatch(text,renames);
 }
-function attachmentEdits(source,map){return [...source.matchAll(paths)].filter(match=>map.has(match[0])&&map.get(match[0])!==match[0]).map(match=>({start:match.index,end:match.index+match[0].length,text:map.get(match[0])}));}
+function attachmentEdits(source,map){
+  return [...source.matchAll(paths)]
+    .map(match=>({start:match.index,end:match.index+match[0].length,raw:match[0],text:resolveMappedAttachmentPath(match[0],map)}))
+    .filter(edit=>edit.text!==edit.raw)
+    .map(({start,end,text})=>({start,end,text}));
+}
 function linkEdits(source,renames){return wikiLinkRanges(source).map(link=>({start:link.start,end:link.end,text:renameWikiLinksBatch(source.slice(link.start,link.end),renames)})).filter(edit=>source.slice(edit.start,edit.end)!==edit.text);}
 function mappedRange(source,start,end,attachmentMap,renames,onEdit){
   let text=source,a=start,b=end,exact=true;

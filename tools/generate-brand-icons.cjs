@@ -151,10 +151,10 @@ function main() {
     ];
     if (storeAssetsDir) {
       jobs.push(
-        { key: 'store-dark-box', width: 1080, height: 1080, iconSize: 820, bg: '#463947' },
-        { key: 'store-dark-poster', width: 720, height: 1080, iconSize: 560, bg: '#463947' },
-        { key: 'store-light-box', width: 1080, height: 1080, iconSize: 560, bg: '#f3f1f3' },
-        { key: 'store-light-poster', width: 720, height: 1080, iconSize: 440, bg: '#f3f1f3' }
+        { key: 'store-dark-box', width: 1080, height: 1080, iconSize: 720, bg: '#1d161e' },
+        { key: 'store-dark-poster', width: 720, height: 1080, iconSize: 540, bg: '#1d161e' },
+        { key: 'store-light-box', width: 1080, height: 1080, iconSize: 720, bg: '#f3f1f3' },
+        { key: 'store-light-poster', width: 720, height: 1080, iconSize: 540, bg: '#f3f1f3' }
       );
     }
 

@@ -166,6 +166,7 @@ async function captureScene(project,{mathArtifacts,resolveMath,createCanvas,sign
     }
     composite=canvasFactory(createCanvas,project.width,project.height);work=canvasFactory(createCanvas,project.width,project.height);
     const paintMath=(context,item)=>{const row=math.get(item.id);if(!row)throw new Error('A mathematical label changed while preparing export.');const b=mathLabelBounds(item,row);context.drawImage(row.image,b.x,b.y,b.width,b.height);return true;};
+    const mathBounds=item=>{const row=math.get(item.id);return row?mathLabelBounds(item,row):null;};
     const paintImage=(context,item,{x,y,width,height})=>{
       const drawable=images.get(item.id)||resolveDrawingImageSource(item)?.drawable;
       if(!drawable||typeof context.drawImage!=='function')return false;
@@ -200,7 +201,7 @@ async function captureScene(project,{mathArtifacts,resolveMath,createCanvas,sign
           }finally{release(raster);}
           continue;
         }
-        paintDrawingItem(work.context,item,{paintMath,paintImage});
+        paintDrawingItem(work.context,item,{paintMath,paintImage,mathBounds});
         if(item.type==='text'){
           const node=await legacyTextImage(item,project,createCanvas,work.context);
           if(node){output.nodes.push({...node,eraseStart});diagnostics.add('Ordinary text is preserved as an image to retain its current system font and appearance. Mathematical labels remain vectors.');}
@@ -331,7 +332,8 @@ async function exportSVG(project,scene,bounds,{signal}={}){
     if(!id){
       id=`airbrush-${++serial}`;
       airbrushFilters.set(key,id);
-      append(defs,`<filter id="${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="${key}" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+      const margin=Math.max(16,Math.ceil(blur*3));
+      append(defs,`<filter id="${id}" filterUnits="userSpaceOnUse" x="${number(-margin)}" y="${number(-margin)}" width="${number(project.width+margin*2)}" height="${number(project.height+margin*2)}"><feGaussianBlur in="SourceGraphic" stdDeviation="${key}" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
     }
     return id;
   };

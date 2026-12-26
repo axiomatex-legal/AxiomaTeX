@@ -166,7 +166,7 @@ const INFERRED_PACKAGE_RULES = [
   { name: 'multirow', options: '', pattern: /\\multirow\b/, commands: ['multirow'] },
   { name: 'subcaption', options: '', pattern: /\\begin\s*\{(?:subfigure|subtable)\}|\\subcaption\b/, commands: ['subfigure', 'subtable', 'subcaption'] },
   { name: 'multicol', options: '', pattern: /\\begin\s*\{multicols\}/, commands: ['multicols'] },
-  { name: 'enumitem', options: '', pattern: /\\begin\s*\{(?:enumerate|itemize|description)\}\s*\[/, commands: [] },
+  { name: 'enumitem', options: '', pattern: /\\begin\s*\{(?:enumerate|itemize|description)\}\s*\[(?!\s*<)/, commands: [], incompatibleClasses: ['beamer'] },
   { name: 'listings', options: '', pattern: /\\begin\s*\{lstlisting\}|\\lstinline\b/, commands: ['lstlisting', 'lstinline'] },
   { name: 'algorithm', options: '', pattern: /\\begin\s*\{algorithm\}/, commands: ['algorithm'] },
   { name: 'algpseudocode', options: '', pattern: /\\begin\s*\{algorithmic\}/, commands: ['algorithmic'] },
@@ -200,14 +200,22 @@ function allRuleMatchesUserDefined(rule, combined, defined) {
   return matched;
 }
 
-export function inferredUsedPackageEntries(source, extraPreamble = '') {
+function isBeamerDocument(cleanText) {
+  const beginDoc = /\\begin\s*\{\s*document\s*\}/.exec(cleanText);
+  const head = beginDoc ? cleanText.slice(0, beginDoc.index) : cleanText;
+  return /\\documentclass\s*(?:\[[^\]]*\]\s*)?\{\s*beamer\s*\}/.test(head);
+}
+
+export function inferredUsedPackageEntries(source, extraPreamble = '', {isBeamer} = {}) {
   const combined = withoutComments(String(source ?? '') + '\n' + String(extraPreamble ?? ''));
   if (!combined.trim()) return [];
+  const beamer = typeof isBeamer === 'boolean' ? isBeamer : isBeamerDocument(combined);
   const existing = new Set([...DEFAULT_LOADED_PACKAGES, ...explicitPackages(source, extraPreamble)]);
   const defined = userDefinedNames(combined);
   const entries = [];
   for (const rule of INFERRED_PACKAGE_RULES) {
     if (existing.has(rule.name)) continue;
+    if (beamer && rule.incompatibleClasses?.includes('beamer')) continue;
     if (rule.altPackages && rule.altPackages.some(pkg => existing.has(pkg))) continue;
     if (!rule.pattern.test(combined)) continue;
     if (allRuleMatchesUserDefined(rule, combined, defined)) continue;
@@ -217,12 +225,12 @@ export function inferredUsedPackageEntries(source, extraPreamble = '') {
   return entries.filter(rule => !(rule.altPackages && rule.altPackages.some(pkg => pkg !== rule.name && existing.has(pkg))));
 }
 
-export function inferredUsedPackages(source, extraPreamble = '') {
-  return inferredUsedPackageEntries(source, extraPreamble).map(rule => rule.name);
+export function inferredUsedPackages(source, extraPreamble = '', options = {}) {
+  return inferredUsedPackageEntries(source, extraPreamble, options).map(rule => rule.name);
 }
 
-export function inferredPackagePreamble(source, extraPreamble = '') {
-  return inferredUsedPackageEntries(source, extraPreamble)
+export function inferredPackagePreamble(source, extraPreamble = '', options = {}) {
+  return inferredUsedPackageEntries(source, extraPreamble, options)
     .map(rule => rule.preambleLine || `\\IfFileExists{${rule.name}.sty}{\\usepackage${rule.options ? `[${rule.options}]` : ''}{${rule.name}}}{}`)
     .join('\n');
 }

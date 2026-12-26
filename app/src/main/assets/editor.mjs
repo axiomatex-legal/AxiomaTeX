@@ -384,6 +384,19 @@ export class LiveEditor {
     if(!this.retainNativeProse(effectivePending,sel)&&!this.retainRevealedInlineEdit(effectivePending,sel))this.render(sel);
     this.schedulePreview();
   }
+  indentPrefixChanged(paintSource, nextSource, rangeStart, anchorNode) {
+    const beforeBegin = rangeStart > 0 ? paintSource.lastIndexOf('\n', rangeStart - 1) + 1 : 0;
+    const beforeEndIdx = paintSource.indexOf('\n', beforeBegin);
+    const beforeLine = paintSource.slice(beforeBegin, beforeEndIdx < 0 ? paintSource.length : beforeEndIdx);
+    const afterBegin = rangeStart > 0 ? nextSource.lastIndexOf('\n', rangeStart - 1) + 1 : 0;
+    const afterEndIdx = nextSource.indexOf('\n', afterBegin);
+    const afterLine = nextSource.slice(afterBegin, afterEndIdx < 0 ? nextSource.length : afterEndIdx);
+    if (beforeLine.match(/^[ \t]*/)[0] !== afterLine.match(/^[ \t]*/)[0]) return true;
+    const needsIndentWrap = /^[ \t]+\S/.test(afterLine);
+    const hostEl = anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode;
+    const hasIndentWrap = Boolean(hostEl?.closest?.('.live-indent-line'));
+    return needsIndentWrap !== hasIndentWrap;
+  }
   /** Keep native plain-prose edits only when the parser proves that every
    * surrounding rendered atom is unchanged. Structural/ambiguous edits retain
    * the complete existing renderer and its selection restoration. */
@@ -419,10 +432,7 @@ export class LiveEditor {
     }
     const before=paint.parsed;
     if(!before.complete||before.tokens.some(token=>token.parts))return false;
-    const lineBegin=pending.range.start>0?source.lastIndexOf('\n',pending.range.start-1)+1:0;
-    const lineEndIdx=source.indexOf('\n',lineBegin),lineSlice=source.slice(lineBegin,lineEndIdx<0?source.length:lineEndIdx);
-    if(/^[ \t]+\S/.test(lineSlice)&&!doc.getSelection()?.anchorNode?.parentElement?.closest?.('.live-indent-line'))return false;
-    if(isDelete&&pending.range.start===lineBegin&&/^[ \t]/.test(removedText))return false;
+    if(this.indentPrefixChanged(paint.source,source,pending.range.start,doc.getSelection()?.anchorNode))return false;
     const changed=before.tokens.findIndex(token=>token.type==='text'&&!token.hidden&&pending.range.start>=token.start&&pending.range.end<=token.end);
     if(changed<0)return false;
     const preamble=this.getPreamble(),after=this.analyzeSource(source,preamble);
@@ -523,10 +533,7 @@ export class LiveEditor {
       (paint.selection&&((paint.selection.start>aChanged.start&&paint.selection.start<aChanged.end)||(paint.selection.end>aChanged.start&&paint.selection.end<aChanged.end)))
     );
     if(!wasRevealed)return false;
-    const lineBegin=pending.range.start>0?source.lastIndexOf('\n',pending.range.start-1)+1:0;
-    const lineEndIdx=source.indexOf('\n',lineBegin),lineSlice=source.slice(lineBegin,lineEndIdx<0?source.length:lineEndIdx);
-    if(/^[ \t]+\S/.test(lineSlice)&&!doc.getSelection()?.anchorNode?.parentElement?.closest?.('.live-indent-line'))return false;
-    if(isDelete&&pending.range.start===lineBegin&&/^[ \t]/.test(removedText))return false;
+    if(this.indentPrefixChanged(paint.source,source,pending.range.start,doc.getSelection()?.anchorNode))return false;
     const preamble=this.getPreamble(),after=this.analyzeSource(source,preamble);
     if(preamble!==paint.preamble||this.lastRenderContext.key!==paint.layoutKey||after.tokens.length!==before.tokens.length)return false;
     const delta=pending.text.length-(pending.range.end-pending.range.start),replacements=new Map(),fragments=new Map();

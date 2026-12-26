@@ -35,14 +35,16 @@ function pathResolver(records,aliases=true){
   function add(map,k,record){const entries=map.get(key(k))||[];if(!entries.includes(record))entries.push(record);map.set(key(k),entries);}
   for(const record of records){add(paths,record.path,record);add(paths,record.path.replace(/\.md$/i,''),record);add(names,record.path.split('/').at(-1),record);add(names,record.path.split('/').at(-1).replace(/\.md$/i,''),record);if(aliases)for(const alias of record.frontmatter?.aliases||[])add(names,alias,record);}
   return (reference,from,{wiki=false}={})=>{
-    const stripped=String(reference).split('#')[0].split('?')[0];if(!stripped)return records.find(record=>record.path===from)||null;
+    const stripped=String(reference).trim().replace(/^<|>$/g,'').split('#')[0].split('?')[0].trim();if(!stripped)return records.find(record=>record.path===from)||null;
     const direct=normalizeMarkdownPath(stripped,from),root=normalizeMarkdownPath(stripped);if(!direct&&!root)return null;
     const local=direct&&paths.get(key(direct)),absolute=root&&paths.get(key(root));
     // Qualified wiki paths name a vault path; Markdown URLs and ./../ paths
     // remain relative to their originating file. Basenames retain local-first.
     const rootFirst=wiki&&stripped.includes('/')&&!/^\.\.?\//.test(stripped);
     for(const matches of rootFirst?[absolute,local]:[local,absolute])if(matches?.length===1)return matches[0];
-    if(stripped.includes('/'))return null;const same=names.get(key(stripped));return same?.length===1?same[0]:null;
+    if(stripped.includes('/')||!root||root.includes('/'))return null;
+    const same=names.get(key(root))||(key(root)!==key(stripped)?names.get(key(stripped)):null);
+    return same?.length===1?same[0]:null;
   };
 }
 const readBalanced=(text,start,open='{',close='}')=>{if(text[start]!==open)return start;let depth=0;for(let i=start;i<text.length;i++){if(text[i]==='\\'){i++;continue;}if(text[i]===open)depth++;if(text[i]===close&&!--depth)return i+1;}return start;};
@@ -165,7 +167,6 @@ function convertBlocks(lines,context,level=0){
     if(/^\s*(?:\$\$|\\\[)/.test(line)){const closing=line.trim().startsWith('$$')?'$$':'\\]',opening=line.indexOf(closing==='$$'?'$$':'\\['),body=[line];i++;if(line.indexOf(closing,opening+2)<0)while(i<lines.length){body.push(lines[i++]);if(body.at(-1).includes(closing))break;}const last=stripBlockId(body.at(-1));if(last.id&&last.text.includes(closing))body[body.length-1]=last.text;output.push(...body,...(last.id&&last.text.includes(closing)?[blockMarker(last.id)]:[]));continue;}
     const heading=/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
     if(heading){const title=stripBlockId(heading[2]),depth=heading[1].length,command=['section','subsection','subsubsection','paragraph','subparagraph','subparagraph'][depth-1];output.push(headingMarker(context.uncomment(title.text),depth),'\\'+command+'*{'+convertInline(title.text,context)+'}',...(title.id?[blockMarker(title.id)]:[]));i++;continue;}
-    if(i+1<lines.length&&/^\s*(?:={3,}|-{3,})\s*$/.test(lines[i+1])){const title=stripBlockId(line.trim()),depth=lines[i+1].trim()[0]==='='?1:2;output.push(headingMarker(context.uncomment(title.text),depth),'\\'+(depth===1?'section':'subsection')+'*{'+convertInline(title.text,context)+'}',...(title.id?[blockMarker(title.id)]:[]));i+=2;continue;}
     if(/^\s{0,3}(?:[-*_]\s*){3,}$/.test(line)){output.push('\\par\\noindent\\rule{\\linewidth}{0.4pt}\\par');i++;continue;}
     if(/^\s{0,3}>/.test(line)){const body=[];while(i<lines.length&&/^\s{0,3}>/.test(lines[i]))body.push(lines[i++].replace(/^\s{0,3}> ?/,''));const last=stripBlockId(body.at(-1));if(last.id)body[body.length-1]=last.text;const callout=/^\[!([^\]]+)\]([+-]?)\s*(.*)$/.exec(body[0]||'');let title='';if(callout){body.shift();title=callout[3]||callout[1][0].toUpperCase()+callout[1].slice(1);}const rendered=['\\begin{quote}',...(title?['\\textbf{'+convertInline(title,context)+'}\\par']:[]),convertBlocks(body,context,level+1),'\\end{quote}'].join('\n');output.push(rendered,...(last.id?[blockMarker(last.id)]:[]));if(callout)context.callouts.push({source:rendered,title:cleanTitle(context.uncomment(title)),...(callout[2]==='-'?{collapsed:true}:{})});continue;}
     const list=/^(\s*)([-+*]|\d+[.)])\s+(.*)$/.exec(line);
@@ -183,6 +184,7 @@ function convertBlocks(lines,context,level=0){
     if(/^ {4}|^\t/.test(line)){const body=[];while(i<lines.length&&(/^ {4}|^\t/.test(lines[i])||!lines[i].trim()))body.push(lines[i++].replace(/^(?: {4}|\t)/,''));emitCodeBlock(output,body);continue;}
     const standalone=/^\s{0,3}\^([A-Za-z0-9][A-Za-z0-9_-]*)\s*$/.exec(line);
     if(standalone){output.push(blockMarker(standalone[1]));i++;continue;}
+    if(i+1<lines.length&&/^ {0,3}(?:={3,}|-{3,})[ \t]*$/.test(lines[i+1])){const title=stripBlockId(line.trim()),depth=lines[i+1].trim()[0]==='='?1:2;output.push(headingMarker(context.uncomment(title.text),depth),'\\'+(depth===1?'section':'subsection')+'*{'+convertInline(title.text,context)+'}',...(title.id?[blockMarker(title.id)]:[]));i+=2;continue;}
     // HTML/plugin directives are shown as literal text, never discarded or executed.
     if(/<\/?[A-Za-z][^>]*>|^\s*:::/i.test(line))context.warning('Some HTML or plugin syntax is shown as literal text; its original form is retained.');
     const paragraph=[line];i++;
@@ -191,7 +193,7 @@ function convertBlocks(lines,context,level=0){
     while(i<lines.length&&lines[i].trim()){
       const next=lines[i],after=lines[i+1]||'';
       if(/^\s{0,3}\^([A-Za-z0-9][A-Za-z0-9_-]*)\s*$/.test(next))break;
-      if(/^\s{0,3}(?:#{1,6}\s|>|`{3,}|~{3,}|(?:[-+*]|\d+[.)])\s)/.test(next)||/^ {4}|^\t/.test(next)||/^\s*\\begin\s*\{/.test(next)||/^\s*(?:\$\$|\\\[)/.test(next)||/^\s{0,3}(?:[-*_]\s*){3,}$/.test(next)||/^\s*(?:={3,}|-{3,})\s*$/.test(after)||(next.includes('|')&&/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(after)))break;
+      if(/^\s{0,3}(?:#{1,6}\s|>|`{3,}|~{3,}|(?:[-+*]|\d+[.)])\s)/.test(next)||/^ {4}|^\t/.test(next)||/^\s*\\begin\s*\{/.test(next)||/^\s*(?:\$\$|\\\[)/.test(next)||/^\s{0,3}(?:[-*_]\s*){3,}$/.test(next)||/^ {0,3}(?:={3,}|-{3,})[ \t]*$/.test(after)||(next.includes('|')&&/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(after)))break;
       paragraph.push(next);i++;
     }
     const content=stripBlockId(paragraph.join('\n'));
