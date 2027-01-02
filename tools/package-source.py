@@ -17,6 +17,8 @@ INTERNAL_PUBLISHER_GUIDE_RE = re.compile(
     r'^(?:PATH-A-.*|.*-(?:SUBMISSION|DISTRIBUTION|PUBLISHING|UPDATE|PUBLISHER)-GUIDE.*)\.md$',
     re.IGNORECASE,
 )
+EXCLUDED_WALK_DIRS = frozenset({'__pycache__', 'node_modules', 'native-stub', 'exports', 'signing'})
+EXCLUDED_FILE_SUFFIXES = ('.pyc', '.pfx', '.p12', '.key', '.pem', '.exe', '.appx', '.msix')
 
 project = Path(__file__).resolve().parents[1]
 version = json.loads((project / 'package.json').read_text(encoding='utf-8'))['version']
@@ -53,12 +55,12 @@ for name in ('LICENSE', 'TRADEMARKS.md', 'BRANDING-LICENSE.txt', 'CONTRIBUTING.m
     files.append(project / name)
 for directory in ('app', 'desktop', 'docs', 'third-party', 'tools', 'tests'):
     for current, dirs, names in os.walk(project / directory):
-        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in {'__pycache__', 'node_modules', 'native-stub', 'exports'}
+        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d.lower() not in EXCLUDED_WALK_DIRS
                           and not d.startswith('desktop-data') and ('diagnostic' not in d or d=='v19-beamer-diagnostics') and 'debug' not in d
                           and not temporary_package_probe(Path(current) / d))
         for name in sorted(names):
             file = Path(current) / name
-            if name.startswith('.') or name.endswith('.pyc') or file.is_symlink():
+            if name.startswith('.') or name.lower().endswith(EXCLUDED_FILE_SUFFIXES) or file.is_symlink():
                 continue
             if name.startswith(('xvfb','FAIL-')) or name in {'failure.png', 'failure.txt'}:
                 continue

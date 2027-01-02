@@ -115,17 +115,36 @@ export function fragmentSourceCharacters(value,{preamble='',generatedHeadings=fa
       if(!command){const escaped=source[i++]||'';if(!'()[] ,;:!\\'.includes(escaped))emit(escaped,start,i);continue;}
       i+=command[0].length;const name=command[0].replace(/\*$/,'');
       if(name==='verb'){
-        const delimiter=source[i],end=delimiter&&!/\s/.test(delimiter)?source.indexOf(delimiter,i+1):-1;
-        if(end>=0){for(let at=i+1;at<end;){const char=String.fromCodePoint(source.codePointAt(at));emit(char,at,at+char.length);at+=char.length;}i=end+1;continue;}
+        const delimiter=source[i];
+        if(delimiter&&!/\s/.test(delimiter)){
+          const close=source.indexOf(delimiter,i+1),nl=source.indexOf('\n',i+1);
+          const end=close>=0&&(nl<0||close<nl)?close:-1;
+          if(end>=0){for(let at=i+1;at<end;){const char=String.fromCodePoint(source.codePointAt(at));emit(char,at,at+char.length);at+=char.length;}i=end+1;continue;}
+        }
       }
       const heading=context.headings.get(start);if(name==='begin'&&heading){emit(heading.text,start,heading.end,true);if(heading.bracket!==null&&heading.bracket!==undefined)emit('(',heading.bracket,heading.bracket+1,true);i=heading.next;continue;}
       if(['begin','end','label','cite','citep','citet','ref','eqref','pageref','includegraphics','bibliography','bibliographystyle'].includes(name)) {
         i=skipTrivia(source,i);
         if(source[i]==='{'){
-          const end=groupEnd(source,i),environment=source.slice(i+1,end-1);
-          if(name==='begin'&&['verbatim','verbatim*','Verbatim','Verbatim*'].includes(environment)){
-            const closing='\\end{'+environment+'}',last=source.indexOf(closing,end);
-            if(last>=0){for(let at=end;at<last;){const char=String.fromCodePoint(source.codePointAt(at));emit(char,at,at+char.length);at+=char.length;}i=last+closing.length;continue;}
+          const end=groupEnd(source,i),environment=source.slice(i+1,end-1).trim(),baseEnv=environment.replace(/\*$/,'');
+          if(name==='begin'&&opaqueEnvironments.has(baseEnv)){
+            const endRe=new RegExp('\\\\end\\s*\\{\\s*'+environment.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\}','g');
+            endRe.lastIndex=end;
+            const endMatch=endRe.exec(source);
+            const bodyEnd=endMatch?endMatch.index:source.length;
+            const nextI=endMatch?endMatch.index+endMatch[0].length:source.length;
+            if(baseEnv==='comment'||baseEnv==='SaveVerbatim'){i=nextI;continue;}
+            let bodyStart=end;
+            if(baseEnv!=='verbatim'){
+              let probe=skipTrivia(source,bodyStart);
+              if(probe<bodyEnd&&source[probe]==='[')bodyStart=Math.min(bodyEnd,groupEnd(source,probe));
+              if(baseEnv==='minted'){
+                probe=skipTrivia(source,bodyStart);
+                if(probe<bodyEnd&&source[probe]==='{')bodyStart=Math.min(bodyEnd,groupEnd(source,probe));
+              }
+            }
+            for(let at=bodyStart;at<bodyEnd;){const char=String.fromCodePoint(source.codePointAt(at));emit(char,at,at+char.length);at+=char.length;}
+            i=nextI;continue;
           }
           i=end;
         }

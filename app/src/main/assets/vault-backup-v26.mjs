@@ -8,6 +8,7 @@ import {normalizeBeamerRehearsal} from './beamer-rehearsal-model.mjs';
 import {DEFAULT_COMPILER,normalizeCompiler,noteCompiler,noteAutoCompile} from './compiler-config.mjs';
 import {normalizeGraphPins} from './graph.mjs';
 import {normalizeRenderProjects} from './render-file-tree.mjs';
+import {hasDocumentClass} from './core.mjs';
 
 export const PORTABLE_BACKUP_LIMIT=256*1024*1024;
 export const MAX_RESTORED_PREAMBLE=120000;
@@ -45,11 +46,16 @@ export function serializeVaultBackup(backup,{limit=PORTABLE_BACKUP_LIMIT,pretty=
   if(text.length>limit||new TextEncoder().encode(text).byteLength>limit)throw Error('This portable backup exceeds 256 MiB including PDF originals and history. Copy the entire vault folder to preserve all of its files.');
   return text;
 }
+const UNSAFE_KEYS=new Set(['__proto__','constructor','prototype']);
 export function validatePortableBackup(data){
   const notes=data?.notes||[],documents=new Map();
+  if(data?.settings?.graphPins&&typeof data.settings.graphPins==='object'&&!Array.isArray(data.settings.graphPins)){
+    for(const key of Object.keys(data.settings.graphPins))if(UNSAFE_KEYS.has(key))throw Error('The backup contains an unsafe graph pin identifier.');
+  }
   for(const note of notes)if(note.beamerRehearsal!==undefined)normalizeBeamerRehearsal(note.beamerRehearsal);
   for(const note of notes)if(note.kind==='pdf'){
     if(!uuid(note.id))throw Error('A backed-up PDF has an invalid document identifier.');
+    if(documents.has(note.id))throw Error('The backup contains duplicate PDF document identifiers.');
     const metadata=normalizePDFDocumentMetadata(note.pdfDocument,{strict:true});documents.set(note.id,metadata);
   }
   for(const note of notes)if(note.kind==='annotation'){
@@ -101,7 +107,11 @@ export function copyPortableNoteExtras(input,output){
   }
   return output;
 }
-export function portableNoteNeedsCopy(input,noteIdMap){return input.kind==='annotation'&&noteIdMap.get(input.pdfAnnotation?.documentId)!==input.pdfAnnotation?.documentId;}
+export function portableNoteNeedsCopy(input,noteIdMap,{importedRenderProjects}={}){
+  if(input.kind==='annotation'&&noteIdMap.get(input.pdfAnnotation?.documentId)!==input.pdfAnnotation?.documentId)return true;
+  if(input.kind==='render'&&typeof input.renderProjectId==='string'&&input.renderProjectId.trim()&&importedRenderProjects instanceof Set&&importedRenderProjects.has(input.renderProjectId.trim()))return true;
+  return false;
+}
 export function remapPortableNotes(notes,{noteIdMap,importedIds}){
   for(const note of notes)if(importedIds.has(note.id)&&note.kind==='annotation'){
     const parent=noteIdMap.get(note.pdfAnnotation.documentId);if(!parent)throw Error('The Annotation Note’s original PDF was not restored.');note.pdfAnnotation={...note.pdfAnnotation,documentId:parent};
@@ -112,10 +122,14 @@ export function remapPortableNotes(notes,{noteIdMap,importedIds}){
   }
 }
 export function planPortableRestore(data,{noteIdMap,notes,id=()=>crypto.randomUUID()}){
-  const {files,history}=validatePortableBackup(data),map=new Map(noteIdMap),existing=new Set(notes.map(note=>note.id));
+  const {files,history}=validatePortableBackup(data),map=new Map(noteIdMap),used=new Set([...notes.map(note=>note.id),...map.values()]);
   // History-only/deleted records receive separate identities, so an unrelated
   // existing note or archived history can never acquire the imported versions.
-  for(const entry of history?.notes||[])if(!map.has(entry.noteId)){let next;do{next=id();}while(existing.has(next)||[...map.values()].includes(next));map.set(entry.noteId,next);existing.add(next);}
+  for(const entry of history?.notes||[])if(!map.has(entry.noteId)){
+    let next,tries=0;
+    do{if(++tries>1000)throw Error('Could not allocate a unique archived history identifier.');next=id();}while(used.has(next));
+    map.set(entry.noteId,next);used.add(next);
+  }
   return {files:files.map(file=>{const documentId=map.get(file.documentId);if(!documentId)throw Error('A PDF original has no restored document node.');return {...file,documentId};}),history,noteIdMap:Object.fromEntries(map)};
 }
 export function mergeBackupSavedSearches(current,incoming,{id=()=>crypto.randomUUID()}={}){
@@ -129,12 +143,28 @@ export function mergeBackupSavedSearches(current,incoming,{id=()=>crypto.randomU
   }
   if(result.length>SAVED_SEARCH_LIMIT)throw Error('The combined backup would exceed 100 saved searches. Remove an unused saved search before importing.');return result;
 }
-export function mergeBackupGraphPins(currentPins,incomingPins,noteIdMap){
+export function mergeBackupGraphPins(currentPins,incomingPins,noteIdMap,{renames}={}){
   const merged=normalizeGraphPins(currentPins);
   const incoming=normalizeGraphPins(incomingPins);
+  const renameLookup=new Map();
+  if(renames instanceof Map){for(const [from,to] of renames)renameLookup.set(String(from),String(to));}
+  else if(Array.isArray(renames)){for(const row of renames)if(Array.isArray(row)&&row.length>=2)renameLookup.set(String(row[0]),String(row[1]));else if(row&&typeof row==='object'&&row.from&&row.to)renameLookup.set(String(row.from),String(row.to));}
   for(const [rawId,coords] of Object.entries(incoming)){
-    const mappedId=noteIdMap instanceof Map&&noteIdMap.has(rawId)?noteIdMap.get(rawId):rawId;
-    if(mappedId&&!Object.prototype.hasOwnProperty.call(merged,mappedId))merged[mappedId]=coords;
+    if(UNSAFE_KEYS.has(rawId))continue;
+    let mappedId=null;
+    if(noteIdMap instanceof Map){
+      if(rawId.startsWith('missing:')){
+        const target=rawId.slice('missing:'.length);
+        mappedId='missing:'+(renameLookup.get(target)||target);
+      }else if(noteIdMap.has(rawId)){
+        mappedId=noteIdMap.get(rawId);
+      }else{
+        continue;
+      }
+    }else{
+      mappedId=rawId;
+    }
+    if(mappedId&&!UNSAFE_KEYS.has(mappedId)&&!Object.prototype.hasOwnProperty.call(merged,mappedId))merged[mappedId]=coords;
   }
   return Object.keys(merged).length?normalizeGraphPins(merged):undefined;
 }
@@ -153,19 +183,24 @@ export function mergeBackupRenderProjects(currentProjects,incomingProjects,{note
     return rawPath;
   };
   const projectIdMap=new Map();
+  const noteById=new Map();
+  for(const n of notes)if(n&&n.id)noteById.set(n.id,n);
   for(const [rawPid,proj] of Object.entries(incoming)){
-    const hasImportedMember=notes.some(n=>n&&importedIds.has(n.id)&&n.kind==='render'&&n.renderProjectId===rawPid);
+    const targetMembers=notes.filter(n=>n&&importedIds.has(n.id)&&n.kind==='render'&&n.renderProjectId===rawPid);
+    const hasImportedMember=targetMembers.length>0;
     if(!hasImportedMember&&Object.prototype.hasOwnProperty.call(merged,rawPid))continue;
     let targetPid=rawPid;
     if(Object.prototype.hasOwnProperty.call(merged,targetPid)){
       do{targetPid='rp-'+id();}while(Object.prototype.hasOwnProperty.call(merged,targetPid));
     }
+    const isCloned=targetPid!==rawPid;
+    const targetMemberIds=new Set(targetMembers.map(n=>n.id));
     projectIdMap.set(rawPid,targetPid);
     const remappedFileFolders={};
     for(const [key,folder] of Object.entries(proj.fileTree?.fileFolders||{})){
       if(key.startsWith('note:')){
         const mappedId=mapNoteId(key.slice(5));
-        if(mappedId)remappedFileFolders['note:'+mappedId]=folder;
+        if(mappedId&&(!isCloned||targetMemberIds.has(mappedId)))remappedFileFolders['note:'+mappedId]=folder;
       }else if(key.startsWith('attachment:')){
         const mappedAtt=mapAttPath(key.slice(11));
         if(mappedAtt)remappedFileFolders['attachment:'+mappedAtt]=folder;
@@ -179,11 +214,27 @@ export function mergeBackupRenderProjects(currentProjects,incomingProjects,{note
       if(mappedAtt)remappedDisplayNames[mappedAtt]=dispName;
     }
     const remappedAttachments=[...new Set((proj.attachments||[]).map(mapAttPath).filter(Boolean))];
+    const mappedMain=proj.mainNoteId?mapNoteId(proj.mainNoteId):'';
+    let resolvedMain=mappedMain;
+    if(isCloned){
+      resolvedMain=mappedMain&&targetMemberIds.has(mappedMain)?mappedMain:'';
+      if(!resolvedMain&&targetMembers.length){
+        const docMember=targetMembers.find(n=>typeof n.source==='string'&&hasDocumentClass(n.source));
+        resolvedMain=(docMember||targetMembers[0]).id;
+      }
+    }else if(resolvedMain&&noteById.has(resolvedMain)){
+      const owner=noteById.get(resolvedMain);
+      if(owner.kind!=='render'||(owner.renderProjectId||'')!==rawPid){
+        const sameProjectMembers=notes.filter(n=>n&&n.kind==='render'&&n.renderProjectId===rawPid);
+        const docMember=sameProjectMembers.find(n=>typeof n.source==='string'&&hasDocumentClass(n.source));
+        resolvedMain=(docMember||sameProjectMembers[0])?.id||'';
+      }
+    }
     merged[targetPid]={
       id:targetPid,
       name:proj.name,
       createdAt:proj.createdAt,
-      mainNoteId:proj.mainNoteId?mapNoteId(proj.mainNoteId):'',
+      mainNoteId:resolvedMain,
       fileTree:{
         folders:[...(proj.fileTree?.folders||[])],
         fileFolders:remappedFileFolders,

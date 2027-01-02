@@ -10,7 +10,7 @@ const DEFAULT_HISTORY_SETTINGS=Object.freeze({enabled:true,intervalMinutes:5,max
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const clone=value=>JSON.parse(JSON.stringify(value));
 const hex=/^[a-f0-9]{64}$/,uuid=/^[a-f0-9-]{36}$/;
-const localPreambleFor=(note,settings)=>typeof note.preamble==='string'?note.preamble:typeof settings?.preamble==='string'?settings.preamble:'';
+const localPreambleFor=(note,settings)=>note?.kind==='render'?'':typeof note?.preamble==='string'?note.preamble:typeof settings?.preamble==='string'?settings.preamble:'';
 function stable(value){if(value===null||typeof value!=='object')return JSON.stringify(value);if(Array.isArray(value))return '['+value.map(stable).join(',')+']';return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+stable(value[key])).join(',')+'}';}
 function plain(value,depth=0){if(depth>60)throw Error('The note metadata is too deeply nested for version history.');if(value&&typeof value==='object'){if(!Array.isArray(value)&&Object.getPrototypeOf(value)!==Object.prototype)throw Error('Version history requires ordinary note metadata.');for(const [key,item]of Object.entries(value)){if(['__proto__','prototype','constructor'].includes(key))throw Error('This note has unsafe metadata.');plain(item,depth+1);}}else if(!['string','boolean','number','undefined'].includes(typeof value)&&value!==null)throw Error('The note contains unsupported metadata.');}
 function normalizeHistorySettings(value={}){const bounded=(key,min,max)=>Math.max(min,Math.min(max,Math.round(Number(value[key])||DEFAULT_HISTORY_SETTINGS[key])));return {enabled:value.enabled!==false,intervalMinutes:bounded('intervalMinutes',1,60),maxAutomatic:bounded('maxAutomatic',5,200),maxAgeDays:bounded('maxAgeDays',1,365),maxMegabytes:bounded('maxMegabytes',8,512)};}
@@ -30,7 +30,7 @@ function snapshotOf(note,settings={},resolvedPreamble){
 }
 function snapshotSignature(snapshot){if(!snapshot)return 'missing';const note={...snapshot.note};delete note.updatedAt;delete note.savedAt;return digest(stable({note,effectivePreamble:snapshot.effectivePreamble}));}
 function noteHistorySignature(note,settings){return snapshotSignature(snapshotOf(note,settings));}
-function sameContent(a,b,previousSettings,nextSettings){return !!a&&!!b&&a.title===b.title&&a.source===b.source&&(a.preamble??previousSettings?.preamble??'')===(b.preamble??nextSettings?.preamble??'')&&(a.kind||'note')===(b.kind||'note')&&stable(a.pdfAnnotation||null)===stable(b.pdfAnnotation||null);}
+function sameContent(a,b,previousSettings,nextSettings){return !!a&&!!b&&a.title===b.title&&a.source===b.source&&localPreambleFor(a,previousSettings)===localPreambleFor(b,nextSettings)&&(a.kind||'note')===(b.kind||'note')&&stable(a.pdfAnnotation||null)===stable(b.pdfAnnotation||null);}
 function substantialChange(before,after){before=String(before||'');after=String(after||'');if(before===after)return false;let start=0,end=0;while(start<before.length&&start<after.length&&before[start]===after[start])start++;while(end<before.length-start&&end<after.length-start&&before[before.length-end-1]===after[after.length-end-1])end++;const removed=before.length-start-end,added=after.length-start-end;return Math.max(removed,added)>=500||removed>=Math.max(40,before.length*.4)||(before.length>=10&&removed===before.length);}
 
 function contained(root,relative,{parents=false,directory=false}={}){
@@ -49,12 +49,16 @@ function fsyncSafeSync(fd){try{fs.fsyncSync(fd);}catch(error){if(!['EINVAL','EPE
 function unlinkWithRetrySync(file){for(let attempt=0;;attempt++){try{fs.unlinkSync(file);return;}catch(error){if(process.platform!=='win32'||(error?.code!=='EPERM'&&error?.code!=='EBUSY')||attempt>=RENAME_RETRY_DELAYS.length)throw error;sleepSync(RENAME_RETRY_DELAYS[attempt]);}}}
 function atomic(root,relative,bytes){const full=contained(root,relative,{parents:true}),temp=path.join(path.dirname(full),'.tmp-'+randomUUID().slice(0,12));let fd;try{fd=fs.openSync(temp,'wx',0o600);fs.writeFileSync(fd,bytes);fsyncSafeSync(fd);fs.closeSync(fd);fd=undefined;contained(root,relative,{parents:true});renameWithRetrySync(temp,full);}finally{if(fd!==undefined)try{fs.closeSync(fd);}catch{}try{unlinkWithRetrySync(temp);}catch{}}}
 function validIndex(value,noteId){return value?.schemaVersion===1&&typeof value.noteId==='string'&&(!noteId||value.noteId===noteId)&&Array.isArray(value.versions)&&value.versions.length<=600&&value.versions.every(v=>v&&uuid.test(v.id)&&hex.test(v.fileHash)&&hex.test(v.signature)&&typeof v.title==='string'&&typeof v.name==='string'&&v.name.length<=120&&['automatic','checkpoint','recovery','deleted','external'].includes(v.reason)&&Number.isFinite(v.time)&&Number.isFinite(v.bytes)&&v.bytes>=0&&v.bytes<=MAX_SNAPSHOT_BYTES)&&new Set(value.versions.map(v=>v.id)).size===value.versions.length;}
+function sliceUtf16Safe(value,max){
+  const text=String(value??'');
+  let cut=Math.min(text.length,Math.max(0,max));
+  if(cut>0&&text.charCodeAt(cut-1)>=0xD800&&text.charCodeAt(cut-1)<=0xDBFF)cut--;
+  return text.slice(0,cut);
+}
 function boundedHistoryName(value,max=120){
   const text=String(value||'').trim();
   if(text.length<=max)return text;
-  let cut=max-1;
-  if(cut>0&&text.charCodeAt(cut-1)>=0xD800&&text.charCodeAt(cut-1)<=0xDBFF)cut--;
-  return text.slice(0,cut).trimEnd()+'…';
+  return sliceUtf16Safe(text,max-1).trimEnd()+'…';
 }
 
 class NoteHistory{
@@ -124,12 +128,13 @@ class NoteHistory{
   remove({vaultToken,noteId,versionId,expectedSignature}={}){const {path:root}=this.context(vaultToken,{current:true});this.checkSignature(noteId,expectedSignature);const loaded=this.index(root,noteId);if(!loaded.value.versions.some(v=>v.id===versionId))throw Error('This checkpoint is no longer retained.');const value={...loaded.value,versions:loaded.value.versions.filter(v=>v.id!==versionId)};this.writeIndex(root,noteId,loaded,value);atomic(root,this.folder(noteId)+'/index.backup.json',JSON.stringify(value,null,2));this.cleanup(root,noteId,value);return {ok:true};}
   prepareRestore({vaultToken,noteId,versionId,expectedSignature,asNew=false,asOrdinary=false}={}){
     this.context(vaultToken,{current:true});this.checkSignature(noteId,expectedSignature);const {snapshot,entry}=this.read({vaultToken,noteId,versionId}),current=this.current(noteId),candidate=clone(snapshot.note);
-    candidate.preamble=snapshot.effectivePreamble;candidate.updatedAt=new Date(this.clock()).toISOString();
+    if(candidate.kind==='render')delete candidate.preamble;else candidate.preamble=snapshot.effectivePreamble;
+    candidate.updatedAt=new Date(this.clock()).toISOString();
     delete candidate.sharedLatexMode;
     // An annotation cannot quietly change its original PDF or selection when
     // restoring text. A recovered copy retains the recorded mandatory link.
     if(current?.kind==='annotation'&&!asNew){if(candidate.kind!=='annotation'||stable(current.pdfAnnotation)!==stable(candidate.pdfAnnotation))throw Error('This checkpoint belongs to a different PDF annotation. Restore it as a separate note after checking its PDF link.');candidate.pdfAnnotation=clone(current.pdfAnnotation);}
-    if(asNew){candidate.id=randomUUID();candidate.title=(candidate.title.slice(0,1978)+' (recovered)').slice(0,2000);candidate.createdAt=candidate.updatedAt;}
+    if(asNew){candidate.id=randomUUID();candidate.title=sliceUtf16Safe(candidate.title,1978)+' (recovered)';candidate.createdAt=candidate.updatedAt;}
     if(asOrdinary){if(!asNew||candidate.kind!=='annotation')throw Error('Only a recovered annotation copy can become an ordinary note.');candidate.annotationRecovery={sourceNoteId:noteId,pdfAnnotation:clone(candidate.pdfAnnotation),recoveredAt:candidate.updatedAt};delete candidate.pdfAnnotation;delete candidate.kind;}
     snapshotOf(candidate,{preamble:snapshot.effectivePreamble});
     if(current&&!asNew)this.capture(current,this.getData()?.settings,{vaultToken,reason:'recovery',name:boundedHistoryName('Before restoring '+(entry.name||new Date(entry.time).toLocaleDateString('en-US'))),force:true});

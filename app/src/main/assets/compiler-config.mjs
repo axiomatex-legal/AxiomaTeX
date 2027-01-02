@@ -203,7 +203,7 @@ export function sanitizePreambleForPdflatexFragments(preamble = '') {
     const re = new RegExp(cmdPattern, 'g');
     let m;
     while ((m = re.exec(text)) !== null) {
-      if (isInLineComment(text, m.index)) {
+      if (isPrecededByOddBackslashes(text, m.index) || isInLineComment(text, m.index)) {
         out += text.slice(i, m.index + m[0].length);
         i = m.index + m[0].length;
         continue;
@@ -239,25 +239,50 @@ export function sanitizePreambleForPdflatexFragments(preamble = '') {
         pos = next;
         return skipGroup('{', '}');
       };
+      const consumeMacroOrBrace = () => {
+        const next = peekNextArg(text, pos);
+        if (text[next] === '\\' && /[A-Za-z@]/.test(text[next + 1] || '')) {
+          pos = next + 2;
+          while (pos < text.length && /[A-Za-z@]/.test(text[pos])) pos++;
+          return true;
+        }
+        if (text[next] === '{') {
+          pos = next;
+          return skipGroup('{', '}');
+        }
+        return false;
+      };
       const cmd = m[1];
-      if (cmd === 'defaultfontfeatures') {
+      if (cmd === 'defaultfontfeatures' || cmd === 'defaultCJKfontfeatures') {
         const plus = peekNextArg(text, pos);
         if (text[plus] === '+') pos = plus + 1;
         consumeOptionalBrackets();
         consumeMandatoryBrace();
-      } else if (cmd === 'newfontfamily') {
-        const first = peekNextArg(text, pos);
-        if (text[first] === '\\' && /[A-Za-z@]/.test(text[first + 1] || '')) {
-          pos = first + 2;
-          while (pos < text.length && /[A-Za-z@]/.test(text[pos])) pos++;
-        } else if (text[first] === '{') {
-          pos = first;
-          skipGroup('{', '}');
+      } else if (
+        cmd === 'newfontfamily' || cmd === 'newfontface' ||
+        cmd === 'renewfontfamily' || cmd === 'renewfontface' ||
+        cmd === 'providefontfamily' || cmd === 'providefontface' ||
+        cmd === 'newCJKfontfamily' || cmd === 'newjfontfamily' || cmd === 'newjfontface'
+      ) {
+        consumeOptionalBrackets();
+        if (consumeMacroOrBrace()) {
+          consumeOptionalBrackets();
+          consumeMandatoryBrace();
+          consumeOptionalBrackets();
         }
+      } else if (cmd === 'babelfont' || cmd === 'setCJKfamilyfont' || cmd === 'setCJKfallbackfamilyfont') {
         consumeOptionalBrackets();
-        consumeMandatoryBrace();
-        consumeOptionalBrackets();
-      } else if (cmd === 'setmainfont' || cmd === 'setsansfont' || cmd === 'setmonofont' || cmd === 'setmathfont') {
+        if (consumeMacroOrBrace()) {
+          consumeOptionalBrackets();
+          consumeMandatoryBrace();
+          consumeOptionalBrackets();
+        }
+      } else if (
+        cmd === 'setmainfont' || cmd === 'setsansfont' || cmd === 'setmonofont' || cmd === 'setmathfont' ||
+        cmd === 'setmathrm' || cmd === 'setmathsf' || cmd === 'setmathtt' || cmd === 'setboldmathrm' || cmd === 'setboldsymbol' ||
+        cmd === 'setCJKmainfont' || cmd === 'setCJKsansfont' || cmd === 'setCJKmonofont' || cmd === 'setCJKmathfont' ||
+        cmd === 'setmainjfont' || cmd === 'setsansjfont' || cmd === 'setmonojfont'
+      ) {
         consumeOptionalBrackets();
         consumeMandatoryBrace();
         consumeOptionalBrackets();
@@ -275,7 +300,7 @@ export function sanitizePreambleForPdflatexFragments(preamble = '') {
 
   cleaned = stripCommand(
     cleaned,
-    '\\\\(setmainfont|setsansfont|setmonofont|setmathfont|newfontfamily|defaultfontfeatures|addfontfeatures|setmainlanguage|setotherlanguage|setotherlanguages|setdefaultlanguage|directlua|luaexec|luadirect)\\*?(?![A-Za-z@])',
+    '\\\\(setmainfont|setsansfont|setmonofont|setmathfont|setmathrm|setmathsf|setmathtt|setboldmathrm|setboldsymbol|setCJKmainfont|setCJKsansfont|setCJKmonofont|setCJKmathfont|setCJKfamilyfont|setCJKfallbackfamilyfont|setmainjfont|setsansjfont|setmonojfont|babelfont|newfontfamily|newfontface|renewfontfamily|renewfontface|providefontfamily|providefontface|newCJKfontfamily|newjfontfamily|newjfontface|defaultfontfeatures|defaultCJKfontfeatures|addfontfeatures|xeCJKsetup|ltjsetparameter|setmainlanguage|setotherlanguage|setotherlanguages|setdefaultlanguage|directlua|luaexec|luadirect)\\*?(?![A-Za-z@])',
   );
   return cleaned;
 }
@@ -284,5 +309,5 @@ export function sanitizePreambleForPdflatexFragments(preamble = '') {
  * keeps them cleanly editable instead of flagging false-positive PDFLaTeX errors. */
 export function tokenRequiresNonPdflatexEngine(source = '') {
   const text = String(source ?? '');
-  return /\\(?:directlua|luaexec|luadirect|luafunction|XeTeX|LuaTeX|LuaHBTeX|fontspec|setmainfont|setsansfont|setmonofont|setmathfont|newfontfamily)\b/.test(text);
+  return /\\(?:directlua|luaexec|luadirect|luafunction|XeTeX|LuaTeX|LuaHBTeX|fontspec|setmainfont|setsansfont|setmonofont|setmathfont|setCJKmainfont|setCJKsansfont|setCJKmonofont|setmainjfont|setsansjfont|setmonojfont|babelfont|newfontfamily|newfontface)\b/.test(text);
 }

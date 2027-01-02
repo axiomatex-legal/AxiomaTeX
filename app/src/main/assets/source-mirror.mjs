@@ -71,3 +71,72 @@ export function createSourceMirror(root,{linesPerBlock=64}={}){
   }
   return {setSource,point,get entries(){return entries;}};
 }
+
+/** Measure a textarea caret viewport rectangle using a chunked source mirror
+ * and single-character Range measurement, avoiding unchunked full-document
+ * TextNode/span allocations on large notes while degrading safely in minimal
+ * DOM environments that lack document.createRange(). */
+export function measureSourceMirrorCaret({element,mirrorEl,sourceMirror,offset,properties,cache,includeBorders=false}){
+  const doc=element.ownerDocument,win=doc.defaultView||globalThis.window;
+  const style=win.getComputedStyle(element),rect=element.getBoundingClientRect();
+  const scale=element.offsetWidth?rect.width/element.offsetWidth:1;
+  const widthPx=includeBorders
+    ?(element.clientWidth+parseFloat(style.borderLeftWidth||0)+parseFloat(style.borderRightWidth||0))
+    :element.clientWidth;
+  const whiteSpace=element.wrap==='off'?'pre':'pre-wrap';
+  const styleParts=[widthPx,whiteSpace];
+  for(const property of properties)styleParts.push(style[property]??'');
+  const styleKey=styleParts.join('\0');
+  if(!cache||cache.styleKey!==styleKey){
+    for(const property of properties)mirrorEl.style[property]=style[property];
+    mirrorEl.style.width=widthPx+'px';
+    mirrorEl.style.whiteSpace=whiteSpace;
+    if(cache)cache.styleKey=styleKey;
+  }
+  mirrorEl.style.transform=`scale(${scale})`;
+  mirrorEl.style.transformOrigin='top left';
+  mirrorEl.style.left=(rect.left-element.scrollLeft*scale)+'px';
+  mirrorEl.style.top=(rect.top-element.scrollTop*scale)+'px';
+  sourceMirror.setSource(element.value);
+  if(typeof doc.createRange==='function'){
+    const target=sourceMirror.point(offset);
+    const data=target.node.data||'';
+    const range=doc.createRange();
+    const pickRect=()=>{
+      const rects=range.getClientRects?.();
+      if(rects&&rects.length)return rects[0];
+      return range.getBoundingClientRect?.()||null;
+    };
+    const ch=target.offset<data.length?data[target.offset]:'';
+    if(ch&&ch!=='\n'&&ch!=='\r'){
+      let end=target.offset+1;
+      const code=data.charCodeAt(target.offset);
+      if(code>=0xd800&&code<=0xdbff&&end<data.length)end++;
+      range.setStart(target.node,target.offset);
+      range.setEnd(target.node,end);
+      const r=pickRect();
+      if(r&&(r.height>0||r.width>0))return {left:r.left,right:r.left,top:r.top,bottom:r.bottom,height:r.height,width:0};
+    }
+    range.setStart(target.node,target.offset);
+    range.setEnd(target.node,target.offset);
+    const collapsed=pickRect();
+    if(collapsed&&collapsed.height>0)return {left:collapsed.left,right:collapsed.left,top:collapsed.top,bottom:collapsed.bottom,height:collapsed.height,width:0};
+    if(target.offset>0&&data[target.offset-1]!=='\n'&&data[target.offset-1]!=='\r'){
+      let start=target.offset-1;
+      const code=data.charCodeAt(start);
+      if(code>=0xdc00&&code<=0xdfff&&start>0)start--;
+      range.setStart(target.node,start);
+      range.setEnd(target.node,target.offset);
+      const prev=pickRect();
+      if(prev&&(prev.height>0||prev.width>0))return {left:prev.right,right:prev.right,top:prev.top,bottom:prev.bottom,height:prev.height,width:0};
+    }
+    if(target.offset<data.length){
+      range.setStart(target.node,target.offset);
+      range.setEnd(target.node,Math.min(data.length,target.offset+1));
+      const next=pickRect();
+      if(next&&(next.height>0||next.width>0))return {left:next.left,right:next.left,top:next.top,bottom:next.bottom,height:next.height,width:0};
+    }
+  }
+  const fallback=mirrorEl.getBoundingClientRect?.()||rect;
+  return {left:fallback.left,right:fallback.left,top:fallback.top,bottom:fallback.bottom,height:fallback.height,width:0};
+}

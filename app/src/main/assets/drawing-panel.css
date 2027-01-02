@@ -39,6 +39,8 @@
 .drawing-panel .dp-thickness{display:inline-flex;align-items:center;gap:2px}
 .drawing-panel .dp-thickness input{width:34px;margin:0;accent-color:var(--teal,#326e61)}
 .drawing-panel .dp-thickness output{min-width:14px;text-align:right;font-variant-numeric:tabular-nums;font-size:10px}
+.drawing-panel .dp-layer-alpha{padding-left:4px;border-left:1px solid var(--craft-hairline,var(--line,#e1e7dc));white-space:nowrap}
+.drawing-panel .dp-layer-alpha output{min-width:26px}
 .drawing-panel input[type=number]{width:42px;padding:1px 4px;border:1px solid var(--craft-border,var(--line,#d2dcd0));border-radius:4px;background:var(--paper,#fff);color:var(--ink,#2e493c);font-size:11px;font-variant-numeric:tabular-nums}
 
 /* Top-bar Hover/Click Popover Menus (Arrange, Templates, Export — Concentric 10px/5px/5px) */
@@ -73,8 +75,11 @@
 .drawing-panel .dp-layer-row button{padding:3px 5px;font-size:10px;min-height:24px}
 .drawing-panel .dp-layer-title{flex:1;min-width:50px;text-align:left;overflow:hidden;text-overflow:ellipsis}
 .drawing-panel .dp-layer-title[aria-pressed=true]{font-weight:600;color:var(--teal,#204f3f)}
-.drawing-panel .dp-layer-name{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:11px}
+.drawing-panel .dp-layer-name{display:flex;align-items:center;gap:6px;margin:8px 0 6px;font-size:11px}
 .drawing-panel .dp-layer-name input{min-width:40px;flex:1;border:1px solid var(--craft-border,var(--line,#d2dcd0));background:var(--paper,#fff);color:var(--ink,#2e493c);padding:4px 6px;border-radius:4px}
+.drawing-panel .dp-layer-opacity{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11px}
+.drawing-panel .dp-layer-opacity input[type=range]{flex:1;min-width:60px;margin:0;accent-color:var(--teal,#326e61)}
+.drawing-panel .dp-layer-opacity output{min-width:30px;text-align:right;font-variant-numeric:tabular-nums;font-size:10.5px;color:var(--muted,#64748b)}
 .drawing-panel .dp-layer-actions{display:flex;flex-wrap:wrap;gap:4px}
 .drawing-panel .dp-layer-actions button{font-size:10px;min-height:24px}
 

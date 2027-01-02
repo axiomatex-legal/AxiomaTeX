@@ -79,21 +79,23 @@ const ZERO_ARGUMENT_SETUP = new Set(['makeatletter', 'makeatother', 'ExplSyntaxO
 const stripStar = (name) => name.endsWith('*') ? name.slice(0, -1) : name;
 const isMathEnvironment = (name) => MATH_ENVIRONMENTS.has(stripStar(name));
 const isVerbatimEnvironment = (name) => VERBATIM_ENVIRONMENTS.has(stripStar(name));
-const isLetter = (character) => character !== undefined && /[A-Za-z@]/.test(character);
+const isLetter = (character, explSyntax = false) => character !== undefined && (explSyntax ? /[A-Za-z@:_]/ : /[A-Za-z@]/).test(character);
 const isWhitespace = (character) => character !== undefined && /\s/u.test(character);
 
 function asSource(value) {
   return typeof value === 'string' ? value : String(value ?? '');
 }
 
-function readCommand(source, start) {
+function readCommand(source, start, explSyntax = false) {
   let end = start + 1;
-  if (isLetter(source[end])) {
-    while (isLetter(source[end])) end += 1;
+  if (isLetter(source[end], explSyntax)) {
+    while (isLetter(source[end], explSyntax)) end += 1;
   } else if (end < source.length) {
     end += 1;
   }
-  return { start, end, name: source.slice(start + 1, end) };
+  const cmd = { start, end, name: source.slice(start + 1, end) };
+  if (explSyntax) cmd.expl = true;
+  return cmd;
 }
 
 function commentEnd(source, start) {
@@ -152,7 +154,7 @@ function readVerb(source, command) {
   return { start: command.start, end: index + (complete ? 1 : 0), complete };
 }
 
-function readBalancedGroup(source, opening) {
+function readBalancedGroup(source, opening, explSyntax = false) {
   const first = source[opening];
   if (first !== '{' && first !== '[') return { end: opening, complete: false };
   const stack = [first === '{' ? '}' : ']'];
@@ -161,11 +163,11 @@ function readBalancedGroup(source, opening) {
     const character = source[index];
     if (character === '%') { index = commentEnd(source, index); continue; }
     if (character === '\\') {
-      const command = readCommand(source, index);
+      const command = readCommand(source, index, explSyntax);
       if (command.name === 'verb') {
         index = Math.max(command.end, readVerb(source, command).end);
       } else {
-        const literal = literalURLArgument(source, command);
+        const literal = literalURLArgument(source, command, explSyntax);
         index = literal ? Math.max(command.end, literal.end) : command.end;
       }
       continue;
@@ -195,11 +197,11 @@ function readLiteralBalancedGroup(source, opening, escapes=false) {
   return {end:index,complete:false};
 }
 
-function literalURLArgument(source,command) {
+function literalURLArgument(source,command,explSyntax=false) {
   if(!['url','nolinkurl','path','href'].includes(command.name))return null;
   let opening=skipTrivia(source,command.end);
   if(command.name==='href'&&source[opening]==='[') {
-    const optional=readBalancedGroup(source,opening);
+    const optional=readBalancedGroup(source,opening,explSyntax);
     if(!optional.complete)return null;
     opening=skipTrivia(source,optional.end);
   }
@@ -218,7 +220,7 @@ function literalURLArgument(source,command) {
   return null;
 }
 
-function textArgumentOpening(source, command) {
+function textArgumentOpening(source, command, explSyntax = false) {
   if (!TEXT_MODE_COMMANDS.has(command.name) && !TEXT_BOX_ARGUMENTS.has(command.name)) return null;
   let index = command.end;
   if (source[index] === '*' && command.name === 'resizebox') index += 1;
@@ -226,7 +228,7 @@ function textArgumentOpening(source, command) {
     index = skipTrivia(source, index);
     if (contract === 'o' && source[index] !== '[') continue;
     if (source[index] !== (contract === 'o' ? '[' : '{')) return null;
-    const group = readBalancedGroup(source, index);
+    const group = readBalancedGroup(source, index, explSyntax);
     if (!group.complete) return null;
     index = group.end;
   }
@@ -235,14 +237,14 @@ function textArgumentOpening(source, command) {
 }
 
 /** Read a supported declaration without executing replacement text. */
-function readDeclaration(source, firstCommand) {
+function readDeclaration(source, firstCommand, explSyntax = false) {
   let command = firstCommand;
   let global = false;
   while (DEFINITION_PREFIXES.has(command.name)) {
     global ||= command.name === 'global';
     const next = skipTrivia(source, command.end);
     if (source[next] !== '\\') return null;
-    command = readCommand(source, next);
+    command = readCommand(source, next, explSyntax);
   }
   const name = command.name;
   const prefixed = command.start !== firstCommand.start;
@@ -259,11 +261,11 @@ function readDeclaration(source, firstCommand) {
     const opening = skipTrivia(source, index);
     if (optional && source[opening] !== '[') return false;
     if (source[opening] === (optional ? '[' : '{')) {
-      const group = readBalancedGroup(source, opening);
+      const group = readBalancedGroup(source, opening, explSyntax);
       index = group.end; complete &&= group.complete; return true;
     }
     if (controlAllowed && source[opening] === '\\') {
-      const token = readCommand(source, opening);
+      const token = readCommand(source, opening, explSyntax);
       index = token.end; complete &&= token.name.length > 0; return true;
     }
     complete = false; index = Math.max(index, opening); return false;
@@ -284,7 +286,7 @@ function readDeclaration(source, firstCommand) {
     argument(false, true);
     while (complete && index < source.length && source[index] !== '{') {
       if (source[index] === '%') index = commentEnd(source, index);
-      else if (source[index] === '\\') index = readCommand(source, index).end;
+      else if (source[index] === '\\') index = readCommand(source, index, explSyntax).end;
       else index += 1;
     }
     if (complete) argument();
@@ -292,7 +294,7 @@ function readDeclaration(source, firstCommand) {
     argument(false, true);
     index = skipTrivia(source, index);
     if (source[index] === '=') index = skipTrivia(source, index + 1);
-    if (source[index] === '\\') index = readCommand(source, index).end;
+    if (source[index] === '\\') index = readCommand(source, index, explSyntax).end;
     else if (index < source.length) index += 1;
     else complete = false;
   } else if (name === 'newtheorem') {
@@ -323,7 +325,9 @@ function readDeclaration(source, firstCommand) {
     else required(SETUP_ARGUMENTS.get(name), name.startsWith('Declare') || name.startsWith('SetMath'));
   } else if (name === 'allowdisplaybreaks') {
     argument(true);
-  } else if (!ZERO_ARGUMENT_SETUP.has(name)) return null;
+  } else if (ZERO_ARGUMENT_SETUP.has(name)) {
+    if (name === 'ExplSyntaxOn' && (source[command.end] === '_' || source[command.end] === ':')) return null;
+  } else return null;
   return { start: firstCommand.start, end: Math.max(command.end, index), name, kind, complete, global, packageOptions, packageNames, packageNamesStart, packageNamesEnd };
 }
 
@@ -346,10 +350,12 @@ function parseLatex(source) {
   const scopeEnds = new Map();
   const environmentStack = [];
   const mathStack = [];
+  const mathClosers = [];
   const explicitGroups = [];
   const braceStack = [];
   const allNodes = [];
   let index = 0;
+  let inExplSyntax = false;
 
   function issue(start, message) {
     errors.push({ start, message });
@@ -376,7 +382,7 @@ function parseLatex(source) {
   }
 
   function consumeLiteralURL(command) {
-    const argument=literalURLArgument(source,command);
+    const argument=literalURLArgument(source,command,inExplSyntax);
     if(!argument)return false;
     opaque.push({start:argument.start,end:argument.end});
     if(!argument.complete)issue(command.start,`Close the argument to \\${command.name} with ${argument.delimiter||'}'}.`);
@@ -393,7 +399,10 @@ function parseLatex(source) {
   function finishNode(node, end, entryBraceDepth, closed) {
     node.end = end;
     node.complete = closed;
-    if (node.type !== 'environment' && mathStack[mathStack.length - 1] === node) mathStack.pop();
+    if (node.type !== 'environment' && mathStack[mathStack.length - 1] === node) {
+      mathStack.pop();
+      mathClosers.pop();
+    }
     if (closed && entryBraceDepth !== braceStack.length) {
       issue(node.start, `A brace group crosses the boundary of this ${node.type === 'environment' ? 'environment' : 'math block'}.`);
       node.complete = false;
@@ -443,6 +452,7 @@ function parseLatex(source) {
   function parseMath(type, opener, closer, depth) {
     const node = makeNode(type, index);
     mathStack.push(node);
+    mathClosers.push(closer);
     const braceDepth = braceStack.length;
     index += opener.length;
     while (index < source.length) {
@@ -460,15 +470,17 @@ function parseLatex(source) {
         continue;
       }
       if (character === '\\') {
-        const command = readCommand(source, index);
+        const command = readCommand(source, index, inExplSyntax);
         commands.push(command);
         if (consumeDeclaration(command)||consumeLiteralURL(command)) continue;
+        if (command.name === 'begingroup' || command.name === 'bgroup') explicitGroups.push(command.start);
+        if ((command.name === 'endgroup' || command.name === 'egroup') && explicitGroups.length) scopeEnds.set(explicitGroups.pop(), command.end);
         if (command.name === 'verb') {
           consumeVerb(command);
           continue;
         }
         {
-          const opening = textArgumentOpening(source, command);
+          const opening = textArgumentOpening(source, command, inExplSyntax);
           if (opening !== null) {
             if (depth >= 256) {
               issue(index, 'LaTeX text/math nesting exceeds the supported depth of 256.');
@@ -526,6 +538,9 @@ function parseLatex(source) {
         markComment();
         continue;
       }
+      if (expectedEnvironment !== null && stopBraceDepth === null && mathClosers.length && source.startsWith(mathClosers[mathClosers.length - 1], index)) {
+        return { nodes, closing: null, groupClosed: false };
+      }
       if (character === '{' || character === '}') {
         if (character === '}' && stopBraceDepth !== null && braceStack.length === stopBraceDepth) {
           consumeBrace();
@@ -544,7 +559,7 @@ function parseLatex(source) {
         index += 1;
         continue;
       }
-      const command = readCommand(source, index);
+      const command = readCommand(source, index, inExplSyntax);
       commands.push(command);
       if (consumeDeclaration(command)||consumeLiteralURL(command)) continue;
       if (command.name === 'begingroup' || command.name === 'bgroup') explicitGroups.push(command.start);
@@ -591,7 +606,7 @@ function parseLatex(source) {
   }
 
   function consumeDeclaration(command) {
-    const declaration = readDeclaration(source, command);
+    const declaration = readDeclaration(source, command, inExplSyntax);
     if (!declaration) return false;
     declaration.scopes = [...braceStack, ...explicitGroups];
     declaration.environments = environmentStack.filter((node) => node.env !== 'document');
@@ -600,6 +615,8 @@ function parseLatex(source) {
     // Package/class setup and declarations cannot contain genuine note links.
     opaque.push({ start: declaration.start, end: declaration.end });
     if (!declaration.complete) issue(command.start, `Complete the arguments of \\${declaration.name}.`);
+    if (declaration.name === 'ExplSyntaxOn') inExplSyntax = true;
+    else if (declaration.name === 'ExplSyntaxOff') inExplSyntax = false;
     index = declaration.end;
     return true;
   }
@@ -759,23 +776,24 @@ function mergeSpans(spans) {
 }
 
 /** Read one command argument without interpreting its contents as note links. */
-function readArgumentEnd(source, start) {
-  return readBalancedGroup(source, start).end;
+function readArgumentEnd(source, start, explSyntax = false) {
+  return readBalancedGroup(source, start, explSyntax).end;
 }
 
 function commandSpan(source, command) {
   // Control symbols (e.g. \\ or \%) have no generic argument contract.
-  if (!/^[A-Za-z@]+$/.test(command.name)) return { start: command.start, end: command.end };
+  const expl = Boolean(command.expl);
+  if (!(expl ? /^[A-Za-z@:_]+$/ : /^[A-Za-z@]+$/).test(command.name)) return { start: command.start, end: command.end };
   if (command.directive) {
     const opening = skipTrivia(source, command.end);
     const end = command.name === 'begin' && source[opening] === '[' && source[opening + 1] !== '['
-      ? readArgumentEnd(source, opening) : command.end;
+      ? readArgumentEnd(source, opening, expl) : command.end;
     return { start: command.start, end };
   }
   // Literal prose formatting and headings retain semantic note links. Code
   // text, macro definitions, package options and mathematics remain opaque.
   if ((LIVE_TEXT_COMMANDS.has(command.name)&&command.name!=='texttt')||LIVE_HEADING_COMMANDS.has(command.name))return {start:command.start,end:command.end};
-  const literal=literalURLArgument(source,command);
+  const literal=literalURLArgument(source,command,expl);
   if(literal&&command.name!=='href')return {start:command.start,end:literal.end};
   let end = literal?.end??command.end;
   if (source[end] === '*') end += 1;
@@ -783,7 +801,7 @@ function commandSpan(source, command) {
     const opening = skipTrivia(source, end);
     // [[Note]] after a command is intended prose, not an optional TeX argument.
     if (source[opening] !== '{' && (source[opening] !== '[' || source[opening + 1] === '[')) break;
-    end = readArgumentEnd(source, opening);
+    end = readArgumentEnd(source, opening, expl);
   }
   return { start: command.start, end };
 }
@@ -877,7 +895,7 @@ export function createGraphBuilder() {
         const title = asSource(note.title).trim() || 'Untitled';
         present.add(id);
         if (!byId.has(id)) {
-          const node = {id, title, missing: false, ...(['pdf', 'annotation'].includes(note.kind) ? {kind: note.kind} : {})};
+          const node = {id, title, missing: false, ...(['pdf', 'annotation', 'beamer', 'render'].includes(note.kind) ? {kind: note.kind} : {})};
           nodes.push(node);
           byId.set(id, node);
         }

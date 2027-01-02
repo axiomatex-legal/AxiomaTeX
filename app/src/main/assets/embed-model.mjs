@@ -89,11 +89,141 @@ export function makeEmbedReference({target,selector='',alias='',pdf,allowPending
 }
 export function embedContextMatches(a,b){return !!a&&!!b&&a.noteId===b.noteId&&(a.frameId??null)===(b.frameId??null)&&a.vaultToken===b.vaultToken&&a.source===b.source;}
 
+function parseStatementHeader(text){
+  const begin=/^\\begin\s*\{[^}]+\}/.exec(text);
+  if(!begin)return {openEnd:0,optTitle:''};
+  let i=begin[0].length;
+  while(i<text.length){
+    if(/\s/.test(text[i])){i++;continue;}
+    if(text[i]==='%'){while(i<text.length&&text[i]!=='\r'&&text[i]!=='\n')i++;continue;}
+    break;
+  }
+  if(text[i]!=='['||text[i+1]==='[')return {openEnd:begin[0].length,optTitle:''};
+  let j=i+1,braceDepth=0,bracketDepth=1,close=-1;
+  while(j<text.length){
+    const ch=text[j];
+    if(ch==='\\'){j+=Math.min(2,text.length-j);continue;}
+    if(ch==='%'){while(j<text.length&&text[j]!=='\r'&&text[j]!=='\n')j++;continue;}
+    if(ch==='{')braceDepth++;
+    else if(ch==='}'&&braceDepth>0)braceDepth--;
+    else if(ch==='['&&braceDepth===0)bracketDepth++;
+    else if(ch===']'&&braceDepth===0){if(--bracketDepth===0){close=j;break;}}
+    j++;
+  }
+  if(close<0)return {openEnd:begin[0].length,optTitle:''};
+  return {openEnd:close+1,optTitle:plain(withoutComments(text.slice(i+1,close)))};
+}
+function skipBalancedDelim(text,index,open,close){
+  if(text[index]!==open)return index;
+  let j=index+1,depth=1;
+  while(j<text.length&&depth>0){
+    const ch=text[j];
+    if(ch==='\\'){j+=Math.min(2,text.length-j);continue;}
+    if(ch==='%'){while(j<text.length&&text[j]!=='\r'&&text[j]!=='\n')j++;continue;}
+    if(ch===open)depth++;
+    else if(ch===close)depth--;
+    j++;
+  }
+  return j;
+}
+function skipSameLineDelim(text,index){
+  if(index>=text.length||text[index]==='\r'||text[index]==='\n')return index;
+  const delim=text[index];let j=index+1;
+  while(j<text.length&&text[j]!=='\r'&&text[j]!=='\n'){if(text[j]===delim)return j+1;j++;}
+  return j;
+}
+function findStatementLabel(innerBody,innerOffset,hidden){
+  let i=0;
+  while(i<innerBody.length){
+    if(hidden(innerOffset+i)){i++;continue;}
+    const ch=innerBody[i];
+    if(ch==='%'){while(i<innerBody.length&&innerBody[i]!=='\r'&&innerBody[i]!=='\n')i++;continue;}
+    if(ch!=='\\'){i++;continue;}
+    if(i+1>=innerBody.length)break;
+    if(!/[A-Za-z@]/.test(innerBody[i+1])){i+=2;continue;}
+    let end=i+1;while(end<innerBody.length&&/[A-Za-z@]/.test(innerBody[end]))end++;
+    const cmd=innerBody.slice(i+1,end);
+    if(cmd==='verb'||cmd==='Verb'){
+      let p=end;if(innerBody[p]==='*')p++;
+      i=skipSameLineDelim(innerBody,p);continue;
+    }
+    if(cmd==='lstinline'){
+      let p=end;
+      while(p<innerBody.length&&(innerBody[p]===' '||innerBody[p]==='\t'))p++;
+      if(innerBody[p]==='[')p=skipBalancedDelim(innerBody,p,'[',']');
+      while(p<innerBody.length&&(innerBody[p]===' '||innerBody[p]==='\t'))p++;
+      i=innerBody[p]==='{'?skipBalancedDelim(innerBody,p,'{','}'):skipSameLineDelim(innerBody,p);
+      continue;
+    }
+    if(cmd==='mintinline'){
+      let p=end;
+      while(p<innerBody.length&&(innerBody[p]===' '||innerBody[p]==='\t'))p++;
+      if(innerBody[p]==='[')p=skipBalancedDelim(innerBody,p,'[',']');
+      while(p<innerBody.length&&(innerBody[p]===' '||innerBody[p]==='\t'))p++;
+      if(innerBody[p]==='{')p=skipBalancedDelim(innerBody,p,'{','}');
+      while(p<innerBody.length&&(innerBody[p]===' '||innerBody[p]==='\t'))p++;
+      i=innerBody[p]==='{'?skipBalancedDelim(innerBody,p,'{','}'):skipSameLineDelim(innerBody,p);
+      continue;
+    }
+    if(cmd==='label'){
+      let p=end;
+      while(p<innerBody.length&&/\s/.test(innerBody[p]))p++;
+      if(innerBody[p]==='*'){p++;while(p<innerBody.length&&/\s/.test(innerBody[p]))p++;}
+      if(innerBody[p]==='{'){
+        const close=innerBody.indexOf('}',p+1);
+        if(close>p+1){
+          const raw=innerBody.slice(p+1,close);
+          if(!/[\r\n]/.test(raw)&&raw.trim())return raw.trim();
+        }
+      }
+    }
+    i=end;
+  }
+  return '';
+}
+function findLastListItemStart(source,listStart,end,structures,hidden){
+  let i=listStart,lastStart;
+  const inNested=at=>structures.some(row=>row.start>listStart&&at>=row.start&&at<row.end);
+  while(i<end){
+    const ch=source[i];
+    if(ch==='%'){while(i<end&&source[i]!=='\r'&&source[i]!=='\n')i++;continue;}
+    if(ch!=='\\'){i++;continue;}
+    if(i+1>=end)break;
+    if(!/[A-Za-z@]/.test(source[i+1])){i+=2;continue;}
+    let wordEnd=i+1;while(wordEnd<end&&/[A-Za-z@]/.test(source[wordEnd]))wordEnd++;
+    if(source.slice(i+1,wordEnd)==='item'&&!inNested(i)&&!hidden(i)){
+      let p=wordEnd;
+      while(p<end&&(source[p]===' '||source[p]==='\t'))p++;
+      if(p<end&&source[p]==='['){
+        let j=p+1,braceDepth=0,bracketDepth=1,close=-1;
+        while(j<end){
+          const c=source[j];
+          if(c==='\\'){j+=Math.min(2,end-j);continue;}
+          if(c==='%'){while(j<end&&source[j]!=='\r'&&source[j]!=='\n')j++;continue;}
+          if(c==='\r'||c==='\n')break;
+          if(c==='{')braceDepth++;
+          else if(c==='}'&&braceDepth>0)braceDepth--;
+          else if(c==='['&&braceDepth===0)bracketDepth++;
+          else if(c===']'&&braceDepth===0){if(--bracketDepth===0){close=j;break;}}
+          j++;
+        }
+        if(close>=0)p=close+1;
+      }
+      while(p<end&&(source[p]===' '||source[p]==='\t'))p++;
+      lastStart=p;
+      i=p;
+      continue;
+    }
+    i=wordEnd;
+  }
+  return lastStart;
+}
+
 /** Imported markers refer to the current editable block, never an old copy. */
 export function embedAnchors(note){
   const source=String(note?.source||''),document=extractDocumentBody(source),bodyStart=document.isFullDocument?document.offset:0,bodyEnd=document.isFullDocument?document.endOffset:source.length;
   const body=source.slice(bodyStart,bodyEnd),structures=[],opaque=[],declarationSpans=latexDefinitionDeclarations(source);
-  function scan(text,offset,depth=0){if(depth>32)return;for(const row of scanLatex(text).tokens){if(row.type==='text')continue;const token={...row,start:offset+row.start,end:offset+row.end};structures.push(token);if(row.type==='environment'&&!/^(?:verbatim\*?|Verbatim|lstlisting|minted|comment|(?:align|equation|gather|multline|displaymath|math|eqnarray)\*?)$/.test(row.env)){const open=/^\\begin\s*\{[^}]+\}/.exec(row.source),close=row.source.lastIndexOf('\\end');if(open&&close>=open[0].length)scan(row.source.slice(open[0].length,close),token.start+open[0].length,depth+1);}else opaque.push(token);}}
+  function scan(text,offset,depth=0){if(depth>32)return;for(const row of scanLatex(text).tokens){if(row.type==='text')continue;const token={...row,start:offset+row.start,end:offset+row.end};structures.push(token);if(row.type==='environment'&&!/^(?:verbatim\*?|Verbatim|BVerbatim|LVerbatim|SaveVerbatim|lstlisting|minted|comment|(?:align|equation|gather|multline|displaymath|math|eqnarray)\*?)$/.test(row.env)){const open=/^\\begin\s*\{[^}]+\}/.exec(row.source),close=row.source.lastIndexOf('\\end');if(open&&close>=open[0].length)scan(row.source.slice(open[0].length,close),token.start+open[0].length,depth+1);}else opaque.push(token);}}
   scan(body,bodyStart);
   const hidden=index=>opaque.some(row=>index>=row.start&&index<row.end)||declarationSpans.some(row=>index>=row.start&&index<row.end);
   const isBlock=row=>row.type==='display'||row.type==='environment'&&row.env!=='math';
@@ -107,13 +237,12 @@ export function embedAnchors(note){
     const baseEnv=row.env.replace(/\*$/,'').toLowerCase();
     const categoryLabel=baseEnv[0].toUpperCase()+baseEnv.slice(1);
     const ordinal=(statementCounts.get(baseEnv)||0)+1;statementCounts.set(baseEnv,ordinal);
-    const openMatch=/^\\begin\s*\{[^}]+\}(?:\s*\[([^\]]*)\])?/.exec(row.source);
-    const optTitle=openMatch?.[1]?plain(openMatch[1]):'';
+    const {openEnd,optTitle}=parseStatementHeader(row.source);
     const closeIdx=row.source.lastIndexOf('\\end');
-    const innerBody=openMatch&&closeIdx>=openMatch[0].length?row.source.slice(openMatch[0].length,closeIdx):row.source;
-    const labelMatch=/\\label\s*\*?\s*\{\s*([^}\r\n]+?)\s*\}/.exec(innerBody);
-    const texLabel=labelMatch?labelMatch[1].trim():'';
-    const cleanInner=plain(innerBody.replace(/\\label\s*\*?\s*\{[^{}]*\}/g,' '));
+    const innerBody=openEnd>0&&closeIdx>=openEnd?row.source.slice(openEnd,closeIdx):row.source;
+    const innerOffset=openEnd>0&&closeIdx>=openEnd?row.start+openEnd:row.start;
+    const texLabel=findStatementLabel(innerBody,innerOffset,hidden);
+    const cleanInner=plain(withoutComments(innerBody).replace(/\\label\s*\*?\s*\{[^{}]*\}/g,' '));
     const snippet=cleanInner.slice(0,48)+(cleanInner.length>48?'…':'');
     const id=`${baseEnv}-${ordinal}`;
     const title=optTitle?`${categoryLabel} ${ordinal} (${optTitle})`:`${categoryLabel} ${ordinal}`;
@@ -133,7 +262,7 @@ export function embedAnchors(note){
     const ended=structures.filter(row=>isBlock(row)&&row.complete&&row.end===end).sort((a,b)=>a.start-b.start)[0];let start=ended?.start;
     if(start===undefined){
       const list=structures.filter(row=>row.type==='environment'&&/^(?:itemize|enumerate|description)$/.test(row.env)&&row.start<end&&row.end>match.index).sort((a,b)=>b.start-a.start)[0];
-      if(list){const items=/\\item\b(?:[ \t]*\[[^\]\r\n]*\])?[ \t]*/g,prefix=source.slice(list.start,end);let item;for(let next;(next=items.exec(prefix));){const at=list.start+next.index;if(!structures.some(row=>row.start>list.start&&at>=row.start&&at<row.end)&&!hidden(at))item={start:at+next[0].length};}if(item)start=item.start;}
+      if(list){const itemStart=findLastListItemStart(source,list.start,end,structures,hidden);if(itemStart!==undefined)start=itemStart;}
       if(start===undefined){let floor=previous;for(const heading of headings)if(heading.contentStart<=end)floor=Math.max(floor,heading.contentStart);for(const row of structures)if(isBlock(row)&&row.end<=end)floor=Math.max(floor,row.end);const prefix=source.slice(floor,end),boundary=/\r?\n[ \t]*\r?\n/g;start=floor;for(let blank;(blank=boundary.exec(prefix));)start=floor+blank.index+blank[0].length;}
     }
     while(start<end&&/\s/.test(source[start]))start++;if(start<end)blocks.push({kind:'block',id:match[1],title:'^'+match[1],start,end,contentStart:start});previous=match.index+match[0].length;
@@ -198,7 +327,7 @@ export function createEmbedResolver({notes=[],attachments=[],defaultPreamble='',
       return fail('missing-note','The embedded note “'+selector.target+'” is unavailable.');
     }
     if(note.kind==='beamer')return fail('unsupported-note','Embed an ordinary note or a managed PDF; a presentation needs a selected slide export.');
-    const stamp=noteFingerprint(note),cacheKey=note.id+'|'+stamp+'|'+selector.fragment;let found=fragmentCache.get(cacheKey);if(found)return {...found,reference:resolvedRef};
+    const stamp=noteFingerprint(note),cacheKey=note.id+'|'+stamp+'|'+(selector.anchorKind||'')+'|'+key(selector.anchor);let found=fragmentCache.get(cacheKey);if(found)return {...found,selector:selector.fragment,reference:resolvedRef};
     const text=String(note.source||''),document=extractDocumentBody(text);let start=document.isFullDocument?document.offset:0,end=document.isFullDocument?document.endOffset:text.length,title=note.title;
     if(selector.fragment){
       if(selector.anchorKind==='selection'){
@@ -267,7 +396,7 @@ const LOCAL_FLOATS=String.raw`\csname @ifclassloaded\endcsname{beamer}{}{
 }
 `;
 export function expandEmbedsForPDF(value,{resolver,noteId,preamble='',limits={},preview=false,unboxedRoot=false}={}){
-  if(!resolver)throw Error('An embed resolver is required.');const source=String(value||''),bounds={...EMBED_LIMITS,...limits},issues=[],pending=[],dependencies=new Map(),files=new Map(),packages=new Map(),globals=new Map(),theoremStyles=new Map(),edits=[];
+  if(!resolver)throw Error('An embed resolver is required.');const source=String(value||''),bounds={...EMBED_LIMITS,...limits},issues=[],pending=[],dependencies=new Map(),files=new Map(),packages=new Map(),globals=new Map(),localDefs=new Map(),theoremStyles=new Map(),edits=[];
   const hostText=preamble+'\n'+source,hostTheoremStyle=lastTheoremStyle(hostText);
   for(const declaration of latexDeclarations(hostText)){
     (declaration.kind==='package'?packages:globals).set(declaration.key,declaration.source);
@@ -277,6 +406,12 @@ export function expandEmbedsForPDF(value,{resolver,noteId,preamble='',limits={},
   const addIssue=(ref,resolved,code,message,severity,owner,host,ownerOffset)=>{const issue={code,message,severity,start:ownerOffset+ref.start,end:ownerOffset+ref.end,ownerNoteId:owner||null,hostStart:host.start,hostEnd:host.end,target:resolved?.noteId||ref.target};issues.push(issue);return issue;};
   const wrap=(label,content,outer)=>preview&&unboxedRoot&&outer?'\n\\begingroup\n'+content+'\n\\endgroup\n':box(label,content);
   const isSupportedDecl=row=>row.complete&&(DEFINITIONS.has(row.name)||(row.name==='theoremstyle'&&SAFE_THEOREM_STYLES.has(theoremStyleArg(row.source))));
+  const cycleKey=res=>{
+    if(!res?.noteId)return '';
+    if(!res.selector)return res.noteId+'|';
+    if(res.range&&Number.isInteger(res.range.start)&&Number.isInteger(res.range.end))return `${res.noteId}|range:${res.range.start}:${res.range.end}`;
+    return `${res.noteId}|${key(res.selector)}`;
+  };
   function expand(text,owner,stack,depth,outer=false,scope=globals,hostReference=null,ownerOffset=0){
     const replacements=[];
     for(const ref of embedRanges(text)){
@@ -284,12 +419,13 @@ export function expandEmbedsForPDF(value,{resolver,noteId,preamble='',limits={},
       if(!preview&&ref.pdf==='omit'){const edit={start:ref.start,end:ref.end,replacement:'',targetNoteId:null};replacements.push(edit);if(outer)edits.push(edit);continue;}
       if(++count>bounds.count){const replacement=countLimitReported?'':placeholder('Reference limit','Additional embedded references were omitted. Choose fewer embedded sources.');if(!countLimitReported){report(ref,null,'embed-limit','This document exceeds the embedded reference limit.');countLimitReported=true;}const edit={start:ref.start,end:ref.end,replacement,targetNoteId:null};replacements.push(edit);if(outer)edits.push(edit);continue;}
       const resolved=resolver.resolve(ref,{fromNoteId:owner}),heading=embedHeading(ref,resolved);let replacement='',expandedContent=false;
-      const addedBefore=added,filesBefore=new Map(files),packagesBefore=new Map(packages),globalsBefore=new Map(globals),stylesBefore=new Map(theoremStyles),issuesLen=issues.length,pendingLen=pending.length;
+      const addedBefore=added,filesBefore=new Map(files),packagesBefore=new Map(packages),globalsBefore=new Map(globals),localDefsBefore=new Map(localDefs),stylesBefore=new Map(theoremStyles),issuesLen=issues.length,pendingLen=pending.length;
       for(const dependency of resolved.dependencies||[])dependencies.set(dependency.id,dependency);
+      const nextCycleKey=cycleKey(resolved);
       if(!preview&&ref.pdf!=='include'){pending.push(report(ref,resolved,'pending-choice','Choose PDF inclusion for “'+(resolved.label||ref.target)+'”.','pending'));replacement=placeholder(heading,'PDF inclusion has not been chosen.');}
       else if(depth>=bounds.depth){report(ref,resolved,'embed-limit','This embed exceeds the nesting or reference limit.');replacement=placeholder(heading,'Embed limit reached.');}
       else if(!resolved.ok){report(ref,resolved,resolved.code,resolved.message);replacement=placeholder(heading,resolved.message);}
-      else if(resolved.noteId&&stack.includes(resolved.noteId+'|'+(resolved.selector||''))){report(ref,resolved,'cycle','An embed cycle reaches “'+resolved.title+'”.');replacement=placeholder(heading,'Embed cycle detected.');}
+      else if(nextCycleKey&&stack.includes(nextCycleKey)){report(ref,resolved,'cycle','An embed cycle reaches “'+resolved.title+'”.');replacement=placeholder(heading,'Embed cycle detected.');}
       else{
         for(const dependency of resolved.dependencies)dependencies.set(dependency.id,dependency);
         if(resolved.kind==='image'||resolved.kind==='pdf'){
@@ -298,29 +434,31 @@ export function expandEmbedsForPDF(value,{resolver,noteId,preamble='',limits={},
           expandedContent=true;
         }else if(resolved.source.length>bounds.fragment){report(ref,resolved,'fragment-limit','This note is too large to embed in full. Choose a heading or block.');replacement=placeholder(heading,'Choose a smaller section or block.');}
         else{
-          let conflict=false;const setup=resolved.preamble,setupStyle=lastTheoremStyle(setup),local=latexDeclarations(setup),bodyDefinitions=latexDeclarations(resolved.source,setupStyle).filter(row=>row.kind==='definition'),localSeen=new Map(),localStyles=new Map(),declarations=[],nextPackages=new Map(),nextGlobals=new Map(),nextTheoremStyles=new Map(),nextScope=new Map(scope);
+          let conflict=false;const setup=resolved.preamble,setupStyle=lastTheoremStyle(setup),local=latexDeclarations(setup),bodyDefinitions=latexDeclarations(resolved.source,setupStyle).filter(row=>row.kind==='definition'),localSeen=new Map(),localStyles=new Map(),declarations=[],nextPackages=new Map(),nextGlobals=new Map(),nextLocalDefs=new Map(),nextTheoremStyles=new Map(),nextScope=new Map(scope);
           for(const declaration of [...local,...bodyDefinitions]){
-            const theorem=declaration.command==='newtheorem',declStyle=theorem?(declaration.theoremStyle||'plain'):null;
-            const inherited=(declaration.kind==='package'?packages:scope).get(declaration.key),global=theorem?globals.get(declaration.key):null,own=localSeen.get(declaration.key);
+            const theorem=declaration.command==='newtheorem',preambleOnly=theorem||declaration.command==='DeclareMathOperator',declStyle=theorem?(declaration.theoremStyle||'plain'):null;
+            const inherited=(declaration.kind==='package'?packages:scope).get(declaration.key),global=declaration.kind==='definition'?globals.get(declaration.key):null,priorLocal=preambleOnly?localDefs.get(declaration.key):null,own=localSeen.get(declaration.key);
             const globalStyle=theorem?theoremStyles.get(declaration.key):null,ownStyle=theorem?localStyles.get(declaration.key):null;
-            // Theorem counters are hoisted into one document preamble. Nested
-            // sibling scopes must compare against that live global registry.
-            if((inherited&&inherited!==declaration.source)||(global&&global!==declaration.source)||(own&&own!==declaration.source)||(theorem&&global&&globalStyle!==declStyle)||(theorem&&own&&ownStyle!==declStyle)){report(ref,resolved,declaration.kind==='package'?'package-conflict':'definition-conflict','“'+resolved.title+'” uses a different definition or package option for '+declaration.name+'. Reconcile the declarations before PDF inclusion.');conflict=true;break;}
+            // Theorem counters and \@onlypreamble math operators are hoisted
+            // into one document preamble. Sibling and nested scopes must
+            // compare against both the live global registry and prior locals.
+            if((inherited&&inherited!==declaration.source)||(global&&global!==declaration.source)||(priorLocal&&priorLocal!==declaration.source)||(own&&own!==declaration.source)||(theorem&&global&&globalStyle!==declStyle)||(theorem&&own&&ownStyle!==declStyle)){report(ref,resolved,declaration.kind==='package'?'package-conflict':'definition-conflict','“'+resolved.title+'” uses a different definition or package option for '+declaration.name+'. Reconcile the declarations before PDF inclusion.');conflict=true;break;}
             localSeen.set(declaration.key,declaration.source);
             if(theorem)localStyles.set(declaration.key,declStyle);
             if(declaration.kind==='package'){nextPackages.set(declaration.key,declaration.source);continue;}
             nextScope.set(declaration.key,declaration.source);
             if(inherited||declarations.includes(declaration.source))continue;
-            if(theorem){nextGlobals.set(declaration.key,declaration.source);nextTheoremStyles.set(declaration.key,declStyle);continue;}
+            if(preambleOnly){nextGlobals.set(declaration.key,declaration.source);if(theorem)nextTheoremStyles.set(declaration.key,declStyle);continue;}
             declarations.push(declaration.source);
+            nextLocalDefs.set(declaration.key,declaration.source);
           }
           if(latexDefinitionDeclarations(setup+'\n'+resolved.source).some(row=>!isSupportedDecl(row))){report(ref,resolved,'unsupported-definition','This embed uses a command definition that cannot be isolated safely. Move it into the containing note’s preamble.');conflict=true;}
           const residue=withoutComments(maskLatexDeclarations(setup,[...packageDeclarations(setup),...latexDefinitionDeclarations(setup)]));
           if(residue.trim()){report(ref,resolved,'unsupported-preamble','This embed has extra preamble setup that cannot be isolated safely. Put the required setup in the containing note before including this content.');conflict=true;}
           if(conflict)replacement=placeholder(heading,'Resolve the declaration conflict before including this content.');
           else{
-            for(const [key,value] of nextPackages)packages.set(key,value);for(const [key,value] of nextGlobals){globals.set(key,value);nextScope.set(key,value);}for(const [key,value] of nextTheoremStyles)theoremStyles.set(key,value);
-            const spans=[...packageDeclarations(resolved.source),...latexDefinitionDeclarations(resolved.source)],body=maskLatexDeclarations(resolved.source,spans),nested=expand(body,resolved.noteId,[...stack,resolved.noteId+'|'+(resolved.selector||'')],depth+1,false,nextScope,hostReference||ref,resolved.range?.start||0);
+            for(const [key,value] of nextPackages)packages.set(key,value);for(const [key,value] of nextGlobals){globals.set(key,value);nextScope.set(key,value);}for(const [key,value] of nextLocalDefs)localDefs.set(key,value);for(const [key,value] of nextTheoremStyles)theoremStyles.set(key,value);
+            const spans=[...packageDeclarations(resolved.source),...latexDefinitionDeclarations(resolved.source)],body=maskLatexDeclarations(resolved.source,spans),nested=expand(body,resolved.noteId,[...stack,nextCycleKey],depth+1,false,nextScope,hostReference||ref,resolved.range?.start||0);
             const floatSetup=/\\begin\s*\{(?:figure|table)\*?\}/.test(body)?LOCAL_FLOATS:'';
             replacement=wrap(heading,floatSetup+declarations.join('\n')+'\n'+nested,outer);
             expandedContent=true;
@@ -331,6 +469,7 @@ export function expandEmbedsForPDF(value,{resolver,noteId,preamble='',limits={},
         files.clear();for(const [k,v] of filesBefore)files.set(k,v);
         packages.clear();for(const [k,v] of packagesBefore)packages.set(k,v);
         globals.clear();for(const [k,v] of globalsBefore)globals.set(k,v);
+        localDefs.clear();for(const [k,v] of localDefsBefore)localDefs.set(k,v);
         theoremStyles.clear();for(const [k,v] of stylesBefore)theoremStyles.set(k,v);
         issues.length=issuesLen;pending.length=pendingLen;
         report(ref,resolved,'size-limit','Expanded embeds exceed the PDF size limit. Choose fewer or smaller sections.');
@@ -349,7 +488,10 @@ export function expandEmbedsForPDF(value,{resolver,noteId,preamble='',limits={},
   // Ordinary documents already load color support. Full custom documents also
   // need it when a generated region appears; retain any explicit package options.
   if(expanded.includes(DASHED_SEPARATOR)&&!packages.has('package:xcolor')&&!packages.has('package:color'))packages.set('package:xcolor','\\usepackage{xcolor}');
-  const initial=new Set(latexDeclarations(hostText).map(row=>row.source)),extraPackages=[...packages.values()].filter(row=>!initial.has(row)),extraGlobals=[];
+  const initial=new Set(latexDeclarations(hostText).map(row=>row.source));
+  const hasHoistedMathOperator=[...globals.values()].some(val=>!initial.has(val)&&/^\\DeclareMathOperator\b/.test(val));
+  if(hasHoistedMathOperator&&!packages.has('package:amsmath')&&!packages.has('package:amsopn')&&!packages.has('package:mathtools'))packages.set('package:amsmath','\\usepackage{amsmath}');
+  const extraPackages=[...packages.values()].filter(row=>!initial.has(row)),extraGlobals=[];
   for(const [k,val] of globals){
     if(initial.has(val))continue;
     if(theoremStyles.has(k)){const st=theoremStyles.get(k)||'plain';extraGlobals.push(st!==hostTheoremStyle?`\\theoremstyle{${st}}\n${val}\n\\theoremstyle{${hostTheoremStyle}}`:val);}

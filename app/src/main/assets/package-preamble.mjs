@@ -206,8 +206,112 @@ function isBeamerDocument(cleanText) {
   return /\\documentclass\s*(?:\[[^\]]*\]\s*)?\{\s*beamer\s*\}/.test(head);
 }
 
+const VERBATIM_ENVS = new Set(['verbatim', 'verbatim*', 'Verbatim', 'BVerbatim', 'LVerbatim', 'SaveVerbatim', 'lstlisting', 'minted', 'comment']);
+
+function skipBalancedGroup(text, index, open, close) {
+  if (text[index] !== open) return index;
+  let j = index + 1, depth = 1;
+  while (j < text.length && depth > 0) {
+    const ch = text[j];
+    if (ch === '\\') { j += Math.min(2, text.length - j); continue; }
+    if (ch === '%') { while (j < text.length && text[j] !== '\r' && text[j] !== '\n') j++; continue; }
+    if (ch === open) depth++;
+    else if (ch === close) depth--;
+    j++;
+  }
+  return j;
+}
+
+function skipInlineDelim(text, index) {
+  if (index >= text.length || text[index] === '\r' || text[index] === '\n') return index;
+  const delim = text[index];
+  let j = index + 1;
+  while (j < text.length && text[j] !== '\r' && text[j] !== '\n') {
+    if (text[j] === delim) return j + 1;
+    j++;
+  }
+  return j;
+}
+
+function stripCommentsAndVerbatim(value) {
+  const src = String(value ?? '');
+  let out = '', i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === '%') {
+      while (i < src.length && src[i] !== '\r' && src[i] !== '\n') i++;
+      if (i < src.length) {
+        if (src[i] === '\r') out += src[i++];
+        if (src[i] === '\n') out += src[i++];
+      }
+      continue;
+    }
+    if (ch !== '\\') { out += ch; i++; continue; }
+    if (i + 1 >= src.length) { out += ch; i++; break; }
+    if (!/[A-Za-z@]/.test(src[i + 1])) {
+      out += src[i] + src[i + 1];
+      i += 2;
+      continue;
+    }
+    let end = i + 1;
+    while (end < src.length && /[A-Za-z@]/.test(src[end])) end++;
+    const cmd = src.slice(i + 1, end);
+    if (cmd === 'begin') {
+      let p = end;
+      while (p < src.length && /\s/.test(src[p])) p++;
+      if (src[p] === '{') {
+        const closeBrace = src.indexOf('}', p + 1);
+        if (closeBrace > p + 1) {
+          const env = src.slice(p + 1, closeBrace).trim();
+          if (VERBATIM_ENVS.has(env)) {
+            if (env === 'lstlisting') out += ' \\begin{lstlisting} ';
+            else out += ' ';
+            const escapedEnv = env.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const closeRe = new RegExp('\\\\end\\s*\\{\\s*' + escapedEnv + '\\s*\\}', 'g');
+            closeRe.lastIndex = closeBrace + 1;
+            const match = closeRe.exec(src);
+            i = match ? match.index + match[0].length : src.length;
+            continue;
+          }
+        }
+      }
+    } else if (cmd === 'verb' || cmd === 'Verb') {
+      let p = end;
+      if (src[p] === '*') p++;
+      if (cmd === 'Verb') {
+        while (p < src.length && (src[p] === ' ' || src[p] === '\t')) p++;
+        if (src[p] === '[') p = skipBalancedGroup(src, p, '[', ']');
+      }
+      out += ' ';
+      i = skipInlineDelim(src, p);
+      continue;
+    } else if (cmd === 'lstinline') {
+      let p = end;
+      while (p < src.length && (src[p] === ' ' || src[p] === '\t')) p++;
+      if (src[p] === '[') p = skipBalancedGroup(src, p, '[', ']');
+      while (p < src.length && (src[p] === ' ' || src[p] === '\t')) p++;
+      out += ' \\lstinline ';
+      i = src[p] === '{' ? skipBalancedGroup(src, p, '{', '}') : skipInlineDelim(src, p);
+      continue;
+    } else if (cmd === 'mintinline') {
+      let p = end;
+      while (p < src.length && (src[p] === ' ' || src[p] === '\t')) p++;
+      if (src[p] === '[') p = skipBalancedGroup(src, p, '[', ']');
+      while (p < src.length && (src[p] === ' ' || src[p] === '\t')) p++;
+      if (src[p] === '{') p = skipBalancedGroup(src, p, '{', '}');
+      while (p < src.length && (src[p] === ' ' || src[p] === '\t')) p++;
+      out += ' ';
+      i = src[p] === '{' ? skipBalancedGroup(src, p, '{', '}') : skipInlineDelim(src, p);
+      continue;
+    }
+    out += src.slice(i, end);
+    i = end;
+  }
+  return out;
+}
+
 export function inferredUsedPackageEntries(source, extraPreamble = '', {isBeamer} = {}) {
-  const combined = withoutComments(String(source ?? '') + '\n' + String(extraPreamble ?? ''));
+  const combined = stripCommentsAndVerbatim(source) + '\n' + stripCommentsAndVerbatim(extraPreamble);
   if (!combined.trim()) return [];
   const beamer = typeof isBeamer === 'boolean' ? isBeamer : isBeamerDocument(combined);
   const existing = new Set([...DEFAULT_LOADED_PACKAGES, ...explicitPackages(source, extraPreamble)]);

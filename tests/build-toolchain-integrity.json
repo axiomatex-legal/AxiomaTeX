@@ -28,12 +28,12 @@
   },
   "npm": {
     "dependencySource": "Project node_modules copied into the isolated build",
-    "packageLockSha256": "75f5838d11c08e794b41f1afa3dc428165cdd5deef715e3e46adec3974cd9cfe",
+    "packageLockSha256": "79310cc09ac174d71fd844f1956356c0a697d094775bf3c29f64bbd8997dec62",
     "electronBuilder": {
       "version": "26.15.3",
       "integrity": "sha512-a1KM5heqS3gQCZzizXEI8RjJy3QVogULPdeSknt76uLDpBIW/HDGsMg/XgP0riP6PI9COsRvFITKKGDqA8fJxA=="
     }
   },
   "windowsExecutionPerformed": true,
-  "verifiedAt": "2026-12-26T08:11:57.792Z"
+  "verifiedAt": "2026-12-30T09:20:58.783Z"
 }

@@ -178,6 +178,7 @@ class TexEngineManager {
       let temp = null;
       let handle;
       let reader;
+      let response = null;
       const clearActive = () => {
         if (this._activeDownload === work) this._activeDownload = null;
         if (this._activeAbort === controller) this._activeAbort = null;
@@ -191,12 +192,43 @@ class TexEngineManager {
         const requestSignal = AbortSignal.any([controller.signal, timeoutSignal]);
 
         onProgress?.({ phase: 'connecting', loaded: 0, total: this.dataPack.bytes });
-        const response = await this.fetchImpl(this.dataPack.url, { signal: requestSignal, redirect: 'follow' });
-        requestSignal.throwIfAborted();
+        const MAX_REDIRECTS = 5;
+        let currentUrl = this.dataPack.url;
+        for (let redirects = 0; ; redirects++) {
+          const parsedCurrent = new URL(currentUrl);
+          if (parsedCurrent.protocol !== 'https:' || parsedCurrent.username || parsedCurrent.password) {
+            throw new Error('The TeX Live 2026 download redirected to an insecure connection.');
+          }
+          if (!ALLOWED_DOWNLOAD_HOSTS.has(parsedCurrent.hostname)) {
+            throw new Error(`Unexpected TeX Live 2026 download host: ${parsedCurrent.hostname}`);
+          }
+          response = await this.fetchImpl(currentUrl, { signal: requestSignal, redirect: 'manual' });
+          requestSignal.throwIfAborted();
+          if ([301, 302, 303, 307, 308].includes(response.status)) {
+            await response.body?.cancel?.().catch(() => {});
+            if (redirects >= MAX_REDIRECTS) {
+              throw new Error('The TeX Live 2026 download redirected too many times.');
+            }
+            const location = response.headers?.get?.('location') || response.headers?.get?.('Location');
+            if (!location) throw new Error('The TeX Live 2026 download returned an invalid redirect.');
+            let nextUrl;
+            try { nextUrl = new URL(location, currentUrl); }
+            catch { throw new Error('The TeX Live 2026 download returned an invalid redirect.'); }
+            if (nextUrl.protocol !== 'https:' || nextUrl.username || nextUrl.password) {
+              throw new Error('The TeX Live 2026 download redirected to an insecure connection.');
+            }
+            if (!ALLOWED_DOWNLOAD_HOSTS.has(nextUrl.hostname)) {
+              throw new Error(`Unexpected TeX Live 2026 download host: ${nextUrl.hostname}`);
+            }
+            currentUrl = nextUrl.href;
+            continue;
+          }
+          break;
+        }
         if (!response.ok) throw new Error(`The TeX Live 2026 data server returned HTTP ${response.status}.`);
         if (response.url) {
           const parsedUrl = new URL(response.url);
-          if (parsedUrl.protocol !== 'https:') throw new Error('The TeX Live 2026 download redirected to an insecure connection.');
+          if (parsedUrl.protocol !== 'https:' || parsedUrl.username || parsedUrl.password) throw new Error('The TeX Live 2026 download redirected to an insecure connection.');
           if (!ALLOWED_DOWNLOAD_HOSTS.has(parsedUrl.hostname)) {
             throw new Error(`Unexpected TeX Live 2026 download host: ${parsedUrl.hostname}`);
           }
@@ -266,6 +298,8 @@ class TexEngineManager {
           await reader.cancel().catch(() => {});
           try { reader.releaseLock(); } catch {}
           reader = undefined;
+        } else if (response) {
+          await response.body?.cancel?.().catch(() => {});
         }
         if (handle) {
           await handle.close().catch(() => {});

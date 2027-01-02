@@ -103,26 +103,41 @@ export function createDrawingMathRenderer({getContext=()=>({}),getVaultToken=()=
   }
   async function compileBatch(requests){
     requests=requests.filter(request=>pending.get(request.key)===request&&current(request.epoch));if(!requests.length)return;
-    const stamp=requests[0].epoch,context=requests[0].context;let vectorSession=null;
+    const stamp=requests[0].epoch,context=requests[0].context;
+    let rows;
     try{
       check(stamp);typesetter??=typesetterFactory();
-      const rows=await typesetter.fragmentImages(requests.map(request=>request.token),context.preamble,context.aux,{files:context.files,texResources:context.texResources,retainVector:true});
+      rows=await typesetter.fragmentImages(requests.map(request=>request.token),context.preamble,context.aux,{files:context.files,texResources:context.texResources,retainVector:true});
       check(stamp);
-      if(loadImage===decodeImage){const {createMathVectorSession}=await import('./drawing-vector-math.mjs');check(stamp);vectorSession=createMathVectorSession({signal:abortController.signal});}
-      for(const request of requests){
-        check(stamp);const row=rows.get(request.key);
-        if(!row||!Number.isFinite(row.widthEm)||!Number.isFinite(row.heightEm)||row.widthEm<=0||row.heightEm<=0||!row.url)throw new Error('The mathematical label returned incomplete rendering metrics.');
-        const decoded=await loadImage(row,{signal:abortController.signal,vectorSession});check(stamp);
-        const details=decoded?.image?decoded:{image:decoded};
-        const artifact=put(request.key,{...row,...details,renderKey:request.key,contextKey:context.key});settle(request,null,artifact);
-      }
     }catch(error){
       error=asError(error);
       const remaining=requests.filter(request=>pending.get(request.key)===request);
       // One invalid expression must not hide unrelated valid labels that were
-      // efficiently compiled in the same batch. Bisect only failed batches.
+      // efficiently compiled in the same batch. Bisect only failed TeX batches.
       if(current(stamp)&&remaining.length>1){const middle=Math.ceil(remaining.length/2);await compileBatch(remaining.slice(0,middle));await compileBatch(remaining.slice(middle));}
       else for(const request of remaining)settle(request,current(stamp)?error:staleError());
+      return;
+    }
+    let vectorSession=null;
+    try{
+      if(loadImage===decodeImage){const {createMathVectorSession}=await import('./drawing-vector-math.mjs');check(stamp);vectorSession=createMathVectorSession({signal:abortController.signal});}
+      for(const request of requests){
+        if(pending.get(request.key)!==request)continue;
+        if(!current(stamp)){settle(request,staleError());continue;}
+        try{
+          const row=rows.get(request.key);
+          if(!row||!Number.isFinite(row.widthEm)||!Number.isFinite(row.heightEm)||row.widthEm<=0||row.heightEm<=0||!row.url)throw new Error('The mathematical label returned incomplete rendering metrics.');
+          const decoded=await loadImage(row,{signal:abortController.signal,vectorSession});check(stamp);
+          const details=decoded?.image?decoded:{image:decoded};
+          const artifact=put(request.key,{...row,...details,renderKey:request.key,contextKey:context.key});
+          settle(request,null,artifact);
+        }catch(itemError){
+          settle(request,current(stamp)?asError(itemError):staleError());
+        }
+      }
+    }catch(sessionError){
+      const err=asError(sessionError);
+      for(const request of requests)if(pending.get(request.key)===request)settle(request,current(stamp)?err:staleError());
     }finally{await vectorSession?.destroy();}
   }
   async function drain(){
@@ -205,15 +220,15 @@ export function createDrawingMathRenderer({getContext=()=>({}),getVaultToken=()=
       emit();
     }}).catch(error=>{
       if(!current(stamp)||ticket!==syncTicket)return;
-      for(const item of items){const state=states.get(item.id);if(state){state.error=asError(error);state.status=state.lastGoodKey?'stale':'error';}}emit();
+      for(const item of items){const state=states.get(item.id);if(state){state.error=asError(error);state.status=state.lastGoodKey&&cached(state.lastGoodKey)?'stale':'error';}}emit();
     });
   }
   async function preview(item,{drawingId}={}){
     const stamp=scope(drawingId),version=invalidation,draft=snapshotItem({...item,id:item?.id||'drawing-math-preview'}),results=await resolveItems([draft],stamp,{retry:true}),result=results.get(draft.id);
-    if(result.error)throw result.error;check(stamp);if(version!==invalidation)throw staleError();return {...mathLabelMetrics(draft,result.artifact),artifact:result.artifact};
+    check(stamp);if(version!==invalidation)throw staleError();if(result.error)throw result.error;return {...mathLabelMetrics(draft,result.artifact),artifact:result.artifact};
   }
   async function prepare(items,{drawingId,strict=true}={}){
-    const stamp=scope(drawingId),version=invalidation,selected=(Array.isArray(items)?items:items?.items||[]).filter(item=>item?.type==='math').map(snapshotItem),results=await resolveItems(selected,stamp),map=new Map();
+    const stamp=scope(drawingId),version=invalidation,visible=!Array.isArray(items)&&Array.isArray(items?.layers)?new Set(items.layers.filter(layer=>layer.visible!==false).map(layer=>layer.id)):null,selected=(Array.isArray(items)?items:items?.items||[]).filter(item=>item?.type==='math'&&(!visible||visible.has(item.layerId))).map(snapshotItem),results=await resolveItems(selected,stamp),map=new Map();
     check(stamp);if(version!==invalidation)throw staleError();
     for(const item of selected){const result=results.get(item.id);if(result.error){if(strict)throw new Error(`A mathematical label is not ready for export: ${result.error.message}`);continue;}map.set(item.id,result.artifact);}
     return map;
@@ -223,8 +238,8 @@ export function createDrawingMathRenderer({getContext=()=>({}),getVaultToken=()=
     const bounds=mathLabelBounds(item,row);context.save();context.drawImage(row.image,bounds.x,bounds.y,bounds.width,bounds.height);context.restore();return true;
   }
   function invalidate(){
-    if(disposed)return;invalidation++;syncTicket++;failures.clear();clearTimeout(refreshTimer);const previous=lastProject;
-    if(previous){for(const state of states.values()){if(state.status==='ready')state.lastGoodKey=state.key;state.key=null;state.status='pending';state.error=null;}emit();refreshTimer=setTimeout(()=>{refreshTimer=null;if(!disposed)sync({items:previous.items},{drawingId:previous.drawingId});},180);}
+    if(disposed)return;invalidation++;syncTicket++;failures.clear();clearTimeout(refreshTimer);const previous=lastProject,stamp=epoch;
+    if(previous){for(const state of states.values()){if(state.status==='ready')state.lastGoodKey=state.key;state.key=null;state.status='pending';state.error=null;}emit();refreshTimer=setTimeout(()=>{refreshTimer=null;if(!disposed&&current(stamp))sync({items:previous.items},{drawingId:previous.drawingId});},180);}
   }
   function destroy(){
     if(disposed)return;disposed=true;epoch++;syncTicket++;clearTimeout(refreshTimer);refreshTimer=null;abortController.abort();typesetter?.destroy();typesetter=null;for(const request of pending.values())request.reject(stoppedError());pending.clear();queue=[];states.clear();cache.clear();failures.clear();listeners.clear();lastProject=null;

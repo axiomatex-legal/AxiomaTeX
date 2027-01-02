@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import textwrap
 import zipfile
 
 project = Path(__file__).resolve().parents[1]
@@ -25,6 +26,96 @@ def discover_release_docs(root_dir):
     return [rel for _, rel in found]
 
 
+DEFAULT_HIGHLIGHTS = (
+    '* Cross-compiler & cross-mode rendering speed overhaul across PDFLaTeX,\n'
+    '  XeLaTeX, LuaLaTeX, and TeXyoN: adaptive 1-pass BusyTeX convergence, lean\n'
+    '  Live math fragment preambles, Beamer deck/slide caching, and bounded\n'
+    '  compiled-document & fragment LRU caches.',
+    '* Concept Maps clickable across Note Taking, Beamer, and Render modes with\n'
+    '  vault-persisted node pinning.',
+    '* Solo-pane PDF view modes (Single Page Fit Page & Continuous Scroll Fit\n'
+    '  Width) with page-stepping controls.',
+    '* Isolated Render projects (+ New document) with custom-folder figures,\n'
+    '  OS file/folder drag-and-drop, and double-click compile-and-preview.',
+    '* Expanded automatic LaTeX delimiter pairing (\\langle...\\rangle and sized\n'
+    '  \\big/\\Big/\\bigg/\\Bigg pairs), streamlined workspace chrome, and deep\n'
+    '  architecture hardening across TeX engines, editors, Figure Studio & IPC.',
+)
+
+INTERNAL_REF_RE = re.compile(
+    r'\s*\([a-z0-9_./-]+\.(?:mjs|cjs|js|css|html|py)'
+    r'(?:,\s*[a-z0-9_./-]+\.(?:mjs|cjs|js|css|html|py))*\)'
+)
+
+
+def _clean_markdown(text):
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'`([^`]*)`', r'\1', text)
+    text = re.sub(r'\*\*([^*]+)\*\*', r'\1', text)
+    text = re.sub(r'(?<![\\\w/.-])\*(?:[^\s*\\/-]|[^\s*][^*\n]*?[^\s*/\\-])\*(?![\w/.-])', lambda m: m.group(0)[1:-1], text)
+    text = INTERNAL_REF_RE.sub('', text)
+    return ' '.join(text.split())
+
+
+def _format_bullet(text):
+    return textwrap.fill(
+        text,
+        width=78,
+        initial_indent='* ',
+        subsequent_indent='  ',
+        break_long_words=False,
+        break_on_hyphens=False,
+    )
+
+
+def extract_release_highlights(root_dir, rel_path, max_items=12):
+    if not rel_path:
+        return []
+    doc_path = root_dir / rel_path
+    if not doc_path.is_file():
+        return []
+    lines = doc_path.read_text(encoding='utf-8').splitlines()
+    items = []
+    seen_section = False
+    in_ignored_section = False
+    index = 0
+    while index < len(lines) and len(items) < max_items:
+        raw = lines[index]
+        stripped = raw.strip()
+        if stripped.startswith('## '):
+            seen_section = True
+            heading = _clean_markdown(stripped[3:])
+            in_ignored_section = bool(
+                re.match(
+                    r'^(?:\d+\.\s*)?(?:upgrading|verification|install|checksums?)\b',
+                    heading,
+                    re.I,
+                )
+            )
+            index += 1
+            continue
+        if not seen_section or in_ignored_section or not stripped:
+            index += 1
+            continue
+        if raw.startswith(('- ', '* ')) or re.match(r'^\d+\.\s+', raw):
+            body = _clean_markdown(re.sub(r'^(?:[-*]|\d+\.)\s+', '', stripped))
+            if body.endswith(':'):
+                look = index + 1
+                while look < len(lines) and not lines[look].strip():
+                    look += 1
+                if look < len(lines) and re.match(r'^\s+(?:[-*]|\d+\.)\s+', lines[look]):
+                    child = _clean_markdown(
+                        re.sub(r'^\s*(?:[-*]|\d+\.)\s+', '', lines[look])
+                    )
+                    if child:
+                        body = f'{body} {child}'
+                        index = look
+            if body:
+                items.append(_format_bullet(body))
+        index += 1
+    return items
+
+
 release_docs = discover_release_docs(project)
 version_parts = version.split('.')
 major_minor = '.'.join(version_parts[:2]) if len(version_parts) >= 2 else version
@@ -37,6 +128,8 @@ latest_release_doc = next(
     release_docs[0] if release_docs else None,
 )
 release_doc_clause = f'{latest_release_doc}, ' if latest_release_doc else ''
+highlight_lines = extract_release_highlights(project, latest_release_doc) or list(DEFAULT_HIGHLIGHTS)
+highlights_block = '\n'.join(highlight_lines)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--installer', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
@@ -79,23 +172,20 @@ before running if Windows SmartScreen prompts for confirmation.
 
 HIGHLIGHTS IN {version}
 
+{highlights_block}
+
+CORE CAPABILITIES
+
 * Strict per-note and per-presentation package & custom command isolation:
   packages and macros defined in one note never leak into or break other notes.
-* Multi-file Render workspace with nested folders, \\input /
-  \\include subdirectory support, MAIN root document compilation, figures/
-  aliases, Type 1 Computer Modern Super T1 fonts, and fast paired compilation.
-* Built-in LaTeX Suite automatic and Tab-triggered snippet hotkeys, automatic
-  parenthesis pairing '(' -> ')', and current-note-scoped \\eqref / \\ref
-  completion.
-* "Open Image" multi-format local image viewer pane, granular ![[...]] note
-  embeds, direct in-place Figure Studio editing, and unified toolbar button
-  styling across all modes and themes.
 * Per-note multi-compiler selection under LaTeX -> Compiler: default offline
   PDFLaTeX, optional XeLaTeX (TL 2026) and LuaLaTeX (TL 2026) via bundled
   BusyTeX WebAssembly with a one-time SHA-512-verified TeX Live 2026 data pack,
   strictly offline experimental TeXyoN with near-instant live PDF preview as
   you type, and per-note Auto compile control.
-* Rendered Live text click-caret mapping and Live/Source scrolling repairs.
+* Built-in LaTeX Suite automatic and Tab-triggered snippet hotkeys, granular
+  ![[...]] note embeds, direct in-place Figure Studio editing, and "Open Image"
+  multi-format local image viewer pane.
 
 Read docs/ENHANCEMENTS-GUIDE.md, {release_doc_clause}SUPPORT.md,
 PRIVACY-POLICY.md, TRADEMARKS.md, LICENSE, and EULA.md for complete usage,

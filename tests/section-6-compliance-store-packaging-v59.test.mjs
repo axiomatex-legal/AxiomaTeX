@@ -330,18 +330,69 @@ test('6E: build:msstore wrapper, installer ZIP packaging, font license paths, do
 // ============================================================================
 
 test('6F: frozen-production-source.json, frozen-build-inputs.json, and installer verification summaries match on-disk files', () => {
+  const pkg = JSON.parse(read('package.json'));
   const sha = rel => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex');
+  const walkRel = (dir, {skipPycache = false} = {}) => {
+    const out = [];
+    for (const ent of fs.readdirSync(dir, {withFileTypes: true})) {
+      if (skipPycache && (ent.name === '__pycache__' || ent.name.endsWith('.pyc'))) continue;
+      const full = path.join(dir, ent.name);
+      assert.equal(ent.isSymbolicLink(), false, `Unexpected symlink in build/production tree: ${full}`);
+      if (ent.isDirectory()) out.push(...walkRel(full, {skipPycache}));
+      else if (ent.isFile()) out.push(path.relative(ROOT, full).replaceAll('\\', '/'));
+    }
+    return out;
+  };
+
+  // Derive expected production file set live from package.json build.files
+  const expectedProdSet = new Set();
+  for (const entry of pkg.build.files) {
+    if (entry === 'app/src/main/assets/**/*') {
+      for (const rel of walkRel(path.join(ROOT, 'app/src/main/assets'))) expectedProdSet.add(rel);
+    } else {
+      assert.equal(typeof entry, 'string');
+      assert.doesNotMatch(entry, /[*?!{}]/, `Unsupported build.files pattern: ${entry}`);
+      expectedProdSet.add(entry);
+    }
+  }
+  const expectedProdKeys = [...expectedProdSet].sort();
+  assert.ok(expectedProdKeys.length >= 1000, `Production allowlist sanity floor failed (${expectedProdKeys.length})`);
+  for (const sentinel of ['package.json', 'LICENSE', 'TRADEMARKS.md', 'BRANDING-LICENSE.txt', 'desktop/main.cjs', 'app/src/main/assets/index.html']) {
+    assert.ok(expectedProdSet.has(sentinel), `Missing core production sentinel: ${sentinel}`);
+  }
 
   const frozenProd = JSON.parse(read('tests/frozen-production-source.json'));
-  const prodKeys = Object.keys(frozenProd);
-  assert.equal(prodKeys.length, 1342, `Expected 1,342 frozen production entries, got ${prodKeys.length}`);
+  const prodKeys = Object.keys(frozenProd).sort();
+  assert.deepEqual(prodKeys, expectedProdKeys, 'frozen-production-source.json key set must match live package.json build.files');
   for (const rel of prodKeys) {
     assert.equal(sha(rel), frozenProd[rel], `Frozen production source drift detected in ${rel}`);
   }
 
+  // Derive expected build-input file set live from build-windows-isolated.py + buildResources
+  const isoPy = read('tools/build-windows-isolated.py');
+  const tupleMatch = isoPy.match(/BUILD_TOOL_INPUTS\s*=\s*\(([\s\S]*?)\)/);
+  assert.ok(tupleMatch, 'Could not locate BUILD_TOOL_INPUTS in tools/build-windows-isolated.py');
+  const toolInputs = [...tupleMatch[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+  assert.ok(toolInputs.length >= 8, `Expected BUILD_TOOL_INPUTS entries, got ${toolInputs.length}`);
+  const buildResourcesDir = pkg.build?.directories?.buildResources || 'build';
+  const expectedInputSet = new Set([
+    'package.json',
+    'package-lock.json',
+    'LICENSE',
+    'TRADEMARKS.md',
+    'BRANDING-LICENSE.txt',
+    ...toolInputs,
+    ...walkRel(path.join(ROOT, buildResourcesDir), {skipPycache: true}),
+  ]);
+  const expectedInputKeys = [...expectedInputSet].sort();
+  assert.ok(expectedInputKeys.length >= 40, `Build inputs sanity floor failed (${expectedInputKeys.length})`);
+  for (const sentinel of ['package-lock.json', 'tools/verify-windows-package.cjs', 'desktop/icon.ico']) {
+    assert.ok(expectedInputSet.has(sentinel), `Missing core build-input sentinel: ${sentinel}`);
+  }
+
   const frozenInputs = JSON.parse(read('tests/frozen-build-inputs.json'));
-  const inputKeys = Object.keys(frozenInputs);
-  assert.equal(inputKeys.length, 49, `Expected 49 frozen build-input entries, got ${inputKeys.length}`);
+  const inputKeys = Object.keys(frozenInputs).sort();
+  assert.deepEqual(inputKeys, expectedInputKeys, 'frozen-build-inputs.json key set must match live build inputs');
   for (const rel of inputKeys) {
     assert.equal(sha(rel), frozenInputs[rel], `Frozen build input drift detected in ${rel}`);
   }
@@ -351,6 +402,6 @@ test('6F: frozen-production-source.json, frozen-build-inputs.json, and installer
   const summary = JSON.parse(read('tests/windows-package-verification-summary.json'));
   assert.equal(verification.installer.sha256, summary.installer.sha256);
   assert.equal(installerShaLine, `${verification.installer.sha256}  AxiomaTeX-Setup-${pkgVersion}-x64.exe`);
-  assert.equal(verification.matchedProductionFiles, 1341);
+  assert.equal(verification.matchedProductionFiles, expectedProdKeys.length - (expectedProdSet.has('package.json') ? 1 : 0));
   assert.equal(verification.developmentFilesExcluded, true);
 });

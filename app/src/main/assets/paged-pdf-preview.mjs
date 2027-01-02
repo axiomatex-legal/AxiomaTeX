@@ -1,3 +1,5 @@
+import {installPDFTextLayerSelectionGuard} from './pdf-sync.mjs';
+
 /** A bounded PDF view for complete Render documents. The author PDF remains
  * authoritative; pages become selectable only after PDF.js paints their own
  * embedded fonts. Scroll placeholders do not manufacture text or source maps. */
@@ -39,6 +41,7 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
           record.view.canvas.width=record.view.canvas.height=0;
           record.view=null;
         }
+        if(record.pendingCanvas){record.pendingCanvas.width=record.pendingCanvas.height=0;record.pendingCanvas=null;}
         if(record.page){try{record.page.cleanup();}catch{}record.page=null;}
         settle(record,null);
       }
@@ -51,8 +54,10 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
     if(!job?.records.length)return 1;
     if(job.viewMode==='single-page')return Math.min(job.records.length,Math.max(1,job.activePage||1));
     const bounds=scrollRoot.getBoundingClientRect();let winner=1,distance=Infinity;
-    for(const record of job.records){const rect=record.wrapper.getBoundingClientRect(),delta=Math.abs(Math.max(rect.top-bounds.bottom,bounds.top-rect.bottom,0));
-      if(delta<distance){winner=record.number;distance=delta;}if(delta===0)break;
+    for(const record of job.records){const rect=record.wrapper.getBoundingClientRect();
+      if(rect.bottom>bounds.top&&rect.top<bounds.bottom)return record.number;
+      const delta=Math.abs(Math.max(rect.top-bounds.bottom,bounds.top-rect.bottom,0));
+      if(delta<distance){winner=record.number;distance=delta;}
     }return winner;
   }
   function trim(job){
@@ -85,17 +90,21 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
   }
   async function render(job,record){
     if(record.view)return record.view;if(record.promise)return record.promise;
+    let canvas=null;
     record.promise=(async()=>{
       if(!alive(job))return null;
+      record.placeholder.textContent='Page '+record.number;
       const page=record.page||await job.pdf.getPage(record.number);if(!alive(job))return null;record.page=page;
       const cssViewport=geometry(job,record,page),ratio=Math.min(win.devicePixelRatio||1,2,Math.sqrt(15900000/(cssViewport.width*cssViewport.height)));
       const viewport=page.getViewport({scale:record.scale*ratio});
       if(viewport.width*viewport.height>16000000)throw Error('The PDF page is too large to preview. Export it to a PDF reader.');
-      const canvas=doc.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+      canvas=doc.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
       canvas.style.width=cssViewport.width+'px';canvas.style.height=cssViewport.height+'px';canvas.setAttribute('aria-hidden','true');
+      record.pendingCanvas=canvas;
       const textLayer=doc.createElement('div');textLayer.className='textLayer pdf-text-layer';textLayer.setAttribute('aria-label','Selectable PDF text. Double-click a word to edit its source.');
       const task=page.render({canvasContext:canvas.getContext('2d'),viewport});job.renders.add(task);
       const textPromise=page.getTextContent();
+      textPromise.catch(()=>{});
       let content;
       try{
         await task.promise;
@@ -106,22 +115,31 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
         }
         content=await textPromise;
       }finally{job.renders.delete(task);}
-      if(!alive(job)){canvas.width=canvas.height=0;return null;}
+      if(!alive(job)){canvas.width=canvas.height=0;if(record.pendingCanvas===canvas)record.pendingCanvas=null;return null;}
       for(const [name,style] of Object.entries(content.styles)){
         try{const font=page.commonObjs.get(name);if(font?.loadedName&&!font.isType3Font)style.fontFamily='"'+font.loadedName+'"';}catch{}
       }
-      if(doc.fonts&&doc.fonts.status!=='loaded')await doc.fonts.ready;if(!alive(job)){canvas.width=canvas.height=0;return null;}
+      if(doc.fonts&&doc.fonts.status!=='loaded')await doc.fonts.ready;if(!alive(job)){canvas.width=canvas.height=0;if(record.pendingCanvas===canvas)record.pendingCanvas=null;return null;}
       const layer=new typesetter.pdfjs.TextLayer({textContentSource:content,container:textLayer,viewport:cssViewport});job.layers.add(layer);
       try{await layer.render();}finally{job.layers.delete(layer);}
-      if(!alive(job)){canvas.width=canvas.height=0;return null;}
+      if(!alive(job)){canvas.width=canvas.height=0;if(record.pendingCanvas===canvas)record.pendingCanvas=null;return null;}
+      installPDFTextLayerSelectionGuard(textLayer);
       const view={wrapper:record.wrapper,canvas,textLayer,textDivs:layer.textDivs,content,viewport:cssViewport,pageNumber:record.number,documentContext:job.context};
       if(canvas.parentNode!==record.wrapper||textLayer.parentNode!==record.wrapper)record.wrapper.replaceChildren(canvas,textLayer);
-      record.wrapper.dataset.rendered='true';record.wrapper.setAttribute('aria-busy','false');record.view=view;
+      record.wrapper.dataset.rendered='true';record.wrapper.setAttribute('aria-busy','false');record.pendingCanvas=null;record.view=view;
       if(job.committed)onPage(view);
       if(record.page===page)record.page=null;
       page.cleanup();trim(job);return view;
     })().catch(error=>{
-      if(!record.view&&record.page){try{record.page.cleanup();}catch{}record.page=null;}
+      if(!record.view){
+        if(canvas){canvas.width=canvas.height=0;if(record.pendingCanvas===canvas)record.pendingCanvas=null;canvas=null;}
+        if(record.page){try{record.page.cleanup();}catch{}record.page=null;}
+        if(alive(job)){
+          record.wrapper.dataset.rendered='false';
+          record.wrapper.setAttribute('aria-busy','true');
+          record.wrapper.replaceChildren(record.placeholder);
+        }
+      }
       if(alive(job)&&!cancelled(error)){
         record.placeholder.textContent='Page '+record.number+' could not display. Click to retry.';
         if(job.committed)onError(error);
@@ -211,17 +229,17 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
     }
     return true;
   }
-  async function show(bytes,width,{isCurrent=()=>true,isVisible=isCurrent,context,viewMode='continuous-width',viewportHeight=0,zoom=1,initialPage=null}={}){
+  async function show(bytes,width,{isCurrent=()=>true,isVisible=isCurrent,context,viewMode='continuous-width',viewportHeight=0,zoom=1,initialPage=null,initialScrollTop=null,initialScrollLeft=null,onBeforeCommit=null}={}){
     if(destroyed)return false;
     width=Math.max(1,Number(width)||1);
     const normMode=viewMode==='single-page'?'single-page':'continuous-width';
     const normHeight=Math.max(0,Math.round(Number(viewportHeight)||0));
     const normZoom=Math.max(0.25,Math.min(4,Number(zoom)||1));
     if(sameJobLayout(displayed,bytes,width,normMode,normHeight,normZoom)){displayed.current=isCurrent;displayed.visibleCurrent=isVisible;displayed.context=context;return true;}
-    if(sameJobLayout(pending,bytes,width,normMode,normHeight,normZoom)){pending.current=isCurrent;pending.visibleCurrent=isVisible;pending.context=context;return pending.ready;}
+    if(sameJobLayout(pending,bytes,width,normMode,normHeight,normZoom)){pending.current=isCurrent;pending.visibleCurrent=isVisible;pending.context=context;if(onBeforeCommit&&!pending.onBeforeCommit)pending.onBeforeCommit=onBeforeCommit;return pending.ready;}
     dispose(pending);const serial=++revision;
     const preservedPage=Math.max(1,Math.floor(Number(initialPage)||currentPage(displayed)||1));
-    const job=pending={bytes,width,viewMode:normMode,viewportHeight:normHeight,zoom:normZoom,activePage:preservedPage,lastReportedPage:0,current:isCurrent,visibleCurrent:isVisible,context,cancelled:false,pdf:null,records:[],queue:new Set(),visible:new Set(),running:0,renders:new Set(),layers:new Set(),abort:new AbortController(),committed:false,requested:null,requestRevision:0,requestRelease:0};
+    const job=pending={bytes,width,viewMode:normMode,viewportHeight:normHeight,zoom:normZoom,activePage:preservedPage,lastReportedPage:0,current:isCurrent,visibleCurrent:isVisible,context,onBeforeCommit,cancelled:false,pdf:null,records:[],queue:new Set(),visible:new Set(),running:0,renders:new Set(),layers:new Set(),abort:new AbortController(),committed:false,requested:null,requestRevision:0,requestRelease:0};
     job.ready=(async()=>{
       try{
         job.pdf=await typesetter.openPDF(bytes);if(!alive(job)||serial!==revision)return false;
@@ -231,7 +249,7 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
         for(let number=1;number<=job.pdf.numPages;number++){
           const wrapper=doc.createElement('div');wrapper.className='pdf-page';wrapper.dataset.page=String(number);wrapper.dataset.rendered='false';wrapper.setAttribute('role','document');wrapper.setAttribute('aria-label',pageLabelPrefix+number);wrapper.setAttribute('aria-busy','true');wrapper.style.width=natural.width+'px';wrapper.style.height=natural.height+'px';
           if(normMode==='single-page'&&number!==start)wrapper.hidden=true;
-          const hint=placeholder(number),record={number,wrapper,placeholder:hint,page:number===1?first:null,view:null,viewport:null,promise:null,waiters:new Set()};wrapper.append(hint);fragment.append(wrapper);job.records.push(record);
+          const hint=placeholder(number),record={number,wrapper,placeholder:hint,page:number===1?first:null,view:null,pendingCanvas:null,viewport:null,promise:null,waiters:new Set()};wrapper.append(hint);fragment.append(wrapper);job.records.push(record);
           wrapper.addEventListener('click',()=>{if(!record.view)queueContext(job,number);},{signal:job.abort.signal});
         }
         // Pre-render the active viewport page (plus immediate visible neighbor if
@@ -240,9 +258,19 @@ export function createPagedPDFPreview({typesetter,container,scrollRoot,pageLabel
         if(normMode!=='single-page'&&start<job.records.length&&natural.height<scrollRoot.clientHeight*1.05)initialPages.push(start+1);
         await Promise.all(initialPages.map(num=>render(job,job.records[num-1])));
         if(!alive(job)||serial!==revision)return false;
-        const prior=displayed;displayed=job;pending=null;job.committed=true;dispose(prior);
+        const prior=displayed,priorViewMode=prior?.viewMode;displayed=job;pending=null;job.committed=true;dispose(prior);
+        job.onBeforeCommit?.();
         onDocument(job.context);container.replaceChildren(fragment);
-        if(normMode==='single-page'){scrollRoot.scrollTop=0;scrollRoot.scrollLeft=0;}
+        if(normMode==='single-page'){
+          scrollRoot.scrollTop=0;scrollRoot.scrollLeft=0;
+        }else if(priorViewMode!=='single-page'&&Number.isFinite(initialScrollTop)){
+          scrollRoot.scrollTop=Math.max(0,initialScrollTop);
+          if(Number.isFinite(initialScrollLeft))scrollRoot.scrollLeft=Math.max(0,initialScrollLeft);
+        }else if((priorViewMode==='single-page'||initialPage!=null)&&start>1&&job.records[start-1]){
+          const targetWrapper=job.records[start-1].wrapper;
+          if(typeof targetWrapper.scrollIntoView==='function')targetWrapper.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});
+          else if(Number.isFinite(targetWrapper.offsetTop))scrollRoot.scrollTop=Math.max(0,targetWrapper.offsetTop);
+        }
         for(const record of job.records)if(record.view)onPage(record.view);
         observe(job);
         if(normMode==='single-page')queue(job,start);

@@ -263,6 +263,7 @@ export function createCraftSelect({
   viewport.id = listboxId;
   viewport.setAttribute('role', 'listbox');
   if (ariaLabel) viewport.setAttribute('aria-label', ariaLabel);
+  const activeDescendantHost = searchInput || viewport;
 
   const spacer = doc.createElement('div');
   spacer.className = 'cs-spacer';
@@ -460,9 +461,9 @@ export function createCraftSelect({
     spacer.replaceChildren(frag);
     if (activeIndex >= 0 && activeIndex < count) {
       const activeId = `${listboxId}-opt-${activeIndex}`;
-      (searchInput || trigger).setAttribute('aria-activedescendant', activeId);
+      activeDescendantHost.setAttribute('aria-activedescendant', activeId);
     } else {
-      (searchInput || trigger).removeAttribute('aria-activedescendant');
+      activeDescendantHost.removeAttribute('aria-activedescendant');
     }
   }
 
@@ -520,12 +521,24 @@ export function createCraftSelect({
   }
 
   function applyFilter(rawQuery, {resetScroll = true} = {}) {
+    const prevActiveValue = activeIndex >= 0 && filteredItems[activeIndex] ? filteredItems[activeIndex].value : null;
     const res = filterAndRankItems(allItems, rawQuery);
     filteredItems = res.items;
     activeTokens = res.tokens;
+    const hasQuery = Boolean(rawQuery && rawQuery.trim());
     if (!filteredItems.length) {
       activeIndex = -1;
-    } else if (rawQuery && rawQuery.trim()) {
+    } else if (!resetScroll) {
+      const keepIdx = prevActiveValue !== null ? filteredItems.findIndex(it => it.value === prevActiveValue) : -1;
+      if (keepIdx >= 0) {
+        activeIndex = keepIdx;
+      } else if (activeIndex >= 0) {
+        activeIndex = Math.min(activeIndex, filteredItems.length - 1);
+      } else {
+        const selIdx = filteredItems.findIndex(it => it.value === currentValue);
+        activeIndex = selIdx >= 0 ? selIdx : 0;
+      }
+    } else if (hasQuery) {
       activeIndex = 0;
     } else {
       const selIdx = filteredItems.findIndex(it => it.value === currentValue);
@@ -534,13 +547,11 @@ export function createCraftSelect({
     if (resetScroll) viewport.scrollTop = 0;
     updateCounts();
     renderWindow();
-    if (!rawQuery || !rawQuery.trim()) {
-      if (activeIndex >= 0) {
-        scrollIndexIntoView(activeIndex, {center: true});
-        renderWindow();
-      }
+    if (resetScroll && !hasQuery && activeIndex >= 0) {
+      scrollIndexIntoView(activeIndex, {center: true});
+      renderWindow();
     }
-    reposition({centerActive: !rawQuery || !rawQuery.trim()});
+    reposition({centerActive: resetScroll && !hasQuery});
   }
 
   function selectValue(nextValue, nextLabel, {trusted = true} = {}) {
@@ -697,7 +708,7 @@ export function createCraftSelect({
         }
         return;
       }
-      if (key === 'Enter') {
+      if (key === 'Enter' || (!searchable && key === ' ')) {
         e.preventDefault();
         e.stopPropagation();
         const chosen = filteredItems[activeIndex];
@@ -770,12 +781,14 @@ export function createCraftSelect({
     open = false;
     openInstances.delete(api);
     clearTimeout(filterTimer);
+    clearTimeout(typeAheadTimer);
+    typeAheadBuffer = '';
     if (scrollRaf) {
       cancelAnimationFrame(scrollRaf);
       scrollRaf = 0;
     }
     trigger.setAttribute('aria-expanded', 'false');
-    (searchInput || trigger).removeAttribute('aria-activedescendant');
+    activeDescendantHost.removeAttribute('aria-activedescendant');
     hidePopoverLayer(popover);
     if (restoreFocus && !destroyed && trigger.isConnected) {
       trigger.focus({preventScroll: true});
@@ -862,6 +875,7 @@ export function createCraftSelect({
     const idx = Number(row.dataset.index);
     if (Number.isInteger(idx) && idx !== activeIndex) {
       activeIndex = idx;
+      activeDescendantHost.setAttribute('aria-activedescendant', `${listboxId}-opt-${idx}`);
       for (const node of spacer.children) {
         node.classList.toggle('is-active', Number(node.dataset.index) === idx);
       }

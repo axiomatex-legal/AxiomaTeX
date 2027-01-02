@@ -1,6 +1,6 @@
 import {replaySelection,createReplayAnchor,resolveReplayAnchor,replayChunks,createReplaySteps,remapReplaySteps,
   replayIncomingPreamble,makeDerivationPresentation,planDerivationUpdate,pinDerivationReplay,
-  normalizeDerivationReplays,getDerivationReplayStatuses} from './derivation-replay.mjs';
+  normalizeDerivationReplays,getDerivationReplayStatuses,sanitizeDerivationTitle,validateDerivationTitle,uniqueDerivationTitle} from './derivation-replay.mjs';
 import {readResearchTarget,restoreResearchNote} from './research-context.mjs';
 import {createBeamerDeck,beamerUserPreamble} from './beamer-model.mjs';
 import {analyzeNotationMerge,planNotationMerge,renameNotationTokens} from './notation-checks.mjs';
@@ -13,6 +13,7 @@ import {sourceLimitError} from './document-limits.mjs';
 const copy=value=>structuredClone(value),newId=prefix=>prefix+'-'+crypto.randomUUID();
 const actualStore=store=>store.realStore||store;
 const signature=note=>JSON.stringify(note);
+const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase();
 const textSource=(value,renames)=>renameNotationTokens(maskLatexDeclarations(value,[...latexDefinitionDeclarations(value),...latexPackageDeclarations(value)]),renames);
 const targetSignature=target=>JSON.stringify([target?.source,target?.effectivePreamble,target?.noteSource]);
 export const derivationTargetPreamble=(vault,deck)=>[beamerUserPreamble(deck.source),deck.preamble??vault.settings?.preamble??''].filter(Boolean).join('\n');
@@ -30,6 +31,10 @@ export function commitDerivationCandidate(store,{token,candidate,sourceTarget,so
   if(existingId&&(!existing||signature(existing)!==existingSignature))throw Error('The presentation changed after preview. Review it again before updating.');
   if(existing&&existingEffectivePreamble!==undefined&&derivationTargetPreamble(store.current,existing)!==existingEffectivePreamble)throw Error('The presentation preamble changed after preview. Review it again before updating.');
   if(!existing&&store.current.notes.length>=MAX_NOTES)throw Error('This vault already contains 10,000 notes. Choose another vault.');
+  if(!existing){
+    const validTitle=validateDerivationTitle(candidate.title);
+    if(store.current.notes.some(note=>titleKey(note.title)===titleKey(validTitle)))throw Error(`A note named “${validTitle}” already exists in this vault. Choose a different presentation name and preview again.`);
+  }
   const before=existing?copy(existing):null,previousActive=store.current.activeId;
   try{
     if(existing)restoreResearchNote(existing,candidate);else store.current.notes.push(copy(candidate));
@@ -47,7 +52,7 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
   store=actualStore(store);const doc=root.ownerDocument||document,events=new AbortController(),id=newId('derivation-dialog');
   if(!doc.querySelector('link[data-derivation-workflow]')){const style=doc.createElement('link');style.rel='stylesheet';style.href=new URL('./derivation-workflow.css',import.meta.url).href;style.dataset.derivationWorkflow='';doc.head.append(style);}
   const dialog=doc.createElement('dialog');dialog.className='derivation-dialog';dialog.setAttribute('aria-labelledby',id);
-  dialog.innerHTML=`<header><div><h2 id="${id}">Linked derivation replay</h2><p>Create a presentation from complete steps, then review changes from its original note.</p></div><button type="button" data-replay="close" aria-label="Close linked derivation replay">×</button></header><nav aria-label="Derivation workflow"><button type="button" data-replay="new">From current note</button><button type="button" data-replay="manage">Linked presentations</button></nav><p data-replay="status" class="derivation-status" role="status" aria-live="polite"></p><section data-replay="list" hidden></section><section data-replay="editor" hidden><div class="derivation-fields"><label>Presentation name<input data-replay="label" maxlength="1000"></label><label>Sequence<select data-replay="mode"><option value="frames">Separate frame tabs</option><option value="progressive">Progressive reveals in one frame</option></select></label></div><p data-replay="source-label" class="derivation-source-label"></p><details data-replay="comparison" hidden><summary>Compare original and current note source</summary><div class="derivation-comparison"><label>Previously approved source<textarea data-replay="old-source" readonly spellcheck="false"></textarea></label><label>Current source<textarea data-replay="new-source" readonly spellcheck="false"></textarea></label></div><details><summary>Preamble comparison</summary><div class="derivation-comparison"><label>Previously approved preamble<textarea data-replay="old-preamble" readonly spellcheck="false"></textarea></label><label>Current preamble<textarea data-replay="new-preamble" readonly spellcheck="false"></textarea></label></div></details></details><p class="derivation-hint" data-replay="steps-hint">Choose where a new step begins. Complete equations, proofs and environments stay together.</p><div data-replay="blocks" class="derivation-blocks"></div><div data-replay="steps" class="derivation-steps"></div><details data-replay="retained" hidden><summary>Explanations from the previous version</summary><div data-replay="retained-content"></div></details><details data-replay="notation"><summary>Notation and package checks</summary><div data-replay="notation-content"></div></details><section data-replay="conflicts" hidden></section><div class="derivation-actions"><button type="button" data-replay="preview">Preview slides</button><button type="button" data-replay="preview-copy" hidden>Preview updated copy</button><button type="button" data-replay="apply" disabled>Create presentation</button><button type="button" data-replay="source">Open original note</button></div><p class="derivation-hint">The PDFLaTeX preview is required before saving. The generated presentation remains ordinary editable Beamer and exports independently.</p><div data-replay="preview-surface" class="derivation-preview" hidden></div></section><footer><button type="button" data-replay="done">Done</button></footer>`;
+  dialog.innerHTML=`<header><div><h2 id="${id}">Linked derivation replay</h2><p>Create a presentation from complete steps, then review changes from its original note.</p></div><button type="button" data-replay="close" aria-label="Close linked derivation replay">×</button></header><nav aria-label="Derivation workflow"><button type="button" data-replay="new">From current note</button><button type="button" data-replay="manage">Linked presentations</button></nav><p data-replay="status" class="derivation-status" role="status" aria-live="polite"></p><section data-replay="list" hidden></section><section data-replay="editor" hidden><div class="derivation-fields"><label>Presentation name<input data-replay="label" maxlength="120"></label><label>Sequence<select data-replay="mode"><option value="frames">Separate frame tabs</option><option value="progressive">Progressive reveals in one frame</option></select></label></div><p data-replay="source-label" class="derivation-source-label"></p><details data-replay="comparison" hidden><summary>Compare original and current note source</summary><div class="derivation-comparison"><label>Previously approved source<textarea data-replay="old-source" readonly spellcheck="false"></textarea></label><label>Current source<textarea data-replay="new-source" readonly spellcheck="false"></textarea></label></div><details><summary>Preamble comparison</summary><div class="derivation-comparison"><label>Previously approved preamble<textarea data-replay="old-preamble" readonly spellcheck="false"></textarea></label><label>Current preamble<textarea data-replay="new-preamble" readonly spellcheck="false"></textarea></label></div></details></details><p class="derivation-hint" data-replay="steps-hint">Choose where a new step begins. Complete equations, proofs and environments stay together.</p><div data-replay="blocks" class="derivation-blocks"></div><div data-replay="steps" class="derivation-steps"></div><details data-replay="retained" hidden><summary>Explanations from the previous version</summary><div data-replay="retained-content"></div></details><details data-replay="notation"><summary>Notation and package checks</summary><div data-replay="notation-content"></div></details><section data-replay="conflicts" hidden></section><div class="derivation-actions"><button type="button" data-replay="preview">Preview slides</button><button type="button" data-replay="preview-copy" hidden>Preview updated copy</button><button type="button" data-replay="apply" disabled>Create presentation</button><button type="button" data-replay="source">Open original note</button></div><p class="derivation-hint">The PDFLaTeX preview is required before saving. The generated presentation remains ordinary editable Beamer and exports independently.</p><div data-replay="preview-surface" class="derivation-preview" hidden></div></section><footer><button type="button" data-replay="done">Done</button></footer>`;
   doc.body.append(dialog);const $=name=>dialog.querySelector(`[data-replay="${name}"]`);let context=null,token='',draft=null,view='list',busy=false,disposed=false,preview=null,revision=0,generation=0,assists=[];
   const status=(message,error=false)=>{$('status').textContent=message;$('status').classList.toggle('is-error',error);};
   const error=value=>{const message=value?.message||String(value);status(message,true);onError(message);};
@@ -62,7 +67,8 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
   function prepareTarget(input){const target=readResearchTarget(store.current,input);if(!target)throw Error('Choose an existing note or slide.');if(typeof input.source==='string'&&input.source!==target.source&&!(input.frameId&&input.source+'\n'===target.source))throw Error('The selected source changed. Select the passage again.');const selected=replaySelection(target.source,input.start,input.end);return {target,anchor:createReplayAnchor(target.source,selected.start,selected.end,selected)};}
   function newDraft(input=context){
     invalidate();clearAssists();const {target,anchor}=prepareTarget(input),steps=createReplaySteps(anchor.text);
-    draft={sourceTarget:{noteId:target.noteId,frameId:target.frameId||null},sourceSignature:targetSignature(target),anchor,sourcePreamble:replayIncomingPreamble(target,anchor.start),label:target.title+' — derivation',mode:'frames',steps,chunks:replayChunks(anchor.text),choices:{},targetTitle:target.title};renderDraft();status('Choose coherent steps and add any presentation-only explanations.');
+    const label=uniqueDerivationTitle(store.current.notes,target.title,'Derivation',{suffix:' — derivation'});
+    draft={sourceTarget:{noteId:target.noteId,frameId:target.frameId||null},sourceSignature:targetSignature(target),anchor,sourcePreamble:replayIncomingPreamble(target,anchor.start),label,mode:'frames',steps,chunks:replayChunks(anchor.text),choices:{},targetTitle:target.title};renderDraft();status('Choose coherent steps and add any presentation-only explanations.');
   }
   async function open(input={}) {
     input=input||{};
@@ -92,7 +98,7 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
     if(!draft.chunks.slice(1).length){const message=doc.createElement('p');message.textContent='One complete block selected. Separate complete blocks with blank lines in the note to offer more step boundaries.';$('blocks').append(message);}
   }
   function notationInput(asCopy=draft.copyMode===true){
-    const deck=!asCopy&&draft.deckId?store.current.notes.find(note=>note.id===draft.deckId):createBeamerDeck({title:draft.label,includeTitlePage:false});
+    const deck=!asCopy&&draft.deckId?store.current.notes.find(note=>note.id===draft.deckId):createBeamerDeck({title:sanitizeDerivationTitle(draft.label,'Derivation'),includeTitlePage:false});
     return {incomingSource:draft.anchor.text+'\n'+draft.steps.map(step=>step.explanation).join('\n'),incomingPreamble:draft.sourcePreamble,targetSource:'',targetPreamble:beamerUserPreamble(deck.source),targetExtraPreamble:deck.preamble??store.current.settings?.preamble??'',targetEffectivePreamble:derivationTargetPreamble(store.current,deck),targetBeamer:true,choices:draft.choices};
   }
   function renderNotation(){
@@ -161,7 +167,19 @@ export function createDerivationWorkflow({store,root=document.body,onError=()=>{
         const update=planDerivationUpdate(deck,draft.record,{anchor:draft.anchor,steps:draft.steps,sourcePreamble:draft.sourcePreamble,mergedPreamble:plan.preamble,transformSource,allowOverwrite:approved,notationChoices:draft.choices});
         if(!update.ok){if(update.requiresReview)showConflicts(update.conflicts);if(update.requiresCopy){draft.requiresCopy=true;$('preview').hidden=true;}throw Error(update.error);}candidate=update.note;existingId=deck.id;
       }else{
-        candidate=makeDerivationPresentation({sourceTarget:draft.sourceTarget,anchor:draft.anchor,label:draft.label+(draft.record?' — updated copy':''),mode:draft.mode,steps:draft.steps,sourcePreamble:draft.sourcePreamble,mergedPreamble:plan.preamble,transformSource,notationChoices:draft.choices});
+        let label;
+        if(draft.record){
+          const cleanCopyBase=sanitizeDerivationTitle(draft.label,'Derivation');
+          label=/ — updated copy(?: \(\d+\))?$/.test(cleanCopyBase)
+            ?uniqueDerivationTitle(store.current.notes,cleanCopyBase.replace(/ \(\d+\)$/,'').trimEnd(),'Derivation')
+            :uniqueDerivationTitle(store.current.notes,cleanCopyBase,'Derivation',{suffix:' — updated copy'});
+        }else{
+          label=validateDerivationTitle(draft.label);
+          if(store.current.notes.some(note=>titleKey(note.title)===titleKey(label))){
+            throw Error(`A note named “${label}” already exists in this vault. Choose a different presentation name.`);
+          }
+        }
+        candidate=makeDerivationPresentation({sourceTarget:draft.sourceTarget,anchor:draft.anchor,label,mode:draft.mode,steps:draft.steps,sourcePreamble:draft.sourcePreamble,mergedPreamble:plan.preamble,transformSource,notationChoices:draft.choices});
       }
       const candidateError=sourceLimitError(candidate.source);if(candidateError)throw Error(candidateError);
       if(typeof onPreview!=='function')throw Error('The PDF preview is unavailable. Close and reopen this workflow.');

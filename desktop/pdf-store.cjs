@@ -29,9 +29,11 @@ const relative = (id, leaf) => rootName(id) + '/' + leaf;
 const cleanName = value => {
   const name = String(value || 'Document.pdf').replace(/[\\/\x00-\x1f]/g, '-').trim();
   const extension = name.match(/\.pdf$/i)?.[0] || '.pdf';
-  const stem = /\.pdf$/i.test(name) ? name.slice(0, -4) : name;
+  const stem = (/\.pdf$/i.test(name) ? name.slice(0, -4) : name) || 'Document';
   // The index limit applies to the completed filename, including its extension.
-  return (stem || 'Document').slice(0, 200 - extension.length) + extension;
+  let cut = Math.min(stem.length, Math.max(1, 200 - extension.length));
+  if (cut > 0 && stem.charCodeAt(cut - 1) >= 0xD800 && stem.charCodeAt(cut - 1) <= 0xDBFF) cut--;
+  return (stem.slice(0, cut) || 'Document') + extension;
 };
 function legacyOverlengthName(name) {
   // v1.17 sliced to 200 first, then appended .pdf. Repair only that exact

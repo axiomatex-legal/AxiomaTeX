@@ -62,6 +62,7 @@ function tokenizeLink(text,start){
   const inner=text.slice(end+1,stop-1).trim(),match=/^(<[^>]*>|[\s\S]*?)(?:\s+["']([^\n]*)["'])?$/.exec(inner);
   return {image,label:text.slice(at+1,end-1),target:(match?.[1]||inner).replace(/^<|>$/g,''),title:match?.[2]||'',end:stop};
 }
+const isEscaped=(text,index)=>{let count=0;while(index>0&&text[--index]==='\\')count++;return (count&1)===1;};
 function convertInline(text,context,depth=0){
   if(depth>16)return escapeMarkdownText(text);
   let out='',i=0;
@@ -69,12 +70,12 @@ function convertInline(text,context,depth=0){
     const tail=text.slice(i);
     // TeX mathematics and explicit commands remain byte-for-byte intact.
     if(text[i]==='\\'){
-      if(/^\\[\\`*_\[\]()#+.!>|~-]/.test(tail)&&!/^\\[([]/.test(tail)){out+=escapeMarkdownText(text[i+1]);i+=2;continue;}
+      if(/^\\[\\`*_\[\]()#+.!>|~$%{^}&-]/.test(tail)&&!/^\\[([]/.test(tail)){out+=escapeMarkdownText(text[i+1]);i+=2;continue;}
       const end=latexRun(text,i);if(end>i){out+=text.slice(i,end);i=end;continue;}
     }
     if(text[i]==='$'){
       const delimiter=tail.startsWith('$$')?'$$':'$';let end=i+delimiter.length;
-      while((end=text.indexOf(delimiter,end))>=0&&text[end-1]==='\\')end+=delimiter.length;
+      while((end=text.indexOf(delimiter,end))>=0&&isEscaped(text,end))end+=delimiter.length;
       if(end>=0){out+=text.slice(i,end+delimiter.length);i=end+delimiter.length;continue;}
     }
     const wiki=/^(!?)\[\[([^\]\n]+)\]\]/.exec(tail);
@@ -215,7 +216,7 @@ function protectMarkdownComments(source,warning){
     }
     if(source[i]==='\\'){const end=latexRun(source,i);i=end>i?end:i+2;continue;}
     if(source[i]==='`'){const marker=/^`+/.exec(tail)[0],end=source.indexOf(marker,i+marker.length);if(end>=0){i=end+marker.length;continue;}}
-    if(source[i]==='$'){const marker=tail.startsWith('$$')?'$$':'$';let end=i+marker.length;while((end=source.indexOf(marker,end))>=0&&source[end-1]==='\\')end+=marker.length;if(end>=0){i=end+marker.length;continue;}}
+    if(source[i]==='$'){const marker=tail.startsWith('$$')?'$$':'$';let end=i+marker.length;while((end=source.indexOf(marker,end))>=0&&isEscaped(source,end))end+=marker.length;if(end>=0){i=end+marker.length;continue;}}
     // Link targets and labels keep the converter's existing token precedence;
     // a literal percent sequence in a URL must not become a comment marker.
     const wiki=/^!?\[\[[^\]\n]+\]\]/.exec(tail),link=(source[i]==='['||source[i]==='!'&&source[i+1]==='[')?tokenizeLink(source,i):null,auto=/^<(?:https?:\/\/|mailto:)[^\s<>]+>/.exec(tail);

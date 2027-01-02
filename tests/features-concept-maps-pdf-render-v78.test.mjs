@@ -441,7 +441,7 @@ test('78.2 (Feature 2a): Local PDF solo view modes default to Single Page Fit Pa
   assert.equal(normalizePDFViewMode('continuous-width'), 'continuous-width');
   assert.equal(normalizePDFViewMode('unknown', 'single-page'), 'single-page');
   for (const [modeName, svg] of Object.entries(PDF_VIEW_MODE_ICONS)) {
-    assert.match(svg, /stroke="currentColor"/, `${modeName} icon must use currentColor`);
+    assert.match(svg, /(?:fill|stroke)="currentColor"/, `${modeName} icon must use currentColor`);
     assert.doesNotMatch(svg, /#[0-9a-f]{3,8}/i, `${modeName} icon must have zero hardcoded hex colors`);
     assert.match(svg, /<svg[^>]+viewBox="0 0 16 16"/, `${modeName} icon uses crisp 16x16 viewBox`);
   }

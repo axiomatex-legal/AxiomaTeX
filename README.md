@@ -1,4 +1,4 @@
-# AxiomaTeX 1.22.0 for Windows (`GNU AGPL-3.0`)
+# AxiomaTeX 1.22.1 for Windows (`GNU AGPL-3.0`)
 
 AxiomaTeX (formerly Axiom Notes) is an open-source (`GNU AGPL-3.0`), offline-first LaTeX desktop studio created by **Juan Samuel A. Ordonio (`SertackerTex`)** with three
 workspace modes: **Note Taking**, **Beamer**, and **Render**. Notes, presentations,
@@ -22,8 +22,8 @@ the selected mode and layouts are saved with the vault.
 - **Exclusive Trademarks & Brand Assets (`AGPL-3.0 §7(b)–(e)`):** The **`AxiomaTeX`**, **`SertackerTex`**, and **`Axiom Notes`** names, Mauve logos/icons (`desktop/icon.*`, `desktop/appx/*`), Store identities (`SertackerTex.AxiomaTeX`), and Store artwork are **exclusive trademarks and brand assets of Juan Samuel A. Ordonio** governed by [`TRADEMARKS.md`](TRADEMARKS.md) and [`BRANDING-LICENSE.txt`](BRANDING-LICENSE.txt). Unofficial builds or forks distributed to others must completely rebrand per `TRADEMARKS.md`.
 - **Official Microsoft Store Edition (Recommended — Funds Development):** Purchase and install official signed **AxiomaTeX** directly from the **Microsoft Store** on 64-bit Windows 10 or Windows 11. Your purchase directly funds ongoing maintenance and provides **Microsoft Store code signing (zero SmartScreen warnings)**, one-click installation, and automatic background updates.
 - **Building From Source:** You may inspect, modify, and build locally from https://github.com/axiomatex-legal/AxiomaTeX (`npm ci && npm run start`; see [`WINDOWS-BUILD.md`](WINDOWS-BUILD.md)).
-- **Direct Windows Installer (`AxiomaTeX-Windows-Installer-1.22.0.zip`):** Extract the ZIP archive, then run the included
-`AxiomaTeX-Setup-1.22.0-x64.exe` on 64-bit Windows 10 or Windows 11.
+- **Direct Windows Installer (`AxiomaTeX-Windows-Installer-1.22.1.zip`):** Extract the ZIP archive, then run the included
+`AxiomaTeX-Setup-1.22.1-x64.exe` on 64-bit Windows 10 or Windows 11.
 The installer installs for your Windows user and offers Start menu and desktop
 shortcuts. It includes the desktop runtime, default PDFLaTeX engine, bundled
 XeLaTeX/LuaLaTeX (BusyTeX) WebAssembly runtime, strictly offline experimental
@@ -39,11 +39,18 @@ for the same Windows user. Earlier Axiom Notes installations adopt **AxiomaTeX**
 the application ID, upgrade identity and note-data location are unchanged.
 Use **Back up all notes** before upgrading to keep a portable copy.
 
-If installing an un-notarized standalone `.exe` build outside the Microsoft Store prior to Authenticode signing, Windows SmartScreen may display an unknown-publisher prompt; verify the installer SHA-256 checksum against `AxiomaTeX-1.22.0-SHA256SUMS.txt` before running (see `WINDOWS-BUILD.md`).
+If installing an un-notarized standalone `.exe` build outside the Microsoft Store prior to Authenticode signing, Windows SmartScreen may display an unknown-publisher prompt; verify the installer SHA-256 checksum against `AxiomaTeX-1.22.1-SHA256SUMS.txt` before running (see `WINDOWS-BUILD.md`).
 
-## What's New in 1.22.0
+## What's New in 1.22.1 & 1.22.0
 
-See the [1.22 release guide](docs/RELEASE-1.22.md) for the complete `1.22.0` changelog. Highlights include:
+See the [1.22.1 release guide](docs/RELEASE-1.22.1.md) (and [1.22.0 release guide](docs/RELEASE-1.22.md)) for the complete changelog. Highlights in **`1.22.1`** include:
+
+- **Comprehensive Architecture Audit & Fragility Hardening (`87` Verified Bug Fixes + `4` Full Fragility Hardening Batches, suites `v81`–`v94`):** Resolved every confirmed High, Medium, and Low audit finding plus edge-case fragilities across all 4 TeX engines & workers, Electron desktop IPC / vault persistence / redirect hardening, CSS cascade & workspace shell, Live/Source editors, embeds, Concept Maps, Beamer, Render, Research, Figure Studio, local PDF/image viewers, and Windows Store `.appx` / build tooling.
+- **Note Filename Sync, Figure Studio Layer Merging & Unified Layer Opacity, and Minimalist PDF Icons (`v95`):** Renamed notes immediately synchronize their managed local `<Vault>/<Note>.tex` filenames on disk (including previously renamed `untitled note.tex` files); Figure Studio now supports merging layers safely and applies opacity uniformly layer-wide for reproducible diagrams; and solo PDF view-mode buttons use streamlined minimalist vector icons.
+- **Precision PDF-to-Source & A5/A4 Bidirectional Navigation (`v96`):** Repaired word-level highlighting when navigating from PDF to Source or Live mode across both A5 and A4 layouts, enabled seamless `[PDF | Source]` split-pane jump targeting alongside `[PDF | Live]`, and added TeXyoN SyncTeX word-level narrowing.
+- **Concept Map Symbols for Beamer & Render, Stable TeXyoN `[Live | PDF]` Scrolling & TeXyoN Note-Title Math Mode (`v96`):** Concept Maps now distinguish **Beamer** presentations (wide landscape slide with play triangle) and **Render** documents (regular hexagon with `<>` chevrons) alongside Note, Annotation Note, and PDF nodes, with matching 5-icon legend and dynamic footer counts; fixed occasional PDF scroll-to-top resets while typing in `[Live | PDF]` under experimental TeXyoN; and added complete bundled Computer Modern / AMS font-shape coverage so math mode renders cleanly in Note titles and large headings under TeXyoN.
+
+Foundation highlights from **`1.22.0`**:
 
 - **Cross-Compiler & Cross-Mode Rendering Speed Overhaul (`PDFLaTeX`, `XeLaTeX`, `LuaLaTeX`, `TeXyoN`):** Adaptive 1-pass BusyTeX `AuxiliaryCache` with fast OpenType/TrueType fontconfig (and automatic Type 1 fallback), priority-queue preemption, PDFLaTeX `/texatt` persistent attachment reuse and lean conditional Live fragment preambles (with 60-token batching and lazy dual fragment workers), lazy Beamer `.base64` loading + compiled-deck LRU cache + 3-slide pre-rendered canvas cache, bounded global compiled-document and cross-note Live fragment LRU caches, and eager background compiler pre-warming.
 - **Isolated Render Projects & Custom-Folder Figure Support:** Clicking **`+ New document`** in Render mode creates an isolated project with its own independent File Tree, styles, figures, and `MAIN` root; custom folders in the file tree resolve via `.tex` commands (`\includegraphics{figures/...}`, `\graphicspath{{figures/}}`) across all 4 engines, support external file and OS folder drag-and-drop plus per-folder uploads, and double-clicking any `.tex` file compiles and shows the PDF on the right.
@@ -53,7 +60,7 @@ See the [1.22 release guide](docs/RELEASE-1.22.md) for the complete `1.22.0` cha
 
 ## Commercial & Workflow Enhancements in 1.21
 
-In addition to the Live click-caret and scrolling repairs below, version 1.22.0 builds on the 1.21 enhancements:
+In addition to the Live click-caret and scrolling repairs below, version 1.22.1 builds on the 1.21 enhancements:
 
 - **Strict per-note & per-presentation preamble isolation:** Cross-note and cross-vault shared LaTeX package and preamble inheritance has been retired so packages and custom commands defined in one note never cause errors in other notes. Each note and presentation keeps its own synchronized **Packages** and **Commands**, while vault `.sty` style files (`+ Style (.sty)` / **Project files**) allow explicit opt-in sharing.
 - **Multi-file Render mode & out-of-the-box Type 1 T1 fonts:** Integrated multi-file folder and file tree in Render mode (Source and Live views) with nested folders, `\input`/`\include` subdirectory support, `figures/` and `attachments/` image resolution, automatic **MAIN** root document compilation when editing sub-files, Type 1 Computer Modern Super (`ec*`/`tc*`) font mappings so `\usepackage[T1]{fontenc}` works without requiring `lmodern`, and fast single-engine paired compilation.
@@ -138,7 +145,7 @@ at the end of this file also describe their own release versions.
 
 ## Current limits
 
-| Item | 1.22.0 limit |
+| Item | 1.22.1 limit |
 | --- | --- |
 | Source for one note, Annotation Note, Render document or complete Beamer deck | 2,000,000 UTF-16 characters and 10,000 logical lines |
 | Notes/documents in one vault | 10,000 records across document kinds |
@@ -805,9 +812,9 @@ See **Current limits** for the separate PDF, backup and registered-vault budgets
 
 ## Verification and limits
 
-`VALIDATION.md` records both the 1.22.0 Commercial Release Hardening & Native
-Windows Verification Addendum (`v33`–`v66` baseline + `v67`–`v80` architecture
-audit, features & rendering speed, including full Node regression suites and isolated native Windows
+`VALIDATION.md` records both the 1.22.1 Commercial Release Hardening & Native
+Windows Verification Addendum (`v33`–`v66` baseline + `v67`–`v96` architecture
+audit, features, rendering speed & quality-of-life verification, including full Node regression suites and isolated native Windows
 packaged `AxiomaTeX.exe` CDP smoke tests across themes and all four compilers) and
 the retained historical Linux validation records beneath it. It identifies which
 checks exercise actual PDFLaTeX, XeLaTeX, LuaLaTeX, TeXyoN, and PDF.js, native
@@ -815,7 +822,7 @@ filesystem code, Electron IPC, or explicit model fixtures. The live Mathpix
 service is not called by these regression checks.
 
 `INSTALLER-SHA256.txt`, `tests/windows-package-verification.json`, and
-`AxiomaTeX-1.22.0-SHA256SUMS.txt` record the exact current installer, ASAR,
+`AxiomaTeX-1.22.1-SHA256SUMS.txt` record the exact current installer, ASAR,
 and release-archive hashes alongside frozen source manifests and ZIP CRC checks.
 
 ## Build and source
@@ -852,7 +859,7 @@ Beamer syntax reference: [official Beamer user guide](https://texdoc.org/serve/b
 
 The following records describe earlier releases. Their historical test workloads,
 source limits and counts belong to those versions. Use the current instructions
-and **Current limits** above for 1.22.0. Existing features remain available where
+and **Current limits** above for 1.22.1. Existing features remain available where
 they apply; old measurements are not fresh 1.21 results.
 
 ### 1.17: reliable callouts and dynamic embedded content

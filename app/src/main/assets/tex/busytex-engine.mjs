@@ -5,7 +5,7 @@
 
 import {SAFE_BUNDLED_BRIDGE_FILES} from '../compiler-config.mjs';
 import {validCompileAliasPath, knownAttachmentDigest} from './attachments.mjs';
-import {immutableTeXDigest} from './resources.mjs';
+import {immutableTeXDigest, captureByteCanary, matchesByteCanary} from './resources.mjs';
 
 const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|txt|ltx|csv|dat|tsv|tikz|pgf)$/i;
 const SCAN_TEX_EXT = /\.(?:tex|sty|cls|clo|def|cfg|ltx)$/i;
@@ -25,12 +25,16 @@ function fastHashString(text) {
   return 's:' + s.length + ':' + (h1 >>> 0).toString(16) + ':' + (h2 >>> 0).toString(16);
 }
 
+/** Hash caller-immutable bytes with O(1) canary-validated WeakMap caching. */
 function fastHashBytes(bytes) {
   if (!(bytes instanceof Uint8Array)) return '0';
   const known = immutableTeXDigest(bytes) || knownAttachmentDigest(bytes);
   if (known) return known;
   const cached = fastByteHashCache.get(bytes);
-  if (cached) return cached;
+  if (cached) {
+    if (matchesByteCanary(bytes, cached)) return cached.digest;
+    fastByteHashCache.delete(bytes);
+  }
   let h1 = 2166136261, h2 = 0x9e3779b9;
   for (let i = 0; i < bytes.length; i++) {
     const b = bytes[i];
@@ -38,7 +42,7 @@ function fastHashBytes(bytes) {
     h2 = Math.imul(h2 ^ b, 2246822519);
   }
   const digest = 'b:' + bytes.length + ':' + (h1 >>> 0).toString(16) + ':' + (h2 >>> 0).toString(16);
-  fastByteHashCache.set(bytes, digest);
+  fastByteHashCache.set(bytes, { digest, ...captureByteCanary(bytes) });
   return digest;
 }
 
@@ -66,14 +70,46 @@ function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+function hasFiguresGraphicsPath(uncommentedTex) {
+  const re = /\\graphicspath\b/g;
+  let match;
+  while ((match = re.exec(uncommentedTex)) !== null) {
+    let bs = 0;
+    for (let k = match.index - 1; k >= 0 && uncommentedTex[k] === '\\'; k--) bs++;
+    if ((bs & 1) === 1) continue;
+    let i = match.index + match[0].length;
+    while (i < uncommentedTex.length && /\s/.test(uncommentedTex[i])) i++;
+    if (uncommentedTex[i] !== '{') continue;
+    let depth = 0;
+    const start = i + 1;
+    for (; i < uncommentedTex.length; i++) {
+      const ch = uncommentedTex[i];
+      if (ch === '\\' && i + 1 < uncommentedTex.length) { i++; continue; }
+      if (ch === '{') depth++;
+      else if (ch === '}') {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+    if (depth !== 0) continue;
+    const body = uncommentedTex.slice(start, i);
+    const dirGroups = [...body.matchAll(/\{([^{}]*)\}/g)].map(m => m[1]);
+    const candidates = dirGroups.length ? dirGroups : [body];
+    for (const rawDir of candidates) {
+      const clean = rawDir.trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/^\.\/+/, '');
+      if (/^figures\//i.test(clean)) return true;
+    }
+  }
+  return false;
+}
+
 function collectGraphicReferences(uncommentedTex) {
   const targets = new Set();
   for (const m of uncommentedTex.matchAll(/\\includegraphics\s*\*?(?:\s*(?:<[^<>{}\r\n]*>|\[[^\]]*\])){0,3}\s*\{([^{}\r\n]+)\}/g)) {
     const clean = m[1].trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/^\.\/+/, '').replace(/^\/+|\/+$/g, '');
     if (clean) targets.add(clean);
   }
-  const hasFiguresGraphicsPath = /\\graphicspath\s*\{[^}]*figures\//i.test(uncommentedTex);
-  return { targets, hasFiguresGraphicsPath };
+  return { targets, hasFiguresGraphicsPath: hasFiguresGraphicsPath(uncommentedTex) };
 }
 
 function needsFiguresAlias(uncommentedTex, refs, base, noExt) {
@@ -107,13 +143,38 @@ function toUint8Array(value) {
   return null;
 }
 
-function mountPathForResource(rawPath) {
+function describeResourceMount(rawPath) {
   const clean = String(rawPath || '').replace(/\\/g, '/').replace(/^\.\//, '');
   if (!clean || clean.includes('..') || clean.startsWith('/')) return null;
-  if (clean.startsWith('texmf/axiom-vault/')) return clean.slice('texmf/axiom-vault/'.length);
-  if (clean.startsWith('texmf/axiom-render/')) return clean.slice('texmf/axiom-render/'.length);
-  if (clean.startsWith('texmf/project/')) return clean.slice('texmf/project/'.length);
-  return clean.split('/').at(-1) || null;
+  if (clean.startsWith('texmf/axiom-vault/')) {
+    const primary = clean.slice('texmf/axiom-vault/'.length);
+    return primary ? { primary, preserved: null, isUserOwned: true } : null;
+  }
+  if (clean.startsWith('texmf/axiom-render/')) {
+    const primary = clean.slice('texmf/axiom-render/'.length);
+    return primary ? { primary, preserved: null, isUserOwned: true } : null;
+  }
+  if (clean.startsWith('texmf/project/')) {
+    const primary = clean.slice('texmf/project/'.length);
+    return primary ? { primary, preserved: null, isUserOwned: true } : null;
+  }
+  const primary = clean.split('/').at(-1) || null;
+  if (!primary) return null;
+  return { primary, preserved: clean !== primary ? clean : null, isUserOwned: false };
+}
+
+function mountPathForResource(rawPath) {
+  return describeResourceMount(rawPath)?.primary || null;
+}
+
+function validRawMountPath(rawPath) {
+  if (typeof rawPath !== 'string') return false;
+  const trimmed = rawPath.trim();
+  if (!trimmed || trimmed !== rawPath || trimmed.length > 260) return false;
+  if (trimmed.startsWith('/') || trimmed.endsWith('/') || trimmed.includes('\\')) return false;
+  if (/[\x00-\x1f\x7f:"{}%]/.test(trimmed)) return false;
+  const parts = trimmed.split('/');
+  return parts.length > 0 && parts.every(seg => seg && seg === seg.trim() && seg !== '.' && seg !== '..');
 }
 
 class SharedBusyTexHost {
@@ -136,6 +197,8 @@ class SharedBusyTexHost {
     this.ready = false;
     this._jobQueue = [];
     this._draining = false;
+    this._queueEpoch = 0;
+    this.disposed = false;
     this.nextId = 1;
     this.pending = new Map();
     this.bridgeCache = new Map();
@@ -167,10 +230,11 @@ class SharedBusyTexHost {
   }
 
   isReady() {
-    return this.ready && !!this.worker;
+    return !this.disposed && this.ready && !!this.worker;
   }
 
   async load() {
+    if (this.disposed) throw new Error('BusyTeX host has been shut down.');
     if (this.ready && this.worker) return;
     if (this.readyPromise) return this.readyPromise;
     const gen = ++this.workerGen;
@@ -180,14 +244,14 @@ class SharedBusyTexHost {
     loadPromise = (async () => {
       try {
         const dataUrl = await this._resolveDataPackageUrl();
-        if (gen !== this.workerGen) throw new Error('BusyTeX worker terminated.');
+        if (this.disposed || gen !== this.workerGen) throw new Error('BusyTeX worker terminated.');
         const workerUrl = new URL('axiom-busytex-worker.js', this.baseUrl).href;
         const busytexJs = new URL('busytex.js', this.baseUrl).href;
         const busytexWasm = new URL('busytex.wasm', this.baseUrl).href;
         const dataPackageJs = new URL('texlive-recommended.js', this.baseUrl).href;
 
         const worker = new Worker(workerUrl);
-        if (gen !== this.workerGen) {
+        if (this.disposed || gen !== this.workerGen) {
           try { worker.terminate(); } catch {}
           throw new Error('BusyTeX worker terminated.');
         }
@@ -201,7 +265,7 @@ class SharedBusyTexHost {
             clearTimeout(timer);
             if (this._activeInit === initState) this._activeInit = null;
             if (shouldTerminate && gen === this.workerGen && this.worker === worker) {
-              this.terminate(err.message);
+              this.terminate(err.message, { cancelQueued: false });
             }
             reject(err);
           };
@@ -234,9 +298,15 @@ class SharedBusyTexHost {
             }
             if (msg.cmd === 'compile') {
               const entry = this.pending.get(msg.id);
-              if (!entry) return;
+              if (!entry) {
+                if (msg.fatal) this.terminate(msg.log || 'BusyTeX worker crashed.', { cancelQueued: false });
+                return;
+              }
               this.pending.delete(msg.id);
               clearTimeout(entry.timer);
+              if (msg.fatal) {
+                this.terminate(msg.log || 'BusyTeX worker crashed.', { cancelQueued: false });
+              }
               entry.resolve(msg);
             }
           };
@@ -247,7 +317,17 @@ class SharedBusyTexHost {
             if (!settled) {
               finishError(new Error(message), true);
             } else {
-              this.terminate(message);
+              this.terminate(message, { cancelQueued: false });
+            }
+          };
+
+          worker.onmessageerror = () => {
+            if (gen !== this.workerGen || this.worker !== worker) return;
+            const message = 'BusyTeX worker returned unreadable data.';
+            if (!settled) {
+              finishError(new Error(message), true);
+            } else {
+              this.terminate(message, { cancelQueued: false });
             }
           };
 
@@ -274,7 +354,17 @@ class SharedBusyTexHost {
     return loadPromise;
   }
 
-  terminate(reason = 'BusyTeX worker terminated.') {
+  terminate(reason = 'BusyTeX worker terminated.', { cancelQueued = true, dispose = false } = {}) {
+    if (dispose) this.disposed = true;
+    if (cancelQueued || dispose) {
+      this._queueEpoch++;
+      const queued = this._jobQueue.splice(0);
+      for (const item of queued) {
+        try {
+          item.resolve({ pdf: null, aux: '', positions: '', log: reason, status: -254, superseded: true });
+        } catch {}
+      }
+    }
     this.workerGen++;
     const init = this._activeInit;
     this._activeInit = null;
@@ -284,7 +374,7 @@ class SharedBusyTexHost {
     this.readyPromise = null;
     this.bundlePromise = null;
     if (w) {
-      try { w.onmessage = null; w.onerror = null; } catch {}
+      try { w.onmessage = null; w.onerror = null; w.onmessageerror = null; } catch {}
       try { w.terminate(); } catch {}
     }
     if (init) {
@@ -356,13 +446,17 @@ class SharedBusyTexHost {
   }
 
   compile(driverName, source, options = {}) {
+    if (this.disposed) {
+      return Promise.resolve({ pdf: null, aux: '', positions: '', log: 'BusyTeX host has been shut down.', status: -254, superseded: true });
+    }
+    const epoch = this._queueEpoch;
     const isCurrent = typeof options.isCurrent === 'function' ? options.isCurrent : () => true;
     const driver = driverName === 'lualatex' ? 'luahbtex_bibtex8' : 'xetex_bibtex8_dvipdfmx';
     const timeoutMs = Number(options.timeoutMs) || (driverName === 'lualatex' ? 60000 : 45000);
     const priority = options.priority === 'low' ? 1 : 0;
 
     const run = async () => {
-      if (!isCurrent()) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
+      if (this.disposed || epoch !== this._queueEpoch || !isCurrent()) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
       try {
         await this.load();
       } catch (error) {
@@ -388,7 +482,7 @@ class SharedBusyTexHost {
       }
       const worker = this.worker;
       const gen = this.workerGen;
-      if (!isCurrent() || !worker || !this.ready) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
+      if (this.disposed || epoch !== this._queueEpoch || !isCurrent() || !worker || !this.ready) return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
 
       const text = String(source ?? '');
       const files = [{ path: 'main.tex', contents: text }];
@@ -429,22 +523,42 @@ class SharedBusyTexHost {
         }
       }
 
-      let hasBibFile = false;
       if (Array.isArray(options.texResources)) {
+        // Pass 1: user-owned vault/render/project resources always mount first so
+        // flattened non-vault texmf/ basenames can never shadow user files.
+        // Pass 2: non-vault texmf/ resources mount at basename (for \usepackage)
+        // AND preserve their full texmf/... path so colliding basenames are not dropped.
+        const userEntries = [];
+        const packageEntries = [];
         for (const res of options.texResources) {
-          const mountPath = mountPathForResource(res?.path);
-          if (!mountPath || mountedKeys.has(mountPath)) continue;
+          const desc = describeResourceMount(res?.path);
+          if (!desc) continue;
+          if (desc.isUserOwned) userEntries.push({ res, desc });
+          else packageEntries.push({ res, desc });
+        }
+        for (const { res, desc } of [...userEntries, ...packageEntries]) {
+          const { primary, preserved } = desc;
+          const rawMount = validRawMountPath(res?.rawMountPath) ? res.rawMountPath : null;
+          const mountTargets = [];
+          if (!mountedKeys.has(primary)) mountTargets.push(primary);
+          if (preserved && preserved !== primary && !mountedKeys.has(preserved)) mountTargets.push(preserved);
+          if (rawMount && rawMount !== primary && rawMount !== preserved && !mountedKeys.has(rawMount)) mountTargets.push(rawMount);
+          if (!mountTargets.length) continue;
           const u8 = toUint8Array(res?.bytes ?? res?.base64);
           if (!u8) continue;
-          if (/\.bib$/i.test(mountPath)) hasBibFile = true;
-          if (TEXT_RESOURCE_EXT.test(mountPath)) {
+          if (TEXT_RESOURCE_EXT.test(primary)) {
             const decoded = decoder.decode(u8);
-            files.push({ path: mountPath, contents: decoded });
-            if (SCAN_TEX_EXT.test(mountPath)) texSources.push(decoded);
+            for (const targetPath of mountTargets) {
+              files.push({ path: targetPath, contents: decoded });
+              mountedKeys.add(targetPath);
+            }
+            if (SCAN_TEX_EXT.test(primary)) texSources.push(decoded);
           } else {
-            files.push({ path: mountPath, contents: u8 });
+            for (const targetPath of mountTargets) {
+              files.push({ path: targetPath, contents: u8 });
+              mountedKeys.add(targetPath);
+            }
           }
-          mountedKeys.add(mountPath);
         }
       }
 
@@ -466,7 +580,7 @@ class SharedBusyTexHost {
       }
 
       const addons = await this._extractBridgedAddons(combinedTexSource, mountedKeys);
-      if (!isCurrent() || !this.worker || this.worker !== worker || this.workerGen !== gen) {
+      if (this.disposed || epoch !== this._queueEpoch || !isCurrent() || !this.worker || this.worker !== worker || this.workerGen !== gen) {
         return { pdf: null, aux: '', positions: '', log: '', status: -254, superseded: true };
       }
       for (const item of addons) {
@@ -491,7 +605,7 @@ class SharedBusyTexHost {
             resolve({ status: -254, pdf: null, aux: '', positions: '', log: '' });
             return;
           }
-          this.terminate(`${driverName === 'lualatex' ? 'LuaLaTeX' : 'XeLaTeX'} timed out after ${Math.round(timeoutMs / 1000)} s.`);
+          this.terminate(`${driverName === 'lualatex' ? 'LuaLaTeX' : 'XeLaTeX'} timed out after ${Math.round(timeoutMs / 1000)} s.`, { cancelQueued: false });
           resolve({
             status: 124,
             pdf: null,
@@ -508,7 +622,7 @@ class SharedBusyTexHost {
             files,
             mainTexPath: 'main.tex',
             driver,
-            bibtex: hasBibFile ? null : false,
+            bibtex: options.bibtex ?? null,
             adaptive,
             incrementalKey,
             inputSignature,
@@ -519,12 +633,14 @@ class SharedBusyTexHost {
         } catch (postErr) {
           clearTimeout(timer);
           this.pending.delete(id);
+          const message = String(postErr?.message || postErr || 'BusyTeX worker unavailable.');
+          this.terminate(message, { cancelQueued: false });
           resolve({
             status: -254,
             pdf: null,
             aux: '',
             positions: '',
-            log: String(postErr?.message || postErr || 'BusyTeX worker unavailable.'),
+            log: message,
           });
         }
       });
@@ -609,24 +725,26 @@ export class BusyTexEngineAdapter {
 
   compile(source, options = {}) {
     if (this.closed) return Promise.resolve({ pdf: null, aux: '', positions: '', log: 'This BusyTeX engine was closed.', status: -254 });
-    return this.host.compile(this.driver, source, { timeoutMs: this.timeoutMs, ...options });
+    const prevCurrent = typeof options.isCurrent === 'function' ? options.isCurrent : null;
+    const isCurrent = () => !this.closed && (!prevCurrent || prevCurrent());
+    return this.host.compile(this.driver, source, { timeoutMs: this.timeoutMs, ...options, isCurrent });
   }
 
   close() {
     this.closed = true;
-    if (this.ownsHost) this.host.terminate('BusyTeX adapter closed.');
+    if (this.ownsHost) this.host.terminate('BusyTeX adapter closed.', { cancelQueued: true, dispose: false });
   }
 
   async restart() {
     this.closed = false;
-    this.host.terminate('Restarting BusyTeX worker.');
+    this.host.terminate('Restarting BusyTeX worker.', { cancelQueued: true, dispose: false });
     return this.host.load();
   }
 }
 
 export function destroySharedBusyTexHost() {
   if (defaultSharedHost) {
-    defaultSharedHost.terminate('Shutting down shared BusyTeX host.');
+    defaultSharedHost.terminate('Shutting down shared BusyTeX host.', { cancelQueued: true, dispose: true });
     defaultSharedHost = null;
   }
 }

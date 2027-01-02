@@ -59,7 +59,7 @@ function watermarkTex(w,paperColor,compiler='pdflatex'){
  const clear=[
   '\\RemoveFromHook{begindocument/end}[axiomatex-watermark-build]',
   '\\RemoveFromHook{shipout/foreground}[axiomatex-watermark]',
-  ...(engine==='texyon'?['\\RemoveFromHook{shipout/background}[axiomatex-watermark]']:[]),
+  '\\RemoveFromHook{shipout/background}[axiomatex-watermark]',
  ];
  if(!w.enabled||!w.text||w.opacity===0)return clear.join('\n');
  const inkHex=w.colorMode==='manual'?w.color:readableTextColor(paperColor);
@@ -89,7 +89,7 @@ function watermarkTex(w,paperColor,compiler='pdflatex'){
    '  \\put(0.5\\paperwidth,-0.5\\paperheight){\\makebox(0,0){\\usebox\\AxiomaTeXWatermarkBox}}%',
    ...(w.pages==='first'?['  \\fi']:[]),
    '}',
-   '\\DeclareHookRule{shipout/background}{axiomatex-pagecolor}{before}{axiomatex-watermark}',
+   '\\DeclareHookRule{shipout/background}{axiomatex-paper-bg}{before}{axiomatex-watermark}',
   ].join('\n');
  }
  if(engine==='lualatex'){
@@ -155,14 +155,32 @@ export function stripDocumentIdentityPreamble(value){
  for(const span of documentIdentityPreambleSpans(source)){result+=source.slice(cursor,span.start);cursor=span.end;}
  return result+source.slice(cursor);
 }
+function legacyDocumentIdentityPreamble(expected,compiler){
+ if(compiler==='texyon'){
+  const legacy=expected.replace(
+   '\\DeclareHookRule{shipout/background}{axiomatex-paper-bg}{before}{axiomatex-watermark}',
+   '\\DeclareHookRule{shipout/background}{axiomatex-pagecolor}{before}{axiomatex-watermark}'
+  );
+  return legacy!==expected?legacy:null;
+ }
+ const legacy=expected.replace('\\RemoveFromHook{shipout/background}[axiomatex-watermark]\n','');
+ return legacy!==expected?legacy:null;
+}
 /** Exact generated ranges also allow compiler diagnostics to retain line maps. */
 export function documentIdentityPreambleSpans(value){
  const source=String(value??''),spans=[];
  for(const {at,data} of sourceMetadata(source)){
   const nl=source.slice(at-2,at)==='\r\n'?'\r\n':source[at-1]==='\n'?'\n':'';
   if(!nl)continue;
-  const expected=documentIdentityPreamble(data.identity,data),match=nl==='\r\n'?expected.replace(/\n/g,'\r\n'):expected,start=at-START.length-nl.length;
-  if(start>=0&&source.slice(start,start+match.length)===match)spans.push({start,end:start+match.length});
+  const expected=documentIdentityPreamble(data.identity,data);
+  const legacy=legacyDocumentIdentityPreamble(expected,normalizeWatermarkCompiler(data.compiler));
+  const candidates=legacy?[expected,legacy]:[expected];
+  const start=at-START.length-nl.length;
+  if(start<0)continue;
+  for(const candidate of candidates){
+   const match=nl==='\r\n'?candidate.replace(/\n/g,'\r\n'):candidate;
+   if(source.slice(start,start+match.length)===match){spans.push({start,end:start+match.length});break;}
+  }
  }
  return spans.sort((a,b)=>a.start-b.start);
 }

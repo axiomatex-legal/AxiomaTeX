@@ -32,25 +32,32 @@ export function createEmbedCard(doc, {reference,resolved,rendered,onOpen,onEdit,
     renaming=false;
     const nextAlias=sanitizeAlias(titleInput.value);
     titleInput.hidden=true;title.hidden=false;
-    const ref=currentReference||{},prevAlias=explicitAlias(ref),label=currentLabel();
+    const prevCurrentRef=currentReference,ref=currentReference||{},prevAlias=explicitAlias(ref),label=currentLabel();
     if(nextAlias===(prevAlias||sanitizeAlias(label))&&!prevAlias)return;
     if(nextAlias===prevAlias)return;
-    const target=ref.target||ref.reference||'',selector=ref.target?(ref.fragment||''):'';
+    const rawRef=typeof ref.reference==='string'?ref.reference.trim():'';
+    const target=rawRef||ref.target||'',selector=rawRef?'':(ref.target?(ref.fragment||''):'');
+    const nextPdf=ref.pdf==='include'||ref.pdf==='omit'?ref.pdf:'pending';
+    let nextRef={...ref,alias:nextAlias},nextSource=null;
     if(target){
-      const pdf=ref.pdf==='include'||ref.pdf==='omit'?ref.pdf:'pending';
       try{
-        const nextSource=makeEmbedReference({target,selector,alias:nextAlias,pdf,allowPending:true});
+        nextSource=makeEmbedReference({target,selector,alias:nextAlias,pdf:nextPdf,allowPending:true});
         const refEnd=(ref.start??0)+nextSource.indexOf(']]')+2;
-        currentReference={...ref,alias:nextAlias,pdf,source:nextSource,end:(ref.start??0)+nextSource.length,referenceEnd:refEnd};
-        element.dataset.embedSource=nextSource;element.dataset.embedEnd=String(currentReference.end);element.dataset.embedPdf=pdf;
+        nextRef={...ref,alias:nextAlias,pdf:nextPdf,source:nextSource,end:(ref.start??0)+nextSource.length,referenceEnd:refEnd};
       }catch{
-        currentReference={...ref,alias:nextAlias};
+        if(typeof onRename!=='function')return;
       }
-    }else{
-      currentReference={...ref,alias:nextAlias};
+    }
+    if(typeof onRename==='function'){
+      const accepted=onRename(nextAlias,ref,currentResolved);
+      if(accepted===false||disposed||currentReference!==prevCurrentRef)return;
+    }
+    currentReference=nextRef;
+    if(nextSource!==null){
+      element.dataset.embedSource=nextSource;element.dataset.embedEnd=String(nextRef.end);element.dataset.embedPdf=nextPdf;
     }
     title.textContent=nextAlias||label;
-    onRename?.(nextAlias,ref,currentResolved);
+    title.title=nextAlias&&normalize(nextAlias)!==normalize(label)?`${nextAlias} (${label}) · Click to edit embed name`:'Click to edit embed name';
   }
   title.addEventListener('click',startRename);
   title.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key==='F2'||event.key===' '){startRename(event);}});

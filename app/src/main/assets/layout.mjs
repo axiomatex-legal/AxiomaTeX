@@ -252,16 +252,19 @@ export function makeNoteDocument(value,{title='',extraPreamble='',pdfSettings,pd
     const hoistedBodySpans=[...bodyContext.packageSpans,...(bodyContext.preambleOnlySpans||[])].sort((a,b)=>a.start-b.start);
     const fullContext=doc.preamble+'\n'+extraPreamble+'\n'+doc.body;
     const isBeamerClass=/\\documentclass\s*(?:\[[^\]]*\]\s*)?\{\s*beamer\s*\}/.test(stripLatexComments(doc.preamble));
-    const existingOwners=theoremOwners(theoremDeclarationRecords(doc.preamble+'\n'+extraPreamble+'\n'+hoistedBodySpans.map(s=>doc.body.slice(s.start,s.end)).join('\n')));
+    const hoistedBodyText=hoistedBodySpans.map(s=>doc.body.slice(s.start,s.end)).join('\n');
+    const existingOwners=theoremOwners(theoremDeclarationRecords(doc.preamble+'\n'+extraPreamble+'\n'+hoistedBodyText));
     const usedTheorems=usedTheoremEnvironments(doc.body);
     const needsDefaultTheorems=!isBeamerClass&&ALL_THEOREM_NAMES.some(([name])=>(usedTheorems.has(name)&&!existingOwners.has(name))||(usedTheorems.has(name+'*')&&!existingOwners.has(name+'*')));
     const earlyCounters=!isBeamerClass?defaultTheoremCounter(fullContext):'';
     const inferredPkgs=inferredPackagePreamble(source,extraPreamble,{isBeamer:isBeamerClass});
     const needsAmsthm=(needsDefaultTheorems||Boolean(earlyCounters)||hoistedBodySpans.some(s=>s.name==='newtheorem'||s.name==='theoremstyle'))&&!/\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^{}]*\bamsthm\b/.test(stripLatexComments(doc.preamble+'\n'+extraPreamble));
     const amsthmLine=engine==='texyon'?'\\usepackage{amsmath,amssymb,amsthm}\n\\IfFileExists{mathtools.sty}{\\usepackage{mathtools}}{}':'\\usepackage{amsmath,amssymb,amsthm,mathtools}';
+    const injectedPkgOptions=needsAmsthm?packageOptionPreamble(extraPreamble+'\n'+hoistedBodyText):'';
     // Insert immediately before the real begin{document}, not a command in a
     // comment or macro body. Keeping source untouched is the upgrade default.
     const insertions=[
+      ...(injectedPkgOptions?[injectedPkgOptions]:[]),
       ...(needsAmsthm?[amsthmLine]:[]),
       ...(earlyCounters?[earlyCounters]:[]),
       ...(extraPreamble.trim()?[{text:extraPreamble,kind:'preamble',line:1}]:[]),

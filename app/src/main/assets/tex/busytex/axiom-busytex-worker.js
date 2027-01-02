@@ -19,6 +19,7 @@ try {
 importScripts('./busytex_pipeline.js');
 
 self.pipeline = null;
+self.axiomWorkerPoisoned = false;
 self.axiomDataPackageJs = null;
 self.axiomMemHeader = null;
 self.axiomFastFontsConf = '';
@@ -44,9 +45,41 @@ function isUncitedBibtexOnly(text) {
   return true;
 }
 
+function utf8ByteLength(str) {
+  let bytes = 0;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c < 0x80) bytes += 1;
+    else if (c < 0x800) bytes += 2;
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) { bytes += 4; i++; }
+    else bytes += 3;
+  }
+  return bytes;
+}
+
+function unfoldTexLogLines(text) {
+  const normalized = String(text || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\n\(fontspec\)[ \t]+/g, ' ');
+  const lines = normalized.split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    let segLen = utf8ByteLength(line);
+    while (segLen >= 78 && segLen <= 80 && i + 1 < lines.length && lines[i + 1] && !lines[i + 1].startsWith('!')) {
+      const next = lines[++i];
+      line += next;
+      segLen = utf8ByteLength(next);
+    }
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
 function isFontNotFoundError(text) {
   if (typeof text !== 'string' || !text) return false;
-  return /Package fontspec Error:[^\n]*cannot be found|Font [^\n]*cannot be found|! Font [^\n]*not loadable/i.test(text);
+  const unfolded = unfoldTexLogLines(text);
+  return /Package fontspec Error:[^\n]*cannot be found|Font [^\n]*cannot be found|! Font [^\n]*not loadable/i.test(unfolded);
 }
 
 function busyTexAuxiliaryPath(name) {
@@ -110,6 +143,7 @@ function getBusyTexAuxCache() {
         if (idx < 0) return null;
         const entry = entries[idx];
         if (entry.assets !== q.assets) return null;
+        if (q.driver && entry.driver !== q.driver) return null;
         entries.splice(idx, 1);
         entries.push(entry);
         return entry;
@@ -190,6 +224,7 @@ function installRawExitCodeGuard(pipeline) {
     const entry = Array.isArray(logs) && logs.length ? logs[logs.length - 1] : null;
     if (!entry) return out;
     const isTexEngine = cmdName === 'xelatex' || cmdName === 'luahblatex' || cmdName === 'lualatex' || cmdName === 'pdflatex';
+    const isXdvipdfmx = cmdName === 'xdvipdfmx' || cmdName.startsWith('xdvipdfmx');
     if (isTexEngine && rawExitCode !== 0) {
       const combined = [entry.stderr, entry.log, entry.stdout].filter(Boolean).join('\n');
       if (hasFatalTexLogError(combined) || !entry.log) {
@@ -202,6 +237,9 @@ function installRawExitCodeGuard(pipeline) {
         entry.exit_code = rawExitCode;
         return { ...out, exit_code: rawExitCode };
       }
+    } else if (isXdvipdfmx && rawExitCode !== 0) {
+      entry.exit_code = rawExitCode;
+      return { ...out, exit_code: rawExitCode };
     }
     return out;
   };
@@ -330,23 +368,46 @@ function runFastBusyTexCmd(pipeline, Module, FS, cmd, errorMessages, logPath, bl
   pipeline.remove(FS, pipeline.missfontlog);
   pipeline.remove(FS, cmdLogPath);
 
-  const res = Module.callMainWithRedirects(cmd.slice(), false);
+  let res;
+  let heapRestored = false;
+  try {
+    res = Module.callMainWithRedirects(cmd.slice(), false);
+  } catch (err) {
+    self.axiomWorkerPoisoned = true;
+    throw err;
+  } finally {
+    // Fast tail-only heap reset: avoid zeroing the 64 MiB mem_header bytes
+    // immediately before overwriting them with memHeader. Only reset if
+    // callMain returned without trapping and HEAPU8 is still intact.
+    if (!self.axiomWorkerPoisoned) {
+      try {
+        if (!Module.HEAPU8 || Module.HEAPU8.byteLength < memHeader.byteLength) {
+          self.axiomWorkerPoisoned = true;
+        } else {
+          Module.HEAPU8.set(memHeader);
+          if (Module.HEAPU8.byteLength > memHeader.byteLength) {
+            Module.HEAPU8.fill(0, memHeader.byteLength);
+          }
+          heapRestored = true;
+        }
+      } catch {
+        self.axiomWorkerPoisoned = true;
+      }
+    }
+  }
+  if (self.axiomWorkerPoisoned || !heapRestored) {
+    throw new Error('BusyTeX WASM heap state became invalid and must restart.');
+  }
   const rawExitCode = Number(res.exit_code);
   const stdout = String(res.stdout || '');
   const stderr = String(res.stderr || '');
-
-  // Fast tail-only heap reset: avoid zeroing the 64 MiB mem_header bytes
-  // immediately before overwriting them with memHeader.
-  Module.HEAPU8.set(memHeader);
-  if (Module.HEAPU8.byteLength > memHeader.byteLength) {
-    Module.HEAPU8.fill(0, memHeader.byteLength);
-  }
 
   const aux = pipeline.read_all_text(FS, cmdAuxPath);
   const log = pipeline.read_all_text(FS, cmdLogPath);
   let effectiveExit = stdout.trim() ? (errorMessages.some(err => stdout.includes(err)) ? rawExitCode : 0) : rawExitCode;
 
   const isTexEngine = cmdName === 'xelatex' || cmdName === 'luahblatex' || cmdName === 'lualatex' || cmdName === 'pdflatex';
+  const isXdvipdfmx = cmdName === 'xdvipdfmx' || cmdName.startsWith('xdvipdfmx');
   if (effectiveExit === 0 && rawExitCode !== 0) {
     if (isTexEngine) {
       const combined = [stderr, log, stdout].filter(Boolean).join('\n');
@@ -354,6 +415,8 @@ function runFastBusyTexCmd(pipeline, Module, FS, cmd, errorMessages, logPath, bl
     } else if (isBibtex && rawExitCode >= 2) {
       const bibCombined = [log, stdout, stderr].filter(Boolean).join('\n');
       if (!isUncitedBibtexOnly(bibCombined)) effectiveExit = rawExitCode;
+    } else if (isXdvipdfmx) {
+      effectiveExit = rawExitCode;
     }
   } else if (isBibtex && effectiveExit >= 2) {
     const bibCombined = [log, stdout, stderr].filter(Boolean).join('\n');
@@ -453,7 +516,7 @@ function executeAdaptiveBusyTexCompile(pipeline, Module, opts) {
     let lastLog = '';
     let lastBibPass = -2;
     const allowBibtex = bibtexOpt !== false;
-    const maxPasses = adaptive ? BUSYTEX_AUX_LIMITS.passes : 2;
+    const maxPasses = BUSYTEX_AUX_LIMITS.passes;
     let minPasses = 1;
 
     for (let pass = 0; pass < maxPasses; pass++) {
@@ -464,6 +527,17 @@ function executeAdaptiveBusyTexCompile(pipeline, Module, opts) {
       lastLog = step.log;
       if (exitCode !== 0) break;
 
+      if (FS.analyzePath(stem + '.bcf')?.exists) {
+        const biberMsg = '! Bibliography error: This document requests Biber, which is not included. Use BibTeX with \\bibliographystyle{plain} and \\bibliography{references}, or use biblatex with backend=bibtex.';
+        exitCode = 2;
+        const lastEntry = logs[logs.length - 1];
+        if (lastEntry) {
+          lastEntry.exit_code = 2;
+          lastEntry.log = (lastEntry.log ? lastEntry.log + '\n' : '') + biberMsg;
+        }
+        break;
+      }
+
       finalAuxFiles = adaptive ? captureBusyTexAuxFiles(FS, sourceDir, inputFileSet) : null;
       const bibRequested = allowBibtex
         ? (finalAuxFiles
@@ -471,8 +545,9 @@ function executeAdaptiveBusyTexCompile(pipeline, Module, opts) {
             : (/\\bibdata\s*\{/.test(pipeline.read_all_text(FS, auxPath)) ? pipeline.read_all_text(FS, auxPath) : ''))
         : '';
       const haveBbl = FS.analyzePath(bblPath).exists && pipeline.read_all_text(FS, bblPath).trim() !== '';
+      const bibAlreadySettledEmpty = adaptive && Boolean(seed) && bibRequested === bibliography && !/\\(?:citation|abx@aux@cite)\b/.test(bibRequested);
 
-      if (bibRequested && ((!haveBbl && pass === 0) || (adaptive && bibRequested !== bibliography))) {
+      if (bibRequested && ((!haveBbl && pass === 0 && !bibAlreadySettledEmpty) || (adaptive && bibRequested !== bibliography))) {
         const bibStep = runFastBusyTexCmd(pipeline, Module, FS, bibtex8Cmd, pipeline.error_messages_fatal, logPath, blgPath, auxPath, bblPath, memHeader, logs);
         metrics.bibliographyRuns++;
         lastBibPass = pass;
@@ -558,6 +633,7 @@ self.onmessage = async ({ data }) => {
       const dataUrl = String(data.dataPackageUrl || 'texlive-recommended.data');
       const dataJs = String(data.dataPackageJs || './texlive-recommended.js');
       self.axiomDataPackageJs = dataJs;
+      self.axiomWorkerPoisoned = false;
       self.axiomMemHeader = null;
       self.axiomAuxCache = null;
       BusytexPipeline.locateFile = (name) => {
@@ -615,8 +691,19 @@ self.onmessage = async ({ data }) => {
 
   if (data.cmd === 'compile') {
     const id = data.id;
-    if (!self.pipeline) {
-      self.postMessage({ cmd: 'compile', id, status: -254, pdf: null, aux: '', positions: '', log: 'BusyTeX worker is not initialized.' });
+    if (!self.pipeline || self.axiomWorkerPoisoned) {
+      self.postMessage({
+        cmd: 'compile',
+        id,
+        status: -254,
+        fatal: true,
+        pdf: null,
+        aux: '',
+        positions: '',
+        log: self.axiomWorkerPoisoned
+          ? 'BusyTeX worker crashed and is restarting.'
+          : 'BusyTeX worker is not initialized.',
+      });
       return;
     }
     try {
@@ -658,10 +745,16 @@ self.onmessage = async ({ data }) => {
         metrics: { ...(result.metrics || {}), compileMs: Math.round(elapsed) },
       }, transfer);
     } catch (err) {
+      self.axiomWorkerPoisoned = true;
+      try { self.axiomAuxCache?.clear?.(); } catch {}
+      try { self.pipeline?.terminate?.(); } catch {}
+      self.pipeline = null;
+      self.axiomMemHeader = null;
       self.postMessage({
         cmd: 'compile',
         id,
         status: -254,
+        fatal: true,
         pdf: null,
         aux: '',
         positions: '',

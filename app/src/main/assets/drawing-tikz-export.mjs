@@ -36,7 +36,7 @@ const TEX_TEXT_ESCAPES = {
 function escapeTexText(text) {
   return String(text || '')
     .replace(/[\\#$%&_{}^~]/g, ch => TEX_TEXT_ESCAPES[ch])
-    .replace(/\r?\n(?=\[)/g, '\\\\{}')
+    .replace(/\r?\n(?=[ \t]*[\[*])/g, '\\\\{}')
     .replace(/\r?\n/g, '\\\\');
 }
 
@@ -58,15 +58,23 @@ function stripUnescapedTexComments(text) {
 function stripMathDelimiters(raw) {
   let s = stripUnescapedTexComments(raw).replace(/\r?\n[ \t]*\r?\n+/g, ' ').trim();
   let display = false;
-  if (s.startsWith('$$') && s.endsWith('$$') && s.length > 4 && !isEscapedAt(s, s.length - 2)) {
-    s = s.slice(2, -2).trim();
-    display = true;
-  } else if (s.startsWith('\\[') && s.endsWith('\\]') && s.length > 4 && !isEscapedAt(s, s.length - 2)) {
-    s = s.slice(2, -2).trim();
-    display = true;
-  } else if (s.startsWith('\\(') && s.endsWith('\\)') && s.length > 4 && !isEscapedAt(s, s.length - 2)) {
-    s = s.slice(2, -2).trim();
-  } else if (s.startsWith('$') && s.endsWith('$') && s.length > 2 && !isEscapedAt(s, s.length - 1)) {
+  if (s === '$$') {
+    s = '';
+  } else if (s.startsWith('$$')) {
+    if (s.endsWith('$$') && s.length >= 4 && !isEscapedAt(s, s.length - 2)) {
+      s = s.slice(2, -2).trim();
+      display = true;
+    }
+  } else if (s.startsWith('\\[')) {
+    if (s.endsWith('\\]') && s.length >= 4 && !isEscapedAt(s, s.length - 2)) {
+      s = s.slice(2, -2).trim();
+      display = true;
+    }
+  } else if (s.startsWith('\\(')) {
+    if (s.endsWith('\\)') && s.length >= 4 && !isEscapedAt(s, s.length - 2)) {
+      s = s.slice(2, -2).trim();
+    }
+  } else if (s.startsWith('$') && s.endsWith('$') && s.length >= 2 && !isEscapedAt(s, s.length - 1)) {
     s = s.slice(1, -1).trim();
   }
   if (!s) return '';
@@ -159,9 +167,26 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
     const p = toXY(pt.x, pt.y);
     return `${idx ? '-- ' : ''}(${num(p.x)},${num(p.y)})`;
   }).join(' ') + ' -- cycle';
-  const outerPad = Math.max(project.width, project.height, maxX - minX, maxY - minY, 200) * 0.5 + 100;
-  const outerBL = toXY(Math.min(0, minX) - outerPad, Math.max(project.height, maxY) + outerPad);
-  const outerTR = toXY(Math.max(project.width, maxX) + outerPad, Math.min(0, minY) - outerPad);
+  let clipMinX = minX, clipMinY = minY, clipMaxX = maxX, clipMaxY = maxY;
+  if (!crop) {
+    for (const item of visibleItems) {
+      const b = drawingBounds(item);
+      if (!b) continue;
+      clipMinX = Math.min(clipMinX, b.x);
+      clipMinY = Math.min(clipMinY, b.y);
+      clipMaxX = Math.max(clipMaxX, b.x + b.width);
+      clipMaxY = Math.max(clipMaxY, b.y + b.height);
+    }
+  }
+  const MAX_TEX_CM = 540;
+  const clampTexCm = v => Math.max(-MAX_TEX_CM, Math.min(MAX_TEX_CM, v));
+  const outerPad = Math.min(200, Math.max(40, Math.max(clipMaxX - clipMinX, clipMaxY - clipMinY) * 0.08 + 40));
+  const rawOuterBL = toXY(clipMinX - outerPad, clipMaxY + outerPad);
+  const rawOuterTR = toXY(clipMaxX + outerPad, clipMinY - outerPad);
+  const outerBL = { x: clampTexCm(rawOuterBL.x), y: clampTexCm(rawOuterBL.y) };
+  const outerTR = { x: clampTexCm(rawOuterTR.x), y: clampTexCm(rawOuterTR.y) };
+  if (outerBL.x >= outerTR.x) { outerBL.x = -MAX_TEX_CM; outerTR.x = MAX_TEX_CM; }
+  if (outerBL.y >= outerTR.y) { outerBL.y = -MAX_TEX_CM; outerTR.y = MAX_TEX_CM; }
   const outerRectExpr = `(${num(outerBL.x)},${num(outerBL.y)}) rectangle (${num(outerTR.x)},${num(outerTR.y)})`;
 
   // Deduplicated HTML color table
@@ -181,6 +206,10 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
   let usesArrowsMeta = false;
   const bodyLines = [];
   const diagnostics = [];
+  const figBL = toXY(clipMinX, clipMaxY), figTR = toXY(clipMaxX, clipMinY);
+  if ([figBL.x, figBL.y, figTR.x, figTR.y].some(c => Math.abs(c) > MAX_TEX_CM)) {
+    diagnostics.push('Note: Some figure coordinates exceed TeX’s 540 cm safe dimension range; increase pixelsPerCm or crop the figure before compiling in LaTeX.');
+  }
 
   for (const layer of visibleLayers) {
     const layerItems = allVisibleItems.filter(item => (item.layerId || 'layer-1') === layer.id);
@@ -415,7 +444,14 @@ export function exportDrawingTikZ(value, { crop = true, pixelsPerCm = 50, standa
 
     if (layerBuf.length) {
       bodyLines.push(`  % Layer: ${layer.name.replace(/[\r\n%]/g, ' ')}`);
-      for (const l of layerBuf) bodyLines.push(l);
+      const layerAlpha = layer.opacity != null && Number.isFinite(Number(layer.opacity)) ? Math.max(0.05, Math.min(1, Number(layer.opacity))) : 1;
+      if (layerAlpha < 0.999) {
+        bodyLines.push(`  \\begin{scope}[opacity=${num(layerAlpha)}, transparency group]`);
+        for (const l of layerBuf) bodyLines.push('  ' + l);
+        bodyLines.push('  \\end{scope}');
+      } else {
+        for (const l of layerBuf) bodyLines.push(l);
+      }
     }
   }
 

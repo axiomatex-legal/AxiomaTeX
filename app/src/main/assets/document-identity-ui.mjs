@@ -15,7 +15,7 @@ export function createDocumentIdentityUI({root=document.body,getContext,apply,on
   loadStyles();const id='document-identity-'+(++serial),events=new AbortController();
   let context=null,draft=null,destroyed=false,saving=false;
   const dialog=document.createElement('dialog');dialog.className='document-identity-dialog';dialog.setAttribute('aria-labelledby',id+'-title');
-  dialog.innerHTML=`<form>
+  dialog.innerHTML=`<form novalidate>
     <header><h2 id="${id}-title" data-identity-heading>Author &amp; watermark</h2><button type="button" data-identity-close aria-label="Close author and watermark settings">×</button></header>
     <p class="document-identity-intro" data-identity-context></p>
     <section data-identity-author-section>
@@ -90,11 +90,32 @@ export function createDocumentIdentityUI({root=document.body,getContext,apply,on
   listen(dialog,'cancel',event=>{if(saving)event.preventDefault();});
   listen(dialog.querySelector('form'),'submit',async event=>{
     event.preventDefault();if(saving||!draft)return;
+    for(const node of dialog.querySelectorAll('[data-field],[data-color-hex]')){
+      if(node.disabled)continue;
+      if(typeof node.checkValidity==='function'&&!node.checkValidity()){
+        const details=node.closest?.('details');
+        if(details&&!details.open)details.open=true;
+        problem(node.validationMessage||'Enter a valid value for the highlighted setting.');
+        node.focus?.();
+        node.reportValidity?.();
+        return;
+      }
+    }
     if(!documentIdentityContextMatches(context,getContext())){problem('This document changed while settings were open. Close this dialog and reopen it before applying.');return;}
     const next=normalizeDocumentIdentity(draft);
     if(next.watermark.enabled&&!next.watermark.text){problem('Enter watermark text or turn the watermark off.');field('watermark.text').focus();return;}
     saving=true;const save=$('.document-identity-apply');save.disabled=true;
-    try{if(await apply(next,context)===false)throw Error('The settings could not be saved. Your document is unchanged.');dialog.close();}
+    try{
+      const result=await apply(next,context);
+      if(result===false)throw Error('The settings could not be saved. Your document is unchanged.');
+      if(result&&typeof result==='object'&&result.ok===false){
+        const message=result.error||result.message||'The settings could not be saved. Your document is unchanged.';
+        problem(message);
+        if(!result.reported)onError(message);
+        return;
+      }
+      dialog.close();
+    }
     catch(cause){const message=cause?.message||'The settings could not be saved.';problem(message);onError(message);}
     finally{saving=false;save.disabled=false;}
   });

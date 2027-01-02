@@ -658,7 +658,7 @@ test('71.5 (Fix #5): documentIdentityPreamble emits engine-native watermarks acr
   // 4. TeXyoN emits pure LaTeX shipout/background + paper-blended color (zero pdfTeX primitives & zero pdf: specials so XDV rasterizer stays at 0 unsupportedPages!)
   const tyPre = documentIdentityPreamble(identity, { title: 'Note', paperColor: '#ffffff', compiler: 'texyon' });
   assert.match(tyPre, /\\AddToHook\{shipout\/background\}\[axiomatex-watermark\]/);
-  assert.match(tyPre, /\\DeclareHookRule\{shipout\/background\}\{axiomatex-pagecolor\}\{before\}\{axiomatex-watermark\}/);
+  assert.match(tyPre, /\\DeclareHookRule\{shipout\/background\}\{axiomatex-paper-bg\}\{before\}\{axiomatex-watermark\}/);
   assert.doesNotMatch(tyPre, /\\pdfliteral|\\pdfxform|\\pdfrefxform|\\pdfextension|\\special\{pdf:bxobj/);
 
   // 5. stripDocumentIdentityPreamble & documentIdentityPreambleSpans round-trip cleanly on all 4 engines!

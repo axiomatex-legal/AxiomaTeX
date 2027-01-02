@@ -7,6 +7,7 @@
  * Leaves `paged-pdf-preview.mjs` 100% untouched for PDFLaTeX/XeLaTeX/LuaLaTeX. */
 
 import {closeTexyonRasters} from './tex/texyon-engine.mjs';
+import {installPDFTextLayerSelectionGuard} from './pdf-sync.mjs';
 
 const MAX_BACKING_PIXELS = 15900000;
 const SCALE_TOLERANCE = 0.04;
@@ -74,6 +75,7 @@ export function createTexyonLivePreview({
   let mounted = false;
   let sessionRev = 0;
   let frameRev = 0;
+  let tailRev = 0;
   let hydrateRev = 0;
   let tailTimer = null;
   let rafScroll = 0;
@@ -90,6 +92,8 @@ export function createTexyonLivePreview({
   let activeContext = null;
   let hydratedPdf = null;
   let hydratedBytes = null;
+  let hydratedDocSource = '';
+  let hydratedDocId = '';
   const activeLayers = new Set();
   const visibleSet = new Set();
   const records = []; // index 0..pageCount-1
@@ -129,6 +133,8 @@ export function createTexyonLivePreview({
     const pdf = hydratedPdf;
     hydratedPdf = null;
     hydratedBytes = null;
+    hydratedDocSource = '';
+    hydratedDocId = '';
     if (pdf) pdf.destroy().catch(() => {});
   }
 
@@ -410,28 +416,27 @@ export function createTexyonLivePreview({
           const res = await typesetter.rasterTeXyoNPages(slotKey, indices, scale, {
             isCurrent: isCurrentFrame,
           });
-          if (!isCurrentFrame()) {
-            closeTexyonRasters(res?.rasters);
-            return;
-          }
-          if (res?.evicted) {
-            closeTexyonRasters(res?.rasters);
-            onEvicted(slotKey);
-            return;
-          }
-          if (Array.isArray(res?.rasters)) {
-            for (const item of res.rasters) {
-              const rec = records[item?.index];
-              const itemScale = Number(item?.scale) || scale;
-              if (rec && item?.bitmap) {
-                if (Math.abs(itemScale - rec.targetRasterScale) <= SCALE_TOLERANCE) {
-                  paintBitmap(rec, item.bitmap, itemScale);
-                } else if (rec.needsRaster || !rec.painted || Math.abs(rec.paintedScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
-                  pendingRasterPages.add(rec.index);
+          try {
+            if (!isCurrentFrame()) return;
+            if (res?.evicted) {
+              onEvicted(slotKey);
+              return;
+            }
+            if (Array.isArray(res?.rasters)) {
+              for (const item of res.rasters) {
+                const rec = records[item?.index];
+                const itemScale = Number(item?.scale) || scale;
+                if (rec && item?.bitmap) {
+                  if (Math.abs(itemScale - rec.targetRasterScale) <= SCALE_TOLERANCE) {
+                    paintBitmap(rec, item.bitmap, itemScale);
+                  } else if (rec.needsRaster || !rec.painted || Math.abs(rec.paintedScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
+                    pendingRasterPages.add(rec.index);
+                  }
                 }
               }
-              try { item?.bitmap?.close?.(); } catch {}
             }
+          } finally {
+            closeTexyonRasters(res?.rasters);
           }
         }
       }
@@ -445,17 +450,19 @@ export function createTexyonLivePreview({
     }
   }
 
-  function syncRecordList(targetCount, sizes = [], context = activeContext) {
+  function syncRecordList(targetCount, sizes = [], context = activeContext, { allowShrink = true } = {}) {
     if (!(targetCount > 0)) return [];
     const fallbackSize = sizes[0] || records[0]?.sizeBp || [419.53, 595.28];
-    while (records.length > targetCount) {
-      const removed = records.pop();
-      clearTextLayer(removed);
-      observer?.unobserve(removed.wrapper);
-      visibleSet.delete(removed.index);
-      onPageRelease(removed.number);
-      removed.canvas.width = removed.canvas.height = 0;
-      removed.wrapper.remove();
+    if (allowShrink) {
+      while (records.length > targetCount) {
+        const removed = records.pop();
+        clearTextLayer(removed);
+        observer?.unobserve(removed.wrapper);
+        visibleSet.delete(removed.index);
+        onPageRelease(removed.number);
+        removed.canvas.width = removed.canvas.height = 0;
+        removed.wrapper.remove();
+      }
     }
     const newlyAdded = [];
     for (let i = 0; i < targetCount; i++) {
@@ -478,7 +485,7 @@ export function createTexyonLivePreview({
     }
     for (const rec of newlyAdded) onPage(rec.view);
     for (const idx of [...visibleSet]) {
-      if (idx >= targetCount) visibleSet.delete(idx);
+      if (idx >= records.length) visibleSet.delete(idx);
     }
     syncSinglePageVisibility({ emit: true });
     return newlyAdded;
@@ -487,25 +494,24 @@ export function createTexyonLivePreview({
   function scheduleContinueTail() {
     clearTimeout(tailTimer);
     tailTimer = null;
-    if (destroyed || !mounted || !activeSlotKey) return;
+    if (destroyed || !mounted || !activeSlotKey || hydratedPdf) return;
     const rev = sessionRev;
     const fRev = frameRev;
+    const tRev = tailRev;
     const slotKey = activeSlotKey;
     const token = activeCompileToken;
-    const isCurrentFrame = () => !destroyed && mounted && rev === sessionRev && fRev === frameRev && activeSlotKey === slotKey && activeCompileToken === token;
+    const isCurrentTail = () => !destroyed && mounted && rev === sessionRev && fRev === frameRev && tRev === tailRev && !hydratedPdf && activeSlotKey === slotKey && activeCompileToken === token;
     tailTimer = setTimeout(async () => {
       tailTimer = null;
-      if (!isCurrentFrame()) return;
+      if (!isCurrentTail()) return;
+      let tailRasters = null;
       try {
         const res = await typesetter.continueTeXyoNTail(slotKey, {
-          isCurrent: isCurrentFrame,
+          isCurrent: isCurrentTail,
         });
-        if (!isCurrentFrame()) {
-          closeTexyonRasters(res?.result?.rasters);
-          return;
-        }
+        tailRasters = res?.result?.rasters || null;
+        if (!isCurrentTail()) return;
         if (res?.evicted) {
-          closeTexyonRasters(res?.result?.rasters);
           onEvicted(slotKey);
           return;
         }
@@ -514,14 +520,17 @@ export function createTexyonLivePreview({
         const tailCount = Number(tail.pageCount) || 0;
         const tailSizes = Array.isArray(tail.pageSizes) ? tail.pageSizes : [];
         if (tailCount > 0) {
-          syncRecordList(tailCount, tailSizes, activeContext);
-          onTailProgress({
-            slotKey,
-            compileToken: token,
-            pageCount: records.length,
-            pageSizes: records.map(rec => [...rec.sizeBp]),
-            tailPending: Boolean(tail.tailPending),
-          });
+          syncRecordList(tailCount, tailSizes, activeContext, { allowShrink: !tail.tailPending });
+          try {
+            onTailProgress({
+              slotKey,
+              compileToken: token,
+              pageCount: records.length,
+              pageSizes: records.map(rec => [...rec.sizeBp]),
+              tailPending: Boolean(tail.tailPending),
+            });
+          } catch {}
+          if (!isCurrentTail()) return;
         }
         const paintedTail = new Set();
         if (Array.isArray(tail.rasters)) {
@@ -531,7 +540,6 @@ export function createTexyonLivePreview({
             if (rec && item?.bitmap && (itemScale === 0 || Math.abs(itemScale - rec.targetRasterScale) <= SCALE_TOLERANCE)) {
               if (paintBitmap(rec, item.bitmap, itemScale || rec.targetRasterScale)) paintedTail.add(rec.index);
             }
-            try { item?.bitmap?.close?.(); } catch {}
           }
         }
         if (Array.isArray(tail.changed)) {
@@ -542,7 +550,9 @@ export function createTexyonLivePreview({
         }
         queueVisibleRasters();
         if (tail.tailPending) scheduleContinueTail();
-      } catch {}
+      } catch {} finally {
+        closeTexyonRasters(tailRasters);
+      }
     }, 24);
   }
 
@@ -593,6 +603,7 @@ export function createTexyonLivePreview({
           }
           return null;
         }
+        installPDFTextLayerSelectionGuard(record.textLayer);
         // If rescale() changed activeWidth/viewMode while layer.render() was awaiting, sync
         // the newly rendered layer and viewport to the latest geometry before publishing.
         const latestScale = computePageCssScale(natural.width, natural.height, activeWidth);
@@ -656,66 +667,90 @@ export function createTexyonLivePreview({
     const width = Math.max(1, Number(widthPx) || activeWidth || 600);
     const pageCount = Math.max(0, Number(preview.pageCount) || 0);
     if (!pageCount) return false;
-    if (opts.viewMode === 'single-page' || opts.viewMode === 'continuous-width') activeViewMode = opts.viewMode;
-    if (opts.viewportHeight !== undefined) activeViewportHeight = Math.max(0, Math.round(Number(opts.viewportHeight) || 0));
-    if (opts.zoom !== undefined) activeZoom = Math.max(0.25, Math.min(4, Number(opts.zoom) || 1));
 
     clearTimeout(tailTimer);
     tailTimer = null;
 
     const wasMounted = mounted && records.length > 0;
+    const nextViewMode = opts.viewMode === 'single-page' || opts.viewMode === 'continuous-width' ? opts.viewMode : activeViewMode;
+    const nextViewportHeight = opts.viewportHeight !== undefined ? Math.max(0, Math.round(Number(opts.viewportHeight) || 0)) : activeViewportHeight;
+    const nextZoom = opts.zoom !== undefined ? Math.max(0.25, Math.min(4, Number(opts.zoom) || 1)) : activeZoom;
+    const modeChanged = wasMounted && nextViewMode !== activeViewMode;
+    const widthChanged = wasMounted && Math.abs(width - activeWidth) >= 0.5;
+    const heightChanged = wasMounted && nextViewMode === 'single-page' && Math.abs(nextViewportHeight - activeViewportHeight) > 1;
+    const zoomChanged = wasMounted && nextViewMode === 'single-page' && Math.abs(nextZoom - activeZoom) > 1e-4;
+    const layoutChanged = modeChanged || widthChanged || heightChanged || zoomChanged;
+    const savedPage = wasMounted ? currentPage() : activeSinglePage;
+
     const prevSlotKey = activeSlotKey;
     const nextSlotKey = String(preview.slotKey || '');
     const slotChanged = wasMounted && prevSlotKey !== nextSlotKey;
     const sizes = Array.isArray(preview.pageSizes) ? preview.pageSizes : [];
-    const noVisualChange = wasMounted && !slotChanged && records.length === pageCount
+    const contentUnchanged = wasMounted && !slotChanged && records.length === pageCount
       && Array.isArray(preview.changed) && preview.changed.length === 0
       && (!Array.isArray(preview.removed) || preview.removed.length === 0)
       && (!Array.isArray(preview.rasters) || preview.rasters.length === 0)
-      && Math.abs(width - activeWidth) < 0.5
       && sizes.every((sz, idx) => !sz || !records[idx] || (Math.abs((Number(sz[0]) || 419.53) - records[idx].sizeBp[0]) <= 0.1 && Math.abs((Number(sz[1]) || 595.28) - records[idx].sizeBp[1]) <= 0.1));
-    const preserveHydration = Boolean(noVisualChange && hydratedPdf);
+    const preserveHydration = Boolean(contentUnchanged && hydratedPdf);
     if (!preserveHydration) disposeHydration();
 
+    activeViewMode = nextViewMode;
+    activeViewportHeight = nextViewportHeight;
+    activeZoom = nextZoom;
+    if (modeChanged && nextViewMode === 'single-page') activeSinglePage = savedPage;
     activeSlotKey = nextSlotKey;
     activeCompileToken = Number(preview.compileToken) || 0;
     frameRev++;
+    tailRev++;
     if (slotChanged) sessionRev++;
     activeWidth = width;
     activeContext = context;
     pendingRasterPages.clear();
 
     if (!wasMounted) {
-      container.replaceChildren();
       visibleSet.clear();
       mounted = true;
+      if (nextViewMode === 'single-page' && Number.isFinite(opts.initialPage)) {
+        activeSinglePage = Math.min(pageCount, Math.max(1, Math.floor(opts.initialPage)));
+      }
     }
 
     const fallbackSize = sizes[0] || records[0]?.sizeBp || [419.53, 595.28];
 
     // Shrink trailing pages cleanly, releasing hooks & observers.
-    while (records.length > pageCount) {
-      const removed = records.pop();
-      clearTextLayer(removed);
-      observer?.unobserve(removed.wrapper);
-      visibleSet.delete(removed.index);
-      onPageRelease(removed.number);
-      removed.canvas.width = removed.canvas.height = 0;
-      removed.wrapper.remove();
+    // Defer shrink during an in-progress partial pass (`tailPending`) so
+    // scrollHeight never transiently collapses before the full page count arrives.
+    if (!preview.tailPending || slotChanged) {
+      while (records.length > pageCount) {
+        const removed = records.pop();
+        clearTextLayer(removed);
+        observer?.unobserve(removed.wrapper);
+        visibleSet.delete(removed.index);
+        onPageRelease(removed.number);
+        removed.canvas.width = removed.canvas.height = 0;
+        removed.wrapper.remove();
+      }
+    } else if (records.length > pageCount) {
+      for (let i = pageCount; i < records.length; i++) {
+        records[i].needsRaster = true;
+      }
     }
 
     // Notify navigation/document listeners BEFORE registering new pages so
-    // pdfSync preserves existing persistent pages and drops stale highlights.
-    onDocument(context, { preservePages: wasMounted });
+    // pdfSync preserves existing persistent pages and highlighter preserves
+    // active overlays whenever hydration is retained.
+    onDocument(context, { preservePages: wasMounted, preserveHydration });
 
     // Update existing pages in place and append any newly added trailing pages.
     const newlyAdded = [];
+    const initialWrappers = !wasMounted ? [] : null;
     for (let i = 0; i < pageCount; i++) {
       const sizeBp = sizes[i] || fallbackSize;
       if (i < records.length) {
         const rec = records[i];
         const prevW = rec.sizeBp[0];
         const prevH = rec.sizeBp[1];
+        const prevCssScale = rec.cssScale;
         const prevScale = rec.targetRasterScale;
         rec.documentContext = context;
         rec.view.documentContext = context;
@@ -724,6 +759,8 @@ export function createTexyonLivePreview({
           rec.view.textDivs = [];
         }
         applyRecordGeometry(rec, sizeBp[0], sizeBp[1], width);
+        const sizeOrRasterChanged = Math.abs(prevW - rec.sizeBp[0]) > 0.1 || Math.abs(prevH - rec.sizeBp[1]) > 0.1 || Math.abs(prevScale - rec.targetRasterScale) > SCALE_TOLERANCE;
+        const cssScaleChanged = Math.abs(prevCssScale - rec.cssScale) > 1e-4;
         if (slotChanged) {
           rec.painted = false;
           rec.paintedScale = 0;
@@ -734,18 +771,25 @@ export function createTexyonLivePreview({
             rec.canvas.getContext('2d')?.clearRect(0, 0, rec.canvas.width, rec.canvas.height);
           }
           onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
-        } else if (Math.abs(prevW - rec.sizeBp[0]) > 0.1 || Math.abs(prevH - rec.sizeBp[1]) > 0.1 || Math.abs(prevScale - rec.targetRasterScale) > SCALE_TOLERANCE) {
-          rec.needsRaster = true;
+        } else if (sizeOrRasterChanged || cssScaleChanged) {
+          if (sizeOrRasterChanged) rec.needsRaster = true;
+          if (preserveHydration && rec.layer && typeof rec.layer.update === 'function') {
+            try { rec.layer.update({ viewport: rec.viewport }); } catch {}
+          }
           onPageViewportChange(rec.number, rec.viewport, rec.view, rec.hydrated);
         }
       } else {
         const rec = createRecord(i, sizeBp, width, context);
         records.push(rec);
-        container.append(rec.wrapper);
-        observer?.observe(rec.wrapper);
+        if (initialWrappers) initialWrappers.push(rec.wrapper);
+        else {
+          container.append(rec.wrapper);
+          observer?.observe(rec.wrapper);
+        }
         newlyAdded.push(rec);
       }
     }
+    if (initialWrappers) container.replaceChildren(...initialWrappers);
 
     ensureObservers();
     for (const rec of newlyAdded) onPage(rec.view);
@@ -774,10 +818,30 @@ export function createTexyonLivePreview({
 
     // Clamp stale visible indices after shrink and immediately raster any visible gaps.
     for (const idx of [...visibleSet]) {
-      if (idx >= pageCount) visibleSet.delete(idx);
+      if (idx >= records.length) visibleSet.delete(idx);
     }
-    syncSinglePageVisibility({ emit: true });
+    syncSinglePageVisibility({ emit: false });
+    if (modeChanged) {
+      if (nextViewMode === 'single-page') { scrollRoot.scrollTop = 0; scrollRoot.scrollLeft = 0; }
+      else { const rec = records[savedPage - 1]; rec?.wrapper.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'auto' }); }
+    } else if (!wasMounted && nextViewMode !== 'single-page') {
+      if (Number.isFinite(opts.initialScrollTop)) {
+        scrollRoot.scrollTop = Math.max(0, opts.initialScrollTop);
+        if (Number.isFinite(opts.initialScrollLeft)) scrollRoot.scrollLeft = Math.max(0, opts.initialScrollLeft);
+      } else if (Number.isFinite(opts.initialPage) && opts.initialPage > 1) {
+        const idx = Math.min(records.length, Math.max(1, Math.floor(opts.initialPage))) - 1;
+        const rec = records[idx];
+        if (rec) {
+          if (typeof rec.wrapper.scrollIntoView === 'function') rec.wrapper.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'auto' });
+          else if (Number.isFinite(rec.wrapper.offsetTop)) scrollRoot.scrollTop = Math.max(0, rec.wrapper.offsetTop);
+        }
+      }
+    }
+    const reportedPage = activeViewMode === 'single-page' ? activeSinglePage : currentPage();
+    lastReportedPage = reportedPage;
+    onPageChange(reportedPage, records.length);
     queueVisibleRasters();
+    if (preserveHydration && layoutChanged) queueVisibleHydration();
     if (preview.tailPending) scheduleContinueTail();
     return true;
   }
@@ -817,7 +881,27 @@ export function createTexyonLivePreview({
 
   async function hydratePDFBytes(pdfBytes, context) {
     if (destroyed || !mounted || !records.length || !pdfBytes) return false;
-    if (hydratedBytes === pdfBytes && hydratedPdf) return true;
+    const nextDocSource = String(context?.source ?? '');
+    const nextDocId = String(context?.noteId ?? '');
+    if (hydratedBytes === pdfBytes && hydratedPdf) {
+      activeContext = context;
+      for (const rec of records) {
+        rec.documentContext = context;
+        rec.view.documentContext = context;
+      }
+      if (hydratedDocSource !== nextDocSource || hydratedDocId !== nextDocId) {
+        const rev = hydrateRev;
+        const sRev = sessionRev;
+        hydratedDocSource = nextDocSource;
+        hydratedDocId = nextDocId;
+        await Promise.resolve(onHydratedDocument(context));
+        if (destroyed || !mounted || rev !== hydrateRev || sRev !== sessionRev) return false;
+        for (const rec of records) {
+          if (rec.hydrated) onPageHydrated(rec.view);
+        }
+      }
+      return true;
+    }
     disposeHydration();
     const rev = hydrateRev;
     const sRev = sessionRev;
@@ -830,7 +914,10 @@ export function createTexyonLivePreview({
       }
       hydratedPdf = pdf;
       hydratedBytes = pdfBytes;
+      hydratedDocSource = nextDocSource;
+      hydratedDocId = nextDocId;
       activeContext = context;
+      tailRev++;
       clearTimeout(tailTimer);
       tailTimer = null;
       if (Number.isInteger(pdf.numPages) && pdf.numPages > 0 && pdf.numPages !== records.length) {
@@ -937,6 +1024,7 @@ export function createTexyonLivePreview({
   function cancel() {
     sessionRev++;
     frameRev++;
+    tailRev++;
     activeRasterPump = null;
     clearTimeout(tailTimer);
     tailTimer = null;

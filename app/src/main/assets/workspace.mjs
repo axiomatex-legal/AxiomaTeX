@@ -9,7 +9,7 @@ import {createDrawingContextProvider} from './drawing-workspace.mjs';
 import {exportDrawing} from './drawing-export.mjs';
 import {resolveDrawingForAttachment,inspectImageHeader} from './image-workflow.mjs';
 import {createMarkdownImportUI,readBrowserMarkdownFiles} from './markdown-import.mjs';
-import {createNotePane} from './app.mjs';
+import {createNotePane,clearCompiledCaches} from './app.mjs';
 import {VaultStore,uid,toBase64,fromBase64} from './vault-store.mjs';
 import {GraphView,normalizeGraphPins} from './graph.mjs';
 import {createGraphBuilder,splitWikiReference,hasDocumentClass} from './core.mjs';
@@ -120,7 +120,7 @@ function refreshCommandUsage(){
   store.commandUsageIndex.seed(records);
 }
 let usageRefreshTimer;refreshCommandUsage();store.subscribe(()=>{clearTimeout(usageRefreshTimer);usageRefreshTimer=setTimeout(refreshCommandUsage,350);});
-const panes=[],host=$('workspace'),modeCache=new Map();let activePane=null,importTarget=null,toastTimer,orientation='horizontal',building=false,pendingVaultAction=null,deletionUndo=null,workspaceMode='notes';
+const panes=[],host=$('workspace'),modeCache=new Map();let activePane=null,importTarget=null,toastTimer,orientation='horizontal',building=false,reconcilingBeamer=false,pendingVaultAction=null,deletionUndo=null,workspaceMode='notes';
 const paneMotion=createPaneMotion();
 if(!document.querySelector('link[href="local-pdf-viewer.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='local-pdf-viewer.css';document.head.append(link);}
 if(!document.querySelector('link[href="local-image-viewer.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='local-image-viewer.css';document.head.append(link);}
@@ -312,8 +312,8 @@ const documentPaneType=note=>note?.kind==='beamer'?'beamer-editor':note?.kind===
 const isOrdinaryNote=note=>!['beamer','pdf','render'].includes(note.kind);
 function normalNote(){let note=store.current.notes.find(n=>n.id===store.current.activeId&&isOrdinaryNote(n))||store.current.notes.find(isOrdinaryNote);if(!note){if(store.current.notes.length>=10000){toast('This vault has 10,000 notes. Use another vault to create a new note.');return null;}note={id:uid(),title:'Untitled note',source:'',updatedAt:new Date().toISOString()};store.current.notes.push(note);}return note;}
 function renderNote(id){let note=store.current.notes.find(n=>n.kind==='render'&&n.id===(id||store.current.settings.renderActiveId))||store.current.notes.find(n=>n.kind==='render');if(!note){if(store.current.notes.length>=10000){toast('This vault has 10,000 notes. Use another vault to create a Render document.');return null;}let title='Untitled document',index=2;while(store.current.notes.some(n=>n.title.toLowerCase()===title.toLowerCase()))title='Untitled document '+index++;note=createNoteTransaction(store.current,title,{id:uid(),kind:'render',source:RENDER_TEMPLATE}).note;}return note;}
-function deckNote(id){return store.current.notes.find(n=>n.kind==='beamer'&&n.id===(id||store.current.settings.beamerActiveId))||store.current.notes.find(n=>n.kind==='beamer')||newBeamerNote(store);}
-function defaultLayout(){if(workspaceMode==='beamer'){const note=deckNote();return {orientation:'horizontal',panes:[{id:uid(),type:'beamer-editor',noteId:note.id,size:1.1,zoom:1},{id:uid(),type:'beamer-slides',noteId:note.id,size:1.2,zoom:1}]};}if(workspaceMode==='render'){const note=renderNote();return {orientation:'horizontal',panes:note?[{id:uid(),type:'render-editor',noteId:note.id,mode:'source',size:1.05,zoom:1},{id:uid(),type:'render-editor',noteId:note.id,mode:'pdf',size:1.15,zoom:1}]:[{id:uid(),type:'graph',size:1,zoom:1}]};}const note=normalNote();return {orientation:'horizontal',panes:[...(note?[{id:uid(),type:'note',noteId:note.id,size:1.35,zoom:1}]:[]),{id:uid(),type:'graph',size:1,zoom:1}]};}
+function deckNote(id){return store.current.notes.find(n=>n.kind==='beamer'&&n.id===(id||store.current.settings.beamerActiveId))||store.current.notes.find(n=>n.kind==='beamer')||newBeamerNote(store,'Untitled presentation',{onError:toast});}
+function defaultLayout(){if(workspaceMode==='beamer'){const note=deckNote();return {orientation:'horizontal',panes:note?[{id:uid(),type:'beamer-editor',noteId:note.id,size:1.1,zoom:1},{id:uid(),type:'beamer-slides',noteId:note.id,size:1.2,zoom:1}]:[{id:uid(),type:'graph',size:1,zoom:1}]};}if(workspaceMode==='render'){const note=renderNote();return {orientation:'horizontal',panes:note?[{id:uid(),type:'render-editor',noteId:note.id,mode:'source',size:1.05,zoom:1},{id:uid(),type:'render-editor',noteId:note.id,mode:'pdf',size:1.15,zoom:1}]:[{id:uid(),type:'graph',size:1,zoom:1}]};}const note=normalNote();return {orientation:'horizontal',panes:[...(note?[{id:uid(),type:'note',noteId:note.id,size:1.35,zoom:1}]:[]),{id:uid(),type:'graph',size:1,zoom:1}]};}
 function layoutState(){return {orientation,panes:panes.map(p=>({...p.state,noteId:['note','render-editor','beamer-editor','beamer-slides'].includes(p.state.type)?(p.controller?.getNoteId?.()||p.state.noteId):p.state.noteId,mode:p.controller?.getMode?.()||p.state.mode||'live'}))};}
 function saveLayout(){refreshSyncControls();if(building)return;store.current.settings[workspaceKey(workspaceMode)]=layoutState();store.current.settings.workspaceMode=workspaceMode;if(!store.save('workspace'))toast(store.error||'The workspace has unsaved changes. Export a backup before closing.');}
 function activate(pane){activePane=pane||null;for(const p of panes)p.element.classList.toggle('active-pane',p===pane);const id=pane?.controller?.getNoteId?.();if(id){store.current.activeId=id;refreshGraphs();}}
@@ -379,7 +379,7 @@ function syncSoloPDFPanes(){
     }
   }
 }
-function openNote(id,missingTitle){const note=store.current.notes.find(n=>n.id===id);if(note?.kind==='pdf'){openVaultPDF(id).catch(error=>toast(error.message));return;}if(note?.kind==='beamer'){selectDeck(note.id);return;}if(note?.kind==='render')return selectRender(note.id);if(workspaceMode!=='notes'&&!switchMode('notes'))return;let target=noteTarget('note');if(!target)target=addPane('note',id);if(!target)return;if(target.state.minimized&&!restorePane(target))return;activate(target);if(missingTitle)target.controller.showNew(missingTitle);else target.controller.openNote(id);saveLayout();return target;}
+function openNote(id,missingTitle){const note=store.current.notes.find(n=>n.id===id);if(note?.kind==='pdf')return openVaultPDF(id).catch(error=>{toast(error.message);return null;});if(note?.kind==='beamer'){selectDeck(note.id);return;}if(note?.kind==='render')return selectRender(note.id);if(workspaceMode!=='notes'&&!switchMode('notes'))return;let target=noteTarget('note');if(!target)target=addPane('note',id);if(!target)return;if(target.state.minimized&&!restorePane(target))return;activate(target);if(missingTitle)target.controller.showNew(missingTitle);else target.controller.openNote(id);saveLayout();return target;}
 function openAnnotationNote(id,origin){let pane=panes.find(p=>p.state.type==='note'&&p.controller?.getNoteId?.()===id);if(!pane)pane=addPane('note',id,undefined,origin?.state.id);if(!pane)return;if(pane.state.minimized&&!restorePane(pane))return;activate(pane);pane.element.scrollIntoView({block:'nearest',inline:'nearest'});saveLayout();}
 async function openVaultPDF(id,anchorId,origin){
   const token=store.info.token;
@@ -423,7 +423,56 @@ function followLink(origin,link){
   pane.element.scrollIntoView({block:'nearest',inline:'nearest'});
   saveLayout();
 }
+function reconcileBeamerPanes({allowCreateFallback=false}={}){
+  if(building||reconcilingBeamer)return false;
+  reconcilingBeamer=true;
+  try{
+    const liveBeamer=id=>Boolean(id)&&store.current.notes.some(n=>n.id===id&&n.kind==='beamer');
+    let changed=false;
+    if(store.current.settings.beamerActiveId&&!liveBeamer(store.current.settings.beamerActiveId)){
+      const nextActive=store.current.notes.find(n=>n.kind==='beamer');
+      if(nextActive)store.current.settings.beamerActiveId=nextActive.id;
+      else delete store.current.settings.beamerActiveId;
+      changed=true;
+    }
+    const orphaned=panes.filter(p=>(p.state.type==='beamer-editor'||p.state.type==='beamer-slides')&&!liveBeamer(p.state.noteId));
+    if(!orphaned.length)return changed;
+    const fallback=store.current.notes.find(n=>n.kind==='beamer')||(allowCreateFallback?deckNote():null);
+    if(fallback){
+      store.current.settings.beamerActiveId=fallback.id;
+      for(const pane of orphaned){
+        if(!panes.includes(pane))continue;
+        pane.state.noteId=fallback.id;
+        setType(pane,pane.state.type);
+      }
+    }else{
+      let hasVisibleGraph=panes.some(p=>p.state.type==='graph'&&!p.state.minimized);
+      if(!hasVisibleGraph){
+        const minGraph=panes.find(p=>p.state.type==='graph'&&p.state.minimized);
+        if(minGraph&&restorePane(minGraph))hasVisibleGraph=true;
+      }
+      let keptGraph=hasVisibleGraph;
+      for(const pane of orphaned){
+        if(!panes.includes(pane))continue;
+        if(!keptGraph&&!pane.state.minimized){
+          setType(pane,'graph');
+          keptGraph=true;
+        }else{
+          closePane(pane);
+        }
+      }
+      if(!keptGraph){
+        const firstRemaining=panes.find(p=>p.state.type==='graph');
+        if(firstRemaining&&firstRemaining.state.minimized)restorePane(firstRemaining);
+        else if(!panes.some(p=>!p.state.minimized))addPane('graph');
+      }
+    }
+    saveLayout();
+    return true;
+  }finally{reconcilingBeamer=false;}
+}
 function refreshGraphs(){
+  reconcileBeamerPanes({allowCreateFallback:false});
   const data=graphBuilder.update(store.current.notes),id=noteTarget()?.controller?.getNoteId?.()||store.current.activeId;
   for(const pane of panes){
     if(pane.drawingMath)refreshDrawingMath(pane);
@@ -444,7 +493,15 @@ function refreshGraphs(){
     if(!pane.graph)continue;
     if(pane.graphData!==data){pane.graph.setData(data,id);pane.graphData=data;}else pane.graph.setActiveId(id);
     const get=key=>pane.body.querySelector('[data-id="'+key+'"]');
-    get('graph-count').textContent=`${store.current.notes.filter(n=>n.kind!=='pdf').length} notes · ${store.current.notes.filter(n=>n.kind==='pdf').length} PDFs · ${data.edges.length} connections`;
+    const beamerCount=store.current.notes.filter(n=>n.kind==='beamer').length;
+    const renderCount=store.current.notes.filter(n=>n.kind==='render').length;
+    const pdfCount=store.current.notes.filter(n=>n.kind==='pdf').length;
+    const noteCount=store.current.notes.length-beamerCount-renderCount-pdfCount;
+    const countParts=[`${noteCount} notes`];
+    if(beamerCount)countParts.push(`${beamerCount} Beamer`);
+    if(renderCount)countParts.push(`${renderCount} Render`);
+    countParts.push(`${pdfCount} PDFs`,`${data.edges.length} connections`);
+    get('graph-count').textContent=countParts.join(' · ');
     const peers=new Set();for(const edge of data.edges){if(edge.source===id)peers.add(edge.target);if(edge.target===id)peers.add(edge.source);}
     get('connection-count').textContent=peers.size;get('connection-list').replaceChildren();
     for(const other of [...peers].slice(0,5)){const node=data.nodes.find(n=>n.id===other);if(node){const chip=button(node.title,node.missing?'Create linked note':'Open linked note',()=>openNote(other,node.missing?node.title:null));chip.addEventListener('pointerenter',()=>pane.graph?.setSpotlight(other));chip.addEventListener('pointerleave',()=>pane.graph?.clearSpotlight());get('connection-list').append(chip);}}
@@ -561,15 +618,22 @@ function setZoom(pane,value,{resetFit=false}={}){
   else pane.controller?.setZoom(n);
   saveLayout();
 }
+const paneTypeAriaLabel=t=>t==='note'?'Note pane':t==='render-editor'?'Render pane':t==='drawing'?'Figure studio pane':t==='beamer-editor'?'Slide editor pane':t==='beamer-slides'?'Slides pane':t==='local-image'?'Open Image pane':t==='local-pdf'?'Local PDF pane':'Graph pane';
+function updatePaneAriaLabel(pane){
+  const visibleIdx=panes.filter(p=>!p.state.minimized).indexOf(pane);
+  pane.element.setAttribute('aria-label',visibleIdx>=0?(visibleIdx+1)+' · '+paneTypeAriaLabel(pane.state.type):paneTypeAriaLabel(pane.state.type));
+}
 function destroyContents(pane,destroyOptions){clearTimeout(pane.drawingSaveTimer);pane.drawingSaveTimer=null;clearTimeout(pane.graphZoomSaveTimer);pane.graphZoomSaveTimer=null;pane.backlinks?.destroy();pane.backlinks=null;pane.controller?.destroy(destroyOptions);pane.drawingMath?.destroy();pane.drawingLinks?.dispose();pane.drawingMath=null;pane.drawingLinks=null;pane.drawingContextValues=null;pane.drawingLinkTitles=null;pane.graph?.destroy();pane.controller=null;pane.graph=null;pane.graphData=null;pane.noteSelect?.destroy?.();pane.noteSelect=null;pane.noteListSignature=null;pane.drawingSelect?.destroy?.();pane.drawingSelect=null;pane.body.replaceChildren();}
 function setType(pane,type){
   if(!['note','render-editor','graph','local-pdf','local-image','drawing','beamer-editor','beamer-slides'].includes(type))type='note';
   destroyContents(pane);
   if(type!=='local-pdf'){pane.pdfFile=null;pane.pdfOpenRequest=null;}
   if(type!=='local-image'){pane.imageFile=null;pane.imageOpenRequest=null;}
-  pane.state.type=type;pane.state.zoom=clampPaneZoom(type,pane.state.zoom);pane.typeSelect.value=type;pane.element.dataset.type=type;pane.zoomButton.textContent=Math.round(pane.state.zoom*100)+'%';
+  pane.state.type=type;pane.state.zoom=clampPaneZoom(type,pane.state.zoom);pane.typeSelect.value=type;pane.element.dataset.type=type;updatePaneAriaLabel(pane);pane.zoomButton.textContent=Math.round(pane.state.zoom*100)+'%';
   if(type==='beamer-editor'||type==='beamer-slides'){
-    const note=deckNote(pane.state.noteId);pane.state.noteId=note.id;store.current.settings.beamerActiveId=note.id;
+    const note=deckNote(pane.state.noteId);
+    if(!note){setType(pane,'graph');return;}
+    pane.state.noteId=note.id;store.current.settings.beamerActiveId=note.id;
     const select=createCraftSelect({
       className:'pane-note-select',
       ariaLabel:'Presentation in this pane',
@@ -712,14 +776,14 @@ function setType(pane,type){
     pane.graphBrowse=button('Browse','Click nodes to open notes',()=>{pane.state.graphDelete=false;updateGraphMode(pane);saveLayout();});
     pane.graphDelete=button('Delete notes','Click nodes to delete notes and unlink their references',()=>{pane.state.graphDelete=true;updateGraphMode(pane);saveLayout();});
     pane.graphHint=document.createElement('p');pane.graphHint.className='graph-mode-hint';pane.graphHint.setAttribute('role','status');modes.append(pane.graphBrowse,pane.graphDelete);help.append(modes,pane.graphHint);
-    const legend=document.createElement('div');legend.className='graph-kind-legend';legend.innerHTML='<span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg>Note</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L18 10 10 18 2 10Z"/></svg>Annotation Note</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2H12L16 6V18H5Z"/></svg>PDF</span>';help.append(legend);
+    const legend=document.createElement('div');legend.className='graph-kind-legend';legend.innerHTML='<span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg>Note</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L18 10 10 18 2 10Z"/></svg>Annotation Note</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2H13L17 6V18H4Z"/><path class="graph-legend-detail" d="M13 2.5V6H16.5 M7.5 10H13.5 M7.5 13.5H13.5"/></svg>PDF</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 4H18.5V16H1.5Z"/><path class="graph-legend-detail" d="M8 7.2L13.2 10 8 12.8Z"/></svg>Beamer</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5L17.4 5.75V14.25L10 18.5L2.6 14.25V5.75Z"/><path class="graph-legend-detail" d="M8.2 7.8L6 10 8.2 12.2 M11.8 7.8L14 10 11.8 12.2"/></svg>Render</span>';help.append(legend);
     get('zoom-in').onclick=()=>pane.graph?.zoomIn();get('zoom-out').onclick=()=>pane.graph?.zoomOut();get('fit-graph').onclick=()=>setZoom(pane,1,{resetFit:true});
     const rebalanceBtn=button('↻','Re-layout and unpin all nodes',()=>pane.graph?.rebalance());rebalanceBtn.dataset.id='rebalance-graph';rebalanceBtn.className='graph-rebalance-btn';
     pane.body.querySelector('.graph-controls > div')?.append(rebalanceBtn);
     get('new-note-button').onclick=()=>requestNewNote();
     get('fit-graph').textContent='Reset';
   }
-  if(['note','render-editor','beamer-editor'].includes(type))pane.backlinks=discovery.mountBacklinks(pane.body,()=>pane.controller?.getNoteId?.());
+  if(['note','render-editor','beamer-editor'].includes(type)){pane.backlinks=discovery.mountBacklinks(pane.body,()=>pane.controller?.getNoteId?.());research.syncBadges?.(pane.body);}
   pane.controller?.setVisible?.(panes.includes(pane)&&!pane.state.minimized&&!pane.element.hidden&&pane.element.isConnected);
   syncSoloPDFPanes();
   refreshGraphs();
@@ -735,13 +799,14 @@ function deleteGraphNote(id){
   if(!flushAll()){toast(store.error||'Save this vault before deleting a note.');return;}const before=structuredClone(store.current),token=store.info.token;
   const transaction=deleteNoteTransaction(store.current,id,{emptyId:uid()});if(!transaction)return;
   if(!store.save('graph-delete')){Object.assign(store.current,before);store.notify('delete-rollback');toast(store.error||'The note could not be deleted.');return;}
+  reconcileBeamerPanes({allowCreateFallback:false});
   deletionUndo={transaction,token};updateUndo();toast('Deleted “'+transaction.note.title+'”. Other notes are kept.');
 }
 function updateUndo(){
   undoBar.replaceChildren();undoBar.hidden=!deletionUndo;if(!deletionUndo)return;const text=document.createElement('span');text.textContent='Deleted '+deletionUndo.transaction.note.title;
   undoBar.append(text,button('Undo deletion','Restore the last deleted note and unchanged links',()=>{
-    if(!deletionUndo||deletionUndo.token!==store.info.token){deletionUndo=null;updateUndo();return;}if(!flushAll()){toast(store.error);return;}const before=structuredClone(store.current);
-    try{const result=undoNoteDeletion(store.current,deletionUndo.transaction);if(!store.save('graph-undo')){Object.assign(store.current,before);store.notify('delete-rollback');throw new Error(store.error||'The restoration could not be saved.');}deletionUndo=null;updateUndo();toast(result.skipped?'Note restored. '+result.skipped+' edited note(s) were kept as they are; their old links were not overwritten.':'Note and links restored.');}catch(error){toast(error.message);}
+    if(!deletionUndo||deletionUndo.token!==store.info.token){deletionUndo=null;updateUndo();return;}if(!flushAll()){toast(store.error);return;}const before=structuredClone(store.current),restoredNote=deletionUndo.transaction.note;
+    try{const result=undoNoteDeletion(store.current,deletionUndo.transaction);if(!store.save('graph-undo')){Object.assign(store.current,before);store.notify('delete-rollback');throw new Error(store.error||'The restoration could not be saved.');}deletionUndo=null;updateUndo();if(restoredNote?.kind==='beamer'&&workspaceMode==='beamer'&&!panes.some(p=>p.state.type.startsWith('beamer-')))selectDeck(restoredNote.id);toast(result.skipped?'Note restored. '+result.skipped+' edited note(s) were kept as they are; their old links were not overwritten.':'Note and links restored.');}catch(error){toast(error.message);}
   }),button('×','Dismiss the deletion undo',()=>{deletionUndo=null;updateUndo();}));
 }
 const newNoteDialog=document.createElement('dialog');newNoteDialog.className='workspace-new-note-dialog';newNoteDialog.setAttribute('aria-labelledby','workspace-new-note-heading');
@@ -809,17 +874,25 @@ newNoteForm.addEventListener('submit',async event=>{
       throw new Error(store.error||'The note could not be saved. Your existing notes are unchanged.');
     }
     if(!switchMode(documentMode(transaction.note)))throw new Error(store.error||'The note is saved, but its pane could not be opened.');
-    newNoteDialog.close();const opened=openNote(transaction.note.id);
+    newNoteDialog.close();
+    if(transaction.note.kind==='pdf'){
+      openVaultPDF(transaction.note.id).then(pane=>{if(pane)toast('Opened the existing PDF.');}).catch(error=>toast(error.message));
+      return;
+    }
+    const opened=openNote(transaction.note.id);
     if(transaction.note.kind==='render'){
+      let syncedRenderPdf=false;
       for(const peer of panes){
         if(peer.state.type==='render-editor'&&peer.controller?.getMode?.()==='pdf'){
           peer.state.noteId=transaction.note.id;
           peer.controller.openNote(transaction.note.id,{persistChange:false});
+          syncedRenderPdf=true;
         }
       }
+      if(syncedRenderPdf)saveLayout();
     }
     const target=noteTarget();if(target?.controller.getNoteId()===transaction.note.id){const editorMode=transaction.note.kind==='render'?'source':'live';target.controller.setMode(editorMode);target.body.querySelector('[data-id='+editorMode+'-editor]')?.focus();}
-    toast(transaction.note.kind==='beamer'?(transaction.existing?'Opened the existing presentation.':'Created presentation “'+transaction.note.title+'” in '+store.info.name+'.'):!opened?'Saved “'+transaction.note.title+'” in '+store.info.name+'. Close a pane, then use + Note pane to view it.':transaction.existing?'Opened the existing note.':'Created “'+transaction.note.title+'” in '+store.info.name+'.');
+    toast(transaction.note.kind==='beamer'?(transaction.existing?'Opened the existing presentation.':'Created presentation “'+transaction.note.title+'” in '+store.info.name+'.'):!opened?(transaction.existing?'“'+transaction.note.title+'” already exists in '+store.info.name+'. Close a pane, then use + Note pane to view it.':'Saved “'+transaction.note.title+'” in '+store.info.name+'. Close a pane, then use + Note pane to view it.'):transaction.existing?'Opened the existing note.':'Created “'+transaction.note.title+'” in '+store.info.name+'.');
   }catch(error){newNoteFailure(error.message);}finally{newNoteBusy=false;controls.forEach(control=>control.disabled=false);}
 });
 function paneName(pane){if(pane.state.type==='drawing'){const saved=(store.current.settings.drawings||[]).find(d=>d.id===pane.state.drawingId);return saved?.project?.name||pane.controller?.getProject?.()?.name||pane.state.drawingProject?.name||'Figure studio';}if(pane.state.type==='local-image')return pane.state.imageName||'Open Image';return pane.state.type.startsWith('beamer-')?(store.current.notes.find(note=>note.id===pane.state.noteId)?.title||'Presentation')+(pane.state.type==='beamer-slides'?' · Slides':' · Editor'):['note','render-editor'].includes(pane.state.type)?(store.current.notes.find(note=>note.id===pane.controller?.getNoteId?.())?.title||'Note'):pane.state.type==='graph'?'Concept maps':pane.state.pdfName||'Local PDF';}
@@ -835,10 +908,37 @@ async function openPDFFile(file,target,{prepared=false}={}){
   const pane=target||addPane('local-pdf');if(!pane)return null;const token=store.info.token,controller=pane.controller,request={};pane.pdfOpenRequest=request;
   const isCurrent=()=>token===store.info.token&&allPanes().includes(pane)&&pane.controller===controller&&pane.pdfOpenRequest===request;
   file={...file,bytes:validPDFBytes(file.bytes)};
-  if(!prepared&&!file.documentId){try{file=await pdfWorkspace.prepareOpen(file,{isCurrent});}catch(error){if(!/encrypted|password|unencrypted/i.test(error.message))throw error;toast('This protected PDF can be read. Save an unencrypted copy before annotating it.');}}
+  if(!prepared&&!file.documentId){
+    try{file=await pdfWorkspace.prepareOpen(file,{isCurrent});}
+    catch(error){
+      if(/encrypted|password|unencrypted/i.test(error.message)){
+        toast('This protected PDF can be read. Save an unencrypted copy before annotating it.');
+      }else if(/64 MiB/i.test(error.message)){
+        toast('This PDF is larger than 64 MiB and opened read-only. Use a PDF up to 64 MiB to save vault annotations.');
+      }else if(/5,000 pages/i.test(error.message)){
+        toast('This PDF has more than 5,000 pages and opened read-only. Vault annotations support up to 5,000 pages.');
+      }else throw error;
+    }
+  }
   if(!file||!isCurrent())return null;
+  if(pane.state.minimized&&!restorePane(pane))return null;
+  const prev={pdfFile:pane.pdfFile,pdfName:pane.state.pdfName,pdfDocumentId:pane.state.pdfDocumentId};
   pane.pdfFile=file;pane.state.pdfName=file.name;pane.state.pdfDocumentId=file.documentId||null;
-  if(pane.state.minimized&&!restorePane(pane))return null;await controller.open(file);if(!isCurrent())return null;activate(pane);saveLayout();return pane;
+  try{
+    const opened=await controller.open(file);
+    if(opened===false||!isCurrent()){
+      if(token===store.info.token&&allPanes().includes(pane)&&pane.controller===controller&&pane.pdfOpenRequest===request){
+        pane.pdfFile=prev.pdfFile;pane.state.pdfName=prev.pdfName;pane.state.pdfDocumentId=prev.pdfDocumentId;
+      }
+      return null;
+    }
+  }catch(error){
+    if(token===store.info.token&&allPanes().includes(pane)&&pane.controller===controller&&pane.pdfOpenRequest===request){
+      pane.pdfFile=prev.pdfFile;pane.state.pdfName=prev.pdfName;pane.state.pdfDocumentId=prev.pdfDocumentId;
+    }
+    throw error;
+  }
+  activate(pane);saveLayout();return pane;
 }
 async function chooseLocalImage(target){
   try{let result;if(window.Native?.chooseLocalImage)result=await window.Native.chooseLocalImage();else{const input=document.createElement('input');input.type='file';input.accept=['image/*', ...SUPPORTED_IMAGE_EXTENSIONS.map(ext=>'.'+ext)].join(',');const file=await new Promise(resolve=>{input.addEventListener('change',()=>resolve(input.files?.[0]||null),{once:true});input.addEventListener('cancel',()=>resolve(null),{once:true});input.click();});if(!file)return;if(file.size>128*1024*1024)throw new Error('Choose an image file smaller than 128 MiB.');result={ok:true,name:file.name,bytes:new Uint8Array(await file.arrayBuffer())};}
@@ -849,8 +949,24 @@ async function openImageFile(file,target){
   const pane=target||addPane('local-image');if(!pane)return null;const token=store.info.token,controller=pane.controller,request={};pane.imageOpenRequest=request;
   const isCurrent=()=>token===store.info.token&&allPanes().includes(pane)&&pane.controller===controller&&pane.imageOpenRequest===request;
   file={...file,bytes:validLocalImageBytes(file.bytes,file.name)};
+  if(pane.state.minimized&&!restorePane(pane))return null;
+  const prev={imageFile:pane.imageFile,imageName:pane.state.imageName};
   pane.imageFile=file;pane.state.imageName=file.name;
-  if(pane.state.minimized&&!restorePane(pane))return null;const ok=await controller.open(file);if(!ok||!isCurrent())return null;activate(pane);saveLayout();return pane;
+  try{
+    const ok=await controller.open(file);
+    if(!ok||!isCurrent()){
+      if(token===store.info.token&&allPanes().includes(pane)&&pane.controller===controller&&pane.imageOpenRequest===request){
+        pane.imageFile=prev.imageFile;pane.state.imageName=prev.imageName;
+      }
+      return null;
+    }
+  }catch(error){
+    if(token===store.info.token&&allPanes().includes(pane)&&pane.controller===controller&&pane.imageOpenRequest===request){
+      pane.imageFile=prev.imageFile;pane.state.imageName=prev.imageName;
+    }
+    throw error;
+  }
+  activate(pane);saveLayout();return pane;
 }
 function installPaneDrag(handle,pane){
   handle.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)){event.preventDefault();movePane(pane,['ArrowLeft','ArrowUp'].includes(event.key)?-1:1);handle.focus();}});
@@ -866,7 +982,6 @@ function installPaneDrag(handle,pane){
     handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);handle.addEventListener('lostpointercapture',finish);
   });
 }
-const paneTypeAriaLabel=t=>t==='note'?'Note pane':t==='render-editor'?'Render pane':t==='drawing'?'Figure studio pane':t==='beamer-editor'?'Slide editor pane':t==='beamer-slides'?'Slides pane':t==='local-image'?'Open Image pane':t==='local-pdf'?'Local PDF pane':'Graph pane';
 const MAX_TOTAL_PANES=12,MAX_ACTIVE_PANES=5;
 const MAX_TOTAL_PANES_MESSAGE='Twelve panes are open (including minimized panes). Close a pane to open another. Your notes stay saved.';
 const MAX_ACTIVE_PANES_WARNING='Warning: Having more than 5 open window panes at the same time makes it harder to read all of them. Minimize or close a pane first.';
@@ -900,6 +1015,16 @@ function addPane(type='note',noteId,state,afterId,{pdfFile=null,imageFile=null}=
   const zoom=document.createElement('div');zoom.className='pane-zoom';zoom.setAttribute('role','group');zoom.setAttribute('aria-label','Pane zoom');zoom.append(zoomOut,pane.zoomButton,zoomIn);
   const options=document.createElement('details');options.className='pane-options';const summary=document.createElement('summary');summary.textContent='⋮';summary.setAttribute('aria-label','Pane actions');options.append(summary);
   const menu=document.createElement('div');menu.append(button('Duplicate pane','Open this view in another pane',()=>{options.open=false;addPane(pane.state.type,pane.controller?.getNoteId?.(),{...pane.state,id:uid(),minimized:false},pane.state.id,{pdfFile:pane.state.type==='local-pdf'?pane.pdfFile:null,imageFile:pane.state.type==='local-image'?pane.imageFile:null});}),button('Zoom in','Zoom this view in',()=>{stepZoom(pane,1);options.open=false;}),button('Zoom out','Zoom this view out',()=>{stepZoom(pane,-1);options.open=false;}),button('Move left / up','Move pane earlier',()=>{movePane(pane,-1);options.open=false;}),button('Move right / down','Move pane later',()=>{movePane(pane,1);options.open=false;}),button('Close pane','Close this pane; notes stay saved',()=>closePane(pane)));options.append(menu);
+  options.addEventListener('toggle',()=>{
+    if(!options.open){options.classList.remove('opens-up');return;}
+    for(const other of host.querySelectorAll('.pane-options[open],.beamer-frame-actions[open]'))if(other!==options)other.open=false;
+    options.classList.remove('opens-up');
+    const rect=menu.getBoundingClientRect();
+    if(rect.bottom>window.innerHeight-12)options.classList.add('opens-up');
+  });
+  options.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&options.open){event.preventDefault();event.stopPropagation();options.open=false;summary.focus();}
+  });
   const handle=button('⠿','Drag pane to reorder; arrow keys move it one position',()=>{});handle.className='pane-drag-handle';handle.setAttribute('aria-grabbed','false');installPaneDrag(handle,pane);const minimize=button('−','Minimize this pane',()=>minimizePane(pane));minimize.className='pane-minimize';minimize.title='Minimize this pane to bottom tray';minimize.innerHTML='<svg class="pane-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 2.5v6.5m-2.7-2.4L8 9.3l2.7-2.7" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.5" y="11.8" width="11" height="2" rx="1" fill="currentColor"/></svg>';const close=button('×','Close this pane; notes stay saved',()=>closePane(pane));close.className='pane-close';
   bar.append(handle,select.element,pane.noteSlot,zoom,minimize,close,options);pane.body=document.createElement('div');pane.body.className='pane-body';el.append(bar,pane.body);el.hidden=pane.state.minimized;
   el.addEventListener('pointerdown',()=>activate(pane));el.addEventListener('focusin',()=>{if(activePane!==pane)activate(pane);});
@@ -912,10 +1037,20 @@ function addPane(type='note',noteId,state,afterId,{pdfFile=null,imageFile=null}=
 }
 function closePane(pane){if(!panes.includes(pane))return;closeAllCraftSelects();const views=capturePaneViews(),motion=paneMotion.capture(panes.map(item=>item.element));paneMotion.depart(pane.element);destroyContents(pane);pane.typeSelect?.destroy?.();pane.pdfFile=null;pane.imageFile=null;panes.splice(panes.indexOf(pane),1);pane.element.remove();if(activePane===pane)activePane=panes.find(item=>!item.state.minimized)||null;rebuildDividers(views,motion);activate(activePane);saveLayout();}
 function movePane(pane,delta){if(!moveVisiblePane(panes,pane,delta))return false;rebuildDividers();saveLayout();return true;}
+function paneResizeMinimum(pane){
+  const prop=orientation==='horizontal'?'minWidth':'minHeight';
+  const raw=typeof getComputedStyle==='function'&&pane?.element?parseFloat(getComputedStyle(pane.element)[prop]):NaN;
+  if(Number.isFinite(raw)&&raw>0)return raw;
+  if(orientation==='horizontal'){
+    if(window.innerWidth>1180&&window.innerWidth<=1440)return 240;
+    return window.innerWidth<=1280?220:280;
+  }
+  return window.innerHeight<=860?200:260;
+}
 function resizePair(first,second,delta,startFirst,startSecond){
-  const total=startFirst+startSecond,minimum=orientation==='horizontal'?(window.innerWidth<=1280?220:280):(window.innerHeight<=820?190:260);
-  if(total<minimum*2)return;
-  const pixels=Math.max(minimum,Math.min(total-minimum,startFirst+delta));
+  const total=startFirst+startSecond,minFirst=paneResizeMinimum(first),minSecond=paneResizeMinimum(second);
+  if(total<minFirst+minSecond)return;
+  const pixels=Math.max(minFirst,Math.min(total-minSecond,startFirst+delta));
   const weight=Number(first.element.style.flexGrow)+Number(second.element.style.flexGrow);
   first.state.size=weight*pixels/total;second.state.size=weight-first.state.size;
   first.element.style.flexGrow=first.state.size;second.element.style.flexGrow=second.state.size;
@@ -951,7 +1086,8 @@ function installSyncControls(divider){
           const selection=from.controller.getSourceSelection?.();if(!selection){toast('Select text in the editor first.');return;}
           await to.controller.highlightSourceSelection?.(selection);
         }else{
-          const selection=from.controller.getPDFSelection?.();if(!selection)return;
+          const selection=await from.controller.getPDFSelection?.();if(!selection)return;
+          if(!panes.includes(to)||to.state.minimized||to.controller?.getSyncIdentity?.()?.role!=='editor')return;
           if(to.controller.showSourceSelection?.(selection))activate(to);
         }
       }catch(error){toast(error.message||'This selection could not be located.');}
@@ -1140,7 +1276,8 @@ async function changeVault(action,{discard=false}={}){
     // after the new folder becomes current in the native process.
     closeAllCraftSelects();
     building=true;for(const pane of allPanes()){destroyContents(pane,{save:false});pane.typeSelect?.destroy?.();pane.typeSelect=null;pane.pdfFile=null;pane.imageFile=null;pane.element.remove();}modeCache.clear();panes.length=0;cachedNotesRef=null;cachedNotesLen=-1;building=false;
-    research.close();historyUI.close();store.replace(result);calloutSettings.refresh();setDrawingImageScope(store.info.token);clearDrawingClipboard();graphBuilder.clear();deletionUndo=null;updateUndo();appearance.refresh();workspaceMode=['notes','beamer','render'].includes(store.current.settings.workspaceMode)?store.current.settings.workspaceMode:'notes';updateModeControls();restoreLayout(store.current.settings[workspaceKey(workspaceMode)]);$('vault-button').textContent=store.info.name+' ▾';closeWorkspaceModals();toast(result.deleted?'Vault deleted. Recovery copy: '+result.backupPath:result.created?'Created vault “'+store.info.name+'”.':'Opened '+store.info.name+'.');return true;
+    const previousToken=store.info.token;
+    research.close();historyUI.close();store.replace(result);calloutSettings.refresh();clearCompiledCaches(previousToken);setDrawingImageScope(store.info.token);clearDrawingClipboard();graphBuilder.clear();deletionUndo=null;updateUndo();appearance.refresh();workspaceMode=['notes','beamer','render'].includes(store.current.settings.workspaceMode)?store.current.settings.workspaceMode:'notes';updateModeControls();restoreLayout(store.current.settings[workspaceKey(workspaceMode)]);$('vault-button').textContent=store.info.name+' ▾';closeWorkspaceModals();toast(result.deleted?'Vault deleted. Recovery copy: '+result.backupPath:result.created?'Created vault “'+store.info.name+'”.':'Opened '+store.info.name+'.');return true;
   }catch(error){
     if(!$('vault-modal').hidden&&window.Native?.listVaults){
       try{const latest=await window.Native.listVaults();if(!$('vault-modal').hidden){listedVaults=latest.recent||[];renderVaultList();}}catch{}
@@ -1186,7 +1323,7 @@ document.addEventListener('keydown',event=>{
   else if(event.shiftKey&&active===first){event.preventDefault();last.focus();}
   else if(!event.shiftKey&&active===last){event.preventDefault();first.focus();}
 });
-$('add-note-pane').onclick=()=>addPane(workspaceMode==='beamer'?'beamer-editor':workspaceMode==='render'?'render-editor':'note',workspaceMode==='beamer'?deckNote().id:workspaceMode==='render'?renderNote()?.id:undefined);
+$('add-note-pane').onclick=()=>{if(workspaceMode==='beamer'){const deck=deckNote();if(!deck)return;addPane('beamer-editor',deck.id);return;}addPane(workspaceMode==='render'?'render-editor':'note',workspaceMode==='render'?renderNote()?.id:undefined);};
 function openConceptMapsPane(){
   const existing=panes.find(p=>p.state.type==='graph');
   if(existing){
@@ -1198,11 +1335,12 @@ function openConceptMapsPane(){
     if(created)created.element.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 }
-$('restore-graph').onclick=()=>{const type=workspaceMode==='beamer'?'beamer-slides':workspaceMode==='render'?'render-editor':'graph';const pane=panes.find(p=>p.state.type===type&&(workspaceMode!=='render'||p.controller?.getMode()==='pdf'));if(pane){if(pane.state.minimized&&!restorePane(pane))return;activate(pane);pane.element.scrollIntoView({block:'nearest',inline:'nearest'});}else{const currentRenderId=workspaceMode==='render'?(noteTarget()?.controller?.getNoteId?.()||renderNote()?.id):undefined;const currentRenderDoc=currentRenderId?store.current.notes.find(n=>n.id===currentRenderId):null;const targetNoteId=workspaceMode==='beamer'?deckNote().id:workspaceMode==='render'?(resolveRenderRootNote(store,currentRenderDoc)?.id||currentRenderId):undefined;addPane(type,targetNoteId,workspaceMode==='render'?{mode:'pdf'}:undefined);}};
+$('restore-graph').onclick=()=>{const type=workspaceMode==='beamer'?'beamer-slides':workspaceMode==='render'?'render-editor':'graph';const pane=panes.find(p=>p.state.type===type&&(workspaceMode!=='render'||p.controller?.getMode()==='pdf'));if(pane){if(pane.state.minimized&&!restorePane(pane))return;activate(pane);pane.element.scrollIntoView({block:'nearest',inline:'nearest'});}else{const currentRenderId=workspaceMode==='render'?(noteTarget()?.controller?.getNoteId?.()||renderNote()?.id):undefined;const currentRenderDoc=currentRenderId?store.current.notes.find(n=>n.id===currentRenderId):null;const targetNoteId=workspaceMode==='beamer'?deckNote()?.id:workspaceMode==='render'?(resolveRenderRootNote(store,currentRenderDoc)?.id||currentRenderId):undefined;if(workspaceMode==='beamer'&&!targetNoteId)return;addPane(type,targetNoteId,workspaceMode==='render'?{mode:'pdf'}:undefined);}};
 const conceptMapsButton=button('Concept maps','Open or focus Concept maps pane',openConceptMapsPane);conceptMapsButton.id='open-concept-maps';conceptMapsButton.className='button';$('restore-graph').after(conceptMapsButton);
 function positionLayoutMenu(){const menu=$('layout-menu');if(!menu||menu.hidden)return;const anchor=$('layout-button')?.getBoundingClientRect?.()||topbarEl?.getBoundingClientRect?.(),topbarRect=topbarEl?.getBoundingClientRect?.(),bottom=Math.max(anchor?.bottom||0,topbarRect?.bottom||0);if(bottom>0)menu.style.setProperty('--workspace-menu-top',Math.round(bottom+6)+'px');else menu.style.removeProperty('--workspace-menu-top');}
+window.addEventListener('resize',positionLayoutMenu);
 $('layout-button').onclick=()=>{$('layout-menu').hidden=!$('layout-menu').hidden;if(!$('layout-menu').hidden)positionLayoutMenu();if(focusMode&&$('layout-menu').hidden)scheduleHideFocusTopbar();};
-document.addEventListener('pointerdown',event=>{const menu=$('layout-menu');if(!menu.hidden&&!menu.contains(event.target)&&!$('layout-button')?.contains(event.target)){menu.hidden=true;if(focusMode)scheduleHideFocusTopbar();}});
+document.addEventListener('pointerdown',event=>{const menu=$('layout-menu');if(!menu.hidden&&!menu.contains(event.target)&&!$('layout-button')?.contains(event.target)){menu.hidden=true;if(focusMode)scheduleHideFocusTopbar();}for(const openMenu of host.querySelectorAll('.pane-options[open]'))if(!openMenu.contains(event.target))openMenu.open=false;});
 for(const [id,value] of [['layout-horizontal','horizontal'],['layout-vertical','vertical']])$(id).onclick=()=>{orientation=value;rebuildDividers();closeWorkspaceModals();saveLayout();};
 $('add-graph-pane').onclick=()=>{addPane('graph');closeWorkspaceModals();};
 $('reset-workspace').onclick=()=>{restoreLayout(defaultLayout());closeWorkspaceModals();};
@@ -1244,7 +1382,7 @@ const modeSwitch=document.createElement('nav');modeSwitch.className='workspace-m
 const notesMode=button('Note Taking','Switch to Note Taking mode',()=>switchMode('notes'));notesMode.id='workspace-mode-notes';
 const beamerMode=button('Beamer','Switch to Beamer presentation mode',()=>switchMode('beamer'));beamerMode.id='workspace-mode-beamer';
 const renderMode=button('Render','Switch to traditional LaTeX Render mode',()=>switchMode('render'));renderMode.id='workspace-mode-render';modeSwitch.append(notesMode,beamerMode,renderMode);document.querySelector('.brand').after(modeSwitch);
-const newDeckButton=button('+ New presentation','Create a new Beamer presentation in this vault',()=>{closeWorkspaceModals();if(!flushAll())return;const note=newBeamerNote(store);selectDeck(note.id);});newDeckButton.id='new-beamer-deck';$('layout-menu').append(newDeckButton);
+const newDeckButton=button('+ New presentation','Create a new Beamer presentation in this vault',()=>{closeWorkspaceModals();if(!flushAll())return;const note=newBeamerNote(store,'Untitled presentation',{onError:toast});if(note)selectDeck(note.id);});newDeckButton.id='new-beamer-deck';$('layout-menu').append(newDeckButton);
 host.addEventListener('axiom-new-presentation',event=>{event.preventDefault();requestNewNote('',{kind:'beamer'});});
 host.addEventListener('axiom-open-live-pdf-pane',event=>{
   event.preventDefault();
@@ -1308,6 +1446,7 @@ function switchMode(mode){
   const saved=modeCache.get(mode);modeCache.delete(mode);
   if(saved){panes.push(...saved.panes);orientation=saved.orientation;for(const pane of panes){pane.element.classList.add('workspace-pane');pane.element.classList.remove('workspace-cached-pane');pane.element.hidden=!!pane.state.minimized;pane.element.inert=false;pane.graph?.setVisible(!pane.state.minimized);delete pane.element.dataset.suspended;}
     if(mode==='render'){for(const pane of panes){if(pane.state.type==='render-editor'){const curId=pane.controller?.getNoteId?.();if(!store.current.notes.some(n=>n.id===curId&&n.kind==='render')){const fallback=renderNote();if(fallback){pane.state.noteId=fallback.id;pane.controller?.openNote?.(fallback.id,{persistChange:false});}}}}}
+    if(mode==='beamer')reconcileBeamerPanes({allowCreateFallback:true});
     rebuildDividers(saved.views);for(const pane of panes)pane.controller?.setVisible?.(!pane.state.minimized);activate(saved.activePane&&!saved.activePane.state.minimized?saved.activePane:panes.find(pane=>!pane.state.minimized));saveLayout();
   }else restoreLayout(store.current.settings[workspaceKey(mode)]);
   closeWorkspaceModals();return true;

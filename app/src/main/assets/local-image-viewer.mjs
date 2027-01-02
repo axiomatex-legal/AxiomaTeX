@@ -91,18 +91,45 @@ function looksLikeXbm(bytes) {
   return /#define\s+\w+_width\s+\d+/i.test(head) && /#define\s+\w+_height\s+\d+/i.test(head);
 }
 
-function looksLikeTga(bytes) {
-  if (bytes.length < 18) return false;
+function validateTgaHeader(bytes) {
+  if (bytes.length < 18) return {ok: false, error: 'TGA file is truncated.'};
+  const idLength = bytes[0];
   const colorMapType = bytes[1];
   const imageType = bytes[2];
+  const cmLength = bytes[5] | (bytes[6] << 8);
+  const cmBits = bytes[7];
   const width = bytes[12] | (bytes[13] << 8);
   const height = bytes[14] | (bytes[15] << 8);
-  const depth = bytes[16];
-  return colorMapType <= 1
-    && [1, 2, 3, 9, 10, 11].includes(imageType)
-    && width > 0 && width <= MAX_DIMENSION
-    && height > 0 && height <= MAX_DIMENSION
-    && [8, 15, 16, 24, 32].includes(depth);
+  const pixelDepth = bytes[16];
+  if (colorMapType > 1) return {ok: false, error: 'Unsupported TGA color map type.'};
+  if (![1, 2, 3, 9, 10, 11].includes(imageType)) return {ok: false, error: 'Unsupported TGA image type.'};
+  if (width < 1 || height < 1 || width > MAX_DIMENSION || height > MAX_DIMENSION || width * height > MAX_PIXELS) {
+    return {ok: false, error: `Image dimensions (${width} × ${height}) exceed the safe viewer limit.`};
+  }
+  if (imageType === 1 || imageType === 9) {
+    if (colorMapType !== 1) return {ok: false, error: 'Color-mapped TGA is missing a color map.'};
+    if (![8, 16].includes(pixelDepth)) return {ok: false, error: 'Unsupported TGA color-mapped pixel depth.'};
+    if (cmLength > 0 && ![15, 16, 24, 32].includes(cmBits)) return {ok: false, error: 'Unsupported TGA color map entry size.'};
+  } else if (imageType === 3 || imageType === 11) {
+    if (![8, 16].includes(pixelDepth)) return {ok: false, error: 'Unsupported TGA grayscale pixel depth.'};
+    if (colorMapType === 1 && cmLength > 0 && ![8, 15, 16, 24, 32].includes(cmBits)) {
+      return {ok: false, error: 'Unsupported TGA color map entry size.'};
+    }
+  } else {
+    if (![15, 16, 24, 32].includes(pixelDepth)) return {ok: false, error: 'Unsupported TGA truecolor pixel depth.'};
+    if (colorMapType === 1 && cmLength > 0 && ![8, 15, 16, 24, 32].includes(cmBits)) {
+      return {ok: false, error: 'Unsupported TGA color map entry size.'};
+    }
+  }
+  const cmEntryBytes = colorMapType === 1 ? Math.ceil(cmBits / 8) : 0;
+  if (18 + idLength + cmLength * cmEntryBytes > bytes.length) {
+    return {ok: false, error: 'TGA file is truncated.'};
+  }
+  return {ok: true};
+}
+
+function looksLikeTga(bytes) {
+  return validateTgaHeader(bytes).ok;
 }
 
 export function detectLocalImageFormat(value, name = '') {
@@ -158,12 +185,17 @@ export function detectLocalImageFormat(value, name = '') {
   if (looksLikeXbm(bytes)) {
     return EXTENSION_FORMATS.xbm;
   }
-  if (ext === 'dib' && bytes.length >= 40) {
-    const headerSize = (bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24)) >>> 0;
-    if ([12, 40, 52, 56, 108, 124].includes(headerSize)) return EXTENSION_FORMATS.dib;
+  if (ext === 'dib') {
+    if (bytes.length >= 12) {
+      const headerSize = (bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24)) >>> 0;
+      if ([12, 40, 52, 56, 108, 124].includes(headerSize) && bytes.length >= headerSize) {
+        return EXTENSION_FORMATS.dib;
+      }
+    }
+    return null;
   }
-  if (ext === 'tga' && looksLikeTga(bytes)) {
-    return EXTENSION_FORMATS.tga;
+  if (ext === 'tga') {
+    return looksLikeTga(bytes) ? EXTENSION_FORMATS.tga : null;
   }
   if (ext && Object.hasOwn(EXTENSION_FORMATS, ext)) {
     return EXTENSION_FORMATS[ext];
@@ -190,6 +222,23 @@ function assertDimensions(width, height) {
   if (width > MAX_DIMENSION || height > MAX_DIMENSION || width * height > MAX_PIXELS) {
     throw new Error(`Image dimensions (${width} × ${height}) exceed the safe viewer limit.`);
   }
+}
+
+function normalizeSvgDimensions(width, height) {
+  const w = Number(width), h = Number(height);
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
+    throw new Error('Invalid image dimensions.');
+  }
+  const scale = Math.min(1, MAX_DIMENSION / w, MAX_DIMENSION / h, Math.sqrt(MAX_PIXELS / (w * h)));
+  let nw = scale < 1 ? Math.floor(w * scale) : Math.round(w);
+  let nh = scale < 1 ? Math.floor(h * scale) : Math.round(h);
+  if (nw > MAX_DIMENSION) nw = MAX_DIMENSION;
+  if (nh > MAX_DIMENSION) nh = MAX_DIMENSION;
+  while (nw * nh > MAX_PIXELS && (nw > 1 || nh > 1)) {
+    if (nw >= nh) nw--; else nh--;
+  }
+  assertDimensions(nw, nh);
+  return {width: nw, height: nh};
 }
 
 function sniffBasicDimensions(bytes, format) {
@@ -527,13 +576,18 @@ export function decodeBaselineTiffToRGBA(value) {
     throw new Error(`Unsupported TIFF compression (${compression}). Supported: Uncompressed, LZW, PackBits.`);
   }
   const photometric = num(262, 1);
-  const bitsList = tags.get(258) || [1];
-  const bitsPerSample = bitsList[0] || 8;
-  if (![1, 2, 4, 8, 16].includes(bitsPerSample)) {
-    throw new Error(`Unsupported TIFF bit depth (${bitsPerSample}).`);
+  const rawBits = tags.get(258);
+  const bitsList = rawBits && rawBits.length ? rawBits : [1];
+  const bitsPerSample = bitsList[0];
+  if (![1, 2, 4, 8, 16].includes(bitsPerSample) || bitsList.some(b => b !== bitsPerSample)) {
+    throw new Error(`Unsupported TIFF bit depth (${bitsList.join(',')}).`);
   }
   const samplesPerPixel = num(277, photometric === 2 ? 3 : photometric === 5 ? 4 : 1);
-  if (!Number.isInteger(samplesPerPixel) || samplesPerPixel < 1 || samplesPerPixel > 8) {
+  if (
+    !Number.isInteger(samplesPerPixel) || samplesPerPixel < 1 || samplesPerPixel > 8 ||
+    (photometric === 2 && samplesPerPixel < 3) ||
+    (photometric === 5 && samplesPerPixel < 4)
+  ) {
     throw new Error(`Unsupported TIFF channel count (${samplesPerPixel}).`);
   }
   const planar = num(284, 1);
@@ -541,6 +595,9 @@ export function decodeBaselineTiffToRGBA(value) {
     throw new Error('Planar TIFF channels are not supported; save with interleaved channels.');
   }
   const predictor = num(317, 1);
+  if (![1, 2].includes(predictor) || (predictor === 2 && bitsPerSample < 8)) {
+    throw new Error(`Unsupported TIFF predictor (${predictor}).`);
+  }
   const colorMap = tags.get(320) || null;
   const rgba = new Uint8ClampedArray(width * height * 4);
   let totalDecodedBytes = 0;
@@ -577,21 +634,23 @@ export function decodeBaselineTiffToRGBA(value) {
     return raw;
   };
 
-  const readSample = (rowBytes, sampleIndex) => {
+  const readRawSample = (rowBytes, sampleIndex) => {
     if (bitsPerSample === 8) return rowBytes[sampleIndex] ?? 0;
     if (bitsPerSample === 16) {
       const p = sampleIndex * 2;
-      const v = little
+      return little
         ? ((rowBytes[p] ?? 0) | ((rowBytes[p + 1] ?? 0) << 8))
         : (((rowBytes[p] ?? 0) << 8) | (rowBytes[p + 1] ?? 0));
-      return v >> 8;
     }
     const bitOffset = sampleIndex * bitsPerSample;
     const byteIndex = bitOffset >> 3;
     const shift = 8 - bitsPerSample - (bitOffset & 7);
     const mask = (1 << bitsPerSample) - 1;
-    const rawVal = ((rowBytes[byteIndex] ?? 0) >> shift) & mask;
-    return rawVal;
+    return ((rowBytes[byteIndex] ?? 0) >> shift) & mask;
+  };
+  const readSample = (rowBytes, sampleIndex) => {
+    const rawVal = readRawSample(rowBytes, sampleIndex);
+    return bitsPerSample === 16 ? (rawVal >> 8) : rawVal;
   };
 
   const maxSample = bitsPerSample === 16 ? 255 : (1 << bitsPerSample) - 1;
@@ -615,7 +674,7 @@ export function decodeBaselineTiffToRGBA(value) {
         b = scaleSample(readSample(rowBytes, base + 2));
         if (samplesPerPixel >= 4) a = scaleSample(readSample(rowBytes, base + 3));
       } else if (photometric === 3 && colorMap) {
-        const idx = readSample(rowBytes, base);
+        const idx = readRawSample(rowBytes, base);
         const mapSize = 1 << bitsPerSample;
         r = (colorMap[idx] ?? 0) >> 8;
         g = (colorMap[idx + mapSize] ?? 0) >> 8;
@@ -813,10 +872,11 @@ export function decodeTgaToRGBA(value) {
   const pixelDepth = bytes[16];
   const descriptor = bytes[17];
   assertDimensions(width, height);
-  if (![1, 2, 3, 9, 10, 11].includes(imageType)) throw new Error('Unsupported TGA image type.');
+  const headerCheck = validateTgaHeader(bytes);
+  if (!headerCheck.ok) throw new Error(headerCheck.error);
 
   let pos = 18 + idLength;
-  const cmEntryBytes = Math.ceil(cmBits / 8);
+  const cmEntryBytes = colorMapType === 1 ? Math.ceil(cmBits / 8) : 0;
   const colorMapOffset = pos;
   if (colorMapType === 1) pos += cmLength * cmEntryBytes;
 
@@ -933,14 +993,28 @@ export function decodeXbmToRGBA(value) {
 function parseSvgIntrinsicSize(bytes) {
   const head = new TextDecoder('utf-8', {fatal: false}).decode(bytes.subarray(0, Math.min(bytes.length, 8192)));
   const svgTag = head.match(/<svg\b[^>]*>/i)?.[0] || '';
-  const viewBox = svgTag.match(/\bviewBox\s*=\s*["']\s*[-+.\d]+\s+[-+.\d]+\s+([+.\d]+)\s+([+.\d]+)/i);
-  const wAttr = svgTag.match(/\bwidth\s*=\s*["']\s*([+.\d]+)\s*(?:px)?\s*["']/i);
-  const hAttr = svgTag.match(/\bheight\s*=\s*["']\s*([+.\d]+)\s*(?:px)?\s*["']/i);
-  const w = Number(wAttr?.[1] || viewBox?.[1] || 0);
-  const h = Number(hAttr?.[1] || viewBox?.[2] || 0);
+  const viewBox = svgTag.match(/(?<![\w:-])viewBox\s*=\s*["']\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?[\s,]+[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?[\s,]+\+?((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)[\s,]+\+?((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)/i);
+  const wAttr = svgTag.match(/(?<![\w:-])width\s*=\s*["']\s*\+?((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(?:px)?\s*["']/i);
+  const hAttr = svgTag.match(/(?<![\w:-])height\s*=\s*["']\s*\+?((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(?:px)?\s*["']/i);
+  const rawW = wAttr ? Number(wAttr[1]) : NaN;
+  const rawH = hAttr ? Number(hAttr[1]) : NaN;
+  const vbW = viewBox ? Number(viewBox[1]) : NaN;
+  const vbH = viewBox ? Number(viewBox[2]) : NaN;
+  if ((wAttr && !Number.isFinite(rawW)) || (hAttr && !Number.isFinite(rawH)) || (viewBox && (!Number.isFinite(vbW) || !Number.isFinite(vbH)))) {
+    return {width: Infinity, height: Infinity};
+  }
+  const hasVb = vbW > 0 && vbH > 0;
+  let w = rawW > 0 ? rawW : 0;
+  let h = rawH > 0 ? rawH : 0;
+  if (w > 0 && !h && hasVb) h = w * (vbH / vbW);
+  else if (h > 0 && !w && hasVb) w = h * (vbW / vbH);
+  else {
+    if (!w && hasVb) w = vbW;
+    if (!h && hasVb) h = vbH;
+  }
   return {
-    width: w > 0 ? Math.round(w) : 640,
-    height: h > 0 ? Math.round(h) : 480,
+    width: w > 0 ? w : 640,
+    height: h > 0 ? h : 480,
   };
 }
 
@@ -1106,6 +1180,14 @@ export function createLocalImageViewer({
   function closeImage() {
     generation++;
     revokeObjectUrl();
+    if (mediaNode) {
+      const tag = String(mediaNode.tagName || mediaNode.nodeName || '').toUpperCase();
+      if (tag === 'CANVAS') {
+        try { mediaNode.width = 0; mediaNode.height = 0; } catch {}
+      } else if (tag === 'IMG') {
+        try { mediaNode.removeAttribute?.('src'); } catch {}
+      }
+    }
     mediaNode = null;
     frameNode = null;
     naturalWidth = 0;
@@ -1130,7 +1212,8 @@ export function createLocalImageViewer({
       message('Images open in their own pane.');
       return;
     }
-    const pct = Math.round(scale * 100);
+    const rawPct = scale * 100;
+    const pct = rawPct >= 1 ? Math.round(rawPct) : Math.max(0.1, Number(rawPct.toFixed(1)));
     const rotPart = rotation ? ` · ${rotation}°` : '';
     const flipPart = flipX && flipY ? ' · Flipped H+V' : flipX ? ' · Flipped H' : flipY ? ' · Flipped V' : '';
     message(`${imageName} · ${imageFormat} · ${naturalWidth} × ${naturalHeight} px · ${pct}%${rotPart}${flipPart} · ${formatByteSize(byteLength)} · Original file stays unchanged`);
@@ -1150,7 +1233,8 @@ export function createLocalImageViewer({
     if (fitMode === 'fit') {
       baseScale = Math.min(1, availW / orientedW, availH / orientedH);
     }
-    const scale = Math.max(0.02, Math.min(32, baseScale * zoomFactor));
+    const minScale = fitMode === 'fit' ? Math.max(1e-4, Math.min(0.02, baseScale * 0.6)) : 0.02;
+    const scale = Math.max(minScale, Math.min(32, baseScale * zoomFactor));
     const drawW = Math.max(1, Math.round(naturalWidth * scale));
     const drawH = Math.max(1, Math.round(naturalHeight * scale));
     const boxW = swapped ? drawH : drawW;
@@ -1279,14 +1363,18 @@ export function createLocalImageViewer({
       if (destroyed || token !== generation) return null;
       throw new Error(`Could not determine dimensions of ${info.label} image.`);
     }
-    if (info.format !== 'svg') {
-      try {
+    try {
+      if (info.format === 'svg') {
+        const bounded = normalizeSvgDimensions(w, h);
+        w = bounded.width;
+        h = bounded.height;
+      } else {
         assertDimensions(w, h);
-      } catch (err) {
-        releaseOwnMedia();
-        if (destroyed || token !== generation) return null;
-        throw err;
       }
+    } catch (err) {
+      releaseOwnMedia();
+      if (destroyed || token !== generation) return null;
+      throw err;
     }
     return {node: img, width: w, height: h};
   }

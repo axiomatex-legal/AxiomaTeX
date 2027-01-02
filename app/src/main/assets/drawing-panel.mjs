@@ -36,7 +36,7 @@ import {
 import { DRAWING_TEMPLATES } from './drawing-physics-shapes.mjs';
 import { buildMathPlotItems, createPlotterDialog } from './drawing-plotter.mjs';
 import { exportDrawingTikZ } from './drawing-tikz-export.mjs';
-import { createDrawingLayer, updateDrawingLayer, reorderDrawingLayer, deleteDrawingLayer, duplicateDrawingLayer, drawingSelectionIds, moveDrawingSelection, groupDrawingSelection, ungroupDrawingSelection } from './drawing-layers.mjs';
+import { createDrawingLayer, updateDrawingLayer, reorderDrawingLayer, deleteDrawingLayer, duplicateDrawingLayer, mergeDrawingLayerDown, mergeVisibleDrawingLayers, drawingSelectionIds, moveDrawingSelection, groupDrawingSelection, ungroupDrawingSelection } from './drawing-layers.mjs';
 import { createDrawingSnapIndex, snapDrawingPoint, snapDrawingTranslation } from './drawing-snapping.mjs';
 import { mathLabelBounds } from './drawing-math-model.mjs';
 import { createToolbarPopover, positionFloatingPanel } from './toolbar-hover-menus.mjs';
@@ -287,7 +287,6 @@ export function createDrawingPanel({
   let filled = false;
   let hatch = 'none';
   let thickness = 2;
-  let opacity = 1;
   let brushType = 'pen';
   let smoothPen = true;
   let lineStyle = 'solid';
@@ -409,11 +408,14 @@ export function createDrawingPanel({
           <div class="dp-layers-popover">
             <div class="dp-layer-list" data-dp="layer-list" aria-label="Drawing layers"></div>
             <label class="dp-layer-name">Layer name <input type="text" data-dp="layer-name" maxlength="100"></label>
+            <label class="dp-layer-opacity">Layer opacity <input type="range" data-dp="layer-opacity" min="5" max="100" value="100" aria-label="Active layer opacity"><output data-dp="layer-opacity-label">100%</output></label>
             <div class="dp-layer-actions">
               <button type="button" data-dp="layer-add">New layer</button>
               <button type="button" data-dp="layer-copy">Duplicate</button>
               <button type="button" data-dp="layer-up" title="Move layer forward">↑</button>
               <button type="button" data-dp="layer-down" title="Move layer backward">↓</button>
+              <button type="button" data-dp="layer-merge-down" title="Merge active layer into the layer below it">Merge down</button>
+              <button type="button" data-dp="layer-merge-visible" title="Merge all visible layers into one">Merge visible</button>
               <button type="button" data-dp="layer-delete">Delete layer</button>
             </div>
           </div>
@@ -441,7 +443,7 @@ export function createDrawingPanel({
       <label class="dp-check" data-dp="smooth-wrap" title="Smooth hand-drawn strokes"><input type="checkbox" data-dp="smooth-pen" checked>Smooth</label>
       <label class="dp-prop" data-dp="line-wrap" title="Line dash style"><select data-dp="line-style" aria-label="Line dash style">${DRAWING_LINE_STYLES.map(s => `<option value="${s}">${lineStyleLabels[s] || s}</option>`).join('')}</select></label>
       <label class="dp-thickness" data-dp="size-wrap">Size <input type="range" data-dp="thickness" min="1" max="50" step="0.5" value="${thickness}" aria-label="Stroke thickness"><output data-dp="thickness-label">${thickness}</output></label>
-      <label class="dp-thickness" data-dp="opacity-wrap">α <input type="range" data-dp="opacity" min="5" max="100" value="100" aria-label="Stroke opacity"><output data-dp="opacity-label">100%</output></label>
+      <label class="dp-thickness dp-layer-alpha" data-dp="opacity-wrap" title="Active layer opacity (applies to the whole active layer)">Layer α <input type="range" data-dp="opacity" min="5" max="100" value="100" aria-label="Layer opacity"><output data-dp="opacity-label">100%</output></label>
       <div class="dp-prop-group" data-dp="arrows-wrap" hidden>
         <select data-dp="arrow-start" title="Start arrowhead" aria-label="Start arrowhead">${DRAWING_ARROW_STYLES.map(a => `<option value="${a}">Start: ${arrowStyleLabels[a]}</option>`).join('')}</select>
         <select data-dp="arrow-end" title="End arrowhead" aria-label="End arrowhead">${DRAWING_ARROW_STYLES.map(a => `<option value="${a}"${a === 'stealth' ? ' selected' : ''}>End: ${arrowStyleLabels[a]}</option>`).join('')}</select>
@@ -618,6 +620,9 @@ export function createDrawingPanel({
   // Offline 2D Math Function Plotter dialog (created via doc.createElement, never in innerHTML!)
   let plotter = null;
   function openPlotter() {
+    if (disposed || busy) return;
+    finishGesture();
+    clearSpacePan();
     closeAllFlyouts();
     if (!plotter) {
       plotter = createPlotterDialog({
@@ -635,7 +640,7 @@ export function createDrawingPanel({
           renderDrawing(pctx, previewProj);
         },
         onInsert(cfg) {
-          if (!ensureEditableLayer()) return false;
+          if (disposed || busy || !ensureEditableLayer()) return false;
           const padX = Math.max(54, Math.round(project.width * 0.14));
           const padY = Math.max(44, Math.round(project.height * 0.14));
           const plotBox = {
@@ -653,6 +658,7 @@ export function createDrawingPanel({
             idFactory: p => makeId(p),
           });
           if (!plotItems.length) return false;
+          finishPolylineDraftBeforeSwitch();
           if (commit({ ...project, activeLayerId, items: [...project.items, ...plotItems] }, { message: `Inserted 2D plot (${plotItems.length} editable objects). Ungroup to edit individual curves or ticks.` })) {
             tool = 'select';
             selectIds(plotItems.map(i => i.id), plotItems[0].id);
@@ -698,9 +704,24 @@ export function createDrawingPanel({
     card.style.top = '';
     card.style.bottom = '';
     card.style.right = '';
+    card.style.maxWidth = '';
     const inTopHalf = Number.isFinite(canvasY) ? canvasY < project.height * 0.48 : false;
     card.classList.toggle('dp-dock-bottom', inTopHalf);
     card.classList.toggle('dp-dock-top', !inTopHalf);
+  }
+  function clampFloatingCard(card) {
+    if (!card || card.hidden || !card.style.left || !card.style.top) return;
+    if (typeof card.getBoundingClientRect !== 'function') return;
+    const work = panel.querySelector('.dp-workarea');
+    if (typeof work?.getBoundingClientRect !== 'function') return;
+    const workRect = work.getBoundingClientRect(), cardRect = card.getBoundingClientRect();
+    if (!workRect.width || !workRect.height) return;
+    const maxLeft = Math.max(4, workRect.width - cardRect.width - 4);
+    const maxTop = Math.max(4, workRect.height - cardRect.height - 4);
+    const curLeft = parseFloat(card.style.left);
+    const curTop = parseFloat(card.style.top);
+    if (Number.isFinite(curLeft)) card.style.left = `${Math.round(Math.max(4, Math.min(maxLeft, curLeft)))}px`;
+    if (Number.isFinite(curTop)) card.style.top = `${Math.round(Math.max(4, Math.min(maxTop, curTop)))}px`;
   }
   function makeCardDraggable(card, handle) {
     if (!card || !handle) return;
@@ -713,21 +734,28 @@ export function createDrawingPanel({
       if (typeof work?.getBoundingClientRect !== 'function') return;
       event.preventDefault();
       stopDrag?.();
+      const startPointerId = event.pointerId;
       const workRect = work.getBoundingClientRect(), cardRect = card.getBoundingClientRect();
       const startX = event.clientX, startY = event.clientY;
-      const origLeft = cardRect.left - workRect.left, origTop = cardRect.top - workRect.top;
+      const maxLeft = Math.max(4, workRect.width - cardRect.width - 4);
+      const maxTop = Math.max(4, workRect.height - cardRect.height - 4);
+      const origLeft = Math.max(4, Math.min(maxLeft, cardRect.left - workRect.left));
+      const origTop = Math.max(4, Math.min(maxTop, cardRect.top - workRect.top));
       card.classList.remove('dp-dock-bottom', 'dp-dock-top');
       card.style.bottom = 'auto';
       card.style.right = 'auto';
+      card.style.maxWidth = 'calc(100% - 8px)';
       card.style.left = `${Math.round(origLeft)}px`;
       card.style.top = `${Math.round(origTop)}px`;
       const onMove = e => {
-        const nl = Math.max(4, Math.min(workRect.width - cardRect.width - 4, origLeft + (e.clientX - startX)));
-        const nt = Math.max(4, Math.min(workRect.height - cardRect.height - 4, origTop + (e.clientY - startY)));
+        if (startPointerId !== undefined && e.pointerId !== undefined && e.pointerId !== startPointerId) return;
+        const nl = Math.max(4, Math.min(maxLeft, origLeft + (e.clientX - startX)));
+        const nt = Math.max(4, Math.min(maxTop, origTop + (e.clientY - startY)));
         card.style.left = `${Math.round(nl)}px`;
         card.style.top = `${Math.round(nt)}px`;
       };
-      const onEnd = () => {
+      const onEnd = e => {
+        if (e && (e.type === 'pointerup' || e.type === 'pointercancel') && startPointerId !== undefined && e.pointerId !== undefined && e.pointerId !== startPointerId) return;
         win?.removeEventListener?.('pointermove', onMove);
         win?.removeEventListener?.('pointerup', onEnd);
         win?.removeEventListener?.('pointercancel', onEnd);
@@ -856,8 +884,6 @@ export function createDrawingPanel({
       else if (item.fill && item.fill !== 'none') { fillOpacity = 1; $('fill-opacity').value = '1'; }
       hatch = item.hatch || 'none'; $('hatch').value = hatch;
       if (Number.isFinite(item.thickness) && item.type !== 'image') { thickness = item.thickness; $('thickness').value = String(thickness); }
-      opacity = Number.isFinite(item.opacity) ? item.opacity : 1;
-      $('opacity').value = String(Math.round(opacity * 100));
       if (item.type === 'pen') {
         brushType = item.brushType || 'pen'; $('brush-type').value = brushType;
         smoothPen = Boolean(item.smooth); $('smooth-pen').checked = smoothPen;
@@ -891,16 +917,47 @@ export function createDrawingPanel({
     }
   }
 
+  const restOverlayCursor = () => (panGesture ? 'grabbing' : spacePanActive ? 'grab' : tool === 'select' ? 'default' : tool === 'text' || tool === 'math' ? 'text' : tool === 'eyedropper' ? 'copy' : 'crosshair');
+
+  const customSelectOptions = new WeakMap();
   function syncSelectValue(sel, value, label) {
     if (!sel) return;
-    let opt = Array.from(sel.options || []).find(o => o.value === value);
-    if (!opt) { opt = doc.createElement('option'); opt.value = value; opt.textContent = label || value; sel.append(opt); }
+    const opts = Array.from(sel.options || []);
+    const builtin = opts.find(o => (!o.parentNode || o.parentNode === sel) && !o.dataset?.dpCustom && o.value === value);
+    let customOpt = customSelectOptions.get(sel) || opts.find(o => o.dataset?.dpCustom);
+    if (builtin) {
+      if (customOpt && customOpt.parentNode === sel) customOpt.remove?.();
+      sel.value = value;
+      return;
+    }
+    if (!customOpt) {
+      customOpt = doc.createElement('option');
+      if (customOpt.dataset) customOpt.dataset.dpCustom = 'true';
+      else customOpt.setAttribute?.('data-dp-custom', 'true');
+      customSelectOptions.set(sel, customOpt);
+    }
+    customOpt.value = value;
+    customOpt.textContent = label || value;
+    if (customOpt.parentNode !== sel) sel.append(customOpt);
     sel.value = value;
   }
 
   function pruneSelection() {
     const ids = new Set(project.items.filter(item => selection.has(item.id) && editable(item) && selectable(item)).map(item => item.id));
     selectIds(ids, selected, { isolate: isolatedSelection });
+  }
+
+  function activeLayerOpacity() {
+    const cur = activeLayer();
+    return cur?.opacity != null && Number.isFinite(Number(cur.opacity)) ? Math.max(0.05, Math.min(1, Number(cur.opacity))) : 1;
+  }
+
+  function syncLayerOpacityControls(val = activeLayerOpacity()) {
+    const pct = Math.round(Math.max(0.05, Math.min(1, Number(val) || 1)) * 100);
+    if ($('opacity')) $('opacity').value = String(pct);
+    if ($('opacity-label')) $('opacity-label').value = `${pct}%`;
+    if ($('layer-opacity')) $('layer-opacity').value = String(pct);
+    if ($('layer-opacity-label')) $('layer-opacity-label').value = `${pct}%`;
   }
 
   function renderLayers() {
@@ -910,17 +967,20 @@ export function createDrawingPanel({
     const fragment = doc.createDocumentFragment();
     for (const layer of [...project.layers].reverse()) {
       const row = doc.createElement('div'); row.className = 'dp-layer-row'; row.classList.toggle('dp-layer-active', layer.id === activeLayerId);
-      const choose = doc.createElement('button'); choose.type = 'button'; choose.dataset.layerAction = 'select'; choose.dataset.layerId = layer.id; choose.className = 'dp-layer-title'; choose.textContent = layer.name; choose.setAttribute('aria-pressed', String(layer.id === activeLayerId)); choose.title = `Draw on ${layer.name}`;
+      const pct = layer.opacity != null && layer.opacity < 0.999 ? Math.round(layer.opacity * 100) : 100;
+      const choose = doc.createElement('button'); choose.type = 'button'; choose.dataset.layerAction = 'select'; choose.dataset.layerId = layer.id; choose.className = 'dp-layer-title'; choose.textContent = pct < 100 ? `${layer.name} · ${pct}%` : layer.name; choose.setAttribute('aria-pressed', String(layer.id === activeLayerId)); choose.title = pct < 100 ? `Draw on ${layer.name} (${pct}% opacity)` : `Draw on ${layer.name}`;
       const visible = doc.createElement('button'); visible.type = 'button'; visible.dataset.layerAction = 'visible'; visible.dataset.layerId = layer.id; visible.textContent = layer.visible ? 'Visible' : 'Hidden'; visible.setAttribute('aria-label', `${layer.visible ? 'Hide' : 'Show'} ${layer.name}`); visible.setAttribute('aria-pressed', String(layer.visible));
       const locked = doc.createElement('button'); locked.type = 'button'; locked.dataset.layerAction = 'locked'; locked.dataset.layerId = layer.id; locked.textContent = layer.locked ? 'Locked' : 'Unlocked'; locked.setAttribute('aria-label', `${layer.locked ? 'Unlock' : 'Lock'} ${layer.name}`); locked.setAttribute('aria-pressed', String(layer.locked));
       row.append(choose, visible, locked); fragment.append(row);
     }
     $('layer-list').replaceChildren(fragment);
     $('layer-name').value = activeLayer().name;
+    syncLayerOpacityControls();
     const moveFragment = doc.createDocumentFragment(), placeholder = doc.createElement('option');
     placeholder.value = ''; placeholder.textContent = 'Move…'; moveFragment.append(placeholder);
     for (const layer of project.layers) { const option = doc.createElement('option'); option.value = layer.id; option.textContent = layer.name; option.disabled = layer.locked; moveFragment.append(option); }
     $('move-layer').replaceChildren(moveFragment);
+    $('move-layer').value = '';
   }
 
   function updateMathInspector(force = false) {
@@ -954,8 +1014,10 @@ export function createDrawingPanel({
     $('math-note').textContent = linked ? (linkedState?.status === 'missing' ? `${mathDraft.noteTitle || 'Linked note'} · unavailable` : linkedState?.title || mathDraft.noteTitle || 'Linked note') : 'No linked note';
     $('math-note').classList.toggle('dp-unresolved', linkedState?.status === 'missing');
     $('math-unlink').hidden = !linked;
+    $('math-unlink').disabled = busy;
     $('math-open').hidden = !linked;
     $('math-open').disabled = busy || typeof openNote !== 'function';
+    for (const chipBtn of panel.querySelectorAll('[data-dp-chip]')) chipBtn.disabled = busy;
     const originContext = item?.context || defaultMathContext;
     const contextState = mathDraft?.context?.noteId && linkState?.({ noteId: mathDraft.context.noteId, noteTitle: 'Origin note' });
     $('math-context').textContent = mathDraft?.context?.noteId ? `${contextState?.title || 'Origin note'}${contextState?.status === 'missing' ? ' · unavailable' : ''}${mathDraft.context.frameId ? ' · slide' : ''}` : 'Default math';
@@ -966,6 +1028,29 @@ export function createDrawingPanel({
     if (state?.status === 'error' || state?.status === 'stale') $('math-status').textContent = state.error?.message || String(state.error || 'This label needs a valid preview before exporting.');
     else if (state?.status === 'pending') $('math-status').textContent = state.stale ? 'Updating formula…' : 'Rendering formula…';
     else if (!mathRenderer) $('math-status').textContent = 'Math rendering is unavailable in this pane.';
+  }
+
+  function syncMathDraftNonFormProps(item) {
+    if (!item || item.type !== 'math') return;
+    if ($('math-wrap').hidden || inspectedId !== item.id || !mathDraft) {
+      updateMathInspector(true);
+      return;
+    }
+    const measured = measuredItem(item);
+    mathDraft.x = measured.x;
+    mathDraft.y = measured.y;
+    mathDraft.width = measured.width;
+    mathDraft.height = measured.height;
+    mathDraft.baseline = measured.baseline;
+    if (measured.thickness !== undefined) mathDraft.thickness = measured.thickness;
+    if (measured.rotation !== undefined) mathDraft.rotation = measured.rotation;
+    else delete mathDraft.rotation;
+    if (measured.opacity !== undefined) mathDraft.opacity = measured.opacity;
+    else delete mathDraft.opacity;
+    if (measured.layerId !== undefined) mathDraft.layerId = measured.layerId;
+    if (measured.groupId !== undefined) mathDraft.groupId = measured.groupId;
+    else delete mathDraft.groupId;
+    dockFloatingCard($('math-wrap'), measured.y);
   }
 
   function scheduleAutoPreview(delay = 320) {
@@ -1053,7 +1138,7 @@ export function createDrawingPanel({
     $('smooth-wrap').hidden = !isPen;
     $('line-wrap').hidden = isEraser || isFillOnly || isMathOrText || activeType === 'image' || activeType === 'select' || activeType === 'rect-select' || activeType === 'lasso-select';
     $('size-wrap').hidden = isFillOnly || isMathOrText || activeType === 'image' || (activeType === 'select' && !hasSel) || activeType === 'rect-select' || activeType === 'lasso-select';
-    $('opacity-wrap').hidden = isEraser || isFillOnly || (activeType === 'select' && !hasSel) || activeType === 'rect-select' || activeType === 'lasso-select';
+    $('opacity-wrap').hidden = false;
     $('arrows-wrap').hidden = !isArrowable;
     $('fill-wrap').hidden = !isFillable;
     $('sides-wrap').hidden = !['polygon', 'star'].includes(activeType);
@@ -1063,7 +1148,7 @@ export function createDrawingPanel({
     $('hidden-edges-wrap').hidden = !DRAWING_3D_SOLID_TYPES.includes(activeType);
 
     $('thickness-label').value = String(thickness);
-    $('opacity-label').value = `${Math.round(opacity * 100)}%`;
+    syncLayerOpacityControls();
     $('brush-type').value = brushType;
     $('smooth-pen').checked = smoothPen;
     $('line-style').value = lineStyle;
@@ -1089,19 +1174,45 @@ export function createDrawingPanel({
     $('height').value = project.height;
     $('transparent').checked = project.background === 'transparent';
     $('stage').classList.toggle('dp-white', project.background === 'white');
-    overlay.style.cursor = panGesture ? 'grabbing' : spacePanActive ? 'grab' : tool === 'select' ? 'default' : tool === 'text' || tool === 'math' ? 'text' : tool === 'eyedropper' ? 'copy' : 'crosshair';
+    overlay.style.cursor = restOverlayCursor();
     $('layers-summary').textContent = `Layers (${project.layers.length})`;
     $('group').disabled = busy || selection.size < 2;
     $('ungroup').disabled = busy || !selectedItems().some(row => row.groupId);
-    const layerIndex = project.layers.findIndex(layer => layer.id === activeLayerId), layerLocked = Boolean(activeLayer().locked);
+    $('move-layer').disabled = busy || !hasSel;
+    const layerIndex = project.layers.findIndex(layer => layer.id === activeLayerId), currentLayer = activeLayer(), layerLocked = Boolean(currentLayer.locked);
+    const belowLayer = layerIndex > 0 ? project.layers[layerIndex - 1] : null;
+    const visibleLayers = project.layers.filter(layer => layer.visible !== false);
+    const canMergeDown = Boolean(belowLayer && !layerLocked && !belowLayer.locked && currentLayer.visible !== false && belowLayer.visible !== false);
+    const canMergeVisible = visibleLayers.length >= 2 && !visibleLayers.some(layer => layer.locked);
     $('layer-up').disabled = busy || layerIndex === project.layers.length - 1;
     $('layer-down').disabled = busy || layerIndex === 0;
+    $('layer-merge-down').disabled = busy || !canMergeDown;
+    $('layer-merge-down').title = !belowLayer
+      ? 'The bottom layer cannot be merged down'
+      : (layerLocked || belowLayer.locked)
+        ? 'Unlock both layers before merging them'
+        : (!currentLayer.visible || !belowLayer.visible)
+          ? 'Show both layers before merging them'
+          : `Merge "${currentLayer.name}" down into "${belowLayer.name}"`;
+    $('layer-merge-visible').disabled = busy || !canMergeVisible;
+    $('layer-merge-visible').title = visibleLayers.length < 2
+      ? 'Keep at least two visible layers to merge visible layers'
+      : visibleLayers.some(layer => layer.locked)
+        ? 'Unlock all visible layers before merging them'
+        : `Merge ${visibleLayers.length} visible layers into one`;
     $('layer-delete').disabled = busy || project.layers.length === 1 || layerLocked;
     $('layer-delete').title = layerLocked ? 'Unlock this layer before deleting it' : 'Delete active layer';
     $('layer-add').disabled = busy || project.layers.length >= DRAWING_LIMITS.layers;
     $('layer-copy').disabled = busy || project.layers.length >= DRAWING_LIMITS.layers;
     $('export-format').disabled = busy;
     $('dpi').disabled = busy;
+    for (const name of ['name', 'width', 'height', 'transparent', 'resize', 'font-size', 'apply-text', 'stroke', 'fill', 'filled', 'fill-opacity', 'hatch', 'brush-type', 'smooth-pen', 'line-style', 'thickness', 'opacity', 'layer-opacity', 'arrow-start', 'arrow-end', 'arrow-mid', 'polygon-sides', 'wave-cycles', 'spring-coils', 'point-hollow', 'solid-hidden', 'rotation-angle', 'layer-name']) {
+      if ($(name)) $(name).disabled = busy;
+    }
+    for (const sw of panel.querySelectorAll('[data-dp-swatch]')) sw.disabled = busy;
+    for (const tplBtn of panel.querySelectorAll('[data-dp-template]')) tplBtn.disabled = busy;
+    const tplTrigger = panel.querySelector('[data-dp="templates-trigger"]');
+    if (tplTrigger) tplTrigger.disabled = busy;
     const format = $('export-format').value;
     $('export').textContent = format === 'tikz' ? 'Export TikZ (.tex)' : `Export ${format.toUpperCase()}`;
     renderLayers();
@@ -1124,6 +1235,8 @@ export function createDrawingPanel({
       }
     }
     syncOpenDetailsPopovers();
+    clampFloatingCard($('math-wrap'));
+    clampFloatingCard($('text-wrap'));
     drawSelection();
   }
 
@@ -1366,8 +1479,13 @@ export function createDrawingPanel({
     } catch (error) { fail(error); return false; }
   }
 
-  function commit(next, { message = '' } = {}) {
-    if (disposed) return false;
+  function commit(next, { message = '', preserveNextLayer = false, allowBusy = false } = {}) {
+    if (disposed || (busy && !allowBusy)) return false;
+    if (!preserveNextLayer && next && next.activeLayerId === project.activeLayerId
+        && activeLayerId && activeLayerId !== project.activeLayerId
+        && Array.isArray(next.layers) && next.layers.some(l => l.id === activeLayerId)) {
+      next = { ...next, activeLayerId };
+    }
     try { next = normalizeDrawingProject(next); } catch (error) { fail(error); return false; }
     const pendingBase = liveStyleBase && liveStyleBase.drawingId === drawingId ? liveStyleBase.project : null;
     liveStyleBase = null;
@@ -1379,12 +1497,24 @@ export function createDrawingPanel({
     return true;
   }
 
-  function commitPolylineDraft({ close = false } = {}) {
-    if (!polylineDraft) return;
+  function finishPolylineDraftBeforeSwitch() {
+    if (!polylineDraft) return false;
+    const hadDraft = Boolean(polylineDraft.points?.length >= 2);
+    const blocked = !commitPolylineDraft({ close: false, discardIfBlocked: true }) && hadDraft;
+    if (polylineDraft) { polylineDraft = null; snapGuides = []; }
+    return blocked;
+  }
+
+  function commitPolylineDraft({ close = false, discardIfBlocked = false } = {}) {
+    if (!polylineDraft || busy || disposed) return false;
     const pts = polylineDraft.points;
+    if (pts.length < 2) { polylineDraft = null; snapGuides = []; paint(); return false; }
+    if (!ensureEditableLayer()) {
+      if (discardIfBlocked) { polylineDraft = null; snapGuides = []; paint(); }
+      return false;
+    }
     polylineDraft = null;
     snapGuides = [];
-    if (pts.length < 2) { paint(); return; }
     const isClosed = close && pts.length >= 3;
     const item = {
       ...newItem('polyline', pts[0]),
@@ -1392,12 +1522,13 @@ export function createDrawingPanel({
       ...(isClosed ? { closed: true, ...(filled ? { fill, fillOpacity } : {}), ...(hatch !== 'none' ? { hatch } : {}) } : {}),
     };
     if (isClosed) { delete item.arrowStart; delete item.arrowEnd; delete item.arrowMid; }
-    commit({ ...project, activeLayerId, items: [...project.items, item] }, { message: isClosed ? 'Closed polygon created.' : 'Polyline created.' });
+    return commit({ ...project, activeLayerId, items: [...project.items, item] }, { message: isClosed ? 'Closed polygon created.' : 'Polyline created.' });
   }
 
   function changeTool(next) {
+    if (busy || disposed) return;
     finishGesture();
-    if (polylineDraft) commitPolylineDraft({ close: false });
+    const polylineBlocked = finishPolylineDraftBeforeSwitch();
     closeAllFlyouts();
     $('settings').open = false; $('layers-details').open = false; $('snap-details').open = false;
     tool = next;
@@ -1419,16 +1550,18 @@ export function createDrawingPanel({
       dockFloatingCard($('text-wrap'), lastPointer?.y);
       $('text').focus?.();
     }
-    status(
-      next === 'text' ? 'Type text, then click the canvas to place it.' :
-      next === 'math' ? 'Type LaTeX, click canvas to position, press Ctrl+Enter to apply.' :
-      next === 'polyline' ? 'Click vertices · Click start point to close · Double-click or Enter to finish · Backspace to undo vertex.' :
-      next === 'eyedropper' ? 'Click canvas to pick ink color (Shift+Click sets fill color).' :
-      next === 'select' ? 'Click objects to move/edit handles · Double-click labels to edit or open linked notes.' :
-      next === 'rect-select' ? 'Drag a rectangle to select or slice part of a figure.' :
-      next === 'lasso-select' ? 'Draw a free-form lasso to select or slice part of a figure.' :
-      next === 'fill' ? 'Click inside a closed area on the active layer to flood-fill.' : ''
-    );
+    if (!polylineBlocked) {
+      status(
+        next === 'text' ? 'Type text, then click the canvas to place it.' :
+        next === 'math' ? 'Type LaTeX, click canvas to position, press Ctrl+Enter to apply.' :
+        next === 'polyline' ? 'Click vertices · Click start point to close · Double-click or Enter to finish · Backspace to undo vertex.' :
+        next === 'eyedropper' ? 'Click canvas to pick ink color (Shift+Click sets fill color).' :
+        next === 'select' ? 'Click objects to move/edit handles · Double-click labels to edit or open linked notes.' :
+        next === 'rect-select' ? 'Drag a rectangle to select or slice part of a figure.' :
+        next === 'lasso-select' ? 'Draw a free-form lasso to select or slice part of a figure.' :
+        next === 'fill' ? 'Click inside a closed area on the active layer to flood-fill.' : ''
+      );
+    }
   }
 
   function point(event) {
@@ -1441,7 +1574,6 @@ export function createDrawingPanel({
 
   function styleProps(type) {
     const extra = {};
-    if (opacity < 1 && type !== 'eraser' && type !== 'fill') extra.opacity = opacity;
     if (type === 'pen' && brushType !== 'pen') extra.brushType = brushType;
     if (type === 'pen' && smoothPen) extra.smooth = true;
     if (lineStyle !== 'solid' && !['eraser', 'fill', 'text', 'math', 'image'].includes(type)) extra.lineStyle = lineStyle;
@@ -1493,13 +1625,13 @@ export function createDrawingPanel({
     return true;
   }
 
-  function ensureSnapIndex(exclude = selection) {
+  function ensureSnapIndex(exclude = selection, { resetHeld = true } = {}) {
     snapIndex = createDrawingSnapIndex(project, { exclude, boundsFor: item => drawingBounds(measuredItem(item)) });
-    snapHeld = null;
+    if (resetHeld) snapHeld = null;
   }
   const snapping = (event, extra = {}) => ({ enabled: snapEnabled, bypass: Boolean(event.altKey), scale, ...snapOptions, ...extra });
   function snappedPoint(p, event, extra = {}) {
-    if (!snapIndex) ensureSnapIndex(new Set());
+    if (!snapIndex) ensureSnapIndex(gesture?.kind === 'transform' ? selection : new Set(), { resetHeld: false });
     const snapped = snapDrawingPoint(p, snapIndex, snapping(event, { held: snapHeld, ...extra }));
     snapHeld = snapped.held; snapGuides = snapped.guides;
     return snapped.point;
@@ -1725,10 +1857,13 @@ export function createDrawingPanel({
       if (!['pen', 'eraser', 'fill'].includes(tool)) p = snappedPoint(p, event, { angles: false });
       if (tool === 'text') {
         const item = textItem(p);
+        snapGuides = []; snapHeld = null;
         if (item && commit({ ...project, activeLayerId, items: [...project.items, item] })) {
           selectIds([item.id]); tool = 'select'; textEditorOpen = false; historyState(); drawSelection();
+        } else {
+          drawSelection();
         }
-        snapGuides = []; return;
+        return;
       }
       if (tool === 'math') {
         mathEditorOpen = true;
@@ -1737,6 +1872,7 @@ export function createDrawingPanel({
         mathDraft = { ...readMathDraft(), x: p.x, y: p.y, positioned: true, layerId: activeLayerId };
         draftRevision++;
         $('math-status').textContent = 'Position set. Press Ctrl+Enter or Apply.';
+        snapGuides = []; snapHeld = null;
         if (mathDraft.latex.trim()) void applyMath();
         else $('math-latex').focus?.();
         drawSelection(); return;
@@ -1907,6 +2043,7 @@ export function createDrawingPanel({
       }
 
       if (!g.handle) {
+        if (!snapIndex) ensureSnapIndex(selection, { resetHeld: false });
         const snapped = snapDrawingTranslation(b, { x: dx, y: dy }, snapIndex, snapping(event, { held: g.snapHeld }));
         g.snapHeld = snapped.held; dx = snapped.delta.x; dy = snapped.delta.y; snapGuides = snapped.guides;
         target = { ...b, x: b.x + dx, y: b.y + dy };
@@ -1975,16 +2112,16 @@ export function createDrawingPanel({
   }
 
   function finishGesture(cancel = false) {
-    finalizeLiveStyle({ cancel });
+    finalizeLiveStyle({ cancel: cancel || busy });
     if (panGesture) {
       try { overlay.releasePointerCapture(panGesture.pointerId); } catch {}
       panGesture = null;
-      overlay.style.cursor = spacePanActive ? 'grab' : tool === 'select' ? 'default' : 'crosshair';
+      overlay.style.cursor = restOverlayCursor();
     }
     if (!gesture) return;
     const g = gesture; gesture = null; snapGuides = []; snapHeld = null;
     try { overlay.releasePointerCapture(g.pointerId); } catch {}
-    if (cancel) { paint(); return; }
+    if (cancel || busy || disposed) { paint(); return; }
     if (g.kind === 'marquee') {
       if (g.moved) {
         const rect = g.mode === 'lasso' && g.points?.length >= 3
@@ -2015,11 +2152,12 @@ export function createDrawingPanel({
     } else if (g.moved) {
       const replacements = new Map(g.preview.map(item => [item.id, item]));
       if (commit({ ...project, activeLayerId, items: project.items.map(item => replacements.get(item.id) || item) })) {
+        const single = selection.size === 1 ? selectedItem() : null;
         if (g.handle === 'rotate') {
-          const single = selection.size === 1 ? selectedItem() : null;
           selectionAngle = hasRotationProp(single) ? Math.round(Number(single.rotation) || 0) : Math.round(normalizeDegrees(selectionAngle + (g.rotateDelta || 0)));
           $('rotation-angle').value = String(selectionAngle);
         }
+        if (single?.type === 'math') syncMathDraftNonFormProps(single);
         selectionRegionBox = selectionBounds(selectedItems());
       }
     } else { historyState(); paint(); }
@@ -2036,7 +2174,7 @@ export function createDrawingPanel({
   }
 
   function deleteSelected() {
-    if (!selection.size) return;
+    if (!selection.size || busy || disposed) return;
     const ids = new Set(selection);
     if (commit({ ...project, items: project.items.filter(item => !ids.has(item.id)) })) { selectIds([]); historyState(); }
   }
@@ -2079,7 +2217,8 @@ export function createDrawingPanel({
 
   function pasteFromInternalClipboard() {
     const items = clipboardItems();
-    if (!items?.length || busy || !ensureEditableLayer()) return false;
+    if (!items?.length || busy || disposed || !ensureEditableLayer()) return false;
+    finishPolylineDraftBeforeSwitch();
     const withLayer = items.map(item => ({ ...copyDrawingProject(item), layerId: activeLayerId }));
     const { cloned, newIds } = cloneSelectionItems(withLayer, 18, 18);
     if (commit({ ...project, activeLayerId, items: [...project.items, ...cloned] }, { message: `Pasted ${cloned.length} object${cloned.length === 1 ? '' : 's'}.` })) {
@@ -2141,16 +2280,32 @@ export function createDrawingPanel({
     commit({ ...project, items }, { message });
   }
 
-  // Align & Distribute (works on 2+ selected items, or aligns 1 item to canvas!)
+  // Partition selection into rigid alignment/distribution units (each groupId moves rigidly as 1 unit)
+  function alignmentUnits(items) {
+    const units = [], byGroup = new Map();
+    for (const item of items) {
+      if (item.groupId) {
+        let unit = byGroup.get(item.groupId);
+        if (!unit) { unit = { items: [] }; byGroup.set(item.groupId, unit); units.push(unit); }
+        unit.items.push(item);
+      } else {
+        units.push({ items: [item] });
+      }
+    }
+    return units.map(unit => ({ items: unit.items, b: selectionBounds(unit.items) })).filter(unit => unit.b);
+  }
+
+  // Align & Distribute (works on 2+ units, or aligns 1 item / 1 intact group to canvas!)
   function alignSelection(mode) {
-    if (!selection.size || busy) return;
+    if (!selection.size || busy || disposed) return;
     const items = selectedItems();
-    const ref = items.length >= 2 ? selectionBounds(items) : { x: 0, y: 0, width: project.width, height: project.height };
+    const units = alignmentUnits(items);
+    if (!units.length) return;
+    const ref = units.length >= 2 ? selectionBounds(items) : { x: 0, y: 0, width: project.width, height: project.height };
     if (!ref) return;
     const nextMap = new Map();
-    for (const item of items) {
-      const b = drawingBounds(measuredItem(item));
-      if (!b) continue;
+    for (const unit of units) {
+      const b = unit.b;
       let dx = 0, dy = 0;
       if (mode === 'left') dx = ref.x - b.x;
       else if (mode === 'right') dx = (ref.x + ref.width) - (b.x + b.width);
@@ -2158,15 +2313,23 @@ export function createDrawingPanel({
       else if (mode === 'top') dy = ref.y - b.y;
       else if (mode === 'bottom') dy = (ref.y + ref.height) - (b.y + b.height);
       else if (mode === 'center-y') dy = (ref.y + ref.height / 2) - (b.y + b.height / 2);
-      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) nextMap.set(item.id, transformDrawingItem(item, b, { ...b, x: b.x + dx, y: b.y + dy }));
+      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+        for (const item of unit.items) {
+          const ib = drawingBounds(measuredItem(item));
+          if (ib) nextMap.set(item.id, transformDrawingItem(item, ib, { ...ib, x: ib.x + dx, y: ib.y + dy }));
+        }
+      }
     }
-    if (nextMap.size) commit({ ...project, items: project.items.map(i => nextMap.get(i.id) || i) }, { message: `Aligned ${items.length} object${items.length === 1 ? '' : 's'}.` });
+    if (nextMap.size && commit({ ...project, items: project.items.map(i => nextMap.get(i.id) || i) }, { message: `Aligned ${items.length} object${items.length === 1 ? '' : 's'}.` })) {
+      const single = selection.size === 1 ? selectedItem() : null;
+      if (single?.type === 'math') syncMathDraftNonFormProps(single);
+    }
   }
 
   function distributeSelection(axis) {
     const items = selectedItems();
-    if (items.length < 3 || busy) return;
-    const rows = items.map(item => ({ item, b: drawingBounds(measuredItem(item)) })).filter(r => r.b);
+    if (items.length < 3 || busy || disposed) return;
+    const rows = alignmentUnits(items);
     if (rows.length < 3) return;
     const horiz = axis === 'h';
     rows.sort((a, b) => horiz ? (a.b.x + a.b.width / 2) - (b.b.x + b.b.width / 2) : (a.b.y + a.b.height / 2) - (b.b.y + b.b.height / 2));
@@ -2179,15 +2342,20 @@ export function createDrawingPanel({
       const r = rows[i], cur = horiz ? r.b.x + r.b.width / 2 : r.b.y + r.b.height / 2;
       const delta = (firstC + step * i) - cur;
       if (Math.abs(delta) > 0.01) {
-        nextMap.set(r.item.id, transformDrawingItem(r.item, r.b, horiz ? { ...r.b, x: r.b.x + delta } : { ...r.b, y: r.b.y + delta }));
+        for (const item of r.items) {
+          const ib = drawingBounds(measuredItem(item));
+          if (ib) nextMap.set(item.id, transformDrawingItem(item, ib, horiz ? { ...ib, x: ib.x + delta } : { ...ib, y: ib.y + delta }));
+        }
       }
     }
     if (nextMap.size) commit({ ...project, items: project.items.map(i => nextMap.get(i.id) || i) }, { message: `Distributed ${rows.length} objects.` });
   }
 
   function insertTemplate(templateId) {
+    if (busy || disposed) return;
     const tpl = DRAWING_TEMPLATES.find(t => t.id === templateId);
     if (!tpl || !ensureEditableLayer()) return;
+    finishPolylineDraftBeforeSwitch();
     const gid = makeId('tpl-grp');
     const built = tpl.build({
       cx: Math.round(project.width / 2),
@@ -2212,7 +2380,7 @@ export function createDrawingPanel({
       const single = selection.size === 1 ? selectedItem() : null;
       selectionAngle = hasRotationProp(single) ? Math.round(Number(single.rotation) || 0) : nextAngle;
       $('rotation-angle').value = String(selectionAngle);
-      if (single?.type === 'math') updateMathInspector(true);
+      if (single?.type === 'math') syncMathDraftNonFormProps(single);
     }
   }
 
@@ -2222,7 +2390,7 @@ export function createDrawingPanel({
     if (commit({ ...project, items: project.items.map(item => selection.has(item.id) ? flipDrawingItem(measuredItem(item), axis, b) : item) })) {
       const single = selection.size === 1 ? selectedItem() : null;
       if (hasRotationProp(single)) { selectionAngle = Math.round(Number(single.rotation) || 0); $('rotation-angle').value = String(selectionAngle); }
-      if (single?.type === 'math') updateMathInspector(true);
+      if (single?.type === 'math') syncMathDraftNonFormProps(single);
     }
   }
 
@@ -2230,6 +2398,26 @@ export function createDrawingPanel({
     if (!liveStyleBase) return false;
     const entry = liveStyleBase;
     liveStyleBase = null;
+    if (entry.kind === 'layer') {
+      const matches = entry.drawingId === drawingId && entry.layerId === activeLayerId;
+      if (cancel || !matches) {
+        if (entry.drawingId === drawingId) {
+          project = entry.project;
+          syncLayerOpacityControls();
+          paint();
+        }
+        return false;
+      }
+      if (JSON.stringify(project.layers) === JSON.stringify(entry.project.layers)) {
+        project = entry.project;
+        syncLayerOpacityControls();
+        paint();
+        return false;
+      }
+      const next = project;
+      project = entry.project;
+      return commit(next);
+    }
     const matches = entry.drawingId === drawingId && entry.selectionKey === selectionKey;
     if (cancel || !matches) {
       if (entry.drawingId === drawingId) {
@@ -2248,7 +2436,7 @@ export function createDrawingPanel({
     const next = project;
     project = entry.project;
     const committed = commit(next);
-    if (committed && selection.size === 1 && selectedItem()?.type === 'math') updateMathInspector(true);
+    if (committed && selection.size === 1 && selectedItem()?.type === 'math') syncMathDraftNonFormProps(selectedItem());
     return committed;
   }
 
@@ -2263,39 +2451,86 @@ export function createDrawingPanel({
 
   function previewSelectedStyle(update) {
     if (!selection.size || busy) return;
-    if (liveStyleBase && (liveStyleBase.drawingId !== drawingId || liveStyleBase.selectionKey !== selectionKey)) {
+    if (liveStyleBase && (liveStyleBase.drawingId !== drawingId || liveStyleBase.kind !== 'items' || liveStyleBase.selectionKey !== selectionKey)) {
       finalizeLiveStyle({ cancel: liveStyleBase.drawingId !== drawingId });
     }
-    if (!liveStyleBase) liveStyleBase = { project: copyDrawingProject(project), drawingId, selectionKey };
+    if (!liveStyleBase) liveStyleBase = { kind: 'items', project: copyDrawingProject(project), drawingId, selectionKey };
     project = { ...project, items: liveStyleBase.project.items.map(item => selection.has(item.id) ? mergeItemPatch(item, typeof update === 'function' ? update(item) : update) : item) };
     schedulePaint();
   }
 
   function commitLiveStyle(update) {
+    if (busy || disposed) return;
     if (liveStyleBase) {
       const entry = liveStyleBase;
       liveStyleBase = null;
-      if (entry.drawingId === drawingId && entry.selectionKey === selectionKey) {
+      if (entry.drawingId === drawingId && entry.kind === 'items' && entry.selectionKey === selectionKey) {
         project = entry.project;
       }
     }
     updateSelected(update);
   }
 
+  function previewLayerOpacity(nextAlpha) {
+    if (busy || disposed) return;
+    if (liveStyleBase && (liveStyleBase.drawingId !== drawingId || liveStyleBase.kind !== 'layer' || liveStyleBase.layerId !== activeLayerId)) {
+      finalizeLiveStyle({ cancel: liveStyleBase.drawingId !== drawingId });
+    }
+    if (!liveStyleBase) liveStyleBase = { kind: 'layer', project: copyDrawingProject(project), drawingId, layerId: activeLayerId };
+    try {
+      project = updateDrawingLayer(liveStyleBase.project, activeLayerId, { opacity: nextAlpha });
+    } catch (error) { fail(error); return; }
+    syncLayerOpacityControls(nextAlpha);
+    schedulePaint();
+  }
+
+  function commitLayerOpacity(nextAlpha) {
+    if (busy || disposed) return;
+    if (liveStyleBase) {
+      const entry = liveStyleBase;
+      liveStyleBase = null;
+      if (entry.drawingId === drawingId && entry.kind === 'layer' && entry.layerId === activeLayerId) {
+        project = entry.project;
+      }
+    }
+    const current = activeLayer();
+    if (!current) return;
+    let next;
+    try {
+      next = updateDrawingLayer({ ...project, activeLayerId }, activeLayerId, { opacity: nextAlpha });
+    } catch (error) { fail(error); return; }
+    if (JSON.stringify(next.layers) === JSON.stringify(project.layers)) {
+      syncLayerOpacityControls(current.opacity ?? 1);
+      paint();
+      return;
+    }
+    commit(next);
+  }
+
   function updateSelected(update) {
-    if (!selection.size) return;
+    if (!selection.size || busy || disposed) return;
     const nextItems = project.items.map(item => selection.has(item.id) ? mergeItemPatch(item, typeof update === 'function' ? update(item) : update) : item);
     const changed = nextItems.some((item, idx) => JSON.stringify(item) !== JSON.stringify(project.items[idx]));
     if (!changed) { paint(); return; }
     const result = commit({ ...project, items: nextItems });
-    if (result && selection.size === 1 && selectedItem()?.type === 'math') updateMathInspector(true);
+    if (result && selection.size === 1 && selectedItem()?.type === 'math') syncMathDraftNonFormProps(selectedItem());
   }
 
-  function editLayer(action, message = '') {
+  function editLayer(action, message = '', { finishPolyline = false } = {}) {
+    if (busy || disposed) return;
     finishGesture();
+    if (finishPolyline && polylineDraft) finishPolylineDraftBeforeSwitch();
     try {
       const next = action({ ...project, activeLayerId });
-      if (commit(next, { message })) { activeLayerId = next.activeLayerId; historyState(); }
+      if (commit(next, { message, preserveNextLayer: true })) {
+        activeLayerId = next.activeLayerId;
+        const single = selection.size === 1 ? selectedItem() : null;
+        if (single?.type === 'math') syncMathDraftNonFormProps(single);
+        else if (mathDraft && mathDraft.layerId && !project.layers.some(layer => layer.id === mathDraft.layerId)) {
+          mathDraft.layerId = activeLayerId;
+        }
+        historyState();
+      }
     } catch (error) { fail(error); }
   }
 
@@ -2349,6 +2584,7 @@ export function createDrawingPanel({
 
   async function applyMath() {
     if (disposed || busy || !mathRenderer) return;
+    finishGesture();
     const draft = readMathDraft(), item = selection.size === 1 && selectedItem()?.type === 'math' ? selectedItem() : null;
     if (!draft.latex.trim()) { status('Enter a LaTeX formula first.'); $('math-latex').focus?.(); return; }
     if (!item && !draft.positioned) { status('Click the canvas to position the new label.'); return; }
@@ -2361,7 +2597,7 @@ export function createDrawingPanel({
       if (disposed || generation !== atGeneration || draftRevision !== revision || getVaultToken() !== vaultToken) return;
       const next = { ...draft, ...(item ? { id: item.id, layerId: item.layerId } : {}), width: result.width, height: result.height, baseline: result.baseline };
       delete next.positioned;
-      if (commit({ ...project, activeLayerId, items: item ? project.items.map(row => row.id === targetId ? next : row) : [...project.items, next] }, { message: 'Math label saved.' })) {
+      if (commit({ ...project, activeLayerId, items: item ? project.items.map(row => row.id === targetId ? next : row) : [...project.items, next] }, { message: 'Math label saved.', allowBusy: true })) {
         const keepPlacing = !item && Boolean($('math-keep')?.checked);
         if (keepPlacing) {
           selectIds([]);
@@ -2397,9 +2633,10 @@ export function createDrawingPanel({
   async function linkMathNote() {
     if (busy || disposed || typeof chooseNote !== 'function') return;
     const revision = draftRevision, atGeneration = generation, vaultToken = getVaultToken();
+    const isCurrent = () => !disposed && generation === atGeneration && revision === draftRevision && getVaultToken() === vaultToken;
     try {
-      const note = await chooseNote({ item: readMathDraft() });
-      if (!note || disposed || generation !== atGeneration || revision !== draftRevision || getVaultToken() !== vaultToken) return;
+      const note = await chooseNote({ item: readMathDraft(), isCurrent });
+      if (!note || !isCurrent()) return;
       mathDraft = { ...readMathDraft(), noteId: note.noteId || note.id, noteTitle: note.noteTitle || note.title || '' };
       draftRevision++; updateMathInspector();
       $('math-status').textContent = 'Link selected. Apply to save it with the label.';
@@ -2467,7 +2704,11 @@ export function createDrawingPanel({
         return artifact ? mathLabelBounds(item, artifact) : null;
       };
       renderDrawingExport(outputContext, snapshot, { crop, dpi: effectiveDpi, paintMath: artifactPainter(artifacts), mathBounds, meta });
-      const dataUrl = embedPngDrawingProject(embedPngDPI(output.toDataURL('image/png'), effectiveDpi), snapshot, { drawingId });
+      const rawDataUrl = output.toDataURL('image/png');
+      if (typeof rawDataUrl !== 'string' || !rawDataUrl.startsWith('data:image/png;base64,') || rawDataUrl.length <= 22) {
+        throw new Error('The browser could not encode this drawing as a PNG image.');
+      }
+      const dataUrl = embedPngDrawingProject(embedPngDPI(rawDataUrl, effectiveDpi), snapshot, { drawingId });
       return { dataUrl, width: meta.logicalWidth, height: meta.logicalHeight, pixelWidth: output.width, pixelHeight: output.height, dpi: effectiveDpi, scale: meta.scale };
     } finally { releaseDrawingRenderer(outputContext); output.width = output.height = 1; }
   }
@@ -2533,6 +2774,8 @@ export function createDrawingPanel({
       if (output.current() && saved) {
         exportPop.close();
         status(`${format.toUpperCase()} exported${detail}.${diagnostics.length ? ' ' + diagnostics.join(' ') : ''}`);
+      } else if (output.current() && saved === false) {
+        status('Export cancelled.');
       }
     } catch (error) {
       if (output.current() && error?.name !== 'AbortError') fail(error);
@@ -2541,14 +2784,17 @@ export function createDrawingPanel({
 
   async function copyTikzCode() {
     if (busy || disposed) return;
+    busy = true; historyState();
     try {
       const result = exportDrawingTikZ(copyDrawingProject(project), { crop: $('crop').checked });
       if (win.navigator?.clipboard?.writeText) await win.navigator.clipboard.writeText(result.code);
       else throw new Error('Clipboard access is unavailable.');
+      if (disposed) return;
       exportPop.close();
       const diag = result.diagnostics?.length ? ' ' + result.diagnostics.join(' ') : '';
       status(`TikZ code copied to clipboard! Paste inside your LaTeX document.${diag}`);
-    } catch (error) { fail(error); }
+    } catch (error) { if (!disposed) fail(error); }
+    finally { busy = false; if (!disposed) historyState(); }
   }
 
   async function insert() {
@@ -2597,7 +2843,8 @@ export function createDrawingPanel({
       const img = new win.Image();
       img.src = dataUrl;
       await img.decode();
-      if (isStale() || !ensureEditableLayer()) return;
+      if (isStale() || busy || !ensureEditableLayer()) return;
+      finishPolylineDraftBeforeSwitch();
       registerDrawingImageSource(dataUrl, { drawable: img, dataUrl });
       const fitScale = Math.min(1, (project.width * 0.72) / w, (project.height * 0.72) / h);
       const dw = Math.max(24, Math.round(w * fitScale)), dh = Math.max(24, Math.round(h * fitScale));
@@ -2614,7 +2861,9 @@ export function createDrawingPanel({
   listen(overlay, 'pointermove', pointerMove);
   listen(overlay, 'pointerup', event => {
     if (panGesture?.pointerId === event.pointerId) { finishGesture(); return; }
-    if (gesture?.pointerId === event.pointerId) { pointerMove(event); finishGesture(); }
+    if (gesture?.pointerId === event.pointerId) {
+      try { pointerMove(event); } finally { finishGesture(); }
+    }
   });
   listen(overlay, 'pointercancel', event => { if (gesture?.pointerId === event.pointerId || panGesture?.pointerId === event.pointerId) finishGesture(true); });
   listen(overlay, 'lostpointercapture', () => finishGesture(true));
@@ -2623,6 +2872,7 @@ export function createDrawingPanel({
   listen(overlay, 'dblclick', event => {
     if (tool === 'polyline' && polylineDraft) {
       event.preventDefault();
+      if (!ensureEditableLayer()) return;
       if (polylineDraft.lastPushedJitter && polylineDraft.points.length > 2) polylineDraft.points.pop(); // remove jitter duplicate 2nd click vertex only
       commitPolylineDraft({ close: false });
       return;
@@ -2678,24 +2928,27 @@ export function createDrawingPanel({
       changeTool(targetTool);
     });
     if (slot?.tools?.length > 1) {
-      listen(btn, 'contextmenu', event => { event.preventDefault?.(); event.stopPropagation?.(); openFlyout(slotId, btn); });
+      listen(btn, 'contextmenu', event => { event.preventDefault?.(); event.stopPropagation?.(); if (busy || disposed) return; openFlyout(slotId, btn); });
     }
   }
   for (const itemBtn of panel.querySelectorAll('[data-dp-from-slot]')) {
     listen(itemBtn, 'click', event => {
       event.stopPropagation?.();
+      if (busy || disposed) return;
       slotActiveTool.set(itemBtn.dataset.dpFromSlot, itemBtn.dataset.dpTool);
       changeTool(itemBtn.dataset.dpTool);
     });
   }
   listen($('open-plotter'), 'click', () => openPlotter());
   listen(panel, 'pointerdown', event => {
+    if (event.target?.closest?.('dialog')) return;
     if (openFlyoutSlotId && !event.target?.closest?.('[data-dp-flyout],[data-dp-slot]')) closeAllFlyouts();
   });
 
   // Scientific color swatches
   for (const sw of panel.querySelectorAll('[data-dp-swatch]')) {
     listen(sw, 'click', () => {
+      if (busy || disposed) return;
       stroke = sw.dataset.dpSwatch;
       $('stroke').value = stroke;
       const mathOpen = Boolean($('math-wrap') && !$('math-wrap').hidden);
@@ -2712,54 +2965,90 @@ export function createDrawingPanel({
   }
 
   // Live preview + commit on style controls
-  listen($('stroke'), 'input', () => { stroke = $('stroke').value; previewSelectedStyle(item => item.type !== 'image' ? { color: stroke } : {}); });
-  listen($('stroke'), 'change', () => commitLiveStyle(item => item.type !== 'image' ? { color: stroke } : {}));
-  listen($('fill'), 'input', () => { fill = $('fill').value; if (filled) previewSelectedStyle(item => (FILLED_SHAPE_TYPES.includes(item.type) || item.type === 'polyline') ? { fill } : {}); });
-  listen($('fill'), 'change', () => { if (filled) commitLiveStyle(item => (FILLED_SHAPE_TYPES.includes(item.type) || item.type === 'polyline') ? { fill } : {}); });
+  const applyInkColor = commitChange => {
+    if (busy || disposed) return;
+    stroke = $('stroke').value;
+    const mathOpen = Boolean($('math-wrap') && !$('math-wrap').hidden);
+    const editingSingleMath = Boolean(mathOpen && selection.size === 1 && selectedItem()?.type === 'math');
+    if (mathOpen) {
+      $('math-color').value = stroke;
+      if (mathDraft) mathDraft.color = stroke;
+      draftRevision++;
+      scheduleAutoPreview();
+    }
+    if (editingSingleMath) {
+      if (commitChange) historyState();
+      return;
+    }
+    if (commitChange) commitLiveStyle(item => item.type !== 'image' ? { color: stroke } : {});
+    else previewSelectedStyle(item => item.type !== 'image' ? { color: stroke } : {});
+  };
+  listen($('stroke'), 'input', () => applyInkColor(false));
+  listen($('stroke'), 'change', () => applyInkColor(true));
+  const isFillableItem = item => FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed);
+  listen($('fill'), 'input', () => { if (busy || disposed) return; fill = $('fill').value; if (filled) previewSelectedStyle(item => isFillableItem(item) ? { fill } : {}); });
+  listen($('fill'), 'change', () => { if (busy || disposed) return; fill = $('fill').value; if (filled) commitLiveStyle(item => isFillableItem(item) ? { fill } : {}); });
   listen($('filled'), 'change', () => {
+    if (busy || disposed) return;
     filled = $('filled').checked;
-    updateSelected(item => (FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed))
+    updateSelected(item => isFillableItem(item)
       ? (filled ? { fill, fillOpacity: fillOpacity < 0.999 ? fillOpacity : undefined } : { fill: 'none' })
       : {});
   });
   listen($('fill-opacity'), 'change', () => {
+    if (busy || disposed) return;
     fillOpacity = Math.max(0.05, Math.min(1, Number($('fill-opacity').value) || 0.25));
     updateSelected(item => {
-      if (!(FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed))) return {};
+      if (!isFillableItem(item)) return {};
       return { fillOpacity: fillOpacity < 0.999 ? fillOpacity : undefined };
     });
   });
   listen($('hatch'), 'change', () => {
+    if (busy || disposed) return;
     hatch = $('hatch').value;
     updateSelected(item => {
-      if (!(FILLED_SHAPE_TYPES.includes(item.type) || (item.type === 'polyline' && item.closed))) return {};
+      if (!isFillableItem(item)) return {};
       return { hatch: hatch !== 'none' ? hatch : undefined };
     });
   });
-  listen($('brush-type'), 'change', () => { brushType = $('brush-type').value; updateSelected(item => item.type === 'pen' ? { brushType } : {}); });
+  listen($('brush-type'), 'change', () => { if (busy || disposed) return; brushType = $('brush-type').value; updateSelected(item => item.type === 'pen' ? { brushType } : {}); });
   listen($('smooth-pen'), 'change', () => {
+    if (busy || disposed) return;
     smoothPen = $('smooth-pen').checked;
     updateSelected(item => {
       if (item.type !== 'pen') return {};
       return { smooth: smoothPen ? true : undefined };
     });
   });
-  listen($('line-style'), 'change', () => { lineStyle = $('line-style').value; updateSelected(item => !['eraser', 'fill', 'text', 'math', 'image'].includes(item.type) ? { lineStyle } : {}); });
+  listen($('line-style'), 'change', () => { if (busy || disposed) return; lineStyle = $('line-style').value; updateSelected(item => !['eraser', 'fill', 'text', 'math', 'image'].includes(item.type) ? { lineStyle } : {}); });
   listen($('thickness'), 'input', () => {
+    if (busy || disposed) return;
     thickness = Number($('thickness').value);
     $('thickness-label').value = String(thickness);
     previewSelectedStyle(item => item.type !== 'image' ? { thickness } : {});
   });
-  listen($('thickness'), 'change', () => commitLiveStyle(item => item.type !== 'image' ? { thickness } : {}));
-  listen($('opacity'), 'input', () => {
-    opacity = Math.max(0.05, Math.min(1, Number($('opacity').value) / 100));
-    $('opacity-label').value = `${Math.round(opacity * 100)}%`;
-    previewSelectedStyle(item => !['eraser', 'fill'].includes(item.type) ? { opacity } : {});
+  listen($('thickness'), 'change', () => {
+    if (busy || disposed) return;
+    thickness = Number($('thickness').value);
+    $('thickness-label').value = String(thickness);
+    commitLiveStyle(item => item.type !== 'image' ? { thickness } : {});
   });
-  listen($('opacity'), 'change', () => commitLiveStyle(item => !['eraser', 'fill'].includes(item.type) ? { opacity } : {}));
+  for (const opacityControl of ['opacity', 'layer-opacity']) {
+    listen($(opacityControl), 'input', () => {
+      if (busy || disposed) return;
+      const nextAlpha = Math.max(0.05, Math.min(1, Number($(opacityControl).value) / 100));
+      previewLayerOpacity(nextAlpha);
+    });
+    listen($(opacityControl), 'change', () => {
+      if (busy || disposed) return;
+      const nextAlpha = Math.max(0.05, Math.min(1, Number($(opacityControl).value) / 100));
+      commitLayerOpacity(nextAlpha);
+    });
+  }
 
   for (const [id, prop] of [['arrow-start', 'arrowStart'], ['arrow-end', 'arrowEnd'], ['arrow-mid', 'arrowMid']]) {
     listen($(id), 'change', () => {
+      if (busy || disposed) return;
       const val = $(id).value;
       if (prop === 'arrowStart') arrowStart = val;
       else if (prop === 'arrowEnd') arrowEnd = val;
@@ -2771,13 +3060,14 @@ export function createDrawingPanel({
     });
   }
 
-  listen($('polygon-sides'), 'change', () => { polygonSides = Math.max(3, Math.min(24, Math.round(Number($('polygon-sides').value) || 6))); $('polygon-sides').value = String(polygonSides); updateSelected(item => ['polygon', 'star'].includes(item.type) ? { sides: polygonSides } : {}); });
-  listen($('wave-cycles'), 'change', () => { waveCycles = Math.max(1, Math.min(12, Math.round(Number($('wave-cycles').value) || 2))); $('wave-cycles').value = String(waveCycles); updateSelected(item => item.type === 'wave' ? { cycles: waveCycles } : {}); });
-  listen($('spring-coils'), 'change', () => { springCoils = Math.max(2, Math.min(20, Math.round(Number($('spring-coils').value) || 6))); $('spring-coils').value = String(springCoils); updateSelected(item => item.type === 'spring' ? { coils: springCoils } : {}); });
-  listen($('point-hollow'), 'change', () => { pointHollow = $('point-hollow').checked; updateSelected(item => item.type === 'point-dot' ? { hollow: pointHollow ? true : undefined } : {}); });
-  listen($('solid-hidden'), 'change', () => { solidHiddenEdges = $('solid-hidden').checked; updateSelected(item => DRAWING_3D_SOLID_TYPES.includes(item.type) ? { hiddenEdges: !solidHiddenEdges ? false : undefined } : {}); });
+  listen($('polygon-sides'), 'change', () => { if (busy || disposed) return; polygonSides = Math.max(3, Math.min(24, Math.round(Number($('polygon-sides').value) || 6))); $('polygon-sides').value = String(polygonSides); updateSelected(item => ['polygon', 'star'].includes(item.type) ? { sides: polygonSides } : {}); });
+  listen($('wave-cycles'), 'change', () => { if (busy || disposed) return; waveCycles = Math.max(1, Math.min(12, Math.round(Number($('wave-cycles').value) || 2))); $('wave-cycles').value = String(waveCycles); updateSelected(item => item.type === 'wave' ? { cycles: waveCycles } : {}); });
+  listen($('spring-coils'), 'change', () => { if (busy || disposed) return; springCoils = Math.max(2, Math.min(20, Math.round(Number($('spring-coils').value) || 6))); $('spring-coils').value = String(springCoils); updateSelected(item => item.type === 'spring' ? { coils: springCoils } : {}); });
+  listen($('point-hollow'), 'change', () => { if (busy || disposed) return; pointHollow = $('point-hollow').checked; updateSelected(item => item.type === 'point-dot' ? { hollow: pointHollow ? true : undefined } : {}); });
+  listen($('solid-hidden'), 'change', () => { if (busy || disposed) return; solidHiddenEdges = $('solid-hidden').checked; updateSelected(item => DRAWING_3D_SOLID_TYPES.includes(item.type) ? { hiddenEdges: !solidHiddenEdges ? false : undefined } : {}); });
 
   listen($('rotation-angle'), 'change', () => {
+    if (busy || disposed) return;
     const targetAngle = Math.max(-360, Math.min(360, Number($('rotation-angle').value) || 0));
     if (!selection.size) { $('rotation-angle').value = '0'; return; }
     const single = selection.size === 1 ? selectedItem() : null;
@@ -2802,14 +3092,15 @@ export function createDrawingPanel({
   for (const btn of panel.querySelectorAll('[data-dp-template]')) listen(btn, 'click', () => insertTemplate(btn.dataset.dpTemplate));
 
   // Math & Text floating card controls
-  listen($('edit-math-btn'), 'click', () => { mathEditorOpen = true; updateMathInspector(true); $('math-latex').focus?.(); });
+  listen($('edit-math-btn'), 'click', () => { if (busy || disposed) return; mathEditorOpen = true; updateMathInspector(true); $('math-latex').focus?.(); });
   listen($('open-linked-btn'), 'click', () => void openMathNote());
-  listen($('edit-text-btn'), 'click', () => { const item = selectedItem(); textEditorOpen = true; dockFloatingCard($('text-wrap'), item?.y); historyState(); $('text').focus?.(); });
-  listen($('math-close'), 'click', () => { mathEditorOpen = false; inspectedId = null; mathDraft = null; if (tool === 'math') tool = 'select'; historyState(); });
-  listen($('text-close'), 'click', () => { textEditorOpen = false; if (tool === 'text') tool = 'select'; historyState(); });
+  listen($('edit-text-btn'), 'click', () => { if (busy || disposed) return; const item = selectedItem(); textEditorOpen = true; dockFloatingCard($('text-wrap'), item?.y); historyState(); $('text').focus?.(); });
+  listen($('math-close'), 'click', () => { if (busy || disposed) return; mathEditorOpen = false; inspectedId = null; mathDraft = null; if (tool === 'math') tool = 'select'; historyState(); });
+  listen($('text-close'), 'click', () => { if (busy || disposed) return; textEditorOpen = false; if (tool === 'text') tool = 'select'; historyState(); });
 
   for (const chipBtn of panel.querySelectorAll('[data-dp-chip]')) {
     listen(chipBtn, 'click', () => {
+      if (busy || disposed) return;
       const chip = MATH_CHIPS[Number(chipBtn.dataset.dpChip)];
       if (!chip) return;
       const ta = $('math-latex');
@@ -2824,36 +3115,38 @@ export function createDrawingPanel({
   }
 
   listen($('math-latex'), 'keydown', event => {
+    if (busy || disposed) return;
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void applyMath(); }
     else if (event.key === 'Escape') { event.preventDefault(); mathEditorOpen = false; inspectedId = null; mathDraft = null; if (tool === 'math') tool = 'select'; historyState(); }
   });
   listen($('text'), 'keydown', event => {
+    if (busy || disposed) return;
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && selectedItem()?.type === 'text') { event.preventDefault(); $('apply-text').click(); }
     else if (event.key === 'Escape') { event.preventDefault(); textEditorOpen = false; if (tool === 'text') tool = 'select'; historyState(); }
   });
 
-  listen($('dpi'), 'change', () => { dpi = drawingDPI($('dpi').value, DEFAULT_DRAWING_DPI); $('dpi').value = String(dpi); commit({ ...project, dpi }, { message: `Output resolution set to ${dpi} DPI.` }); });
-  listen($('font-size'), 'change', () => { fontSize = Math.max(8, Math.min(240, Number($('font-size').value) || 20)); $('font-size').value = fontSize; const item = selectedItem(); if (selection.size === 1 && item?.type === 'text') updateSelected({ fontSize, width: item.width * fontSize / item.fontSize, height: item.height * fontSize / item.fontSize }); });
-  listen($('apply-text'), 'click', () => { const item = selectedItem(); if (selection.size !== 1 || item?.type !== 'text') return; const next = textItem(item); if (next) { updateSelected({ ...next, id: item.id, layerId: item.layerId, ...(item.groupId ? { groupId: item.groupId } : {}) }); textEditorOpen = false; historyState(); } });
+  listen($('dpi'), 'change', () => { if (busy || disposed) return; dpi = drawingDPI($('dpi').value, DEFAULT_DRAWING_DPI); $('dpi').value = String(dpi); commit({ ...project, dpi }, { message: `Output resolution set to ${dpi} DPI.` }); });
+  listen($('font-size'), 'change', () => { if (busy || disposed) return; fontSize = Math.max(8, Math.min(240, Number($('font-size').value) || 20)); $('font-size').value = fontSize; const item = selectedItem(); if (selection.size === 1 && item?.type === 'text') updateSelected({ fontSize, width: item.width * fontSize / item.fontSize, height: item.height * fontSize / item.fontSize }); });
+  listen($('apply-text'), 'click', () => { if (busy || disposed) return; const item = selectedItem(); if (selection.size !== 1 || item?.type !== 'text') return; const next = textItem(item); if (next) { updateSelected({ ...next, id: item.id, layerId: item.layerId, ...(item.groupId ? { groupId: item.groupId } : {}) }); textEditorOpen = false; historyState(); } });
 
   for (const name of ['math-latex', 'math-size', 'math-color', 'math-align', 'math-anchor']) {
-    listen($(name), 'input', () => { draftRevision++; $('math-status').textContent = 'Updating preview…'; scheduleAutoPreview(300); });
+    listen($(name), 'input', () => { if (busy || disposed) return; draftRevision++; $('math-status').textContent = 'Updating preview…'; scheduleAutoPreview(300); });
   }
-  listen($('math-context-default'), 'click', () => { mathDraft = { ...readMathDraft(), context: null }; draftRevision++; updateMathInspector(); scheduleAutoPreview(120); });
-  listen($('math-context-origin'), 'click', () => { const origin = selectedItem()?.context || defaultMathContext; if (origin) { mathDraft = { ...readMathDraft(), context: copyDrawingProject(origin) }; draftRevision++; updateMathInspector(); scheduleAutoPreview(120); } });
+  listen($('math-context-default'), 'click', () => { if (busy || disposed) return; mathDraft = { ...readMathDraft(), context: null }; draftRevision++; updateMathInspector(); scheduleAutoPreview(120); });
+  listen($('math-context-origin'), 'click', () => { if (busy || disposed) return; const origin = selectedItem()?.context || defaultMathContext; if (origin) { mathDraft = { ...readMathDraft(), context: copyDrawingProject(origin) }; draftRevision++; updateMathInspector(); scheduleAutoPreview(120); } });
   listen($('math-preview-button'), 'click', () => void previewMath());
   listen($('math-apply'), 'click', () => void applyMath());
   listen($('math-link'), 'click', () => void linkMathNote());
-  listen($('math-unlink'), 'click', () => { mathDraft = { ...readMathDraft(), noteId: null, noteTitle: '' }; draftRevision++; updateMathInspector(); $('math-status').textContent = 'Link removed from draft. Apply to save.'; });
+  listen($('math-unlink'), 'click', () => { if (busy || disposed) return; mathDraft = { ...readMathDraft(), noteId: null, noteTitle: '' }; draftRevision++; updateMathInspector(); $('math-status').textContent = 'Link removed from draft. Apply to save.'; });
   listen($('math-open'), 'click', () => void openMathNote());
 
   listen($('undo'), 'click', () => changeHistory(undo, redo));
   listen($('redo'), 'click', () => changeHistory(redo, undo));
   listen($('delete'), 'click', deleteSelected);
-  listen($('clear'), 'click', () => { finishGesture(); const locked = new Set(project.layers.filter(layer => layer.locked).map(layer => layer.id)); if (commit({ ...project, items: project.items.filter(item => locked.has(item.layerId)) }, { message: locked.size ? 'Unlocked layers cleared. Undo restores them.' : 'Drawing cleared. Undo restores it.' })) { selectIds([]); historyState(); } });
-  listen($('name'), 'change', () => commit({ ...project, name: $('name').value || 'Drawing' }));
-  listen($('transparent'), 'change', () => commit({ ...project, background: $('transparent').checked ? 'transparent' : 'white' }));
-  listen($('resize'), 'click', () => { finishGesture(); try { const dimensions = drawingDimensions($('width').value, $('height').value); if (commit({ ...project, ...dimensions }, { message: 'Canvas resized. Undo restores previous dimensions.' })) layout(); } catch (error) { fail(error); } });
+  listen($('clear'), 'click', () => { if (busy || disposed) return; finishGesture(); const locked = new Set(project.layers.filter(layer => layer.locked).map(layer => layer.id)); if (commit({ ...project, items: project.items.filter(item => locked.has(item.layerId)) }, { message: locked.size ? 'Unlocked layers cleared. Undo restores them.' : 'Drawing cleared. Undo restores it.' })) { selectIds([]); historyState(); } });
+  listen($('name'), 'change', () => { if (busy || disposed) return; commit({ ...project, name: $('name').value || 'Drawing' }); });
+  listen($('transparent'), 'change', () => { if (busy || disposed) return; commit({ ...project, background: $('transparent').checked ? 'transparent' : 'white' }); });
+  listen($('resize'), 'click', () => { if (busy || disposed) return; finishGesture(); try { const dimensions = drawingDimensions($('width').value, $('height').value); if (commit({ ...project, ...dimensions }, { message: 'Canvas resized. Undo restores previous dimensions.' })) layout(); } catch (error) { fail(error); } });
 
   listen($('layer-list'), 'click', event => {
     const button = event.target.closest('[data-layer-action]'); if (!button || busy) return;
@@ -2867,10 +3160,22 @@ export function createDrawingPanel({
   listen($('layer-copy'), 'click', () => editLayer(value => duplicateDrawingLayer(value, activeLayerId), 'Layer duplicated.'));
   listen($('layer-up'), 'click', () => editLayer(value => reorderDrawingLayer(value, activeLayerId, 1)));
   listen($('layer-down'), 'click', () => editLayer(value => reorderDrawingLayer(value, activeLayerId, -1)));
-  listen($('layer-delete'), 'click', () => editLayer(value => deleteDrawingLayer(value, activeLayerId), 'Layer deleted. Undo restores its objects.'));
+  listen($('layer-merge-down'), 'click', () => editLayer(value => mergeDrawingLayerDown(value, activeLayerId), 'Layer merged down. Undo restores both layers.', { finishPolyline: true }));
+  listen($('layer-merge-visible'), 'click', () => editLayer(value => mergeVisibleDrawingLayers(value), 'Visible layers merged. Undo restores separate layers.', { finishPolyline: true }));
+  listen($('layer-delete'), 'click', () => editLayer(value => deleteDrawingLayer(value, activeLayerId), 'Layer deleted. Undo restores its objects.', { finishPolyline: true }));
   listen($('group'), 'click', () => editLayer(value => groupDrawingSelection(value, selection), 'Objects grouped.'));
   listen($('ungroup'), 'click', () => editLayer(value => ungroupDrawingSelection(value, selection), 'Objects ungrouped.'));
-  listen($('move-layer'), 'change', () => { const id = $('move-layer').value; if (id) editLayer(value => moveDrawingSelection(value, selection, id), 'Selected objects moved to layer.'); });
+  listen($('move-layer'), 'change', () => {
+    const sel = $('move-layer');
+    const id = sel.value;
+    sel.value = '';
+    if (!id || busy || !selection.size) return;
+    const ids = drawingSelectionIds(project, selection);
+    const targets = project.items.filter(item => ids.has(item.id));
+    if (!targets.length) return;
+    if (targets.every(item => (item.layerId || 'layer-1') === id) && activeLayerId === id) return;
+    editLayer(value => moveDrawingSelection(value, selection, id), 'Selected objects moved to layer.');
+  });
 
   listen($('grid-toggle'), 'click', () => { showCanvasGrid = !showCanvasGrid; historyState(); drawSelection(); status(showCanvasGrid ? 'Canvas grid shown (never exported).' : 'Canvas grid hidden.'); });
   listen($('snap'), 'change', () => { snapEnabled = $('snap').checked; snapGuides = []; drawSelection(); status(snapEnabled ? 'Snapping enabled. Hold Alt to bypass.' : 'Snapping disabled.'); });
@@ -2887,7 +3192,7 @@ export function createDrawingPanel({
 
   // Clipboard image paste (PNG/JPEG) + object paste
   listen(panel, 'paste', event => {
-    if (event.target?.closest?.('input,textarea,select') || busy) return;
+    if (plotter?.dialog?.open || event.target?.closest?.('dialog,input,textarea,select') || busy) return;
     const fromItems = Array.from(event.clipboardData?.items || [])
       .filter(i => i.kind === 'file' && /^image\/(png|jpeg)$/i.test(i.type))
       .map(i => i.getAsFile())
@@ -2909,7 +3214,6 @@ export function createDrawingPanel({
     }
   });
 
-  const restOverlayCursor = () => (panGesture ? 'grabbing' : spacePanActive ? 'grab' : tool === 'select' ? 'default' : tool === 'text' || tool === 'math' ? 'text' : tool === 'eyedropper' ? 'copy' : 'crosshair');
   function clearSpacePan() {
     if (!spacePanActive) return;
     spacePanActive = false;
@@ -2918,7 +3222,7 @@ export function createDrawingPanel({
 
   // Keyboard shortcuts (100% existing preserved + conflict-free new shortcuts)
   listen(panel, 'keydown', event => {
-    if (event.target?.closest?.('input,textarea,select') || busy) return;
+    if (plotter?.dialog?.open || event.target?.closest?.('dialog,input,textarea,select') || busy) return;
     const command = event.ctrlKey || event.metaKey, key = event.key.toLowerCase();
     if (event.code === 'Space' && !command && !event.altKey) {
       if (event.target?.closest?.('button,summary,a,[role="button"],[role="menuitem"],[role="option"],[contenteditable="true"]')) return;
@@ -2926,13 +3230,22 @@ export function createDrawingPanel({
       if (!spacePanActive) { spacePanActive = true; overlay.style.cursor = 'grab'; }
       return;
     }
-    if (command && key === 'z') { event.preventDefault(); event.stopPropagation(); changeHistory(event.shiftKey ? redo : undo, event.shiftKey ? undo : redo); }
-    else if (command && key === 'y') { event.preventDefault(); event.stopPropagation(); changeHistory(redo, undo); }
-    else if (command && key === 'd') { event.preventDefault(); event.stopPropagation(); duplicateSelected(); }
-    else if (command && key === 'c' && selection.size) { event.preventDefault(); event.stopPropagation(); copySelectedToClipboard(); }
-    else if (command && key === 'v' && !event.isTrusted && clipboardItems()?.length) { event.preventDefault(); event.stopPropagation(); pasteFromInternalClipboard(); }
-    else if (command && key === 'g') { event.preventDefault(); event.stopPropagation(); editLayer(value => event.shiftKey ? ungroupDrawingSelection(value, selection) : groupDrawingSelection(value, selection)); }
-    else if (command && key === 'a') { event.preventDefault(); event.stopPropagation(); tool = 'select'; selectIds(orderedDrawingItems(project, { editable: true }).filter(item => selectable(item) && drawingBounds(item)).map(item => item.id)); historyState(); drawSelection(); }
+    if (command && !event.altKey && key === 'z') { event.preventDefault(); event.stopPropagation(); changeHistory(event.shiftKey ? redo : undo, event.shiftKey ? undo : redo); }
+    else if (command && !event.altKey && key === 'y') { event.preventDefault(); event.stopPropagation(); changeHistory(redo, undo); }
+    else if (command && !event.altKey && key === 'd') { event.preventDefault(); event.stopPropagation(); duplicateSelected(); }
+    else if (command && !event.altKey && key === 'c' && selection.size) { event.preventDefault(); event.stopPropagation(); copySelectedToClipboard(); }
+    else if (command && !event.altKey && key === 'v' && !event.isTrusted && clipboardItems()?.length) { event.preventDefault(); event.stopPropagation(); pasteFromInternalClipboard(); }
+    else if (command && !event.altKey && key === 'g') {
+      event.preventDefault(); event.stopPropagation();
+      if (event.shiftKey) {
+        if (!selectedItems().some(row => row.groupId)) return;
+        editLayer(value => ungroupDrawingSelection(value, selection), 'Objects ungrouped.');
+      } else {
+        if (selection.size < 2) return;
+        editLayer(value => groupDrawingSelection(value, selection), 'Objects grouped.');
+      }
+    }
+    else if (command && !event.altKey && key === 'a') { event.preventDefault(); event.stopPropagation(); finishPolylineDraftBeforeSwitch(); tool = 'select'; selectIds(orderedDrawingItems(project, { editable: true }).filter(item => selectable(item) && drawingBounds(item)).map(item => item.id)); historyState(); drawSelection(); }
     else if (command && !event.altKey && event.shiftKey && (event.key === '}' || event.key === ']' || event.code === 'BracketRight')) { event.preventDefault(); event.stopPropagation(); reorderZ('front'); }
     else if (command && !event.altKey && event.shiftKey && (event.key === '{' || event.key === '[' || event.code === 'BracketLeft')) { event.preventDefault(); event.stopPropagation(); reorderZ('back'); }
     else if (!command && !event.altKey && event.key === ']' && selection.size) { event.preventDefault(); reorderZ('up'); }
@@ -3020,7 +3333,7 @@ export function createDrawingPanel({
     isVisible = next;
     if (!isVisible) {
       finishGesture(); clearSpacePan();
-      if (frame != null) { win.cancelAnimationFrame(frame); frame = null; }
+      if (frame != null) { win.cancelAnimationFrame(frame); frame = null; pendingPaint = true; }
       if (mathAutoPreviewTimer) { clearTimeout(mathAutoPreviewTimer); mathAutoPreviewTimer = 0; }
       closeAllFlyouts();
       closeAllDetailsPopovers();
@@ -3057,7 +3370,7 @@ export function createDrawingPanel({
     setZoom,
     getZoom: () => ({ zoom, scale }),
     openPlotter,
-    flush() { finishGesture(); if (polylineDraft) commitPolylineDraft({ close: false }); return copyDrawingProject(project); },
+    flush() { finishGesture(); if (polylineDraft) commitPolylineDraft({ close: false, discardIfBlocked: true }); return copyDrawingProject(project); },
     destroy,
     dispose: destroy,
   };

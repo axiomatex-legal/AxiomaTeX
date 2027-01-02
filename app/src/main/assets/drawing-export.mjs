@@ -49,14 +49,24 @@ function clippedRectangle(bounds,project,padding=0){
  * this object preserves the actual font, shaping, and existing nonuniform
  * resizing. It does not pretend that a substituted export font is identical. */
 async function legacyTextImage(item,project,factory,measure){
-  measure.font=`${item.fontSize}px Arial, Helvetica, sans-serif`;measure.textBaseline='top';
-  const lines=item.text.split('\n'),metrics=lines.map(line=>measure.measureText(line)),width=Math.max(1,...metrics.map(metric=>metric.width)),sx=item.width/width,sy=item.height/(lines.length*item.fontSize*1.2);
+  const lines=item.text.split('\n');
+  let metrics;
+  measure.save?.();
+  try{
+    measure.font=`${item.fontSize}px Arial, Helvetica, sans-serif`;measure.textBaseline='top';
+    metrics=lines.map(line=>measure.measureText(line));
+  }finally{measure.restore?.();}
+  const width=Math.max(1,...metrics.map(metric=>Number.isFinite(metric?.width)?metric.width:0)),sx=item.width/width,sy=item.height/(lines.length*item.fontSize*1.2);
   let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
   for(let index=0;index<lines.length;index++)if(lines[index]){
-    const metric=metrics[index],lineY=index*item.fontSize*1.2;
-    left=Math.min(left,-metric.actualBoundingBoxLeft);right=Math.max(right,metric.actualBoundingBoxRight);top=Math.min(top,lineY-metric.actualBoundingBoxAscent);bottom=Math.max(bottom,lineY+metric.actualBoundingBoxDescent);
+    const metric=metrics[index]||{},lineY=index*item.fontSize*1.2;
+    const bLeft=Number.isFinite(metric.actualBoundingBoxLeft)?metric.actualBoundingBoxLeft:0;
+    const bRight=Number.isFinite(metric.actualBoundingBoxRight)?metric.actualBoundingBoxRight:(Number.isFinite(metric.width)?metric.width:0);
+    const bAscent=Number.isFinite(metric.actualBoundingBoxAscent)?metric.actualBoundingBoxAscent:0;
+    const bDescent=Number.isFinite(metric.actualBoundingBoxDescent)?metric.actualBoundingBoxDescent:item.fontSize*1.2;
+    left=Math.min(left,-bLeft);right=Math.max(right,bRight);top=Math.min(top,lineY-bAscent);bottom=Math.max(bottom,lineY+bDescent);
   }
-  if(!Number.isFinite(left))return null;
+  if(!Number.isFinite(left)||!Number.isFinite(right)||!Number.isFinite(top)||!Number.isFinite(bottom))return null;
   const rawBox={x:item.x+left*sx,y:item.y+top*sy,width:(right-left)*sx,height:(bottom-top)*sy};
   let box=rawBox;
   if(item.rotation){
@@ -97,6 +107,7 @@ export function drawingEraseSuffix(tree,start){
   return drawingEraseRange(tree,start,Infinity);
 }
 export function drawingEraseRange(tree,start,end){
+  if(!tree||!Number.isFinite(start)||!(start<end))return [];
   const references=[];
   const visit=node=>{if(!node||node.end<=start||node.start>=end)return;if(node.start>=start&&node.end<=end){references.push(node.reference);return;}visit(node.left);visit(node.right);};
   visit(tree);return references;
@@ -115,19 +126,26 @@ export function checkDrawingVectorComposition(layers,bounds){
   return {pixels,stages,pixelStages,limit:DRAWING_VECTOR_LIMITS.compositePixelStages};
 }
 
+function bytesToDataUrl(bytes,mime){
+  let raw='';
+  for(let at=0;at<bytes.length;at+=24576)raw+=String.fromCharCode(...bytes.subarray(at,Math.min(bytes.length,at+24576)));
+  return `data:${mime};base64,${btoa(raw)}`;
+}
 async function decodeImageItem(item,owned){
   const src=resolveDrawingImageSource(item);
   if(src?.drawable)return src.drawable;
   if(src?.bytes){
     const mime=/\.jpe?g$/i.test(item.attachmentPath||'')?'image/jpeg':'image/png';
-    if(typeof createImageBitmap==='function'){const image=await createImageBitmap(new Blob([src.bytes],{type:mime}));owned.push(image);return image;}
+    if(typeof createImageBitmap==='function'){try{const image=await createImageBitmap(new Blob([src.bytes],{type:mime}));owned.push(image);return image;}catch{return null;}}
+    if(typeof Image==='function'){try{const image=new Image();image.src=bytesToDataUrl(src.bytes instanceof Uint8Array?src.bytes:new Uint8Array(src.bytes),mime);await image.decode();return image;}catch{return null;}}
   }
   const url=src?.dataUrl||item.dataUrl;
   if(typeof url==='string'&&/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(url)){
     const mime=url.startsWith('data:image/jpeg')?'image/jpeg':'image/png';
-    const raw=atob(url.slice(url.indexOf(',')+1)),bytes=Uint8Array.from(raw,ch=>ch.charCodeAt(0));
-    if(typeof createImageBitmap==='function'){const image=await createImageBitmap(new Blob([bytes],{type:mime}));owned.push(image);return image;}
-    if(typeof Image==='function'){const image=new Image();image.src=url;await image.decode();return image;}
+    let bytes;
+    try{const raw=atob(url.slice(url.indexOf(',')+1));bytes=Uint8Array.from(raw,ch=>ch.charCodeAt(0));}catch{return null;}
+    if(typeof createImageBitmap==='function'){try{const image=await createImageBitmap(new Blob([bytes],{type:mime}));owned.push(image);return image;}catch{return null;}}
+    if(typeof Image==='function'){try{const image=new Image();image.src=url;await image.decode();return image;}catch{return null;}}
   }
   return null;
 }
@@ -206,12 +224,20 @@ async function captureScene(project,{mathArtifacts,resolveMath,createCanvas,sign
           const node=await legacyTextImage(item,project,createCanvas,work.context);
           if(node){output.nodes.push({...node,eraseStart});diagnostics.add('Ordinary text is preserved as an image to retain its current system font and appearance. Mathematical labels remain vectors.');}
         }else if(item.type==='image'){
+          if(!images.get(item.id)&&!resolveDrawingImageSource(item)?.drawable){
+            diagnostics.add('An embedded image could not be decoded and was exported as a placeholder.');
+          }
           const node=await rasterImageNode(item,project,createCanvas,paintImage);
           if(node)output.nodes.push({...node,eraseStart});
         }else if(item.type==='math'){const row=math.get(item.id);output.nodes.push({kind:'math',item,row,bounds:mathLabelBounds(item,row),eraseStart});}
         else output.nodes.push({kind:'shape',item,eraseStart});
       }
-      composite.context.drawImage(work.canvas,0,0);scene.push(output);
+      const layerAlpha=layer.opacity!=null&&Number.isFinite(Number(layer.opacity))?Math.max(0.05,Math.min(1,Number(layer.opacity))):1;
+      composite.context.save();
+      composite.context.globalAlpha=layerAlpha;
+      composite.context.drawImage(work.canvas,0,0);
+      composite.context.restore();
+      scene.push(output);
     }
     const pixels=composite.context.getImageData(0,0,project.width,project.height);
     return {layers:scene,diagnostics:[...diagnostics],pixels};
@@ -378,7 +404,9 @@ async function exportSVG(project,scene,bounds,{signal}={}){
     for(const [start,chunk]of chunks){
       previous=applyErasers(start)+chunk.join('');
     }
-    body.push(`<g><title>${xml(entry.layer.name)}</title>${applyErasers(entry.erasers.length)}</g>`);
+    const layerAlpha=entry.layer.opacity!=null&&Number.isFinite(Number(entry.layer.opacity))?Math.max(0.05,Math.min(1,Number(entry.layer.opacity))):1;
+    const layerOpAttr=layerAlpha<0.9999?` opacity="${number(layerAlpha)}"`:'';
+    body.push(`<g${layerOpAttr}><title>${xml(entry.layer.name)}</title>${applyErasers(entry.erasers.length)}</g>`);
   }
   const paper=project.background==='white'?`<rect x="${bounds.x}" y="${bounds.y}" width="${bounds.width}" height="${bounds.height}" fill="#ffffff"/>`:'',description=scene.diagnostics.length?'Mixed vector and raster artwork. '+scene.diagnostics.join(' '):'Vector artwork with embedded mathematical outlines.';
   const svg=`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${bounds.width}px" height="${bounds.height}px" viewBox="${[bounds.x,bounds.y,bounds.width,bounds.height].join(' ')}" overflow="hidden"><title>${xml(project.name)}</title><desc>${xml(description)}</desc><defs>${defs.join('')}</defs>${paper}${body.join('')}</svg>`;
@@ -560,6 +588,8 @@ async function exportPDF(project,scene,bounds,{signal,pointsPerPixel=.75}={}){
   }
   for(const entry of scene.layers){
     checkDrawingExportAbort(signal);
+    const layerAlpha=entry.layer.opacity!=null&&Number.isFinite(Number(entry.layer.opacity))?Math.max(0.05,Math.min(1,Number(entry.layer.opacity))):1;
+    const needsLayerAlpha=layerAlpha<0.9999;
     const hasComposites=drawingLayerCompositeStages(entry)>0;
     const tree=buildDrawingEraseTree(entry.erasers,item=>form(pdfShape(item,{erase:true})),(left,right)=>form('/L Do /R Do\n',{xobjects:{L:left,R:right}}));
     const chunks=new Map();for(const node of entry.nodes){if(!chunks.has(node.eraseStart))chunks.set(node.eraseStart,[]);chunks.get(node.eraseStart).push(node);}
@@ -592,10 +622,15 @@ async function exportPDF(project,scene,bounds,{signal,pointsPerPixel=.75}={}){
         }
         content.push('Q\n');
       }
-      previous=form(content.join(''),{xobjects,states,group:hasComposites||Object.keys(states).length>0});
+      previous=form(content.join(''),{xobjects,states,group:hasComposites||needsLayerAlpha||Object.keys(states).length>0});
     }
     if(previous){
       if(erasedThrough<entry.erasers.length){const xobjects={},states={},content=priorStage(entry.erasers.length,xobjects,states);previous=form(content,{xobjects,states,group:true});}
+      if(needsLayerAlpha){
+        const layerStates={};
+        const layerGs=getAlphaState(layerStates,layerAlpha);
+        previous=form(`q ${layerGs}/Inner Do Q\n`,{xobjects:{Inner:previous},states:layerStates});
+      }
       const name='Layer'+(++serial);page.node.setXObject(PDFName.of(name),previous);commands.push('/'+name+' Do\n');
     }
     await waitForUI();

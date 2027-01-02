@@ -1,39 +1,41 @@
 {
-  "verifiedAt": "2026-12-26T08:11:57.792Z",
+  "verifiedAt": "2026-12-30T09:19:28.487Z",
   "application": {
     "file": "AxiomaTeX.exe",
-    "bytes": 246213632,
-    "sha256": "03e8b7b537b8df2abf55438e1ccddfc7b317583a893d0933fd40dc7c00b99228",
+    "bytes": 246234624,
+    "sha256": "7468be9e23952a39c6aa12db30bdaa1212467862104c08ae14330f5c968f959a",
     "machine": "8664",
     "subsystem": 2,
+    "certificateTableOffset": 0,
     "certificateTableBytes": 0
   },
   "installer": {
-    "file": "AxiomaTeX-Setup-1.22.0-x64.exe",
-    "bytes": 176275392,
-    "sha256": "fae92761498254139e46c05ecd108f6ab6e77d12a37b1492f219c95e5bb56ac9",
+    "file": "AxiomaTeX-Setup-1.22.1-x64.exe",
+    "bytes": 176300252,
+    "sha256": "5bf719ac139c699e5711508744fb9723f520560e4b7d9cebb4bc2113763c05b1",
     "machine": "14c",
     "subsystem": 2,
+    "certificateTableOffset": 0,
     "certificateTableBytes": 0
   },
   "version": {
     "CompanyName": "Juan Samuel A. Ordonio",
     "FileDescription": "AxiomaTeX",
-    "FileVersion": "1.22.0",
+    "FileVersion": "1.22.1",
     "InternalName": "AxiomaTeX",
     "LegalCopyright": "Copyright © 2026 Juan Samuel A. Ordonio",
     "OriginalFilename": "",
     "ProductName": "AxiomaTeX",
-    "ProductVersion": "1.22.0.0",
+    "ProductVersion": "1.22.1.0",
     "SquirrelAwareVersion": "1"
   },
   "installerVersion": {
     "CompanyName": "Juan Samuel A. Ordonio",
     "FileDescription": "Offline LaTeX studio for connected notes, Beamer presentations, and multi-file Render documents with local PDFLaTeX, XeLaTeX, LuaLaTeX, and experimental TeXyoN",
-    "FileVersion": "1.22.0",
+    "FileVersion": "1.22.1",
     "LegalCopyright": "Copyright © 2026 Juan Samuel A. Ordonio",
     "ProductName": "AxiomaTeX",
-    "ProductVersion": "1.22.0"
+    "ProductVersion": "1.22.1"
   },
   "installerExecutionLevel": "asInvoker",
   "runtime": {
@@ -333,14 +335,14 @@
       {
         "file": "resources\\app.asar",
         "alg": "SHA256",
-        "value": "d061bb793c3a7f1f0da67f1a082927597fafffebd98c5f4314277363f6ff2416"
+        "value": "e90bb492ad07e5d8197ab7c6e735ed8afa174fb064bcc51ac75c6b3d8938a4f1"
       }
     ]
   },
   "logo": {
     "application": {
       "source": "desktop/icon.ico",
-      "icoSha256": "3c8e8199be03320ddcc6742771bb751093b768a8d11057a8105eb1b485e27522",
+      "icoSha256": "a13af849e1abd3e912d0d352df4bd4e264138e6d5eb0077bcb9f8742c20e39bf",
       "sizes": [
         16,
         24,
@@ -354,7 +356,7 @@
     },
     "installer": {
       "source": "desktop/icon.ico",
-      "icoSha256": "3c8e8199be03320ddcc6742771bb751093b768a8d11057a8105eb1b485e27522",
+      "icoSha256": "a13af849e1abd3e912d0d352df4bd4e264138e6d5eb0077bcb9f8742c20e39bf",
       "sizes": [
         16,
         24,
@@ -367,7 +369,7 @@
       "matchedEmbeddedImages": 7
     }
   },
-  "asarSha256": "5fe01613d6112e0a7dce94cfa0c446836e7e17f1feb881345c66876e09db7664",
+  "asarSha256": "da39001231444d0fbfb46fdcf9d1ad6f2bdbee8553179f4701829863a8be9ec2",
   "matchedProductionFiles": 1341,
   "developmentFilesExcluded": true,
   "upgradeIdentity": {
@@ -381,7 +383,7 @@
   "records": [
     {
       "path": "desktop/main.cjs",
-      "sha256": "835bc68057b0c581b8b15f30359c3d9524142f22d98e256404cf32199bbac75d"
+      "sha256": "e1473cd88323658222348f52e662c8903cabadee3421e3bd130f14a1e1c3035a"
     },
     {
       "path": "desktop/preload.cjs",
@@ -397,7 +399,7 @@
     },
     {
       "path": "desktop/vault-store.cjs",
-      "sha256": "eefd048862ac657718a80ab4f76774f1aa134fc51c0298373a188841c92d08ba"
+      "sha256": "fcea10059992bb63b99f8dd18f540001290d0e7883a98f0ab8b2e6181ba59240"
     },
     {
       "path": "desktop/vault-save-gate.cjs",
@@ -405,7 +407,7 @@
     },
     {
       "path": "desktop/markdown-import.cjs",
-      "sha256": "32ed8c6d8e5cd36a78d329b769009c619476ef2e1ff1bad78d02a8a96eb74a65"
+      "sha256": "b42b08a0fdc6ad6d0b7de6c41a54d7db9f0e932c46c49e32d6bebbf5cc158996"
     },
     {
       "path": "desktop/pdf-store-worker.cjs",
@@ -413,11 +415,11 @@
     },
     {
       "path": "desktop/pdf-store.cjs",
-      "sha256": "e7e7a1f50ef5e8b1c32450b09a7b4ab162596ddde89ea5453d0d4eaaa86f86f2"
+      "sha256": "f084593b167635514244cc6ffaee5c4ac26e1ccc1692f295c75a1661615ce8ed"
     },
     {
       "path": "desktop/note-history.cjs",
-      "sha256": "2384cbd3a2822817258bbc666014b485b66bd2cb0515a9554db58c96b108f26c"
+      "sha256": "49dfe6a7e5a4d624c3acc6ee4bf604c9b63ad3162741f74a1f6a1d9b4e505b2d"
     },
     {
       "path": "desktop/search-index-worker.cjs",
@@ -425,11 +427,11 @@
     },
     {
       "path": "desktop/search-index.cjs",
-      "sha256": "64af79d1a3eeeee3b104ca362f71d580de711e9d63f4a3bceab1db8e92e64468"
+      "sha256": "e2aff4ffee448c84b0cf349785802c8cd323407bb6e987b8a98fe413a76d1037"
     },
     {
       "path": "desktop/project-files.cjs",
-      "sha256": "081dae296baa5852c827a1ff1d593122b1824523564f400f04d3eb4b021ad9ff"
+      "sha256": "caf32886917994ab6397552643924b0cefa3072a3a39e2651db4c33699ae23cb"
     },
     {
       "path": "desktop/image-data.cjs",
@@ -441,15 +443,15 @@
     },
     {
       "path": "desktop/fonts.cjs",
-      "sha256": "c3997ae050262c16b731761810224cb9d8a99b4311b69cf3ddf2ba398021cbb3"
+      "sha256": "02dd1af9faf1ed68fc395fa11897510418f1d3ec39ffb09b6b5403ac5921f965"
     },
     {
       "path": "desktop/tex-packages.cjs",
-      "sha256": "78ffdaa184e2354a5f585f095dba6dca5acf9ac34221f44668c6a718014f1241"
+      "sha256": "4b51a56508189f3032f981a8ff5a6be8c85736f7e4a2ce4fc278cf3da54744ce"
     },
     {
       "path": "desktop/tex-engines.cjs",
-      "sha256": "8803df452a105f6316eaa7f6d124279addb68d139952b151a99bc3af9f6d2a49"
+      "sha256": "379339b8230f8600266f69e73a7b9dc6c0f141317c1361694d94bd43ad5bf3db"
     },
     {
       "path": "desktop/tex-archive.cjs",
@@ -473,15 +475,15 @@
     },
     {
       "path": "desktop/icon.png",
-      "sha256": "b314a9bb448424d66177cfed7eb4e2829bdd7e3f53ac5ae164cec18b262a86b4"
+      "sha256": "04923c6ef1422bd37e7d05d9333b35af3d5c7af43f0374cee79b04fd95dacab1"
     },
     {
       "path": "app/src/main/assets/active-resources.mjs",
-      "sha256": "40c2de995b071035c41ee41c4bd82843f2ba3c8e44cf2c5c858c8f0fe40c592e"
+      "sha256": "54edb4cc4a4c1e083c32a54e1f256e47b2fe1009baf1f4ecaa7a4faab6b457a2"
     },
     {
       "path": "app/src/main/assets/app.mjs",
-      "sha256": "3eccea25686856e71fc0f3d3005f47bf7b8073cfece01478c2097eef20b886c9"
+      "sha256": "6beb3a6e1dd9ce40fd70b5046129f3514787deb857a853b993e3fe7e8886641d"
     },
     {
       "path": "app/src/main/assets/appearance-colors.mjs",
@@ -489,11 +491,11 @@
     },
     {
       "path": "app/src/main/assets/appearance.css",
-      "sha256": "429b866550a8162585bf5a4d1e6a65ff2cb315aaa460bbc5d8a70e0e719f4e84"
+      "sha256": "ce7603f454447f60b225bdf56a90ba47374cc9b25affe4facf9bcfa7ade8bc72"
     },
     {
       "path": "app/src/main/assets/appearance.mjs",
-      "sha256": "b3ed4a0586d06b568bfac87e776a5c2340428e64586ea5fdff22c886902f7884"
+      "sha256": "ce1c38eba0ca9d1ec8d3e8e7e6f1b1380c84236ad05adda0a55ee401ba81b657"
     },
     {
       "path": "app/src/main/assets/assumption-tracking.mjs",
@@ -609,7 +611,7 @@
     },
     {
       "path": "app/src/main/assets/beamer-preview.mjs",
-      "sha256": "345dde765b9e58f99395587d95af41d5ae89781e68b8d1e9e280fdb553ba793a"
+      "sha256": "861b8f2c0fac9612e8cf8cebcdef5d619d22ac0b093a0599993f4678cceef305"
     },
     {
       "path": "app/src/main/assets/beamer-rehearsal-model.mjs",
@@ -617,31 +619,31 @@
     },
     {
       "path": "app/src/main/assets/beamer-rehearsal-view.mjs",
-      "sha256": "cc1754f56e4fbf12fc775b0ab2552faefd3f162a1b913c50de1c99deaef92686"
+      "sha256": "43bc2afeee58b59dbe51bd89cf6e39e474d095a1ef4612d895803f91a3199122"
     },
     {
       "path": "app/src/main/assets/beamer-rehearsal.mjs",
-      "sha256": "8c774ffec9dd84f58e4bc6aabbad9779618d74af385658b3c935cec7d6a658c4"
+      "sha256": "7f437d48ac51ae03316abeaddf1291d04265105d69f709ae97855e5f42b1e22b"
     },
     {
       "path": "app/src/main/assets/beamer-typesetter.mjs",
-      "sha256": "8a25323f9bb768ba0d89293ee5d749d4a4b7f2b58ceb122bf0d67b3a6592442b"
+      "sha256": "ee6aa50d026827f75600cdbc273f71087bfa5e4cbccbdbd1f7804ce138612735"
     },
     {
       "path": "app/src/main/assets/beamer-workspace.css",
-      "sha256": "c3c161f8728cc0137d66e172145da28ef7ac683576ed9c755935789bc0b95ed7"
+      "sha256": "ce6659a82278a80fac71e0c22314679c914d7cdb33b36c5422c57e28cc383803"
     },
     {
       "path": "app/src/main/assets/beamer-workspace.mjs",
-      "sha256": "def26374b4f8cd7fb7406c8dc9cc828c2921518eacbfed643d0892d9b5530971"
+      "sha256": "58ef46dbcca74096884b44b8ab8e4a1aa78b1573b3779ae0d9a81bdad5b84acf"
     },
     {
       "path": "app/src/main/assets/brand-icon.png",
-      "sha256": "b314a9bb448424d66177cfed7eb4e2829bdd7e3f53ac5ae164cec18b262a86b4"
+      "sha256": "04923c6ef1422bd37e7d05d9333b35af3d5c7af43f0374cee79b04fd95dacab1"
     },
     {
       "path": "app/src/main/assets/brand-icon.svg",
-      "sha256": "dd7fc2873d8db5ed0f00ab3dbb81918c4b2447017ce3fd12f0db0add6357be60"
+      "sha256": "4ba95af131beb92dae67a7d1a5a98c3f0369fd7b5718a1dc8a354ff9a1fe1c90"
     },
     {
       "path": "app/src/main/assets/bundled-tex-resources.mjs",
@@ -669,11 +671,11 @@
     },
     {
       "path": "app/src/main/assets/compiler-config.mjs",
-      "sha256": "aadd9e29b6c27c38ca548af6f6c5bba583b89b734d5f5d1397f6ec4b8a3cc24f"
+      "sha256": "50914bfc836ca35f47c7f000624061254392d93bdf7d65049efc36815bdb2bd6"
     },
     {
       "path": "app/src/main/assets/core.mjs",
-      "sha256": "54104af2fb05f6939328bd6b613bf75f99967c0904a1bd77bb8417ebed6deae5"
+      "sha256": "46a5f212b1d4cdd9fb8e0232abe054acc9110ed20e2f4af0c0de4e456136c796"
     },
     {
       "path": "app/src/main/assets/craft-select.css",
@@ -681,7 +683,7 @@
     },
     {
       "path": "app/src/main/assets/craft-select.mjs",
-      "sha256": "f221459d4d3e60af361b720b71f6a18018893718fe373e277a64cf751d092dc2"
+      "sha256": "29e1b93de59bf8cf1775347bdbdddfd580462c2e747182a96469e3eb93a53694"
     },
     {
       "path": "app/src/main/assets/custom-commands.mjs",
@@ -689,7 +691,7 @@
     },
     {
       "path": "app/src/main/assets/derivation-replay.mjs",
-      "sha256": "4e2dfd460aa78bf9716d237a9ef0ffd36a5dd3d4b30d5658cb723c42fc08951e"
+      "sha256": "901cfd8340794194b23b6ce04482a0fffae0c4b43d5e5d57049b2eb459f1c186"
     },
     {
       "path": "app/src/main/assets/derivation-workflow.css",
@@ -697,7 +699,7 @@
     },
     {
       "path": "app/src/main/assets/derivation-workflow.mjs",
-      "sha256": "864119fd5101a13f0eed1b1606b8fbccaa0b3071fe74515ae1863d250f85066c"
+      "sha256": "a9c27cd4509504173af53e854b54a9f5562cbb9ddaf3e57f6c1457aa011facf1"
     },
     {
       "path": "app/src/main/assets/document-identity-ui.css",
@@ -705,11 +707,11 @@
     },
     {
       "path": "app/src/main/assets/document-identity-ui.mjs",
-      "sha256": "2077a1c7ff5edac387af52f6259740f71da4ca2534a2b9c8b0c6bc5eb1d5c053"
+      "sha256": "307e32398e16a898a03a98feeff66299fae3a1c8272a16e411128ee5c4c4ded0"
     },
     {
       "path": "app/src/main/assets/document-identity.mjs",
-      "sha256": "968340face52c3bba45547ecfab8bdc8ff1c6e179070e1623328292723ab723e"
+      "sha256": "35b67411d25ed0e6af9e5d83fb802fec0e862863a88a202dd5d11fb91c168600"
     },
     {
       "path": "app/src/main/assets/document-limits.mjs",
@@ -717,7 +719,7 @@
     },
     {
       "path": "app/src/main/assets/drawing-export.mjs",
-      "sha256": "b8edfb1330934be609a7c58f11390974fc1a77d2b7dafa3a8d6bb6e862c7e594"
+      "sha256": "d743f0c76bdacc78b1f7b7e2f71b7844605a4d42f5aa2b679b810ddccc42b61f"
     },
     {
       "path": "app/src/main/assets/drawing-label-links.mjs",
@@ -725,43 +727,43 @@
     },
     {
       "path": "app/src/main/assets/drawing-layers.mjs",
-      "sha256": "e5c96c124d705f9022b161e21a4fe37a69478a18f165732322ee73346455bf1e"
+      "sha256": "4cba413ef69bd716a67a55bb4f2ba4fe6f911e108b4f5ac2fa218fdd71e596d3"
     },
     {
       "path": "app/src/main/assets/drawing-math-model.mjs",
-      "sha256": "fe9caf6e152e16f58f53bfd4ff94422a95a376fa917bc4d19deda249901c7c42"
+      "sha256": "98334043c4c687951eaa362e1da657d2a9c860cd347066cab0f6a507a9f3a6cd"
     },
     {
       "path": "app/src/main/assets/drawing-math-renderer.mjs",
-      "sha256": "c17e5316358b28b46750db64f5bface245082a9425f5cc222bb18df00fd666c1"
+      "sha256": "bc5442569bce5779d4efec49825497cbaa3e9a7a929961b1ba55e76a797e2dc5"
     },
     {
       "path": "app/src/main/assets/drawing-model.mjs",
-      "sha256": "a443ea0285c7dd19bd5512840bbadb2e77538df132e18c06e755bf235e418884"
+      "sha256": "e833ee1253db52281005a811b22e73919c5649fa146e9a7d71da7d68977dafb5"
     },
     {
       "path": "app/src/main/assets/drawing-panel.css",
-      "sha256": "0604dda59ff14836e5d59380a9674d062068fb6eae4678eea144511abdc142db"
+      "sha256": "6f30c07b880127a215815578ce28f9ad771c1c0008faa454fded042755b92729"
     },
     {
       "path": "app/src/main/assets/drawing-panel.mjs",
-      "sha256": "3bdd58d9fcfb20a143ddb2058e47293f3de3a9f7f8fa5dcc90a6c4b288c36549"
+      "sha256": "3dc6f9c1825d7e734a00df4a2d1b8789ca532f7906548e4c9199fc4e15f43b35"
     },
     {
       "path": "app/src/main/assets/drawing-physics-shapes.mjs",
-      "sha256": "1d96222181402d213c5cfb46ea2bf2e02bc64102cc065d78177bda88cbe5ac71"
+      "sha256": "1ded70f95011609b449cc2e5b6810493a037aef00e1580051afbf0c3243c090e"
     },
     {
       "path": "app/src/main/assets/drawing-plotter.mjs",
-      "sha256": "e7897f88fe868fff6bdb11f7145677e2c0cb4779199baa06a699b46b7f766f08"
+      "sha256": "e55b9c540fbd0b0526b06ac817abd936fce126d2692490680cc96f0474f6579c"
     },
     {
       "path": "app/src/main/assets/drawing-snapping.mjs",
-      "sha256": "c6b3bb07c978850bc42e78f22001adc309d6f7f1721e4054e6563b250f4fc870"
+      "sha256": "cfb40082a9e6d4e271e6d98e579035d3c1b03512a5c4f27d20a616fa86e150c9"
     },
     {
       "path": "app/src/main/assets/drawing-tikz-export.mjs",
-      "sha256": "a5df8e78e9d31f6e04c9737630ae0f311b5d079448228ffb8f25b635eb64e519"
+      "sha256": "70f46c3452201340b330e3293451d28376e3d66737546c998da6563ec7e449b8"
     },
     {
       "path": "app/src/main/assets/drawing-vector-math.mjs",
@@ -769,7 +771,7 @@
     },
     {
       "path": "app/src/main/assets/drawing-workspace.mjs",
-      "sha256": "f62bff28f7ffc0486bbadbfd5f7b61ac47ce120ff1a83926199f3bc1e6d03674"
+      "sha256": "ee5be7e27fee26be437ecf7764e27b280331c9f29200108198683f7afd47b827"
     },
     {
       "path": "app/src/main/assets/editor-assist.css",
@@ -777,7 +779,7 @@
     },
     {
       "path": "app/src/main/assets/editor-assist.mjs",
-      "sha256": "45ecfb725ffee8a662e601f04237a3946d44b8eed95f493c7af5ae83d69f2517"
+      "sha256": "57d2f24b964df51fba75c3494c933d984c6222abf89b7dc98b30ad92f89f73c7"
     },
     {
       "path": "app/src/main/assets/editor-gutters.css",
@@ -793,11 +795,11 @@
     },
     {
       "path": "app/src/main/assets/editor-tools.mjs",
-      "sha256": "441309b4e81788babb067cb260db649d8fec5150d56c413c1e41afa26de15d28"
+      "sha256": "b8d3a89c5f119fe16f61fd971e4945632b9b9e8e6ece006b80c498cc3ea6740b"
     },
     {
       "path": "app/src/main/assets/editor.mjs",
-      "sha256": "6685bbf51ed810663d958158ad6f6de9f9cb3a1094539fbae64595e183cd32f8"
+      "sha256": "db99d7319b3a25ce52f2a18c19ff018c96b8c567483b602d0c4f46603e9d657e"
     },
     {
       "path": "app/src/main/assets/embed-file-import.mjs",
@@ -813,15 +815,15 @@
     },
     {
       "path": "app/src/main/assets/embed-model.mjs",
-      "sha256": "5c17cd02a433c1cf3619f05f81944c594c6f14cc66b9b1539c2028a4ba8b6cc3"
+      "sha256": "66a89edff3931a2f3b951e8bac67c206ba59c4ead037df0b3902d7586ab53f11"
     },
     {
       "path": "app/src/main/assets/embed-ui.mjs",
-      "sha256": "a8316aa0026813eb01a8bf62856c85b664a524e24fad8ab8552ab8fbf359e687"
+      "sha256": "f3d18a1bcfe169f8ebd08d357cc0be4327c05f006bbdfd09e4ee5af87b47ffa5"
     },
     {
       "path": "app/src/main/assets/embed.css",
-      "sha256": "57ffb0803cff16d3b23f13898700aa65aa7a222406305c1dbcf0daff915f55cc"
+      "sha256": "ecd759664cc08e4291f5d88f127705dc4ac941ff0da9693d704b7777a4bc72e6"
     },
     {
       "path": "app/src/main/assets/equation-preview.css",
@@ -829,7 +831,7 @@
     },
     {
       "path": "app/src/main/assets/equation-preview.mjs",
-      "sha256": "fde6ba2b19219ee544d3fd55d9cbd35388f3a323e1589a3b5b96d0fc82cd865b"
+      "sha256": "b344eda66024b2c2e15743468ecae82f2cedcb712c8ffcc481b4466eb3462402"
     },
     {
       "path": "app/src/main/assets/font-catalog.mjs",
@@ -4305,7 +4307,7 @@
     },
     {
       "path": "app/src/main/assets/fragment-cursor.mjs",
-      "sha256": "28513e2e84780e7e1a57f69cff812756ef2f3a4e0ef6893c4c2649725ac3d30a"
+      "sha256": "e4dbccd40b48a29be2d2a9e9ee4db064c39a91606d802c7904cbbaab24b9bfda"
     },
     {
       "path": "app/src/main/assets/fragment-links.mjs",
@@ -4313,7 +4315,7 @@
     },
     {
       "path": "app/src/main/assets/graph.mjs",
-      "sha256": "3f364579dd53a41eb557e17432d3968e763e1c4d54efcd04d8d3695118165bcd"
+      "sha256": "a70c93c277bc8f31bb03d2171a3eb13b16ea8e7a925d44a9a47fc36f6f836ae4"
     },
     {
       "path": "app/src/main/assets/image-workflow.css",
@@ -4321,11 +4323,11 @@
     },
     {
       "path": "app/src/main/assets/image-workflow.mjs",
-      "sha256": "2c6b16feaddaae8c7fc57e468f104bd6e43b5ee3ab726d39f8ba9027b03cf9e5"
+      "sha256": "2d93368e60b46a9bd7a883d17b3afa43538b94ba863d5aa4e4eca7c2ad9166a4"
     },
     {
       "path": "app/src/main/assets/index.html",
-      "sha256": "ce9c24eb53cc642ce04e343bed139351697af82991cfc49162725ad01df0578b"
+      "sha256": "d829d7a4d445541cebad98458f33c2beff76d7784614cf195f10303aebb201ad"
     },
     {
       "path": "app/src/main/assets/integration-v15.css",
@@ -4493,7 +4495,7 @@
     },
     {
       "path": "app/src/main/assets/language-core.mjs",
-      "sha256": "de37cbf8e0299d55113e6f70d0fc6f87590804105e0c588477f5a8191a2d7e2e"
+      "sha256": "39df1c9a2ae9fdd3ad39d3610aa13032e5c8f16b0ab7cd1636e8a0932fa04b27"
     },
     {
       "path": "app/src/main/assets/language-engine.mjs",
@@ -4501,11 +4503,11 @@
     },
     {
       "path": "app/src/main/assets/language-tools.css",
-      "sha256": "a1708126d861547c086ad2540da28b064f75c83dc1841d4e3e44d81723ffd45a"
+      "sha256": "f8d189c3dab228f3a0afe6287a791fc7cc89c21724aab926da70fe4cbb38243d"
     },
     {
       "path": "app/src/main/assets/language-tools.mjs",
-      "sha256": "d0d1d5c5c6c07fa944575a144333f701ef9d4992485ab3f81170608b11731d79"
+      "sha256": "caa759e3bb859682437bd590af4a3d9d4cd004c99bace8ccfe844fa2326bd147"
     },
     {
       "path": "app/src/main/assets/language-worker.mjs",
@@ -4513,11 +4515,11 @@
     },
     {
       "path": "app/src/main/assets/latex-suite.mjs",
-      "sha256": "821d44fa3ba6c1394ab5f20c358202007bd3eb9924215f775527ede730c47025"
+      "sha256": "22c5da8fb11de5221280fce790822d6603da640839d00fd369812dc1ebde9bd2"
     },
     {
       "path": "app/src/main/assets/layout.mjs",
-      "sha256": "d08f516f52dd900d79f975f68dffeebe473251053c5787f11e02e8e407388911"
+      "sha256": "752207b8ac74087d1d9d15d7755b5318c57c429187227927c364cdb2b6c8c5c5"
     },
     {
       "path": "app/src/main/assets/link-workflow.css",
@@ -4545,23 +4547,23 @@
     },
     {
       "path": "app/src/main/assets/local-image-viewer.mjs",
-      "sha256": "9a2606db01e3dd5b32695dfbbb534ba53d09c3afcddfb3bd3d9a3123ba0c4db7"
+      "sha256": "cb295d1bd407b0ee85c95d4398dda7484e63705522bc6c50e991c8143e267610"
     },
     {
       "path": "app/src/main/assets/local-pdf-selection.mjs",
-      "sha256": "4c9e9554029547c52e1c70bd4dc52cb0b7469e690a6c0c156070db9d19d8ddaa"
+      "sha256": "ee470ec4e229c032b720b69ba6b7145ee07ebb29e9ef120a2144592cb2d65f56"
     },
     {
       "path": "app/src/main/assets/local-pdf-viewer.css",
-      "sha256": "c8118c0bbec58866b00e352f8c10d2a55a7810c5b5f1376cbadca2e9a18f9fd2"
+      "sha256": "2fd50d75d391c235e68e57fdd0956d031ec72934db170debddc61056cbde96f2"
     },
     {
       "path": "app/src/main/assets/local-pdf-viewer.mjs",
-      "sha256": "bef5606df48993b3dfdb19ada535f27f8c5c0883f66f6262e1a6590b6636eb5c"
+      "sha256": "72d52e834060e45645306af6b30d12b53573cb9d48801e0f3699bf2c863e25d5"
     },
     {
       "path": "app/src/main/assets/markdown-import-core.mjs",
-      "sha256": "587e1236d3cdd12cfa3754dab6ab5fee2d17fe0d5a3b1d59a108c739af1bab98"
+      "sha256": "e4b20238f1abdc1a2f2af511d3651830a1b8fe0ce8aed47227c62859c13ebd96"
     },
     {
       "path": "app/src/main/assets/markdown-import.css",
@@ -4601,7 +4603,7 @@
     },
     {
       "path": "app/src/main/assets/note-discovery.mjs",
-      "sha256": "5eb65928ae54dcc07d9f1b49f24821fb3cd327a39ce8b9aeb3f565ceca915d38"
+      "sha256": "1650b7350d800ceed97e273ab09209f03f1e589d76544fe7959340c305be63a3"
     },
     {
       "path": "app/src/main/assets/note-history.css",
@@ -4613,19 +4615,19 @@
     },
     {
       "path": "app/src/main/assets/note-resources.mjs",
-      "sha256": "8d8d6ed5d2a4e803934ce7312e6872afbcdf50c85b3e892da155f97d3a1e0b74"
+      "sha256": "fb1adc05a104193fcc17f2a919ff56788616cf53ad3be31071856d124c8a5b13"
     },
     {
       "path": "app/src/main/assets/package-preamble.mjs",
-      "sha256": "6e1e199beacfcb5fb146061bb79004a0fa91dd6b97595d67a97fb33b0d1f7293"
+      "sha256": "968c122851c0cc31f8af5200ac955163a376153991fee1afeae7103796f8237b"
     },
     {
       "path": "app/src/main/assets/packages.css",
-      "sha256": "f7e89f95482af06b0b9209e71392f26bfd1c07664bac095f60cd56b768c06a3a"
+      "sha256": "95171ec0da06e0d8585db8be0ba7458857867908ae9af1aa465b521834a3aef9"
     },
     {
       "path": "app/src/main/assets/paged-pdf-preview.mjs",
-      "sha256": "7ce0617452ea5f24a63e60904b7f590f3194181b1346f171efe554651f180816"
+      "sha256": "a211ce50a946f7efd78aa66d674d6ddc041651fc5dee17e2ef1efa44b5465b57"
     },
     {
       "path": "app/src/main/assets/pane-motion.mjs",
@@ -4645,7 +4647,7 @@
     },
     {
       "path": "app/src/main/assets/pdf-annotation-export.mjs",
-      "sha256": "20ddd2730f6c367dc97594a0225687b40b06b68b99c0c5b8539f57ab2b8c523f"
+      "sha256": "9e7917be484f3c8e0d936dd9e3164f61a4f877b518c663a0b76a676703b5f08b"
     },
     {
       "path": "app/src/main/assets/pdf-annotations.mjs",
@@ -4657,15 +4659,15 @@
     },
     {
       "path": "app/src/main/assets/pdf-highlights.mjs",
-      "sha256": "d217afe51925e0948dfd5b562fd3230f726060db18ca5311bcc3905984379c27"
+      "sha256": "7c466225d740ff64e6fd2f92a3f865fe314c48df8802581a339dcd2515f26b3a"
     },
     {
       "path": "app/src/main/assets/pdf-navigation.css",
-      "sha256": "0cc96be680ad87253c942827602a5cd5d9bbf8d5e13acf9f63dbc88b0f42d7f9"
+      "sha256": "47b78bed76440bb8e62eeea7ca4d64b0675f55b86b467b3fdfe3a0f2106edb72"
     },
     {
       "path": "app/src/main/assets/pdf-navigation.mjs",
-      "sha256": "b508fbfd3833932866524701f1334865906592ebb46e2ea0448d24fbc578f944"
+      "sha256": "2a82aaabd513625589601fb104d4893819d0a1bf4f0f8d5ac84667fae63f8d02"
     },
     {
       "path": "app/src/main/assets/pdf-note-origin.mjs",
@@ -4681,11 +4683,11 @@
     },
     {
       "path": "app/src/main/assets/pdf-sync.mjs",
-      "sha256": "8262d2c8867287318dc9f2c141c6150833dd4786a960ad38ca7c9bdc43bd3c98"
+      "sha256": "aab3101d5e0b1a06f11156543e21c2964cfcbd1394ef796066ede19f32519a78"
     },
     {
       "path": "app/src/main/assets/pdf-workspace.css",
-      "sha256": "96552b5b91497d9b021dad2fb9606dcac00b7cd584eb572507bff61722983f13"
+      "sha256": "57f5e2872c70eadf0b8eaedfa8af652ecb8675f627ef5e9828219e62b53cbc9d"
     },
     {
       "path": "app/src/main/assets/pdf-workspace.mjs",
@@ -4697,7 +4699,7 @@
     },
     {
       "path": "app/src/main/assets/project-files.mjs",
-      "sha256": "51480ab6dccb1aa09d2aaa1367f3dc849efadcd417ab8eb7c47e71ebc85b19d7"
+      "sha256": "7851289a086a4cdbe8a4937226334ef4439e2dd93b15c35235af865df3319082"
     },
     {
       "path": "app/src/main/assets/reading-presets.mjs",
@@ -4713,7 +4715,7 @@
     },
     {
       "path": "app/src/main/assets/render-file-tree.mjs",
-      "sha256": "261fc0203148fb16122ad5d6c1c86220e2ef3d11e951907b5ad5071332dd3a77"
+      "sha256": "9aca2baa764d3f099629df178b49e19188b61b3a76dd90c240ece0ea6cfc4eb1"
     },
     {
       "path": "app/src/main/assets/research-backup.mjs",
@@ -4725,7 +4727,7 @@
     },
     {
       "path": "app/src/main/assets/research-preview.mjs",
-      "sha256": "555ec77a2be6a7b3abd4c8f4ebd4522f45a5cb2c1ed09977e72266e6550659b7"
+      "sha256": "2f6dcc87fbcffb01ac8c25c912da84e8d24b4f4ef26c6208eb23bf6eda179c34"
     },
     {
       "path": "app/src/main/assets/research-workspace.css",
@@ -4733,7 +4735,7 @@
     },
     {
       "path": "app/src/main/assets/research-workspace.mjs",
-      "sha256": "ceb29ed52b0481042148cdc1b6d43a53021bfba72b9fca9754c7cb639fb5a5f1"
+      "sha256": "9014b89c3e8d366accfaed6f055ae4c7f4269111c4396ece3add132e05f6ed4a"
     },
     {
       "path": "app/src/main/assets/sample-notes.mjs",
@@ -4757,7 +4759,7 @@
     },
     {
       "path": "app/src/main/assets/source-mirror.mjs",
-      "sha256": "264efdd6ec420cf22f37a51f14973f606dcbcb94ea4c56c22acfaee6488b86a6"
+      "sha256": "4105f5df9b640b2993075526053bd3293b25ab0aa2466d86dd69e993e87a26b8"
     },
     {
       "path": "app/src/main/assets/style.css",
@@ -4765,11 +4767,11 @@
     },
     {
       "path": "app/src/main/assets/tex/attachments.mjs",
-      "sha256": "955139fda7386f63668a53547c870189216204a2d12ddfd3218accd105c6bc96"
+      "sha256": "4fe6ac50e7f97319948a0f641b1d78a17694b07b4aba7bcafe732d3ae21c6f3b"
     },
     {
       "path": "app/src/main/assets/tex/busytex/axiom-busytex-worker.js",
-      "sha256": "b32a7314fbbe5ce537c5e7d6c1fafde3dc147f2bcb523ba94a07846320dff648"
+      "sha256": "dc1dfaa7e505e71c73aafb7d5f1e888f5af84d612a398f779cc1a634d53a2f5e"
     },
     {
       "path": "app/src/main/assets/tex/busytex/busytex.js",
@@ -4789,7 +4791,7 @@
     },
     {
       "path": "app/src/main/assets/tex/busytex-engine.mjs",
-      "sha256": "b26937f362c7c5dbade17dfc0c3f271aa253133b8efcc3b6856436bb430407ab"
+      "sha256": "d1a61d713b11195d26a1160d58f90251440c0bc0b627d62ddaa9113b5293f8a1"
     },
     {
       "path": "app/src/main/assets/tex/compile-state.mjs",
@@ -4801,19 +4803,19 @@
     },
     {
       "path": "app/src/main/assets/tex/engine-pool.mjs",
-      "sha256": "6105996ff3e7d6d4b5ddcbc6bb691d04bbd84bcf73319d70f32d1408a8c07fce"
+      "sha256": "5f7cb7264829d63442d350faa6b9b483047550a2e81cd951d6ec8bd4cfc76cb9"
     },
     {
       "path": "app/src/main/assets/tex/engine.mjs",
-      "sha256": "24bd4c6b79daed10b2e0636d49a5d39f0c86e4e0890deca682d62d50fd1d58f7"
+      "sha256": "9aa218f516c7b465e637858070aeb7e85113d424fb0654a3f7dabe5a0ffe19fc"
     },
     {
       "path": "app/src/main/assets/tex/resources.mjs",
-      "sha256": "73f68e83c6876e7e20c893d1f15ddd48861db9e019846594c72adaebdb3df028"
+      "sha256": "a5153de6eddfa1a1bd0beaaaf738f683e59ec92e4538194b391af194401bd6da"
     },
     {
       "path": "app/src/main/assets/tex/swiftlatexpdftex.js",
-      "sha256": "c5b8679c8616430fc33e04d687c9975f9ac473f03ad8b94dfc865eb52c73b975"
+      "sha256": "149f2338a0df9dcbc9cc32b893e1f61602937474368ce527227cdac2ddd5c85c"
     },
     {
       "path": "app/src/main/assets/tex/swiftlatexpdftex.wasm",
@@ -4849,27 +4851,27 @@
     },
     {
       "path": "app/src/main/assets/tex/texyon-engine.mjs",
-      "sha256": "50238c35f097c8fca6c67e03deff2f73c332b256d4df515340c31468bd789758"
+      "sha256": "5946fba8f191498dc6e2e5cf8bc05b44875847a571910d24f7c0b81f95b75696"
     },
     {
       "path": "app/src/main/assets/tex-error.mjs",
-      "sha256": "ad5b258995a9f48a9c0a989749c126152befe865346237466d77b5ad4c1c3cdf"
+      "sha256": "9071c88bb68f4285da108cabfaa0a8d8a97751ca7860e672edefe87710259d50"
     },
     {
       "path": "app/src/main/assets/texyon-live-preview.mjs",
-      "sha256": "13dc2072a447df2c173812529155de4d360f44808351fc51c1f167a26e430bc0"
+      "sha256": "e77e6e55f37ab223de65167daba81d7c7ad9d48a65252bc719eba9bdf9105c13"
     },
     {
       "path": "app/src/main/assets/THIRD-PARTY-NOTICES.txt",
-      "sha256": "50442abef9f2d74a16d50211f8140b615645e065e4e6dcb1786d2f482c68b7ec"
+      "sha256": "ffa6033cea610cfb901cc431fd096efaf32826da44d8b222e7e7d271017f3207"
     },
     {
       "path": "app/src/main/assets/toolbar-hover-menus.css",
-      "sha256": "156392553f6f512e8685515458ca99b92478bcd594e82b3ff03e082698de9943"
+      "sha256": "1149a1383fd7d03a16380f63888bca16c05df7acb2a0b66dbb3d24bb374cbdd8"
     },
     {
       "path": "app/src/main/assets/toolbar-hover-menus.mjs",
-      "sha256": "e48d62602553e3f3feaff952a281635d47c7e6f5d1db5f55a7f7272c73c0f558"
+      "sha256": "cf1fa49227186411147a91e96b5c89aaabd49932e8fc8f7bcedf3bcb2c6197af"
     },
     {
       "path": "app/src/main/assets/typed-wiki-links.mjs",
@@ -4877,19 +4879,19 @@
     },
     {
       "path": "app/src/main/assets/typesetter.mjs",
-      "sha256": "cc3ee7b852b495aaadf0efd13a6959a94dd1577259065d556825de5f0a5a1719"
+      "sha256": "f8048fa5cdc51e1b207b4c22e73c5d3ae14bc606cb0cfebe7bfa61e9264db48e"
     },
     {
       "path": "app/src/main/assets/ui-craft.css",
-      "sha256": "5d29f523f6fa462e1d93e5504226dad7ff302753e795ec173fff6a647a6bc257"
+      "sha256": "7323048bf19623b3201f69bdd1f2084de19c2193a41798c83c31d7bc0d181a0b"
     },
     {
       "path": "app/src/main/assets/vault-backup-v26.mjs",
-      "sha256": "479b28e539858e3a5071e74c6852718d05517775144219f5b632b0e1e423ce89"
+      "sha256": "5c6dfa2f56fea05ac8771645fc3614144fada1a63b1d45246bf5aab8499184f6"
     },
     {
       "path": "app/src/main/assets/vault-store.mjs",
-      "sha256": "28754c70d3244df0b8727e268b16bf8f49d48160e409810c26b82ff8c090958e"
+      "sha256": "efaa3c6bd8036bec34c6217646fa75a79bc3d6f4eedc8046cd36d62ac38b5a9e"
     },
     {
       "path": "app/src/main/assets/vendor/cmaps/78-EUC-H.bcmap",
@@ -5721,11 +5723,11 @@
     },
     {
       "path": "app/src/main/assets/workspace.css",
-      "sha256": "3aa4142450e4decd0e4ff0cc1319baf5e8a926150fce0262f197a4e3afad63af"
+      "sha256": "5341c0dc644d53df03caca9796cd34611a72c2a307e576b6b97333e1c7e1530a"
     },
     {
       "path": "app/src/main/assets/workspace.mjs",
-      "sha256": "ca25118caa7630c767bb7dd58b0343906e2710c8eb7908e997feb6a47a12920c"
+      "sha256": "71a96a875024b1ff03c070dda6cfcdf9600c3b942af37b8fbe99cb47247da295"
     },
     {
       "path": "LICENSE",

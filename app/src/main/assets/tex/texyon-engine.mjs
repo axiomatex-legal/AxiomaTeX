@@ -14,6 +14,7 @@ const TEXT_RESOURCE_EXT = /\.(?:tex|sty|cls|clo|bib|bst|def|cfg|fd|ldf|enc|map|t
 const SCAN_TEX_EXT = /\.(?:tex|sty|cls|clo|def|cfg|ltx)$/i;
 const MAX_RESIDENT_WORKERS = 2;
 const TEXYON_SKIP_BRIDGE = new Set(['bm']);
+let nextTexyonCompileToken = 0;
 const RAW_TEX_ENVS = new Set([
   'verbatim', 'verbatim*', 'Verbatim', 'BVerbatim', 'LVerbatim', 'SaveVerbatim',
   'lstlisting', 'lstlisting*', 'minted', 'minted*', 'comment',
@@ -27,14 +28,46 @@ function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+function hasFiguresGraphicsPath(uncommentedTex) {
+  const re = /\\graphicspath\b/g;
+  let match;
+  while ((match = re.exec(uncommentedTex)) !== null) {
+    let bs = 0;
+    for (let k = match.index - 1; k >= 0 && uncommentedTex[k] === '\\'; k--) bs++;
+    if ((bs & 1) === 1) continue;
+    let i = match.index + match[0].length;
+    while (i < uncommentedTex.length && /\s/.test(uncommentedTex[i])) i++;
+    if (uncommentedTex[i] !== '{') continue;
+    let depth = 0;
+    const start = i + 1;
+    for (; i < uncommentedTex.length; i++) {
+      const ch = uncommentedTex[i];
+      if (ch === '\\' && i + 1 < uncommentedTex.length) { i++; continue; }
+      if (ch === '{') depth++;
+      else if (ch === '}') {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+    if (depth !== 0) continue;
+    const body = uncommentedTex.slice(start, i);
+    const dirGroups = [...body.matchAll(/\{([^{}]*)\}/g)].map(m => m[1]);
+    const candidates = dirGroups.length ? dirGroups : [body];
+    for (const rawDir of candidates) {
+      const clean = rawDir.trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/^\.\/+/, '');
+      if (/^figures\//i.test(clean)) return true;
+    }
+  }
+  return false;
+}
+
 function collectGraphicReferences(uncommentedTex) {
   const targets = new Set();
   for (const m of uncommentedTex.matchAll(/\\includegraphics\s*\*?(?:\s*(?:<[^<>{}\r\n]*>|\[[^\]]*\])){0,3}\s*\{([^{}\r\n]+)\}/g)) {
     const clean = m[1].trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/^\.\/+/, '').replace(/^\/+|\/+$/g, '');
     if (clean) targets.add(clean);
   }
-  const hasFiguresGraphicsPath = /\\graphicspath\s*\{[^}]*figures\//i.test(uncommentedTex);
-  return { targets, hasFiguresGraphicsPath };
+  return { targets, hasFiguresGraphicsPath: hasFiguresGraphicsPath(uncommentedTex) };
 }
 
 function needsFiguresAlias(uncommentedTex, refs, base, noExt) {
@@ -192,13 +225,38 @@ function sanitizeViewport(viewport) {
   return [first, last];
 }
 
-function mountPathForResource(rawPath) {
+function describeResourceMount(rawPath) {
   const clean = String(rawPath || '').replace(/\\/g, '/').replace(/^\.\//, '');
   if (!clean || clean.includes('..') || clean.startsWith('/')) return null;
-  if (clean.startsWith('texmf/axiom-vault/')) return clean.slice('texmf/axiom-vault/'.length);
-  if (clean.startsWith('texmf/axiom-render/')) return clean.slice('texmf/axiom-render/'.length);
-  if (clean.startsWith('texmf/project/')) return clean.slice('texmf/project/'.length);
-  return clean.split('/').at(-1) || null;
+  if (clean.startsWith('texmf/axiom-vault/')) {
+    const primary = clean.slice('texmf/axiom-vault/'.length);
+    return primary ? { primary, preserved: null, isUserOwned: true } : null;
+  }
+  if (clean.startsWith('texmf/axiom-render/')) {
+    const primary = clean.slice('texmf/axiom-render/'.length);
+    return primary ? { primary, preserved: null, isUserOwned: true } : null;
+  }
+  if (clean.startsWith('texmf/project/')) {
+    const primary = clean.slice('texmf/project/'.length);
+    return primary ? { primary, preserved: null, isUserOwned: true } : null;
+  }
+  const primary = clean.split('/').at(-1) || null;
+  if (!primary) return null;
+  return { primary, preserved: clean !== primary ? clean : null, isUserOwned: false };
+}
+
+function mountPathForResource(rawPath) {
+  return describeResourceMount(rawPath)?.primary || null;
+}
+
+function validRawMountPath(rawPath) {
+  if (typeof rawPath !== 'string') return false;
+  const trimmed = rawPath.trim();
+  if (!trimmed || trimmed !== rawPath || trimmed.length > 260) return false;
+  if (trimmed.startsWith('/') || trimmed.endsWith('/') || trimmed.includes('\\')) return false;
+  if (/[\x00-\x1f\x7f:"{}%]/.test(trimmed)) return false;
+  const parts = trimmed.split('/');
+  return parts.length > 0 && parts.every(seg => seg && seg === seg.trim() && seg !== '.' && seg !== '..');
 }
 
 function formatDiagnosticsLog(diagnostics, fallbackLog = '') {
@@ -681,21 +739,44 @@ export class TexyonEngineAdapter {
         }
 
         // Vault .sty/.cls/.bib, Render subfiles, and installed packages.
+        // Pass 1 mounts user-owned vault/render/project resources first so non-vault
+        // texmf/ basenames can never shadow user files. Pass 2 mounts non-vault texmf/
+        // at basename (for \usepackage) AND preserves its full texmf/... path.
         if (Array.isArray(options.texResources)) {
+          const userEntries = [];
+          const packageEntries = [];
           for (const res of options.texResources) {
-            const mountPath = mountPathForResource(res?.path);
-            if (!mountPath || mountedKeys.has(mountPath)) continue;
+            const desc = describeResourceMount(res?.path);
+            if (!desc) continue;
+            if (desc.isUserOwned) userEntries.push({ res, desc });
+            else packageEntries.push({ res, desc });
+          }
+          for (const { res, desc } of [...userEntries, ...packageEntries]) {
+            const { primary, preserved } = desc;
+            const rawMount = validRawMountPath(res?.rawMountPath) ? res.rawMountPath : null;
+            const mountTargets = [];
+            if (!mountedKeys.has(primary)) mountTargets.push(primary);
+            if (preserved && preserved !== primary && !mountedKeys.has(preserved)) mountTargets.push(preserved);
+            if (rawMount && rawMount !== primary && rawMount !== preserved && !mountedKeys.has(rawMount)) mountTargets.push(rawMount);
+            if (!mountTargets.length) continue;
             const u8 = toUint8Array(res?.bytes ?? res?.base64);
             if (!u8) continue;
-            if (TEXT_RESOURCE_EXT.test(mountPath)) {
+            if (TEXT_RESOURCE_EXT.test(primary)) {
               const decoded = decoder.decode(u8);
-              projectFiles[mountPath] = decoded;
-              if (SCAN_TEX_EXT.test(mountPath)) texSources.push(decoded);
+              for (const targetPath of mountTargets) {
+                projectFiles[targetPath] = decoded;
+                mountedKeys.add(targetPath);
+              }
+              if (SCAN_TEX_EXT.test(primary)) texSources.push(decoded);
             } else {
-              projectFiles[mountPath] = this._stableBinary(slot, mountPath, u8, typeof res?.sha256 === 'string' ? res.sha256 : '');
-              activeBinaryKeys.add(mountPath);
+              const binaryCacheKey = preserved || primary;
+              const stable = this._stableBinary(slot, binaryCacheKey, u8, typeof res?.sha256 === 'string' ? res.sha256 : '');
+              activeBinaryKeys.add(binaryCacheKey);
+              for (const targetPath of mountTargets) {
+                projectFiles[targetPath] = stable;
+                mountedKeys.add(targetPath);
+              }
             }
-            mountedKeys.add(mountPath);
           }
         }
 
@@ -750,14 +831,21 @@ export class TexyonEngineAdapter {
           projectFiles['lmodern.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{lmodern}[2026/01/01 AxiomaTeX XeTeX OpenType Latin Modern shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\endinput\n';
           mountedKeys.add('lmodern.sty');
         }
+        if (!mountedKeys.has('bm.sty') && /\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\]\s*)?\{[^}]*\bbm\b/.test(uncommentedAllTex)) {
+          projectFiles['bm.sty'] = '\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesPackage{bm}[2026/01/01 AxiomaTeX TeXyoN bold math compatibility shim]\n\\DeclareOption*{}\n\\ProcessOptions\\relax\n\\RequirePackage{amsbsy}\n\\providecommand{\\bm}[1]{\\boldsymbol{#1}}\n\\providecommand{\\hm}[1]{\\boldsymbol{#1}}\n\\endinput\n';
+          mountedKeys.add('bm.sty');
+        }
         // TeXyoN's lean pack preloads tulmr.fd inside its .fmt and bundles 15
         // Latin Modern OpenType files (lmroman5..17-regular, lmroman10/12-bold,
         // lmroman10-italic, lmromancaps10-regular, lmsans10-regular,
-        // lmmono10/12-regular), omitting e.g. lmroman12-italic.otf and
-        // lmroman8-bold.otf. Inject a zero-newline \input right before
-        // \begin{document} (preserving exact 1-to-1 main.tex line numbers for
-        // SyncTeX and diagnostics) so 12pt italic/theorem/bold/sans/mono work
-        // in both Note Taking and Render modes without missing-font errors.
+        // lmmono10/12-regular), plus a lean Computer Modern / AMS math TFM+PFB
+        // subset that omits cmr9, cmr17, cmmi9, cmsy9, cmex9, cmbx9/17,
+        // cmss9/17, cmtt9, cmmib*, cmbsy*, eufb*, and small-size PFB outlines
+        // (cmsy5/6, cmbx5..8, cmtt8, eufm5/7, msbm5/7). Inject a zero-newline
+        // \input right before \begin{document} (preserving exact 1-to-1 main.tex
+        // line numbers for SyncTeX and diagnostics) so 12pt italic/theorem/bold
+        // text AND math mode in \Large / custom-sized Note titles & headings
+        // work in both Note Taking and Render modes without missing-font errors.
         const beginDocAt = mountedKeys.has('axiomatex-texyon-fonts.tex') ? -1 : findRealBeginDocumentOffset(text);
         if (beginDocAt >= 0) {
           projectFiles['axiomatex-texyon-fonts.tex'] = [
@@ -787,6 +875,44 @@ export class TexyonEngineAdapter {
             '\\DeclareFontShape{TU}{lmtt}{m}{sl}{<-11>\\UnicodeFontFile{lmmono10-regular}{}<11->\\UnicodeFontFile{lmmono12-regular}{}}{}',
             '\\DeclareFontShape{TU}{lmtt}{bx}{n}{<-11>\\UnicodeFontFile{lmmono10-regular}{}<11->\\UnicodeFontFile{lmmono12-regular}{}}{}',
             '\\DeclareFontShape{TU}{lmtt}{b}{n}{<-11>\\UnicodeFontFile{lmmono10-regular}{}<11->\\UnicodeFontFile{lmmono12-regular}{}}{}',
+            '\\DeclareFontShape{OT1}{cmr}{m}{n}{<-5.5>cmr5<5.5-6.5>cmr6<6.5-7.5>cmr7<7.5-9>cmr8<9-11>cmr10<11->cmr12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{bx}{n}{<-11>cmbx10<11->cmbx12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{b}{n}{<-11>cmbx10<11->cmbx12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{m}{it}{<-5.5>cmr5<5.5-6.5>cmr6<6.5-7.5>cmr7<7.5-9>cmr8<9-11>cmr10<11->cmr12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{m}{sl}{<-5.5>cmr5<5.5-6.5>cmr6<6.5-7.5>cmr7<7.5-9>cmr8<9-11>cmr10<11->cmr12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{m}{sc}{<-5.5>cmr5<5.5-6.5>cmr6<6.5-7.5>cmr7<7.5-9>cmr8<9-11>cmr10<11->cmr12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{m}{ui}{<-5.5>cmr5<5.5-6.5>cmr6<6.5-7.5>cmr7<7.5-9>cmr8<9-11>cmr10<11->cmr12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{bx}{it}{<-11>cmbx10<11->cmbx12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{bx}{sl}{<-11>cmbx10<11->cmbx12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{b}{it}{<-11>cmbx10<11->cmbx12}{}',
+            '\\DeclareFontShape{OT1}{cmr}{b}{sl}{<-11>cmbx10<11->cmbx12}{}',
+            '\\DeclareFontShape{OML}{cmm}{m}{it}{<-5.5>cmmi5<5.5-6.5>cmmi6<6.5-7.5>cmmi7<7.5-9>cmmi8<9-11>cmmi10<11->cmmi12}{}',
+            '\\DeclareFontShape{OML}{cmm}{b}{it}{<-5.5>cmmi5<5.5-6.5>cmmi6<6.5-7.5>cmmi7<7.5-9>cmmi8<9-11>cmmi10<11->cmmi12}{}',
+            '\\DeclareFontShape{OML}{cmm}{bx}{it}{<->ssub*cmm/b/it}{}',
+            '\\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7.5>cmsy7<7.5-9>cmsy8<9->cmsy10}{}',
+            '\\DeclareFontShape{OMS}{cmsy}{b}{n}{<-7.5>cmsy7<7.5-9>cmsy8<9->cmsy10}{}',
+            '\\DeclareFontShape{OMS}{cmsy}{bx}{n}{<->ssub*cmsy/b/n}{}',
+            '\\DeclareFontShape{OMX}{cmex}{m}{n}{<-7.5>cmex7<7.5-9>cmex8<9->cmex10}{}',
+            '\\DeclareFontFamily{OT1}{cmss}{\\hyphenchar\\font45 }',
+            '\\DeclareFontShape{OT1}{cmss}{m}{n}{<-9>cmss8<9-11>cmss10<11->cmss12}{}',
+            '\\DeclareFontShape{OT1}{cmss}{bx}{n}{<-9>cmss8<9-11>cmss10<11->cmss12}{}',
+            '\\DeclareFontShape{OT1}{cmss}{m}{sl}{<-9>cmss8<9-11>cmss10<11->cmss12}{}',
+            '\\DeclareFontShape{OT1}{cmss}{m}{it}{<->ssub*cmss/m/sl}{}',
+            '\\DeclareFontShape{OT1}{cmss}{sbc}{n}{<-9>cmss8<9-11>cmss10<11->cmss12}{}',
+            '\\DeclareFontFamily{OT1}{cmtt}{\\hyphenchar\\font\\m@ne}',
+            '\\DeclareFontShape{OT1}{cmtt}{m}{n}{<-11>cmtt10<11->cmtt12}{}',
+            '\\DeclareFontShape{OT1}{cmtt}{bx}{n}{<-11>cmtt10<11->cmtt12}{}',
+            '\\DeclareFontShape{OT1}{cmtt}{m}{it}{<->ssub*cmtt/m/n}{}',
+            '\\DeclareFontShape{OT1}{cmtt}{m}{sl}{<->ssub*cmtt/m/n}{}',
+            '\\DeclareFontShape{OT1}{cmtt}{m}{sc}{<->ssub*cmtt/m/n}{}',
+            '\\DeclareFontFamily{U}{euf}{}',
+            '\\DeclareFontShape{U}{euf}{m}{n}{<->eufm10}{}',
+            '\\DeclareFontShape{U}{euf}{b}{n}{<->eufm10}{}',
+            '\\DeclareFontShape{U}{euf}{bx}{n}{<->ssub*euf/b/n}{}',
+            '\\DeclareFontFamily{U}{msb}{}',
+            '\\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}',
+            '\\DeclareFontShape{U}{msb}{b}{n}{<->msbm10}{}',
+            '\\DeclareFontShape{U}{msb}{bx}{n}{<->ssub*msb/b/n}{}',
             '\\makeatother',
           ].join('\n') + '\n';
           projectFiles['main.tex'] = text.slice(0, beginDocAt) + '\\input{axiomatex-texyon-fonts.tex}' + text.slice(beginDocAt);
@@ -800,7 +926,8 @@ export class TexyonEngineAdapter {
           return { pdf: null, aux: '', log: '', status: -254, superseded: true };
         }
 
-        const token = ++slot.compileToken;
+        const token = ++nextTexyonCompileToken;
+        slot.compileToken = token;
         const compiled = await this._slotCall(
           slot,
           slot.engine.compile(projectFiles, viewport, scale),

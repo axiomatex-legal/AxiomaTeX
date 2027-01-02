@@ -228,19 +228,21 @@ export async function compileBeamerDeck(renderer,note,{files,native=globalThis.N
  for(const frame of parsed.frames){const check=scanLatex(frame.body);if(!check.complete){const problem=check.errors?.[0],errorLocation=problem&&Number.isInteger(problem.start)?frameLocation(parsed,frame,problem.start,{message:problem.message}):null;return {status:-253,pdf:null,log:'! Slide '+(frame.index+1)+' ('+frame.title+')'+(errorLocation?', line '+errorLocation.frameLine:'')+': '+(check.reason||'Finish the expression in this slide.')+'\nYour slide tabs and document structure are safe.',errorFrameId:frame.id,errorLocation,pageFrames:[],source,beamer:parsed.beamer};}}
  const compiled=beamerCompileSource({...note,source,beamer:metadata},{extraPreamble,mapSource:includeNavigation,embedResolver,embedExpansion});
  const currentFrameIds=compiled.parsed.frames.map(f=>f.id);
+ const frameIdsKey=JSON.stringify(currentFrameIds);
  const cacheKey=useCache?beamerDeckCacheKey(compiled.plain,compiled.parsed.frames,parsed.settings.fontFamily,files,projectResources):'';
  if(cacheKey&&beamerDeckCache.has(cacheKey)){
   const cached=beamerDeckCache.get(cacheKey);
   const sameIds=Array.isArray(cached._frameIds)&&cached._frameIds.length===currentFrameIds.length&&cached._frameIds.every((id,idx)=>id===currentFrameIds[idx]);
-  if(!includeNavigation||(sameIds&&(cached.navigation||cached.navigationError))){
+  const navEntry=cached._navByFrameIds?.get(frameIdsKey)||(sameIds&&(cached.navigation||cached.navigationError)?{navigation:cached.navigation||null,navigationError:cached.navigationError||''}:null);
+  if(!includeNavigation||navEntry){
    beamerDeckCache.delete(cacheKey);beamerDeckCache.set(cacheKey,cached);
    const pageFrames=Array.isArray(cached._pageFrameIndices)
     ? cached._pageFrameIndices.map(idx=>idx>=0&&idx<currentFrameIds.length?currentFrameIds[idx]:null)
     : cached.pageFrames;
    const framePages={};pageFrames.forEach((id,i)=>{if(id)(framePages[id]??=[]).push(i+1);});
-   const hit={...cached,pageFrames,framePages,navigation:sameIds?cached.navigation:null,navigationError:sameIds?cached.navigationError:'',
+   const hit={...cached,pageFrames,framePages,navigation:navEntry?.navigation||null,navigationError:navEntry?.navigationError||'',
     metrics:{...(cached.metrics||{}),cacheHit:true},beamer:parsed.beamer,source,diagnostics:parsed.diagnostics,embedExpansion:compiled.embedExpansion,cached:true,
-    _navContext:cached.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:cached._mergedResources||[],incrementalKey,cacheKey}:null};
+    _navContext:cached.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:cached._mergedResources||[],incrementalKey,cacheKey,frameIds:currentFrameIds}:null};
    if(onDocumentReady&&hit.pdf){try{await Promise.resolve(onDocumentReady(hit));}catch{}}
    return hit;
   }
@@ -279,11 +281,15 @@ export async function compileBeamerDeck(renderer,note,{files,native=globalThis.N
  const lastFrame=[...String(result?.log||'').matchAll(/AXIOMATEX-FRAME:(frame-[a-zA-Z0-9-]+)/g)].at(-1)?.[1],errorLocation=result?.status!==0?beamerErrorLocation(result?.log,compiled):null;
  const errorFrameId=errorLocation?.kind==='frame'?errorLocation.frameId:errorLocation?.reliable?null:parsed.frames.some(f=>f.id===lastFrame)?lastFrame:null;
  const finalOut={...result,pageFrames,framePages,errorFrameId,errorLocation,beamer:parsed.beamer,packageResult:resourceResult?.packageResult,source,diagnostics:parsed.diagnostics,embedExpansion:compiled.embedExpansion,
-  _navContext:result?.status===0&&result?.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:mergedResources,incrementalKey,cacheKey}:null};
+  _navContext:result?.status===0&&result?.pdf?{note:{...note,source,beamer:metadata},extraPreamble,embedResolver,embedExpansion:compiled.embedExpansion,files,texResources:mergedResources,incrementalKey,cacheKey,frameIds:currentFrameIds}:null};
  if(cacheKey&&result?.status===0&&result?.pdf){
   const frameIdxById=new Map(currentFrameIds.map((id,idx)=>[id,idx]));
   const pageFrameIndices=pageFrames.map(id=>id&&frameIdxById.has(id)?frameIdxById.get(id):-1);
-  putBeamerDeckCache(cacheKey,{...result,pageFrames,framePages,_frameIds:currentFrameIds,_pageFrameIndices:pageFrameIndices,errorFrameId:null,errorLocation:null,packageResult:resourceResult?.packageResult,_mergedResources:mergedResources});
+  const navByFrameIds=new Map();
+  if(result.navigation||result.navigationError){
+   navByFrameIds.set(frameIdsKey,{navigation:result.navigation||null,navigationError:result.navigationError||''});
+  }
+  putBeamerDeckCache(cacheKey,{...result,pageFrames,framePages,_frameIds:currentFrameIds,_navByFrameIds:navByFrameIds,_pageFrameIndices:pageFrameIndices,errorFrameId:null,errorLocation:null,packageResult:resourceResult?.packageResult,_mergedResources:mergedResources});
  }
  return finalOut;
 }
@@ -297,7 +303,17 @@ export async function verifyBeamerDeckNavigation(renderer,plainResult,{isCurrent
  });
  if(ctx.cacheKey&&beamerDeckCache.has(ctx.cacheKey)&&verified?.status===0){
   const cur=beamerDeckCache.get(ctx.cacheKey);
-  if(cur&&cur.pdf===verified.pdf){cur.navigation=verified.navigation||null;cur.navigationError=verified.navigationError||'';}
+  if(cur&&cur.pdf===verified.pdf){
+   const navValue={navigation:verified.navigation||null,navigationError:verified.navigationError||''};
+   const ctxFrameIds=Array.isArray(ctx.frameIds)?ctx.frameIds:marked.parsed.frames.map(f=>f.id);
+   const ctxKey=JSON.stringify(ctxFrameIds);
+   if(!(cur._navByFrameIds instanceof Map))cur._navByFrameIds=new Map();
+   if(cur._navByFrameIds.has(ctxKey))cur._navByFrameIds.delete(ctxKey);
+   else if(cur._navByFrameIds.size>=4)cur._navByFrameIds.delete(cur._navByFrameIds.keys().next().value);
+   cur._navByFrameIds.set(ctxKey,navValue);
+   const sameAsPrimary=Array.isArray(cur._frameIds)&&cur._frameIds.length===ctxFrameIds.length&&cur._frameIds.every((id,idx)=>id===ctxFrameIds[idx]);
+   if(sameAsPrimary){cur.navigation=navValue.navigation;cur.navigationError=navValue.navigationError;}
+  }
  }
  return verified;
 }

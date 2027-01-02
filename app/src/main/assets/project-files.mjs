@@ -15,7 +15,14 @@ function assertCurrent(store,token){if(realStore(store).info.token!==token)throw
 
 export const MAX_PROJECT_FILE_BYTES = 2 * 1024 * 1024;
 const VALID_PROJECT_NAME=/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/;
-const RESERVED_WIN=/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\./i;
+const RESERVED_WIN=/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\./i;
+const isVaultAbortError=msg=>/vault changed|vault folder moved|recover this vault/i.test(String(msg||''));
+const isNativeMissingError=msg=>!isVaultAbortError(msg)&&/no longer exists|not found|enoent/i.test(String(msg||''));
+function combineNativeRevision(nativeRevision,fallbackList){
+  const base=String(nativeRevision||'');
+  if(!fallbackList?.length)return base;
+  return base+':'+simpleHash(JSON.stringify(fallbackList.map(f=>[f.name,f.hash])));
+}
 export function validProjectFileName(name){
   return typeof name==='string'&&name.length<=100&&VALID_PROJECT_NAME.test(name)&&!name.includes('..')&&!RESERVED_WIN.test(name);
 }
@@ -51,16 +58,30 @@ function setFallbackProjectFiles(store,files){
   real.save?.('project-files');
   return rev;
 }
-function pruneFallbackProjectFile(store,validName){
+function pruneFallbackProjectFile(store,validName,{atomic=false}={}){
   const real=realStore(store),list=real.current?.settings?.customProjectFiles;
   if(!Array.isArray(list)||!list.length)return false;
   const target=validName.toLowerCase();
   const next=list.filter(item=>!(item&&typeof item==='object'&&typeof item.name==='string'&&item.name.toLowerCase()===target));
   if(next.length===list.length)return false;
+  const prev=atomic?structuredClone(list):null;
   if(next.length)real.current.settings.customProjectFiles=next;
   else delete real.current.settings.customProjectFiles;
-  real.save?.('project-files-sync');
+  const saved=real.save?.('project-files-sync');
+  if(atomic&&typeof real.save==='function'&&saved===false){
+    real.current.settings.customProjectFiles=prev;
+    real.notify?.('project-files-rollback');
+    throw Error(real.error||'Could not update saved project files.');
+  }
   return true;
+}
+function nextFallbackPrunedRevision(store,validName){
+  const oldRev=projectFilesRevision(store);
+  const remaining=getFallbackProjectFiles(store);
+  const tag=remaining.length?simpleHash(JSON.stringify(remaining.map(f=>[f.name,f.hash]))):'0';
+  const base=oldRev.split(':')[0];
+  const candidate=(base?base+':':'fallback:')+tag;
+  return candidate===oldRev?candidate+':'+simpleHash(validName):candidate;
 }
 function findRealDocumentClassEnd(src){
   let i=0;
@@ -72,7 +93,11 @@ function findRealDocumentClassEnd(src){
     const rest=src.slice(i);
     if(/^\\verb\*?/.test(rest)){
       const vm=/^\\verb\*?/.exec(rest)[0],dp=i+vm.length;
-      if(dp<src.length){const end=src.indexOf(src[dp],dp+1);i=end<0?src.length:end+1;}else i=dp;
+      if(dp<src.length&&src[dp]!=='\r'&&src[dp]!=='\n'){
+        let p=dp+1;
+        while(p<src.length&&src[p]!=='\r'&&src[p]!=='\n'&&src[p]!==src[dp])p++;
+        i=p<src.length&&src[p]===src[dp]?p+1:p;
+      }else i=dp;
       continue;
     }
     const vb=/^\\begin\s*\{\s*(verbatim\*?|Verbatim|BVerbatim|LVerbatim|SaveVerbatim|lstlisting|minted|comment)\s*\}/.exec(rest);
@@ -82,8 +107,43 @@ function findRealDocumentClassEnd(src){
       i=cm?i+vb[0].length+cm.index+cm[0].length:src.length;
       continue;
     }
-    const dc=/^\\documentclass(?:\s*\[[^\]]*\])?\s*\{[^}]*\}/.exec(rest);
-    if(dc)return i+dc[0].length;
+    if(/^\\documentclass(?![A-Za-z@])/.test(rest)){
+      let p=i+14;
+      const skipTrivia=()=>{
+        while(p<src.length){
+          if(/\s/.test(src[p])){p++;continue;}
+          if(src[p]==='%'){while(p<src.length&&src[p]!=='\r'&&src[p]!=='\n')p++;continue;}
+          break;
+        }
+      };
+      skipTrivia();
+      if(src[p]==='['){
+        let depth=1,brace=0;p++;
+        while(p<src.length&&depth>0){
+          if(src[p]==='\\'){p+=Math.min(2,src.length-p);continue;}
+          if(src[p]==='%'){while(p<src.length&&src[p]!=='\r'&&src[p]!=='\n')p++;continue;}
+          if(src[p]==='{')brace++;
+          else if(src[p]==='}'&&brace>0)brace--;
+          else if(src[p]==='['&&brace===0)depth++;
+          else if(src[p]===']'&&brace===0)depth--;
+          p++;
+        }
+        if(depth===0)skipTrivia();
+      }
+      if(src[p]==='{'){
+        let depth=1;p++;
+        while(p<src.length&&depth>0){
+          if(src[p]==='\\'){p+=Math.min(2,src.length-p);continue;}
+          if(src[p]==='%'){while(p<src.length&&src[p]!=='\r'&&src[p]!=='\n')p++;continue;}
+          if(src[p]==='{')depth++;
+          else if(src[p]==='}')depth--;
+          p++;
+        }
+        if(depth===0)return p;
+      }
+      i+=14;
+      continue;
+    }
     i++;
   }
   return -1;
@@ -112,7 +172,7 @@ export async function loadVaultProjectResources(store){
     const p='texmf/axiom-vault/'+f.name;
     if(!seen.has(p.toLowerCase())){texResources.push({path:p,base64:toBase64(new TextEncoder().encode(f.source))});seen.add(p.toLowerCase());}
   }
-  const revision=(result.revision||'')+(fallback.length?':'+simpleHash(JSON.stringify(fallback.map(f=>[f.name,f.hash]))):'');
+  const revision=combineNativeRevision(result.revision,fallback);
   applyRevision(store,revision);return {texResources,revision};
 }
 export async function listVaultProjectFiles(store){
@@ -125,7 +185,7 @@ export async function listVaultProjectFiles(store){
     for(const f of fallback)if(!seen.has(f.name.toLowerCase()))files.push({name:f.name,bytes:f.bytes,hash:f.hash});
     files.sort((a,b)=>a.name.localeCompare(b.name));
     const totalBytes=files.reduce((sum,f)=>sum+(f.bytes||0),0);
-    return {ok:true,files,totalBytes,revision:result.revision||''};
+    return {ok:true,files,totalBytes,revision:combineNativeRevision(result.revision,fallback)};
   }
   const files=fallback.map(({source,...meta})=>meta).sort((a,b)=>a.name.localeCompare(b.name));
   const totalBytes=files.reduce((sum,f)=>sum+(f.bytes||0),0);
@@ -144,7 +204,7 @@ export async function readVaultProjectFile(store,name){
     assertCurrent(store,token);
     if(res?.ok&&res.file)return res;
     const msg=res?.error||err?.message||'';
-    if(/vault changed|vault folder moved|recover this vault/i.test(msg))throw Error(msg);
+    if(!isNativeMissingError(msg))throw Error(msg||'Could not read the project file.');
   }
   assertCurrent(store,token);
   const fallback=getFallbackProjectFiles(store).find(f=>f.name.toLowerCase()===valid.toLowerCase());
@@ -163,12 +223,20 @@ export async function saveVaultProjectFile(store,{name,source,expectedHash,defau
       const listed=await native.listProjectFiles({vaultToken:token});assertCurrent(store,token);
       const existing=(listed?.files||[]).find(f=>f.name.toLowerCase()===valid.toLowerCase());
       hash=existing?.hash||null;
+    }else if(hash!==undefined&&hash!==null&&native?.listProjectFiles){
+      const fb=getFallbackProjectFiles(store).find(f=>f.name.toLowerCase()===valid.toLowerCase());
+      if(fb&&fb.hash===hash){
+        const listed=await native.listProjectFiles({vaultToken:token});assertCurrent(store,token);
+        if(!listed?.ok)throw Error(listed?.error||'Could not list project files.');
+        if(!(listed.files||[]).some(f=>f.name.toLowerCase()===valid.toLowerCase()))hash=null;
+      }
     }
     const res=await native.writeProjectFile({vaultToken:token,name:valid,source:text,expectedHash:hash??null});assertCurrent(store,token);
     if(!res?.ok)throw Error(res?.error||'Could not save the project file.');
     pruneFallbackProjectFile(store,valid);
-    applyRevision(store,res.revision||'',{notify:true});
-    return res;
+    const revision=combineNativeRevision(res.revision,getFallbackProjectFiles(store));
+    applyRevision(store,revision,{notify:true});
+    return {...res,revision};
   }
   const list=getFallbackProjectFiles(store);
   const idx=list.findIndex(f=>f.name.toLowerCase()===valid.toLowerCase());
@@ -183,31 +251,48 @@ export async function deleteVaultProjectFile(store,{name,expectedHash}={}){
     let hash=expectedHash,nativeMissing=false;
     if(hash===undefined&&native?.readProjectFile){
       let read=null,err=null;
-      try{read=await native.readProjectFile({vaultToken:token,name:valid});}catch(e){err=e;nativeMissing=true;}
+      try{read=await native.readProjectFile({vaultToken:token,name:valid});}catch(e){err=e;}
       assertCurrent(store,token);
-      const msg=read?.error||err?.message||'';
-      if(/vault changed|vault folder moved|recover this vault/i.test(msg))throw Error(msg);
-      if(!nativeMissing){
-        if(read?.ok&&read.file)hash=read.file.hash;
-        else nativeMissing=true;
+      if(read?.ok&&read.file)hash=read.file.hash;
+      else{
+        const msg=read?.error||err?.message||'';
+        if(!isNativeMissingError(msg))throw Error(msg||'Could not read the project file before deleting.');
+        nativeMissing=true;
       }
     }
-    if(nativeMissing){
+    const pruneFallbackOnly=()=>{
       assertCurrent(store,token);
-      if(pruneFallbackProjectFile(store,valid)){
-        const rev=projectFilesRevision(store);
-        applyRevision(store,rev+':pruned',{notify:true});
-        return {ok:true,revision:projectFilesRevision(store)};
+      const fb=getFallbackProjectFiles(store).find(f=>f.name.toLowerCase()===valid.toLowerCase());
+      if(!fb)throw Error('This project file no longer exists. Refresh the list.');
+      if(expectedHash!==undefined&&expectedHash!==null&&fb.hash!==expectedHash){
+        throw Error('This project file changed. Reload it before deleting.');
       }
-      throw Error('This project file no longer exists. Refresh the list.');
+      pruneFallbackProjectFile(store,valid,{atomic:true});
+      const nextRev=nextFallbackPrunedRevision(store,valid);
+      applyRevision(store,nextRev,{notify:true});
+      return {ok:true,revision:projectFilesRevision(store),fallbackOnly:true};
+    };
+    if(nativeMissing)return pruneFallbackOnly();
+    let res=null,err=null;
+    try{res=await native.deleteProjectFile({vaultToken:token,name:valid,expectedHash:hash});}catch(e){err=e;}
+    assertCurrent(store,token);
+    if(!res?.ok){
+      const msg=res?.error||err?.message||'';
+      if(isNativeMissingError(msg))return pruneFallbackOnly();
+      throw Error(msg||'Could not delete the project file.');
     }
-    const res=await native.deleteProjectFile({vaultToken:token,name:valid,expectedHash:hash});assertCurrent(store,token);
-    if(!res?.ok)throw Error(res?.error||'Could not delete the project file.');
     pruneFallbackProjectFile(store,valid);
-    applyRevision(store,res.revision||'',{notify:true});
-    return res;
+    const revision=combineNativeRevision(res.revision,getFallbackProjectFiles(store));
+    applyRevision(store,revision,{notify:true});
+    return {...res,revision};
   }
-  const list=getFallbackProjectFiles(store).filter(f=>f.name.toLowerCase()!==valid.toLowerCase());
+  const existing=getFallbackProjectFiles(store);
+  const match=existing.find(f=>f.name.toLowerCase()===valid.toLowerCase());
+  if(expectedHash!==undefined&&expectedHash!==null){
+    if(!match)throw Error('This project file no longer exists. Refresh the list.');
+    if(match.hash!==expectedHash)throw Error('This project file changed. Reload it before deleting.');
+  }
+  const list=existing.filter(f=>f.name.toLowerCase()!==valid.toLowerCase());
   const revision=setFallbackProjectFiles(store,list);
   return {ok:true,revision};
 }
@@ -236,7 +321,12 @@ export function includeStyleFileInNote({source='',preamble='',styleName='',isRen
   if(doc.isFullDocument){
     const at=findRealDocumentClassEnd(src);
     if(at>=0){
-      const nextSource=src.slice(0,at)+newline+decl+src.slice(at);
+      let insertAt=at;
+      const tailComment=/^[ \t]*%[^\r\n]*/.exec(src.slice(at));
+      if(tailComment)insertAt+=tailComment[0].length;
+      const after=src.slice(insertAt);
+      const afterSep=after&&!/^[\r\n]/.test(after)?newline:'';
+      const nextSource=src.slice(0,insertAt)+newline+decl+afterSep+after;
       return {source:nextSource,preamble:pre,names:explicitPackages(nextSource,pre),stem,added:true};
     }
   }
@@ -343,7 +433,7 @@ export function createProjectFilesUI({store,root=document.body,onChanged=()=>{},
   $('source').addEventListener('input',()=>{generated=false;controls();},{signal:events.signal});
   $('form').addEventListener('submit',async event=>{event.preventDefault();const payload={name:$('name').value.trim(),source:$('source').value,expectedHash:current?.hash||null,defaultExt:activeExt};const result=await operation(()=>scope?scope.save(payload):saveVaultProjectFile(store,payload));if(result){reset(result.file);announce(result);await list();status(scope?'Saved to this Render project. Recompiling…':'Saved. Open notes and slides will recompile with this file.');}},{signal:events.signal});
   $('reload').addEventListener('click',()=>current&&select(current.name),{signal:events.signal});
-  $('delete').addEventListener('click',async()=>{if(!current||!window.confirm(scope?'Delete “'+current.name+'” from this Render project?':'Delete “'+current.name+'” from this vault? Notes that use it may no longer compile. A recovery copy is kept in the vault.'))return;const payload={name:current.name,expectedHash:current.hash};const result=await operation(()=>scope?scope.remove(payload):deleteVaultProjectFile(store,payload));if(result){reset();announce(result);await list();status(scope?'Deleted from this Render project.':'Deleted. The last saved version is in .axiom/project-file-backups inside this vault.');}},{signal:events.signal});
+  $('delete').addEventListener('click',async()=>{if(!current||!window.confirm(scope?'Delete “'+current.name+'” from this Render project?':'Delete “'+current.name+'” from this vault? Notes that use it may no longer compile. A recovery copy is kept in the vault.'))return;const payload={name:current.name,expectedHash:current.hash};const result=await operation(()=>scope?scope.remove(payload):deleteVaultProjectFile(store,payload));if(result){reset();announce(result);await list();status(scope?'Deleted from this Render project.':(result.fallbackOnly?'Deleted from this vault.':'Deleted. The last saved version is in .axiom/project-file-backups inside this vault.'));}},{signal:events.signal});
   const filePicker=doc.createElement('input');filePicker.type='file';filePicker.accept='.sty,.cls,.bib,.bst';filePicker.multiple=true;filePicker.hidden=true;dialog.append(filePicker);
   filePicker.addEventListener('change',async()=>{
     const chosen=[...(filePicker.files||[])];filePicker.value='';if(!chosen.length)return;

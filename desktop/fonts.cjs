@@ -25,7 +25,13 @@ function belongsToOtherTeXGyreFamily(resourcePath,targetId){
  return false;
 }
 const sha256=data=>crypto.createHash('sha256').update(data).digest('hex');
-const cleanName=value=>String(value||'').replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,120);
+const cleanName=value=>{
+ const text=String(value||'').replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,'').trim();
+ if(text.length<=120)return text;
+ let end=120;
+ if(text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff)end--;
+ return text.slice(0,end);
+};
 /** Bounds-check SFNT tables before Chromium's own font sanitizer loads them. */
 function inspectFont(value,fallbackName='Imported font'){
  const bytes=Buffer.isBuffer(value)?value:Buffer.from(value||[]);if(bytes.length<64||bytes.length>MAX_FONT_BYTES)throw Error('Choose a TTF or OTF font file of at most 20 MB.');
@@ -44,9 +50,37 @@ function inspectFont(value,fallbackName='Imported font'){
  const family=get(16)||get(1)||cleanName(path.basename(fallbackName,path.extname(fallbackName)))||'Imported font',subfamily=get(17)||get(2),name=get(4)||(family+(subfamily?' '+subfamily:'')),weight=os2?Math.min(900,Math.max(100,Math.round(os2.readUInt16BE(4)/100)*100)):400;
  return {format,family,subfamily,name,postScriptName:get(6),weight,style:(selection&1)||/italic|oblique/i.test(subfamily)?'italic':'normal',embeddingFlags:os2?os2.readUInt16BE(8):0,variable:tables.has('fvar')};
 }
+function parseIPv6Hextets(address){
+ if(typeof address!=='string'||!net.isIPv6(address))return null;
+ if(address.includes('%')||address.includes('.'))return null;
+ const halves=address.toLowerCase().split('::');
+ if(halves.length>2)return null;
+ const left=halves[0]?halves[0].split(':'):[];
+ const right=halves.length===2&&halves[1]?halves[1].split(':'):[];
+ const missing=8-left.length-right.length;
+ if(halves.length===1&&missing!==0)return null;
+ if(halves.length===2&&missing<1)return null;
+ const parts=[...left,...Array(missing).fill('0'),...right];
+ if(parts.length!==8)return null;
+ const out=[];
+ for(const part of parts){
+  if(!/^[0-9a-f]{1,4}$/.test(part))return null;
+  out.push(parseInt(part,16));
+ }
+ return out;
+}
 function publicAddress(address){
  if(net.isIPv4(address)){const [a,b]=address.split('.').map(Number);return !(a===0||a===10||a===127||a>=224||(a===169&&b===254)||(a===172&&b>=16&&b<=31)||(a===192&&b===168)||(a===100&&b>=64&&b<=127)||(a===198&&(b===18||b===19)))}
- if(net.isIPv6(address)){const a=address.toLowerCase();return !a.includes('.')&&/^[23][0-9a-f]{3}:/.test(a)&&!a.startsWith('2001:db8:')}return false;
+ if(net.isIPv6(address)){
+  const h=parseIPv6Hextets(address);
+  if(!h)return false;
+  if((h[0]&0xe000)!==0x2000)return false;
+  if(h[0]===0x2002)return false;
+  if(h[0]===0x2001&&(h[1]===0x0000||h[1]===0x0db8||(h[1]===0x0002&&h[2]===0x0000)||(h[1]&0xfff0)===0x0010||(h[1]&0xfff0)===0x0020))return false;
+  if(h[0]===0x3fff&&(h[1]&0xf000)===0x0000)return false;
+  return true;
+ }
+ return false;
 }
 function validateFontURL(value){
  let url;try{url=new URL(String(value))}catch{throw Error('Enter a complete HTTPS link to a TTF or OTF font file.')}
@@ -54,16 +88,31 @@ function validateFontURL(value){
  const host=url.hostname.replace(/^\[|\]$/g,'');if(host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||(!net.isIP(host)&&!host.includes('.'))||(net.isIP(host)&&!publicAddress(host)))throw Error('Choose a public font download website.');return url;
 }
 function publicLookup(hostname,options,callback){dns.lookup(hostname,{all:true,verbatim:true},(error,addresses)=>{if(error)return callback(error);if(!addresses.length||addresses.some(a=>!publicAddress(a.address)))return callback(Error('Font downloads cannot access private network addresses.'));if(options?.all)return callback(null,addresses);const a=addresses.find(a=>!options?.family||a.family===options.family)||addresses[0];callback(null,a.address,a.family)})}
-async function downloadFontBytes(value,{requestImpl=https.get,redirects=0}={}){
+async function downloadFontBytes(value,{requestImpl=https.get,redirects=0,timeoutMs=30000,deadline=Date.now()+timeoutMs,state=null}={}){
  const url=validateFontURL(value);if(redirects>5)throw Error('The font link redirected too many times.');
+ const remaining=deadline-Date.now();
+ if(remaining<=0)throw Error('The font download timed out. Check your connection, or import a downloaded font file.');
+ const shared=state||{activeRequest:null,aborted:false};
+ if(shared.aborted)throw Error('The font download timed out. Check your connection, or import a downloaded font file.');
  return new Promise((resolve,reject)=>{
-  let timer,done=false;const finish=(error,result)=>{if(done)return;done=true;clearTimeout(timer);error?reject(error):resolve(result)};
+  let timer,done=false,redirected=false;const finish=(error,result)=>{if(done)return;done=true;clearTimeout(timer);error?reject(error):resolve(result)};
   const request=requestImpl(url,{lookup:publicLookup,headers:{'User-Agent':'AxiomNotes/1.4 FontDownload','Accept':'font/ttf,font/otf,application/octet-stream'}},response=>{
-   if([301,302,303,307,308].includes(response.statusCode)){const location=response.headers.location;response.resume();if(!location)return finish(Error('The font website returned an invalid redirect.'));let next;try{next=new URL(location,url)}catch{return finish(Error('The font website returned an invalid redirect.'))}downloadFontBytes(next,{requestImpl,redirects:redirects+1}).then(r=>finish(null,r),finish);return}
+   if(done||shared.aborted){response.destroy?.();return;}
+   if([301,302,303,307,308].includes(response.statusCode)){const location=response.headers.location;response.resume();if(!location)return finish(Error('The font website returned an invalid redirect.'));let next;try{next=new URL(location,url)}catch{return finish(Error('The font website returned an invalid redirect.'))}redirected=true;clearTimeout(timer);timer=undefined;downloadFontBytes(next,{requestImpl,redirects:redirects+1,timeoutMs,deadline,state:shared}).then(r=>finish(null,r),finish);return}
    if(response.statusCode!==200){response.resume();return finish(Error(`The font website returned HTTP ${response.statusCode}. Download the licensed font in your browser and use Import font.`))}
    const advertised=Number(response.headers['content-length']);if(Number.isFinite(advertised)&&advertised>MAX_FONT_BYTES){response.destroy();return finish(Error('This font is larger than the 20 MB limit.'))}
    const chunks=[];let size=0;response.on('data',chunk=>{size+=chunk.length;if(size>MAX_FONT_BYTES){response.destroy();request.destroy();finish(Error('This font is larger than the 20 MB limit.'))}else chunks.push(chunk)});response.on('end',()=>finish(null,{bytes:Buffer.concat(chunks),url}));response.on('error',e=>finish(e));
-  });timer=setTimeout(()=>{request.destroy();finish(Error('The font download timed out. Check your connection, or import a downloaded font file.'))},30000);request.on('error',error=>finish(Error(`Could not download the font: ${error.message}`)));
+  });
+  if(!redirected&&!done){
+   shared.activeRequest=request;
+   timer=setTimeout(()=>{
+    shared.aborted=true;
+    try{shared.activeRequest?.destroy();}catch{}
+    if(shared.activeRequest!==request)try{request.destroy();}catch{}
+    finish(Error('The font download timed out. Check your connection, or import a downloaded font file.'));
+   },remaining);
+  }
+  request.on('error',error=>{if(!redirected)finish(Error(`Could not download the font: ${error.message}`));});
  });
 }
 const RENAME_RETRY_DELAYS=[15,30,60,120];

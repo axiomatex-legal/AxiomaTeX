@@ -11,8 +11,23 @@ const COLLISION_NODE_THRESHOLD = 280;
 const SPRING_REST_LENGTH = 136;
 const MAX_PIN_COORD = 1e6;
 const MAX_GRAPH_PINS = 10000;
+const GRAPH_NODE_KINDS = new Set(['pdf', 'annotation', 'beamer', 'render']);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const roundPin = value => Math.round(clamp(Number(value), -MAX_PIN_COORD, MAX_PIN_COORD) * 100) / 100;
+const svgNum = value => Number.isInteger(value) ? String(value) : Number(value.toFixed(2)).toString();
+function nodeCorePath(kind, x = 0, y = 0) {
+  if (kind === 'pdf') return `M${svgNum(x - 7)} ${svgNum(y - 10)} H${svgNum(x + 3)} L${svgNum(x + 8)} ${svgNum(y - 5)} V${svgNum(y + 10)} H${svgNum(x - 7)} Z`;
+  if (kind === 'annotation') return `M${svgNum(x)} ${svgNum(y - 10)} L${svgNum(x + 10)} ${svgNum(y)} L${svgNum(x)} ${svgNum(y + 10)} L${svgNum(x - 10)} ${svgNum(y)} Z`;
+  if (kind === 'beamer') return `M${svgNum(x - 10)} ${svgNum(y - 7)} H${svgNum(x + 10)} V${svgNum(y + 7)} H${svgNum(x - 10)} Z`;
+  if (kind === 'render') return `M${svgNum(x)} ${svgNum(y - 10)} L${svgNum(x + 8.7)} ${svgNum(y - 5)} V${svgNum(y + 5)} L${svgNum(x)} ${svgNum(y + 10)} L${svgNum(x - 8.7)} ${svgNum(y + 5)} V${svgNum(y - 5)} Z`;
+  return '';
+}
+function nodeDetailPath(kind, x = 0, y = 0) {
+  if (kind === 'pdf') return `M${svgNum(x + 3)} ${svgNum(y - 9)} V${svgNum(y - 5)} H${svgNum(x + 7)} M${svgNum(x - 3)} ${svgNum(y)} H${svgNum(x + 4)} M${svgNum(x - 3)} ${svgNum(y + 4)} H${svgNum(x + 4)}`;
+  if (kind === 'beamer') return `M${svgNum(x - 2.5)} ${svgNum(y - 3.4)} L${svgNum(x + 4)} ${svgNum(y)} L${svgNum(x - 2.5)} ${svgNum(y + 3.4)} Z`;
+  if (kind === 'render') return `M${svgNum(x - 2.2)} ${svgNum(y - 2.6)} L${svgNum(x - 4.8)} ${svgNum(y)} L${svgNum(x - 2.2)} ${svgNum(y + 2.6)} M${svgNum(x + 2.2)} ${svgNum(y - 2.6)} L${svgNum(x + 4.8)} ${svgNum(y)} L${svgNum(x + 2.2)} ${svgNum(y + 2.6)}`;
+  return '';
+}
 let nextInstance = 0;
 
 export function normalizeGraphPins(raw, {maxEntries = MAX_GRAPH_PINS} = {}) {
@@ -83,7 +98,9 @@ export const GRAPH_CSS = `
 .axiom-graph .ag-node:nth-of-type(3n) .ag-core { fill:color-mix(in srgb,var(--teal,#594c5b) 72%,var(--ink,#2a212c)); }
 .axiom-graph .ag-node.ag-annotation .ag-core { fill:color-mix(in srgb,var(--teal,#594c5b) 84%,var(--paper,#fafafa)); }
 .axiom-graph .ag-node.ag-pdf .ag-core { fill:color-mix(in srgb,var(--teal,#594c5b) 64%,var(--ink,#2a212c)); }
-.axiom-graph .ag-document-fold { fill:none; stroke:var(--appearance-graph,var(--paper,#fafafa)); stroke-width:1.25; pointer-events:none; }
+.axiom-graph .ag-node.ag-beamer .ag-core { fill:color-mix(in srgb,var(--teal,#594c5b) 76%,var(--paper,#fafafa)); }
+.axiom-graph .ag-node.ag-render .ag-core { fill:color-mix(in srgb,var(--teal,#594c5b) 56%,var(--ink,#2a212c)); }
+.axiom-graph .ag-document-fold { fill:none; stroke:var(--appearance-graph,var(--paper,#fafafa)); stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
 .axiom-graph .ag-label { fill:color-mix(in srgb,var(--ink,#2a212c) 86%,var(--muted,#79697b));
   font:500 11px/1.25 var(--ui-font,system-ui,-apple-system,sans-serif);
   text-anchor:middle; paint-order:stroke; stroke:var(--appearance-graph,var(--paper,#fafafa));
@@ -562,7 +579,7 @@ export class GraphView {
       const id = String(value.id);
       if (ids.has(id)) continue;
       ids.add(id);
-      nodes.push({id, title:String(value.title ?? id), missing:Boolean(value.missing), ...(['pdf','annotation'].includes(value.kind)?{kind:value.kind}:{})});
+      nodes.push({id, title:String(value.title ?? id), missing:Boolean(value.missing), ...(GRAPH_NODE_KINDS.has(value.kind)?{kind:value.kind}:{})});
     }
     const edges = [];
     const seen = new Map();
@@ -687,7 +704,7 @@ export class GraphView {
   }
 
   _nodeRadius(node) {
-    if (node.kind === 'pdf' || node.kind === 'annotation') return 10;
+    if (GRAPH_NODE_KINDS.has(node.kind)) return 10;
     if (node.missing) return 5.2;
     const deg = this.adjacency.get(node.id)?.size || 0;
     const base = 5.5 + Math.min(6.0, Math.sqrt(deg) * 1.9);
@@ -756,12 +773,14 @@ export class GraphView {
       if (!parts.core || parts.kind !== node.kind) {
         parts.core?.remove(); parts.fold?.remove(); parts.fold = null;
         parts.kind = node.kind;
-        parts.core = node.kind === 'pdf' ? svgElement(this.document, 'path', {class:'ag-core', d:'M-7-10 H3 L8-5 V10 H-7 Z'}) :
-          node.kind === 'annotation' ? svgElement(this.document, 'path', {class:'ag-core', d:'M0-10 L10 0 L0 10 L-10 0 Z'}) :
-          svgElement(this.document, 'circle', {class:'ag-core'});
+        const corePath = nodeCorePath(node.kind);
+        parts.core = corePath
+          ? svgElement(this.document, 'path', {class:'ag-core', d:corePath})
+          : svgElement(this.document, 'circle', {class:'ag-core'});
         parts.visual.appendChild(parts.core);
-        if (node.kind === 'pdf') {
-          parts.fold = svgElement(this.document, 'path', {class:'ag-document-fold', d:'M3-9 V-5 H7 M-3 0 H4 M-3 4 H4'});
+        const detailPath = nodeDetailPath(node.kind);
+        if (detailPath) {
+          parts.fold = svgElement(this.document, 'path', {class:'ag-document-fold', d:detailPath});
           parts.visual.appendChild(parts.fold);
         }
       }
@@ -812,7 +831,7 @@ export class GraphView {
       `${isSpotlight ? ' is-spotlight' : ''}${isSpotlightOrigin ? ' is-spotlight-origin' : ''}` +
       `${isFilterMatch ? ' is-filter-match' : ''}${isHub ? ' is-hub' : ''}${pinned ? ' is-pinned' : ''}${dragging ? ' is-dragging' : ''}`
     );
-    const action = this.interactionMode === 'delete' ? 'delete' : node.kind === 'pdf' ? 'focus connections and open annotated PDF' : node.missing ? 'create linked note' : node.kind === 'annotation' ? 'open Annotation Note' : 'open note';
+    const action = this.interactionMode === 'delete' ? 'delete' : node.kind === 'pdf' ? 'focus connections and open annotated PDF' : node.missing ? 'create linked note' : node.kind === 'annotation' ? 'open Annotation Note' : node.kind === 'beamer' ? 'open Beamer presentation' : node.kind === 'render' ? 'open Render document' : 'open note';
     setAttribute(parts.group, 'aria-label', `${node.title || 'Untitled'}, ${action}${active ? ', current note' : ''}${focused ? ', focused PDF' : ''}${pinned ? ', pinned' : ''}`);
     if (active) setAttribute(parts.group, 'aria-current', 'true'); else parts.group.removeAttribute('aria-current');
     if (node.kind === 'pdf' && this.interactionMode === 'browse') setAttribute(parts.group, 'aria-pressed', String(focused)); else parts.group.removeAttribute('aria-pressed');
@@ -916,7 +935,7 @@ export class GraphView {
     const outDeg = this._outDegree.get(id) || 0;
     const totalDeg = this._allAdjacency.get(id)?.size || 0;
     const pinned = Boolean(pos.pinned);
-    const kindText = node.missing ? 'Unwritten' : node.kind === 'pdf' ? 'PDF' : node.kind === 'annotation' ? 'Annotation' : 'Note';
+    const kindText = node.missing ? 'Unwritten' : node.kind === 'pdf' ? 'PDF' : node.kind === 'annotation' ? 'Annotation' : node.kind === 'beamer' ? 'Beamer' : node.kind === 'render' ? 'Render' : 'Note';
     this._inspTitle.textContent = node.title || 'Untitled';
     this._inspKind.textContent = kindText;
     const parts = [totalDeg === 0 ? 'Isolated note' : `${totalDeg} ${totalDeg === 1 ? 'link' : 'links'} (${inDeg} in · ${outDeg} out)`];
@@ -1131,11 +1150,13 @@ export class GraphView {
     this._visible = Boolean(visible);
     if (!this._visible) {
       const prevDrag = this._dragNode;
+      const prevGesture = this._gesture;
       this._dragNode = null;
       this._pointers?.clear?.();
       this._gesture = null;
       this.svg?.classList?.remove?.('is-moving');
       if (prevDrag) this._styleNode(prevDrag);
+      this._finishInterruptedDrag(prevGesture, {reheat:false});
     } else {
       this._resize(changed);
     }
@@ -1372,11 +1393,9 @@ export class GraphView {
       for (const circle of [parts.hit, parts.halo, parts.pinRing]) {
         setAttribute(circle, 'cx', number(x)); setAttribute(circle, 'cy', number(y));
       }
-      if (parts.kind === 'pdf') {
-        setAttribute(parts.core, 'd', `M${number(x-7)} ${number(y-10)} H${number(x+3)} L${number(x+8)} ${number(y-5)} V${number(y+10)} H${number(x-7)} Z`);
-        setAttribute(parts.fold, 'd', `M${number(x+3)} ${number(y-9)} V${number(y-5)} H${number(x+7)} M${number(x-3)} ${number(y)} H${number(x+4)} M${number(x-3)} ${number(y+4)} H${number(x+4)}`);
-      } else if (parts.kind === 'annotation') {
-        setAttribute(parts.core, 'd', `M${number(x)} ${number(y-10)} L${number(x+10)} ${number(y)} L${number(x)} ${number(y+10)} L${number(x-10)} ${number(y)} Z`);
+      if (GRAPH_NODE_KINDS.has(parts.kind)) {
+        setAttribute(parts.core, 'd', nodeCorePath(parts.kind, x, y));
+        if (parts.fold) setAttribute(parts.fold, 'd', nodeDetailPath(parts.kind, x, y));
       } else {
         setAttribute(parts.core, 'cx', number(x)); setAttribute(parts.core, 'cy', number(y));
       }
@@ -1390,10 +1409,10 @@ export class GraphView {
         parts.label.removeAttribute('x');
         const r = this._nodeRadius(this.nodeById.get(id) || {});
         setAttribute(parts.label, 'y', (r + 16.5).toFixed(1));
-        if (parts.kind === 'pdf') {
-          setAttribute(parts.core, 'd', 'M-7-10 H3 L8-5 V10 H-7 Z');
-          setAttribute(parts.fold, 'd', 'M3-9 V-5 H7 M-3 0 H4 M-3 4 H4');
-        } else if (parts.kind === 'annotation') setAttribute(parts.core, 'd', 'M0-10 L10 0 L0 10 L-10 0 Z');
+        if (GRAPH_NODE_KINDS.has(parts.kind)) {
+          setAttribute(parts.core, 'd', nodeCorePath(parts.kind));
+          if (parts.fold) setAttribute(parts.fold, 'd', nodeDetailPath(parts.kind));
+        }
       }
       setAttribute(parts.group, 'transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)})`);
     }
@@ -1569,9 +1588,19 @@ export class GraphView {
     return element === this.svg ? id : null;
   }
 
+  _finishInterruptedDrag(gesture, {reheat = true} = {}) {
+    if (this._destroyed || !gesture || gesture.mode !== 'drag' || !gesture.moved) return;
+    const pos = this.positions.get(gesture.id);
+    if (!pos) return;
+    if (pos.pinned) this._emitPinsChange();
+    if (reheat && this._visible) this._reheat(0.24);
+  }
+
   _beginPinch() {
     const [a, b] = [...this._pointers.values()];
     if (!a || !b) return;
+    const prevGesture = this._gesture;
+    const prevDrag = this._dragNode;
     this._camAnimating = false;
     this._panVel.vx = 0; this._panVel.vy = 0;
     const midpoint = {x:(a.x + b.x) / 2, y:(a.y + b.y) / 2};
@@ -1581,9 +1610,9 @@ export class GraphView {
       anchor:{x:(midpoint.x - this.transform.x) / this.transform.scale,
         y:(midpoint.y - this.transform.y) / this.transform.scale},
     };
-    const prevDrag = this._dragNode;
     this._dragNode = null;
     if (prevDrag) this._styleNode(prevDrag);
+    this._finishInterruptedDrag(prevGesture, {reheat:true});
   }
 
   _pointerDown(event) {
@@ -1665,7 +1694,10 @@ export class GraphView {
       position.y = gesture.position.y + dy / gesture.transform.scale;
       position.vx = 0;
       position.vy = 0;
-      if (gesture.shiftPin && this.interactionMode === 'browse') position.pinned = true;
+      if (gesture.shiftPin && this.interactionMode === 'browse' && !position.pinned) {
+        position.pinned = true;
+        this._styleNode(gesture.id);
+      }
       this._userView = true;
       this._draw(gesture.id);
       // Elastic reheat pulls connected neighborhood organically along with dragged node
@@ -1697,7 +1729,9 @@ export class GraphView {
     } else {
       this._gesture = null;
       this.svg.classList.remove('is-moving');
-      if (!cancelled && gesture?.mode === 'drag') {
+      if (cancelled && gesture?.mode === 'drag') {
+        this._finishInterruptedDrag(gesture, {reheat:true});
+      } else if (!cancelled && gesture?.mode === 'drag') {
         if (!gesture.moved && gesture.pointerId === event.pointerId) {
           this._open(gesture.id);
         } else if (gesture.moved) {

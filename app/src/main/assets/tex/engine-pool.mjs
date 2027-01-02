@@ -77,6 +77,7 @@ export function acquirePooledEngine(role = 'document', options = {}) {
 const sharedCompilerEngines = new Map();
 const sharedCompilerEnginePromises = new Map();
 let loadedBusyTexModule = null;
+let poolEpoch = 0;
 
 async function getSharedCompilerEngine(compiler, options = {}) {
   const id = normalizeCompiler(compiler);
@@ -85,10 +86,12 @@ async function getSharedCompilerEngine(compiler, options = {}) {
   if (existing) return existing;
   let pending = sharedCompilerEnginePromises.get(id);
   if (!pending) {
+    const epoch = poolEpoch;
     pending = (async () => {
       let engine;
       if (id === 'texyon') {
         const {TexyonEngineAdapter} = await import('./texyon-engine.mjs');
+        if (epoch !== poolEpoch) throw new Error('Compiler engine pool was destroyed.');
         engine = new TexyonEngineAdapter({
           timeoutMs: options.timeoutMs || 45000,
           initTimeoutMs: options.initTimeoutMs || 60000,
@@ -97,6 +100,10 @@ async function getSharedCompilerEngine(compiler, options = {}) {
       } else {
         const mod = await import('./busytex-engine.mjs');
         loadedBusyTexModule = mod;
+        if (epoch !== poolEpoch) {
+          mod.destroySharedBusyTexHost?.();
+          throw new Error('Compiler engine pool was destroyed.');
+        }
         engine = new mod.BusyTexEngineAdapter({
           driver: id,
           timeoutMs: options.timeoutMs || 60000,
@@ -104,11 +111,14 @@ async function getSharedCompilerEngine(compiler, options = {}) {
           bundleProvider: () => getSharedBundle(undefined, {copy: false}),
         });
       }
+      if (epoch !== poolEpoch) {
+        engine.close();
+        throw new Error('Compiler engine pool was destroyed.');
+      }
       sharedCompilerEngines.set(id, engine);
       return engine;
-    })().catch(error => {
+    })().finally(() => {
       if (sharedCompilerEnginePromises.get(id) === pending) sharedCompilerEnginePromises.delete(id);
-      throw error;
     });
     sharedCompilerEnginePromises.set(id, pending);
   }
@@ -133,7 +143,12 @@ export function acquireCompilerEngine(compiler = 'pdflatex', options = {}) {
     },
     async compile(source, compileOptions = {}) {
       if (closed) return {pdf: null, aux: '', log: 'This note pane was closed.', status: -254};
-      const target = await getSharedCompilerEngine(id, options);
+      let target;
+      try {
+        target = await getSharedCompilerEngine(id, options);
+      } catch (error) {
+        return {pdf: null, aux: '', log: error?.message || String(error), status: -254};
+      }
       if (closed) return {pdf: null, aux: '', log: 'This note pane was closed.', status: -254};
       const prevCurrent = compileOptions.isCurrent;
       const isCurrent = () => !closed && (typeof prevCurrent !== 'function' || prevCurrent());
@@ -186,17 +201,21 @@ export function getExistingCompilerEngine(compiler = 'pdflatex') {
  * throwing unhandled rejections when an optional pack is not installed yet. */
 export function prewarmCompilerEngine(compiler = 'pdflatex', options = {}) {
   const id = normalizeCompiler(compiler);
+  const epoch = poolEpoch;
   if (id === 'pdflatex') {
     const engine = getSharedEngine('document', options);
-    if (!engine.isReady()) void engine.load().catch(() => {});
+    if (!engine.isReady() && epoch === poolEpoch) void engine.load().catch(() => {});
     return;
   }
   const existing = sharedCompilerEngines.get(id);
   if (existing?.isReady()) return;
-  void getSharedCompilerEngine(id, options).then(engine => engine.load()).catch(() => {});
+  void getSharedCompilerEngine(id, options)
+    .then(engine => (epoch === poolEpoch ? engine.load() : undefined))
+    .catch(() => {});
 }
 
 export function destroyAllPooledEngines() {
+  ++poolEpoch;
   for (const engine of sharedEngines.values()) engine.close();
   sharedEngines.clear();
   for (const engine of sharedCompilerEngines.values()) engine.close();

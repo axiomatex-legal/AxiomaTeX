@@ -37,8 +37,8 @@ export function normalizePDFHighlights(value){
 }
 
 function allOccurrences(text,quote){
-  const values=[];let index=0;
-  while(values.length<1000&&(index=text.indexOf(quote,index))!==-1){values.push(index);index+=Math.max(1,quote.length);}
+  const values=[];if(!quote)return values;let index=0;
+  while(values.length<1000&&(index=text.indexOf(quote,index))!==-1){values.push(index);index+=1;}
   return values;
 }
 function commonBefore(first,second){let count=0;while(count<first.length&&count<second.length&&first[first.length-count-1]===second[second.length-count-1])count++;return count;}
@@ -68,7 +68,8 @@ export function createHighlightRecord(index,start,end,color='#ffe66d',source='')
   const quote=index.text.slice(start,end);
   if(!quote||quote.length>MAX_QUOTE)throw Error('Select between 1 and 10,000 text characters.');
   const item={v:1,id:globalThis.crypto?.randomUUID?.()||'hl-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),color:hex(color)?color:'#ffe66d',quote,prefix:index.text.slice(Math.max(0,start-CONTEXT),start),suffix:index.text.slice(end,end+CONTEXT),start,end,textHash:index.hash||highlightTextHash(index.text)};
-  if(!resolveQuoteAnchor(index.text,item))item.ambiguous=true;
+  const resolved=resolveQuoteAnchor(index.text,item);
+  if(!resolved||resolved.start!==item.start)item.ambiguous=true;
   const text=clean(source),matches=allOccurrences(text,quote);
   if(matches.length===1){const at=matches[0];item.sourceAnchor={exact:quote,prefix:text.slice(Math.max(0,at-CONTEXT),at),suffix:text.slice(at+quote.length,at+quote.length+CONTEXT),start:at,end:at+quote.length};}
   return item;
@@ -109,7 +110,7 @@ export function indexPDFText(pageContents,{measure}={}){
       if(previous&&!separator){const t=previous.item.transform||[1,0,0,1,0,0],u=Math.hypot(t[0],t[1])||1,next=item.transform||t,dx=next[4]-(t[4]+t[0]/u*(previous.item.width||0)),dy=next[5]-(t[5]+t[1]/u*(previous.item.width||0));separator=Math.hypot(dx,dy)>Math.max(.5,Math.hypot(t[2],t[3])*.12);}
       if(separator&&chunks.length&&normalized.text&&!/\s$/u.test(chunks[chunks.length-1])&&!/^\s/u.test(normalized.text)){chunks.push(' ');offset++;}
       const run={page:page.pageNumber||p+1,itemIndex,raw:item.str,text:normalized.text,map:normalized.map,start:offset,end:offset+normalized.text.length,transform:item.transform||[1,0,0,1,0,0],width:Math.max(0,Number(item.width)||0),height:Math.abs(Number(item.height)||0),dir:item.dir,style:styles[item.fontName]||{}};
-      if(measure&&run.raw.length<=4096){const total=measure(run,run.raw);if(total>0&&Number.isFinite(total)){run.advances=new Float32Array(run.text.length+1);for(let n=1;n<run.text.length;n++)run.advances[n]=Math.max(0,Math.min(1,measure(run,run.raw.slice(0,run.map[n]))/total));run.advances[run.text.length]=1;}}
+      if(measure&&run.raw.length<=4096){const total=measure(run,run.raw);if(total>0&&Number.isFinite(total)){run.advances=new Float32Array(run.text.length+1);for(let n=1;n<run.text.length;n++){const rawAdv=measure(run,run.raw.slice(0,run.map[n]))/total;run.advances[n]=Math.max(run.advances[n-1],Math.min(1,Number.isFinite(rawAdv)?rawAdv:n/run.text.length));}run.advances[run.text.length]=1;}}
       runs.push(run);pageRuns.push(run);chunks.push(normalized.text);offset=run.end;
       previous={item,page:p};
     }
@@ -121,23 +122,33 @@ export function indexPDFText(pageContents,{measure}={}){
 function textFraction(run,offset){
   if(offset<=0)return 0;if(offset>=run.text.length)return 1;
   const rawOffset=run.map[offset]??offset;
-  if(run.advances)return run.advances[offset];
+  if(run.advances&&Number.isFinite(run.advances[offset]))return run.advances[offset];
   return rawOffset/Math.max(1,run.raw.length);
+}
+function validSelectionQuad(quad){
+  if(!Array.isArray(quad)||quad.length!==8||!quad.every(v=>Number.isFinite(v)&&Math.abs(v)<=100000))return false;
+  const points=[[quad[0],quad[1]],[quad[2],quad[3]],[quad[6],quad[7]],[quad[4],quad[5]]];
+  const crosses=points.map((p,i)=>{const q=points[(i+1)%4],r=points[(i+2)%4];return (q[0]-p[0])*(r[1]-q[1])-(q[1]-p[1])*(r[0]-q[0]);});
+  return crosses.every(n=>Math.abs(n)>=0.0001)&&crosses.every(n=>Math.sign(n)===Math.sign(crosses[0]));
 }
 
 export function highlightQuadrilaterals(index,range,{limit=1000,strict=false}={}){
   const segments=[];
   if(!range)return segments;
   for(const run of index.runs){
-    if(run.end<=range.start||run.start>=range.end||!run.text.trim()||run.dir==='ttb')continue;
+    if(run.end<=range.start||run.start>=range.end||!run.text.trim()||run.dir==='ttb'||!(run.width>0))continue;
     const from=Math.max(0,range.start-run.start),to=Math.min(run.text.length,range.end-run.start),[a,b,c,d,x,y]=run.transform;
-    const unit=Math.hypot(a,b)||1,height=Math.hypot(c,d)||run.height||12,ux=a/unit,uy=b/unit;
-    let left=textFraction(run,from),right=textFraction(run,to);if(run.dir==='rtl')[left,right]=[1-right,1-left];
+    const unit=Math.hypot(a,b);
+    if(!(unit>1e-9))continue;
+    const height=Math.hypot(c,d)||run.height||12,ux=a/unit,uy=b/unit;
+    let left=textFraction(run,from),right=textFraction(run,to);
+    if(!(right>left))continue;
+    if(run.dir==='rtl')[left,right]=[1-right,1-left];
     const ascent=Number.isFinite(run.style.ascent)?run.style.ascent:.85,descent=Number.isFinite(run.style.descent)?run.style.descent:-.2;
     const top=Math.max(.55,Math.min(1.4,ascent))*height,bottom=Math.min(-.05,Math.max(-.5,descent))*height;
     const point=(fraction,vertical)=>[x+ux*run.width*fraction-uy*vertical,y+uy*run.width*fraction+ux*vertical];
     const quad=[...point(left,top),...point(right,top),...point(left,bottom),...point(right,bottom)];
-    if(quad.every(Number.isFinite)){
+    if(validSelectionQuad(quad)){
       if(segments.length>=limit){if(strict)throw Error('Select a shorter passage: up to 1,000 text fragments per annotation.');break;}
       segments.push({page:run.page,quad});
     }
@@ -323,7 +334,7 @@ export function createPDFHighlighter({container,toolbar,getState,onChange=()=>{}
     if(onPageRequest&&id){
       await ensureIndex({retry:true});if(destroyed||token!==generation||id!==selectedId||!active())return;
       const record=records().find(record=>record.id===id),range=record&&resolveHighlightRecord(record,index,documentSource),page=range&&highlightQuadrilaterals(index,range)[0]?.page;
-      if(page&&!pages.has(page))await onPageRequest(page);
+      if(page&&(!pages.has(page)||pages.get(page)?.wrapper?.hidden))await onPageRequest(page);
       if(destroyed||token!==generation||id!==selectedId)return;paint();
     }
     const target=[...pages.values()].flatMap(view=>[...view.overlay.querySelectorAll('[data-highlight-id]')]).find(node=>node.dataset.highlightId===selectedId);target?.closest('.pdf-page,.local-pdf-page,[data-page]')?.scrollIntoView({block:'nearest'});

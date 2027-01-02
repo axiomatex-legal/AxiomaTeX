@@ -9,13 +9,13 @@ class RegisteredVaultSearch {
   start(){
     if(this.worker)return;
     const worker=new Worker(unpackedPath(path.join(__dirname,'search-index-worker.cjs')),{resourceLimits:{maxOldGenerationSizeMb:512}});this.worker=worker;worker.unref();
-    worker.on('message',message=>{const request=this.pending.get(message?.id);if(!request)return;this.pending.delete(message.id);clearTimeout(request.timeout);if(message.ok)request.resolve(message.result);else request.reject(Error(message.error||'Background vault search failed.'));if(!this.pending.size){worker.unref();this.idle=setTimeout(()=>this.close(),120000);this.idle.unref?.();}});
-    worker.on('error',()=>this.close('Background vault search stopped. Try searching again.'));
+    worker.on('message',message=>{if(this.worker!==worker)return;const request=this.pending.get(message?.id);if(!request)return;this.pending.delete(message.id);clearTimeout(request.timeout);if(message.ok)request.resolve(message.result);else request.reject(Error(message.error||'Background vault search failed.'));if(!this.pending.size){worker.unref();this.idle=setTimeout(()=>{if(this.worker===worker)this.close();},120000);this.idle.unref?.();}});
+    worker.on('error',()=>{if(this.worker===worker)this.close('Background vault search stopped. Try searching again.');});
     worker.on('exit',code=>{if(this.worker===worker){this.worker=null;if(code)this.close('Background vault search stopped. Try searching again.');}});
   }
   search(entries,query,limit){
-    clearTimeout(this.idle);this.start();const id=++this.id;this.worker.ref();
-    return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>this.close('Background vault search took too long. Search one vault at a time.'),60000);timeout.unref?.();this.pending.set(id,{resolve,reject,timeout});this.worker.postMessage({id,entries,query,limit});});
+    clearTimeout(this.idle);this.start();const id=++this.id,activeWorker=this.worker;activeWorker.ref();
+    return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{if(this.worker===activeWorker&&this.pending.has(id))this.close('Background vault search took too long. Search one vault at a time.');},60000);timeout.unref?.();this.pending.set(id,{resolve,reject,timeout});activeWorker.postMessage({id,entries,query,limit});});
   }
   close(reason='Background vault search was closed.'){
     clearTimeout(this.idle);const worker=this.worker;this.worker=null;worker?.terminate();for(const request of this.pending.values()){clearTimeout(request.timeout);request.reject(Error(reason));}this.pending.clear();

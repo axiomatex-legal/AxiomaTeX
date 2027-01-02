@@ -21,17 +21,41 @@ export function mathLabelSourceKey(item){
 export function mathLabelContextReference(item){
   return item?.context?.noteId?{noteId:String(item.context.noteId),frameId:item.context.frameId==null?null:String(item.context.frameId)}:null;
 }
+function isEscapedAt(text,index){
+  let backslashes=0;
+  for(let i=index-1;i>=0&&text[i]==='\\';i--)backslashes++;
+  return backslashes%2===1;
+}
+function stripUnescapedTexComments(text){
+  return String(text??'').split(/\r?\n/).map(line=>{
+    for(let i=0;i<line.length;i++)if(line[i]==='%'&&!isEscapedAt(line,i))return line.slice(0,i);
+    return line;
+  }).join('\n');
+}
 export function mathLabelToken(item,key=mathLabelSourceKey(item)){
   const latex=String(item?.latex??'');
   if(!latex.trim())throw new Error('Enter a LaTeX expression for this mathematical label.');
   if(latex.length>DRAWING_MATH_LIMITS.source)throw new Error('Use at most 4,000 characters in a mathematical label.');
   // The label field contains a math expression. Supporting complete enclosing
   // delimiters is convenient when pasting from a note, without rewriting it.
-  const trimmed=latex.trim();let expression=latex,display=false;
-  if(trimmed.startsWith('$$')&&trimmed.endsWith('$$')&&trimmed.length>=4){expression=trimmed.slice(2,-2);display=true;}
-  else if(trimmed.startsWith('\\[')&&trimmed.endsWith('\\]')){expression=trimmed.slice(2,-2);display=true;}
-  else if(trimmed.startsWith('\\(')&&trimmed.endsWith('\\)'))expression=trimmed.slice(2,-2);
-  else if(trimmed.startsWith('$')&&trimmed.endsWith('$')&&trimmed.length>=2&&!/\\(?:\\\\)*\$$/.test(trimmed))expression=trimmed.slice(1,-1);
+  const trimmed=stripUnescapedTexComments(latex).trim();
+  if(!trimmed)throw new Error('Enter a LaTeX expression for this mathematical label.');
+  let expression=trimmed,display=false;
+  if(trimmed==='$$'){expression='';}
+  else if(trimmed.startsWith('$$')){
+    if(trimmed.endsWith('$$')&&trimmed.length>=4&&!isEscapedAt(trimmed,trimmed.length-2)){expression=trimmed.slice(2,-2).trim();display=true;}
+  }
+  else if(trimmed.startsWith('\\[')){
+    if(trimmed.endsWith('\\]')&&trimmed.length>=4&&!isEscapedAt(trimmed,trimmed.length-2)){expression=trimmed.slice(2,-2).trim();display=true;}
+  }
+  else if(trimmed.startsWith('\\(')){
+    if(trimmed.endsWith('\\)')&&trimmed.length>=4&&!isEscapedAt(trimmed,trimmed.length-2)){expression=trimmed.slice(2,-2).trim();}
+  }
+  else if(trimmed.startsWith('$')&&trimmed.endsWith('$')&&trimmed.length>=2&&!isEscapedAt(trimmed,trimmed.length-1)){
+    expression=trimmed.slice(1,-1).trim();
+  }
+  if(!expression)throw new Error('Enter a LaTeX expression for this mathematical label.');
+  if(isEscapedAt(expression,expression.length))expression+=' ';
   const source='\\('+(display?'\\displaystyle ':'')+expression+'\\)';
   return {type:'inline',source,renderKey:key,renderInk:item?.color||'#253c33'};
 }

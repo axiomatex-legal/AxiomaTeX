@@ -31,7 +31,9 @@ function callWorker(method,...args) {
   const id=++requestId;
   return new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>{failedWorker(new Error('English tools took too long. Try checking a shorter note.'));},45000);
-    requests.set(id,{resolve,reject,timer});sharedWorker.postMessage({id,method,args});
+    requests.set(id,{resolve,reject,timer});
+    try{sharedWorker.postMessage({id,method,args});}
+    catch(error){requests.delete(id);clearTimeout(timer);reject(error);}
   });
 }
 function loadStyles() {
@@ -83,7 +85,10 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
   const locale=panel.querySelector('[data-language-locale]'),automatic=panel.querySelector('[data-language-auto]');
   const pageSize=20;
   let disposed=false,scanTimer=0,scanGeneration=0,lookupGeneration=0,issues=[],captured=null,checkedKey='',pageNumber=0,activeWord=-1,view='dictionary';
+  let personalEvents=null,issuesEvents=null,suggestionEvents=null;
+  const resetScope=controller=>{controller?.abort();return new AbortController();};
   const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:events.signal});
+  const listenScoped=(signal,target,name,handler)=>target.addEventListener(name,handler,{signal});
   const fail=failure=>{if(!disposed){error.textContent=failure?.message||String(failure);error.hidden=false;}};
   const clearError=()=>{error.hidden=true;error.textContent='';};
   function setView(next) {
@@ -94,10 +99,11 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
   function syncPreferences() {
     const prefs=preferences();locale.value=prefs.locale;automatic.checked=prefs.automatic;
     panel.querySelector('[data-language-personal-count]').textContent=`(${prefs.personal.length})`;
-    const container=panel.querySelector('[data-language-personal]');container.replaceChildren();
+    const container=panel.querySelector('[data-language-personal]');
+    personalEvents=resetScope(personalEvents);container.replaceChildren();
     for(const word of prefs.personal.slice().sort()) {
       const item=document.createElement('button');item.type='button';item.textContent=word+' ×';item.title='Remove '+word+' from your personal dictionary';
-      listen(item,'click',()=>savePreferences({...preferences(),personal:preferences().personal.filter(value=>value!==word)}));container.append(item);
+      listenScoped(personalEvents.signal,item,'click',()=>savePreferences({...preferences(),personal:preferences().personal.filter(value=>value!==word)}));container.append(item);
     }
   }
   function close() {
@@ -136,6 +142,8 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
     }catch(failure){if(generation===lookupGeneration)fail(failure);}
   }
   function renderIssues() {
+    suggestionEvents?.abort();suggestionEvents=null;
+    issuesEvents=resetScope(issuesEvents);
     issuesEl.replaceChildren();activeWord=-1;
     const first=pageNumber*pageSize,last=Math.min(issues.length,first+pageSize);
     for(let i=first;i<last;i++) {
@@ -144,7 +152,7 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
       const line=document.createElement('span');line.className='language-line';line.textContent='line '+(captured.source.slice(0,issue.start).match(/\n/g)?.length+1||1);
       const controls=document.createElement('div');controls.className='language-suggestions';controls.hidden=true;
       row.append(select,line,controls);issuesEl.append(row);
-      listen(select,'click',()=>void showIssue(i));
+      listenScoped(issuesEvents.signal,select,'click',()=>void showIssue(i));
     }
     const pages=Math.ceil(issues.length/pageSize);panel.querySelector('.language-pagination').hidden=pages<=1;
     panel.querySelector('[data-language-page]').textContent=`${pageNumber+1} / ${Math.max(1,pages)}`;
@@ -153,6 +161,7 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
   async function showIssue(index) {
     if(!languageContextMatches(captured,getContext())){status.textContent='The note changed. Checking the current text…';await check();return;}
     const issue=issues[index];if(!issue)return;
+    suggestionEvents?.abort();suggestionEvents=null;
     activeWord=index;const snapshot=captured;
     for(const node of issuesEl.querySelectorAll('.language-suggestions'))node.hidden=true;
     const container=issuesEl.querySelector(`[data-language-issue="${index}"] .language-suggestions`);if(!container)return;
@@ -161,11 +170,12 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
     try {
       const result=await request('suggest',issue.word,preferences().locale);
       if(disposed||activeWord!==index||!languageContextMatches(snapshot,getContext())||!container.isConnected)return;
+      suggestionEvents=resetScope(suggestionEvents);
       container.replaceChildren();
       if(!result.suggestions.length){const message=document.createElement('p');message.textContent='No close spelling found.';container.append(message);}
       for(const suggestion of result.suggestions) {
         const replace=document.createElement('button');replace.type='button';replace.textContent=suggestion;replace.dataset.languageReplace=suggestion;replace.title='Replace '+issue.word+' with '+suggestion;
-        listen(replace,'click',()=>{
+        listenScoped(suggestionEvents.signal,replace,'click',()=>{
           try {
             if(!languageContextMatches(snapshot,getContext()))throw new Error('The note changed. Check spelling again before replacing this word.');
             const inserted=replaceSource({start:issue.start,end:issue.end},suggestion,snapshot);
@@ -175,12 +185,12 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
         });container.append(replace);
       }
       const remember=document.createElement('button');remember.type='button';remember.className='language-remember';remember.textContent='Remember this word';
-      listen(remember,'click',()=>{
+      listenScoped(suggestionEvents.signal,remember,'click',()=>{
         const prefs=preferences(),word=normalizeLookup(issue.word);
         if(prefs.personal.length>=2000){fail(new Error('Your personal dictionary holds 2,000 words. Remove an entry to make room.'));return;}
         savePreferences({...prefs,personal:[...new Set([...prefs.personal,word])]});
       });container.append(remember);
-      const define=document.createElement('button');define.type='button';define.textContent='Definition';listen(define,'click',()=>{setView('dictionary');void lookup(issue.word);});container.append(define);
+      const define=document.createElement('button');define.type='button';define.textContent='Definition';listenScoped(suggestionEvents.signal,define,'click',()=>{setView('dictionary');void lookup(issue.word);});container.append(define);
     }catch(failure){fail(failure);}
   }
   async function check() {
@@ -246,7 +256,12 @@ export function createLanguageTools({root,getContext,replaceSource,restoreSelect
   const resize=new ResizeObserver(entries=>wrapper.classList.toggle('language-stacked',entries[0].contentRect.width<650));resize.observe(wrapper);
   syncPreferences();refresh();
   return {open,close,check,lookup,refresh,button,panel,dispose(){
-    if(disposed)return;disposed=true;clearTimeout(scanTimer);scanGeneration++;lookupGeneration++;events.abort();resize.disconnect();button.remove();panel.remove();
+    if(disposed)return;disposed=true;clearTimeout(scanTimer);scanGeneration++;lookupGeneration++;
+    personalEvents?.abort();personalEvents=null;
+    issuesEvents?.abort();issuesEvents=null;
+    suggestionEvents?.abort();suggestionEvents=null;
+    captured=null;issues=[];
+    events.abort();resize.disconnect();button.remove();panel.remove();
     if(editor&&wrapper.parentNode){wrapper.replaceWith(editor);}else wrapper.remove();
     workerUsers--;if(workerUsers<=0&&sharedWorker)failedWorker(new Error('English tools were closed.'));
   }};

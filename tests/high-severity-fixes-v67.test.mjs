@@ -853,11 +853,12 @@ test('67.5 (Bug 5): Figure Studio clears/finalizes liveStyleBase cleanly across 
     const afterTplCount = panel.getProject().items.length;
     assert.ok(afterTplCount > 5);
 
-    // Now adjust opacity on current selection -> must NOT restore stale pre-template liveStyleBase!
+    // Now adjust layer opacity -> must NOT restore stale pre-template liveStyleBase!
     opacity.value = '60';
     opacity.dispatchEvent({ type: 'input' });
     opacity.dispatchEvent({ type: 'change' });
     assert.equal(panel.getProject().items.length, afterTplCount, 'Stale liveStyleBase must never wipe intermediate edits');
+    assert.ok(Math.abs(panel.getProject().layers[0].opacity - 0.6) < 0.01, 'Layer opacity commits cleanly');
 
     // B. input-without-change on Drawing A followed by setProject(Drawing B) must NEVER overwrite Drawing B with Drawing A!
     selectClick(90, 40);
@@ -874,7 +875,7 @@ test('67.5 (Bug 5): Figure Studio clears/finalizes liveStyleBase cleanly across 
     const projB = panel.getProject();
     assert.equal(projB.items.length, 1, 'Drawing B item count must remain intact');
     assert.equal(projB.items[0].id, 'b1', 'Drawing A liveStyleBase must NEVER overwrite Drawing B');
-    assert.ok(Math.abs(projB.items[0].opacity - 0.5) < 0.01);
+    assert.ok(Math.abs(projB.layers[0].opacity - 0.5) < 0.01, 'Opacity slider applies layer-wide to active layer in Drawing B');
 
     // C. Escape reverts uncommitted liveStyleBase preview cleanly
     selectClick(170, 100);

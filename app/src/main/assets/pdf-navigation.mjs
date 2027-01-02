@@ -46,6 +46,21 @@ const textArguments = new Map([
   ['href',1], ['textcolor',1], ['colorbox',1], ['fcolorbox',2],
 ]);
 const fontArguments = new Set(['textbf','textit','textsl','textsc','textrm','textsf','texttt','textnormal','textup','textmd','emph']);
+const safeInlineContinuations = new Set([...fontArguments,'underline','mbox','fbox','href','textcolor','colorbox','fcolorbox','ref','eqref','pageref','cite','citep','citet','nameref','autoref']);
+function isSafeInlineContinuation(source,pos,end) {
+  if(pos>=end)return false;
+  const ch=source[pos];
+  if(ch==='$')return source[pos+1]!=='$';
+  if(ch==='[')return source.startsWith('[[',pos);
+  if(ch==='!'&&source.startsWith('![[',pos))return false;
+  if(ch==='\\') {
+    if(source[pos+1]==='(')return true;
+    if(!/[A-Za-z@]/.test(source[pos+1]||''))return false;
+    let to=pos+1;while(to<end&&/[A-Za-z@]/.test(source[to]))to++;
+    return safeInlineContinuations.has(source.slice(pos+1,to));
+  }
+  return !/[\s%}$&{}\[\]~]/.test(ch);
+}
 const setupCommands = new Set(['maketitle','tableofcontents','listoffigures','listoftables','begin','end','par','item','noindent','indent','centering','raggedright','raggedleft','hfill','vfill','smallskip','medskip','bigskip','newpage','clearpage','cleardoublepage','pagebreak','linebreak','nopagebreak','nolinebreak','label','hypertarget','index','glossary','bibliography','bibliographystyle','hspace','vspace','kern','vskip','hskip','rule','includegraphics','includepdf','input','include','pagestyle','thispagestyle','pagenumbering','markboth','markright','addcontentsline','addtocontents','protect','relax','hline','cline','toprule','midrule','bottomrule','centering','bfseries','mdseries','itshape','upshape','rmfamily','sffamily','ttfamily','normalfont','normalsize','tiny','scriptsize','footnotesize','small','large','Large','LARGE','huge','Huge','color']);
 const mathEnvironments = new Set(['math','displaymath','equation','align','alignat','xalignat','xxalignat','flalign','gather','multline','eqnarray','split','aligned','alignedat','gathered','matrix','pmatrix','bmatrix','Bmatrix','vmatrix','Vmatrix','smallmatrix','cases','dcases','rcases','array','subequations']);
 
@@ -179,17 +194,19 @@ export function instrumentNavigation(value,{beamer=false,idOffset=0,preamble='',
     if(name)proseEnvironments.add(name);
   }
   const links=new Map(wikiLinkRanges(source).map(link=>[link.start,link]));
-  function mark(first,last,kind,expected='',word=false,physicalEnd=last,physicalStart=first) {
-    if(last<=first)return;
-    if(opaque.some(range=>first<range.end&&last>range.start))return;
+  function mark(first,last,kind,expected='',word=false,physicalEnd=last,physicalStart=first,extra=null) {
+    if(last<=first)return null;
+    if(opaque.some(range=>first<range.end&&last>range.start))return null;
     const id=idOffset+entries.length;
     const endOnly=kind==='text'||(kind==='command'&&word);
-    const entry={id,start:first,end:last,kind,expected,exact:kind==='text',endOnly};
+    const entry={id,start:first,end:last,kind,expected,exact:kind==='text',endOnly,...(extra||{})};
     entries.push(entry);
     // Ending a visible word preserves the natural paragraph/list transition and
     // keeps ligatures intact. Its physical endpoint identifies the occurrence.
     if(!endOnly)insertions.push({at:physicalStart,text:'\\AxiomNavInternalMark{'+id+'}{0}',order:1});
-    insertions.push({at:physicalEnd,text:'\\AxiomNavInternalMark{'+id+'}{1}',order:0,entry});
+    const closing={at:physicalEnd,text:'\\AxiomNavInternalMark{'+id+'}{1}',order:0,entry};
+    insertions.push(closing);
+    return closing;
   }
   function scan(first,last) {
     for(const token of scanLatex(source.slice(first,last)).tokens) {
@@ -199,7 +216,7 @@ export function instrumentNavigation(value,{beamer=false,idOffset=0,preamble='',
       if(!token.complete)continue;
       if(token.type==='inline'||token.type==='display') {
         const delimiter=source.startsWith('$$',a)||source[a]==='\\'?2:1;
-        mark(a,b,'math','',false,b-delimiter,a+delimiter);continue;
+        mark(a,b,'math','',false,b-delimiter,a+delimiter,token.type==='inline'?{inlineMath:true}:null);continue;
       }
       if(token.type!=='environment')continue;
       const environment=token.env?.replace(/\*$/,'');
@@ -237,7 +254,16 @@ export function instrumentNavigation(value,{beamer=false,idOffset=0,preamble='',
       const covered=containing(at);if(covered){at=Math.min(last,covered.end);continue;}
       if(declared.has(at)){at=declared.get(at);continue;}
       const link=links.get(at);
-      if(link&&link.end<=last){let after=link.end;while(after<last&&/[.,;:!?'"’”)]/.test(source[after]))after++;mark(at,link.end,'link',link.alias,true,after);at=after;continue;}
+      if(link&&link.end<=last){
+        let after=link.end;while(after<last&&/[.,;:!?'"’”)]/.test(source[after]))after++;
+        const trailingPunct=source.slice(link.end,after);
+        const closing=mark(at,link.end,'link',link.alias+trailingPunct,true,after);
+        // Wiki links compile to \textit{alias}. When unpunctuated and followed
+        // by horizontal space, keep their closing mark after the space so TeX
+        // can discard the italic-correction kern at line breaks (Knuth Rule b).
+        if(closing&&after===link.end)closing.trailingFontGroup=true;
+        at=after;continue;
+      }
       const char=source[at];
       const literal=literalProseWord(source,at,last,links);
       if(literal){mark(at,literal.end,'text',literal.text,true);at=literal.end;continue;}
@@ -289,7 +315,7 @@ export function instrumentNavigation(value,{beamer=false,idOffset=0,preamble='',
             // outside the font group; the endpoint then includes the genuine
             // italic correction, without changing the exported typesetting.
             if(fontArguments.has(command.name)&&!/[.,]/.test(source[command.end]||' '))for(const insertion of insertions.slice(before)){
-              if(insertion.at===target.end-1)insertion.at=command.end;
+              if(insertion.at===target.end-1){insertion.at=command.end;insertion.trailingFontGroup=true;}
             }
           }
           at=command.end;continue;
@@ -309,6 +335,21 @@ export function instrumentNavigation(value,{beamer=false,idOffset=0,preamble='',
     }
   }
   scan(start,end);
+  // Relocate closing markers immediately after font commands / wiki links past
+  // single-paragraph whitespace when followed by safe inline content. Leaving
+  // a savepos whatsit between an italic-correction kern (\/) and a line-break
+  // space prevents TeX from discarding the kern at line ends (especially on
+  // narrow A5 lines), which otherwise causes horizontal drift (>0.5pt) and
+  // fails sameTextGeometry() verification.
+  for(const insertion of insertions){
+    if(!insertion.trailingFontGroup||!insertion.entry||insertion.entry.followingFont)continue;
+    const nextAt=trivia(source,insertion.at,end);
+    if(nextAt<=insertion.at||nextAt>=end)continue;
+    const gap=source.slice(insertion.at,nextAt);
+    if(!/^[ \t\r\n]/.test(gap)||/\n[ \t\r]*\n/.test(gap))continue;
+    if(containing(nextAt)||declared.has(nextAt)||!isSafeInlineContinuation(source,nextAt,end))continue;
+    insertion.at=nextAt;insertion.order=0;insertion.entry.followingFont=true;
+  }
   insertions.sort((a,b)=>a.at-b.at||a.order-b.order);
   let instrumented='',cursor=0;
   for(const insertion of insertions){instrumented+=source.slice(cursor,insertion.at)+insertion.text;cursor=insertion.at;}
@@ -340,7 +381,7 @@ export function parseNavigationPageAnchors(value) {
   }
   return anchors;
 }
-function normalized(value){return String(value??'').normalize('NFKC').replace(/[\u00ad\u200b]/g,'').replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().toLocaleLowerCase();}
+function normalized(value){return String(value??'').normalize('NFKC').replace(/[\u00ad\u200b]/g,'').replace(/\u2010/g,'-').replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().toLocaleLowerCase();}
 
 /** Build physical regions once per compiled PDF. A repeated macro expansion can
  * have several regions with the same original source range.
@@ -396,22 +437,61 @@ export function pdfRunWords(items,page,measure) {
 }
 const wordSegments=new Intl.Segmenter(undefined,{granularity:'grapheme'});
 function expectedText(value){return normalized(String(value??'').replace(/---/g,'—').replace(/--/g,'–').replace(/``|''/g,'"'));}
+function findFollowingFontPredecessors(words,byLine,point) {
+  const line=Math.round(point.y),candidates=[],seen=new Set();
+  const nextIndices=[-1,0,1].flatMap(delta=>byLine.get(point.page+':'+(line+delta))||[]);
+  for(const index of nextIndices){
+    const next=words[index],previous=words[index-1];
+    if(!previous||next.page!==point.page||previous.page>next.page||next.page-previous.page>1||Math.abs(next.y-point.y)>1.1||Math.abs(next.left-point.x)>.8)continue;
+    if(!seen.has(index-1)){seen.add(index-1);candidates.push(previous);}
+    // Across a page break, a running header or footer can sit between the true
+    // preceding body word and the first body word on the next page. Offer the
+    // first non-header/non-footer word behind it as an additional verified candidate.
+    const headerBand=Math.max(24,next.fontHeight*2.2);
+    const maybeHeaderFooter=(previous.page===next.page&&previous.y>next.y+headerBand)||(previous.page<next.page&&previous.y<55);
+    if(maybeHeaderFooter){
+      let at=index-2,skipped=1;
+      while(at>=0&&skipped<24){
+        const prior=words[at];
+        if(!prior||prior.page>next.page||next.page-prior.page>1)break;
+        const stillHeaderFooter=(prior.page===next.page&&prior.y>next.y+headerBand)||(prior.page<next.page&&prior.y<55);
+        if(stillHeaderFooter){skipped++;at--;continue;}
+        if(!seen.has(at)){seen.add(at);candidates.push(prior);}
+        break;
+      }
+    }
+  }
+  return candidates;
+}
+
 export function bindNavigationWords(regions,words) {
   const byLine=new Map(),pagesPresent=new Set();
   words.forEach((word,index)=>{pagesPresent.add(word.page);const key=word.page+':'+Math.round(word.y),indices=byLine.get(key)||[];indices.push(index);byLine.set(key,indices);});
   for(const region of regions) {
-    if(!region.endOnly||!region.entry.expected)continue;
+    if(!region.endOnly){
+      // Non-endOnly regions (e.g. wiki links) whose closing mark was relocated
+      // past a space resolve their tight visual endpoint without mutating region.end.
+      if(region.entry.followingFont&&pagesPresent.has(region.end.page)){
+        const preds=findFollowingFontPredecessors(words,byLine,region.end).filter(prev=>
+          prev.page>region.start.page||(prev.page===region.start.page&&(prev.y<region.start.y-1.5||prev.right>=region.start.x-2))
+        );
+        if(preds.length){
+          const expected=expectedText(region.entry.expected);
+          const matched=expected?preds.find(prev=>expected.endsWith(normalized(prev.text))):null;
+          const chosen=matched||preds[0];
+          region.boundEnd={page:chosen.page,x:chosen.right,y:chosen.y};
+        }
+      }
+      continue;
+    }
+    if(!region.entry.expected)continue;
     if(!pagesPresent.has(region.end.page))continue;
     const expected=expectedText(region.entry.expected),anchors=[region.end];
     if(region.entry.followingFont){
-      const point=region.end,line=Math.round(point.y);
-      const nextIndices=[-1,0,1].flatMap(delta=>byLine.get(point.page+':'+(line+delta))||[]);
-      for(const index of nextIndices){
-        const next=words[index],previous=words[index-1];
-        if(!previous||previous.page>next.page||next.page-previous.page>1||Math.abs(next.y-point.y)>1.1||Math.abs(next.left-point.x)>.6)continue;
-        // The new argument begins at this verified word boundary. Only its
-        // immediate predecessor is eligible; the expected text still has to
-        // match through the same measured binding path as an ordinary mark.
+      for(const previous of findFollowingFontPredecessors(words,byLine,region.end)){
+        // The new argument or inline continuation begins at this verified word
+        // boundary. Only its immediate body predecessor is eligible; expected
+        // text still has to match through the same measured binding path.
         anchors.push({page:previous.page,x:previous.right,y:previous.y});
       }
     }
@@ -462,6 +542,50 @@ export function bindNavigationWords(regions,words) {
     choices.sort((a,b)=>a.distance-b.distance);
     if(choices.length)region.boxes=choices[0].chain;
   }
+  // Compute safe vertical bounds for display math regions using bound prose
+  // lines and sibling display equations as hard ceilings/floors so tall
+  // integrals, fractions, limits, and matrices resolve reliably without
+  // encroaching on neighboring prose lines or adjacent display equations.
+  const proseYsByPage=new Map(),displayMathRegions=[];
+  for(const region of regions){
+    if(region.entry.kind==='text'&&region.boxes?.length){
+      for(const box of region.boxes){
+        let set=proseYsByPage.get(box.page);
+        if(!set){set=new Set();proseYsByPage.set(box.page,set);}
+        set.add(Math.round(box.y*2)/2);
+      }
+    }else if(region.entry.kind==='math'&&!region.endOnly&&!region.entry.inlineMath){
+      displayMathRegions.push(region);
+    }
+  }
+  for(const region of displayMathRegions){
+    const start=region.start,end=region.boundEnd||region.end;
+    if(!pagesPresent.has(start.page)&&!pagesPresent.has(end.page))continue;
+    let aboveProse=null,belowProse=null,aboveMath=null,belowMath=null;
+    const startProse=proseYsByPage.get(start.page);
+    if(startProse){
+      for(const py of startProse){if(py>start.y+4&&(aboveProse===null||py<aboveProse))aboveProse=py;}
+    }
+    const endProse=proseYsByPage.get(end.page);
+    if(endProse){
+      for(const py of endProse){if(py<end.y-4&&(belowProse===null||py>belowProse))belowProse=py;}
+    }
+    for(const other of displayMathRegions){
+      if(other===region)continue;
+      const oStart=other.start,oEnd=other.boundEnd||other.end;
+      if(oEnd.page===start.page&&oEnd.y>start.y+4&&(aboveMath===null||oEnd.y<aboveMath))aboveMath=oEnd.y;
+      if(oStart.page===end.page&&oStart.y<end.y-4&&(belowMath===null||oStart.y>belowMath))belowMath=oStart.y;
+    }
+    let topCap=start.y+48;
+    if(aboveProse!==null)topCap=Math.min(topCap,aboveProse-4);
+    if(aboveMath!==null)topCap=Math.min(topCap,(start.y+aboveMath)/2);
+    let bottomFloor=end.y-42;
+    if(belowProse!==null)bottomFloor=Math.max(bottomFloor,belowProse+12);
+    if(belowMath!==null)bottomFloor=Math.max(bottomFloor,(end.y+belowMath)/2);
+    const topY=Math.max(start.y+12,topCap);
+    const bottomY=Math.min(end.y-6,bottomFloor);
+    region.mathBounds={topY,bottomY};
+  }
   return regions;
 }
 
@@ -471,7 +595,8 @@ export function bindNavigationWords(regions,words) {
 export function locatePDFSource(regions,{page,x,y,text='',fontHeight=12,allowMeasuredSubstring=false}) {
   const selected=normalized(text),candidates=[];
   for(const region of regions) {
-    const {start,end,entry}=region;if(!region.boxes&&(page<start.page||page>end.page))continue;
+    const start=region.start,end=region.boundEnd||region.end,entry=region.entry;
+    if(!region.boxes&&(page<start.page||page>end.page))continue;
     const sameLine=start.page===end.page&&Math.abs(start.y-end.y)<1.5;
     let inside=false,distance=0;
     let selectedFragment=selected;
@@ -491,13 +616,37 @@ export function locatePDFSource(regions,{page,x,y,text='',fontHeight=12,allowMea
     } else if(sameLine) {
       const left=Math.min(start.x,end.x),right=Math.max(start.x,end.x);
       if(right-left<.2)continue;
-      inside=x>=left-1.2&&x<=right+1.2&&y>=start.y-fontHeight*.35&&y<=start.y+fontHeight*1.15;
+      const baseH=Math.max(fontHeight,10);
+      const minY=entry.kind==='math'
+        ?(region.mathBounds?region.mathBounds.bottomY:start.y-(entry.inlineMath?baseH*.95:baseH*1.6))
+        :start.y-fontHeight*.35;
+      const maxY=entry.kind==='math'
+        ?(region.mathBounds?region.mathBounds.topY:start.y+(entry.inlineMath?baseH*1.55:baseH*2.2))
+        :start.y+fontHeight*1.15;
+      const xPad=entry.kind==='math'?1.5:1.2;
+      inside=x>=left-xPad&&x<=right+xPad&&y>=minY&&y<=maxY;
       distance=Math.abs(y-start.y)/Math.max(fontHeight,1)+Math.max(0,left-x,x-right);
     } else {
       const onFirst=page===start.page,onLast=page===end.page;
-      const upper=!onFirst||y<=start.y+fontHeight*1.15,lower=!onLast||y>=end.y-fontHeight*.35;
+      const baseH=Math.max(fontHeight,10);
+      const topLimit=entry.kind==='math'
+        ?(region.mathBounds?region.mathBounds.topY:start.y+(entry.inlineMath?baseH*1.55:baseH*2.0))
+        :start.y+fontHeight*1.15;
+      const bottomLimit=entry.kind==='math'
+        ?(region.mathBounds?region.mathBounds.bottomY:end.y-(entry.inlineMath?baseH*.95:baseH*1.4))
+        :end.y-fontHeight*.35;
+      const upper=!onFirst||y<=topLimit,lower=!onLast||y>=bottomLimit;
       inside=upper&&lower;
-      if(inside&&entry.kind!=='math'&&entry.kind!=='command') {
+      if(inside&&entry.kind==='math'&&entry.inlineMath) {
+        if(onFirst&&onLast&&start.y-end.y<baseH*2.2) {
+          const midY=(start.y+end.y)/2;
+          if(y>=midY&&x<start.x-1.5)inside=false;
+          else if(y<midY&&x>end.x+1.5)inside=false;
+        } else {
+          if(onFirst&&y>=start.y-baseH*.55&&x<start.x-1.5)inside=false;
+          if(onLast&&y<=end.y+baseH*.85&&x>end.x+1.5)inside=false;
+        }
+      } else if(inside&&entry.kind!=='math'&&entry.kind!=='command') {
         if(onFirst&&Math.abs(y-start.y)<fontHeight&&x<start.x-1.2)inside=false;
         if(onLast&&Math.abs(y-end.y)<fontHeight&&x>end.x+1.2)inside=false;
       }

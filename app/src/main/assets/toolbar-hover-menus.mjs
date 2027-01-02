@@ -62,6 +62,19 @@ function isFormInput(target) {
   return !!target?.closest?.('input,textarea,select,option,[contenteditable="true"]');
 }
 
+function hasTopLayerModal(doc, ignorePanel = null) {
+  if (!doc?.querySelectorAll) return false;
+  try {
+    for (const dialog of doc.querySelectorAll('dialog[open]')) {
+      if (!ignorePanel || !ignorePanel.contains?.(dialog)) return true;
+    }
+    for (const modal of doc.querySelectorAll('.modal-backdrop:not([hidden])')) {
+      if (!ignorePanel || !ignorePanel.contains?.(modal)) return true;
+    }
+  } catch {}
+  return false;
+}
+
 export function positionFloatingPanel(trigger, panel, {
   placement = 'bottom-start',
   gap = 5,
@@ -131,10 +144,8 @@ export function createToolbarPopover({
   const doc = trigger.ownerDocument || globalThis.document;
   const win = doc?.defaultView || globalThis.window;
   const events = new AbortController();
-  if (signal) {
-    if (signal.aborted) events.abort();
-    else signal.addEventListener('abort', () => events.abort(), { once: true });
-  }
+  let destroyed = Boolean(signal?.aborted);
+  if (destroyed) events.abort();
   const listen = (node, type, fn, opts = {}) => { if (typeof node?.addEventListener === 'function') node.addEventListener(type, fn, { ...opts, signal: events.signal }); };
 
   panel.classList.add('axiom-popover-card');
@@ -173,6 +184,14 @@ export function createToolbarPopover({
     return false;
   }
 
+  function hasPinnedSibling() {
+    if (!groupSet) return false;
+    for (const sibling of groupSet) {
+      if (sibling !== api && sibling.getState?.() === 'pinned') return true;
+    }
+    return false;
+  }
+
   function reposition() {
     if (state === 'closed') return;
     positionFloatingPanel(trigger, panel, { placement, minWidth, maxWidth });
@@ -180,7 +199,7 @@ export function createToolbarPopover({
 
   function open({ pin = true } = {}) {
     clearTimers();
-    if (trigger.hidden || trigger.disabled) return false;
+    if (destroyed || trigger.hidden || trigger.disabled) return false;
     closeSiblings();
     const wasClosed = state === 'closed';
     state = pin ? 'pinned' : 'hover-open';
@@ -212,6 +231,7 @@ export function createToolbarPopover({
   }
 
   function pin() {
+    if (destroyed) return false;
     if (state === 'closed') return open({ pin: true });
     clearTimers();
     state = 'pinned';
@@ -264,7 +284,7 @@ export function createToolbarPopover({
     listen(trigger, 'pointerenter', event => {
       if (event.pointerType === 'touch') return;
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
-      if (state !== 'closed') return;
+      if (state !== 'closed' || hasPinnedSibling() || hasTopLayerModal(doc, panel)) return;
       const delay = hasHoverOpenSibling() ? 0 : hoverOpenMs;
       if (openTimer) clearTimeout(openTimer);
       if (delay <= 0) {
@@ -272,7 +292,7 @@ export function createToolbarPopover({
       } else {
         openTimer = setTimeout(() => {
           openTimer = 0;
-          if (state === 'closed') open({ pin: false });
+          if (state === 'closed' && !hasPinnedSibling() && !hasTopLayerModal(doc, panel)) open({ pin: false });
         }, delay);
       }
     });
@@ -320,6 +340,7 @@ export function createToolbarPopover({
       try {
         if (panel.querySelector?.('select:open')) return;
       } catch {}
+      if (hasTopLayerModal(doc, panel)) return;
       event.preventDefault();
       event.stopPropagation();
       close({ restoreFocus: true });
@@ -330,6 +351,23 @@ export function createToolbarPopover({
     if (state !== 'closed') reposition();
   });
 
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    signal?.removeEventListener?.('abort', onExternalAbort);
+    try {
+      close({ restoreFocus: false });
+    } finally {
+      clearTimers();
+      groupSet?.delete(api);
+      events.abort();
+    }
+  }
+
+  function onExternalAbort() {
+    destroy();
+  }
+
   const api = {
     open,
     close,
@@ -337,18 +375,13 @@ export function createToolbarPopover({
     reposition,
     isOpen: () => state !== 'closed',
     getState: () => state,
-    destroy() {
-      close({ restoreFocus: false });
-      groupSet?.delete(api);
-      events.abort();
-    },
+    destroy,
   };
 
-  groupSet?.add(api);
-  events.signal.addEventListener('abort', () => {
-    clearTimers();
-    groupSet?.delete(api);
-  }, { once: true });
+  if (!destroyed) {
+    groupSet?.add(api);
+    signal?.addEventListener?.('abort', onExternalAbort, { once: true });
+  }
 
   return api;
 }
@@ -368,13 +401,10 @@ export function wireHoverIntent({
   open,
   close,
 } = {}) {
-  if (!trigger || !menu) return { destroy() {} };
+  if (!trigger || !menu || signal?.aborted) return { destroy() {} };
   const doc = trigger.ownerDocument || globalThis.document;
   const events = new AbortController();
-  if (signal) {
-    if (signal.aborted) events.abort();
-    else signal.addEventListener('abort', () => events.abort(), { once: true });
-  }
+  let destroyed = false;
   const listen = (node, type, fn, opts = {}) => { if (typeof node?.addEventListener === 'function') node.addEventListener(type, fn, { ...opts, signal: events.signal }); };
   const groupSet = getGroupSet(root || doc, group);
 
@@ -413,6 +443,14 @@ export function wireHoverIntent({
     return false;
   }
 
+  function hasPinnedSibling() {
+    if (!groupSet) return false;
+    for (const sibling of groupSet) {
+      if (sibling !== handle && sibling.getState?.() === 'pinned') return true;
+    }
+    return false;
+  }
+
   function scheduleClose() {
     if (!hoverOpened || !isOpen()) return;
     if (closeTimer) clearTimeout(closeTimer);
@@ -428,12 +466,12 @@ export function wireHoverIntent({
   listen(trigger, 'pointerenter', event => {
     if (event.pointerType === 'touch') return;
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
-    if (isOpen()) return;
+    if (isOpen() || hasPinnedSibling() || hasTopLayerModal(doc, menu)) return;
     const delay = hasHoverSibling() ? 0 : hoverOpenMs;
     if (openTimer) clearTimeout(openTimer);
     const run = () => {
       openTimer = 0;
-      if (isOpen() || trigger.hidden || trigger.disabled) return;
+      if (destroyed || isOpen() || trigger.hidden || trigger.disabled || hasPinnedSibling() || hasTopLayerModal(doc, menu)) return;
       closeSiblings();
       hoverOpened = true;
       open();
@@ -479,16 +517,27 @@ export function wireHoverIntent({
     }
   });
 
-  events.signal.addEventListener('abort', () => {
-    clearTimers();
-    groupSet?.delete(handle);
-  }, { once: true });
-
-  return {
-    destroy() {
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    signal?.removeEventListener?.('abort', onExternalAbort);
+    try {
       clearTimers();
+      hoverOpened = false;
+      if (isOpen()) close();
+    } finally {
+      clearTimers();
+      hoverOpened = false;
       groupSet?.delete(handle);
       events.abort();
-    },
-  };
+    }
+  }
+
+  function onExternalAbort() {
+    destroy();
+  }
+
+  signal?.addEventListener?.('abort', onExternalAbort, { once: true });
+
+  return { destroy };
 }

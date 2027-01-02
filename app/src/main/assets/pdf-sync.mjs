@@ -51,16 +51,37 @@ function rectangleForWord(word){
 function regionRectangles(region,wordPages){
   if(region.boxes?.length)return region.boxes.map(rectangleForWord);
   if(region.endOnly)return [];
-  const {start,end}=region,sameLine=start.page===end.page&&Math.abs(start.y-end.y)<1.5,rectangles=[];
+  const start=region.start,end=region.boundEnd||region.end,sameLine=start.page===end.page&&Math.abs(start.y-end.y)<1.5,rectangles=[];
+  const isMath=region.entry.kind==='math',isInlineMath=Boolean(isMath&&region.entry.inlineMath);
   for(let page=start.page;page<=end.page;page++){
     for(const word of wordPages.get(page)||[]){
       let inside;
       if(sameLine){
         const left=Math.min(start.x,end.x),right=Math.max(start.x,end.x);
-        inside=right-left>.2&&word.right>left-.5&&word.left<right+.5&&Math.abs(word.y-start.y)<Math.max(2,word.fontHeight*.8);
+        if(isMath){
+          const baseH=Math.max(word.fontHeight,10);
+          const minY=region.mathBounds?region.mathBounds.bottomY:start.y-(isInlineMath?baseH*.95:baseH*1.6);
+          const maxY=region.mathBounds?region.mathBounds.topY:start.y+(isInlineMath?baseH*1.55:baseH*2.2);
+          inside=right-left>.2&&word.right>left-1.5&&word.left<right+1.5&&word.y>=minY&&word.y<=maxY;
+        }else{
+          inside=right-left>.2&&word.right>left-.5&&word.left<right+.5&&Math.abs(word.y-start.y)<Math.max(2,word.fontHeight*.8);
+        }
       }else{
-        inside=(page!==start.page||word.y<=start.y+word.fontHeight*.8)&&(page!==end.page||word.y>=end.y-word.fontHeight*.25);
-        if(inside&&region.entry.kind!=='math'&&region.entry.kind!=='command'){
+        const baseH=Math.max(word.fontHeight,10);
+        const topLimit=isMath?(region.mathBounds?region.mathBounds.topY:start.y+(isInlineMath?baseH*1.55:baseH*2.0)):start.y+word.fontHeight*.8;
+        const bottomLimit=isMath?(region.mathBounds?region.mathBounds.bottomY:end.y-(isInlineMath?baseH*.95:baseH*1.4)):end.y-word.fontHeight*.25;
+        inside=(page!==start.page||word.y<=topLimit)&&(page!==end.page||word.y>=bottomLimit);
+        if(inside&&isInlineMath){
+          const onFirst=page===start.page,onLast=page===end.page;
+          if(onFirst&&onLast&&start.y-end.y<baseH*2.2){
+            const midY=(start.y+end.y)/2;
+            if(word.y>=midY&&word.right<start.x-1.2)inside=false;
+            else if(word.y<midY&&word.left>end.x+1.2)inside=false;
+          }else{
+            if(onFirst&&word.y>=start.y-baseH*.55&&word.right<start.x-1.2)inside=false;
+            if(onLast&&word.y<=end.y+baseH*.85&&word.left>end.x+1.2)inside=false;
+          }
+        }else if(inside&&!isMath&&region.entry.kind!=='command'){
           if(page===start.page&&Math.abs(word.y-start.y)<1.5&&word.right<start.x)inside=false;
           if(page===end.page&&Math.abs(word.y-end.y)<1.5&&word.left>end.x)inside=false;
         }
@@ -69,6 +90,183 @@ function regionRectangles(region,wordPages){
     }
   }
   return rectangles;
+}
+
+const guardedTextLayers=new WeakMap();
+/** Install a PDF.js-style endOfContent + empty-margin anchor guard on a rendered
+ * TextLayer so dragging from empty page margins (e.g. 1–12px left of a line)
+ * anchors cleanly on the nearest text row rather than snapping backwards to the
+ * bottom of the page. Safe across repeated TextLayer re-hydrations on a reused
+ * container element (e.g. TeXyoN live preview). */
+export function installPDFTextLayerSelectionGuard(textLayer){
+  if(!textLayer||typeof textLayer.append!=='function'||typeof textLayer.addEventListener!=='function')return null;
+  const existing=guardedTextLayers.get(textLayer);
+  if(existing){
+    if(existing.parentNode!==textLayer)textLayer.append(existing);
+    return existing;
+  }
+  const doc=textLayer.ownerDocument,win=doc?.defaultView;
+  if(!doc)return null;
+  let endOfContent=textLayer.querySelector?.('.endOfContent')||null;
+  if(!endOfContent){
+    endOfContent=doc.createElement('div');
+    endOfContent.className='endOfContent';
+    endOfContent.setAttribute('aria-hidden','true');
+    textLayer.append(endOfContent);
+  }
+  guardedTextLayers.set(textLayer,endOfContent);
+  const textNodeBoundary=(el,fromEnd)=>{
+    if(!el)return null;
+    if(typeof doc.createTreeWalker==='function'){
+      const walker=doc.createTreeWalker(el,4/*NodeFilter.SHOW_TEXT*/);
+      let node,chosen=null;
+      while((node=walker.nextNode())){
+        if(!node.nodeValue?.length)continue;
+        chosen=node;
+        if(!fromEnd)break;
+      }
+      return chosen?{node:chosen,offset:fromEnd?chosen.nodeValue.length:0}:null;
+    }
+    const stack=[...(el.childNodes||[])];
+    const texts=[];
+    while(stack.length){
+      const cur=stack.shift();
+      if(cur?.nodeType===3&&cur.nodeValue?.length)texts.push(cur);
+      else if(cur?.childNodes?.length)stack.unshift(...cur.childNodes);
+    }
+    const chosen=fromEnd?texts[texts.length-1]:texts[0];
+    return chosen?{node:chosen,offset:fromEnd?chosen.nodeValue.length:0}:null;
+  };
+  const findRowBoundary=(layer,clientX,clientY)=>{
+    const spans=layer?.querySelectorAll?.('span');
+    if(!spans?.length)return null;
+    const row=[];
+    for(const span of spans){
+      if(!span.textContent)continue;
+      const rect=span.getBoundingClientRect?.();
+      if(!rect||!(rect.width>0&&rect.height>0))continue;
+      if(clientY>=rect.top-6&&clientY<=rect.bottom+6)row.push({span,rect});
+    }
+    if(!row.length)return null;
+    row.sort((a,b)=>a.rect.left-b.rect.left);
+    for(const item of row){
+      if(clientX<=item.rect.left+1)return textNodeBoundary(item.span,false);
+    }
+    return textNodeBoundary(row[row.length-1].span,true);
+  };
+  const caretAtPoint=(scope,fallbackLayer,clientX,clientY)=>{
+    let node=null,offset=0;
+    if(typeof doc.caretPositionFromPoint==='function'){
+      const pos=doc.caretPositionFromPoint(clientX,clientY);
+      if(pos){node=pos.offsetNode;offset=pos.offset;}
+    }else if(typeof doc.caretRangeFromPoint==='function'){
+      const rng=doc.caretRangeFromPoint(clientX,clientY);
+      if(rng){node=rng.startContainer;offset=rng.startOffset;}
+    }
+    if(node&&node.nodeType===3&&scope.contains?.(node))return {node,offset};
+    const hitEl=typeof doc.elementFromPoint==='function'?doc.elementFromPoint(clientX,clientY):null;
+    const hitLayer=hitEl?.closest?.('.pdf-text-layer');
+    const targetLayer=hitLayer&&scope.contains?.(hitLayer)?hitLayer:fallbackLayer;
+    return findRowBoundary(targetLayer,clientX,clientY);
+  };
+  textLayer.addEventListener('mousedown',event=>{
+    if(event.button!==0||event.shiftKey)return;
+    if(endOfContent.parentNode!==textLayer)textLayer.append(endOfContent);
+    if(event.target===textLayer||event.target===endOfContent){
+      const anchor=findRowBoundary(textLayer,event.clientX,event.clientY);
+      const selection=doc.getSelection?.();
+      if(anchor&&selection&&typeof selection.collapse==='function'&&typeof selection.setBaseAndExtent==='function'){
+        event.preventDefault?.();
+        const focusHost=textLayer.closest?.('[tabindex]');
+        if(focusHost&&doc.activeElement!==focusHost){
+          try{focusHost.focus({preventScroll:true});}catch{try{focusHost.focus();}catch{}}
+        }
+        try{selection.collapse(anchor.node,anchor.offset);}catch{}
+        const scope=textLayer.closest?.('.pdf-preview,.local-pdf-pages,.beamer-slides-host')||textLayer;
+        const move=ev=>{
+          if((ev.buttons&1)===0||anchor.node.isConnected===false){stop();return;}
+          const pt=caretAtPoint(scope,textLayer,ev.clientX,ev.clientY);
+          if(!pt)return;
+          try{selection.setBaseAndExtent(anchor.node,anchor.offset,pt.node,pt.offset);}catch{}
+        };
+        const stop=()=>{
+          win?.removeEventListener('mousemove',move,true);
+          win?.removeEventListener('mouseup',stop,true);
+          win?.removeEventListener('blur',stop);
+        };
+        win?.addEventListener('mousemove',move,true);
+        win?.addEventListener('mouseup',stop,true);
+        win?.addEventListener('blur',stop);
+        return;
+      }
+    }
+    if(textLayer.lastChild!==endOfContent)textLayer.append(endOfContent);
+    endOfContent.classList.add('active');
+    const cleanup=()=>{
+      endOfContent.classList.remove('active');
+      win?.removeEventListener('mouseup',cleanup,true);
+      win?.removeEventListener('pointerup',cleanup,true);
+      win?.removeEventListener('blur',cleanup);
+    };
+    win?.addEventListener('mouseup',cleanup,true);
+    win?.addEventListener('pointerup',cleanup,true);
+    win?.addEventListener('blur',cleanup);
+  });
+  return endOfContent;
+}
+
+const WORD_CHAR_RE=/[\p{L}\p{N}_]/u;
+function normalizeSynctexNeedle(value){
+  return String(value??'').normalize('NFKC').replace(/[\u00ad\u200b]/g,'').replace(/\u2010/g,'-').replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+}
+function isUnescapedCommandAt(lineText,idx){
+  if(idx<=0||lineText[idx-1]!=='\\')return false;
+  let bs=0;for(let k=idx-1;k>=0&&lineText[k]==='\\';k--)bs++;
+  return (bs&1)===1;
+}
+function commentStartInLine(lineText){
+  for(let i=0;i<lineText.length;i++){
+    if(lineText[i]==='\\'){i++;continue;}
+    if(lineText[i]==='%')return i;
+  }
+  return lineText.length;
+}
+/** Narrow a SyncTeX whole-line span to a uniquely matched word/phrase on that
+ * line, skipping LaTeX command names and comments, and falling back safely to
+ * the full line whenever the text is absent, ambiguous, or multi-occurrence. */
+export function narrowSynctexLineSpan(span,rawCandidate){
+  if(!span||typeof span.source!=='string')return span;
+  const needle=normalizeSynctexNeedle(rawCandidate);
+  if(needle.length<2||needle.length>200)return span;
+  const rawLine=span.source.slice(span.start,span.end);
+  const searchable=rawLine.slice(0,commentStartInLine(rawLine));
+  if(!searchable)return span;
+  const normSearchable=searchable.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\u2010/g,'-');
+  const findMatches=(haystack,sub,wholeWord)=>{
+    const hits=[];let pos=0;
+    while((pos=haystack.indexOf(sub,pos))!==-1){
+      const endPos=pos+sub.length;
+      if(!isUnescapedCommandAt(searchable,pos)){
+        const boundaryOk=!wholeWord||((pos===0||!WORD_CHAR_RE.test(searchable[pos-1]))&&(endPos>=searchable.length||!WORD_CHAR_RE.test(searchable[endPos])));
+        if(boundaryOk)hits.push({start:span.start+pos,end:span.start+endPos});
+      }
+      pos+=1;
+    }
+    return hits;
+  };
+  const lowerHay=normSearchable.toLocaleLowerCase(),lowerNeedle=needle.toLocaleLowerCase();
+  const sameLenCase=lowerHay.length===normSearchable.length&&lowerNeedle.length===needle.length;
+  const attempts=[
+    findMatches(normSearchable,needle,true),
+    ...(sameLenCase?[findMatches(lowerHay,lowerNeedle,true)]:[]),
+    findMatches(normSearchable,needle,false),
+    ...(sameLenCase?[findMatches(lowerHay,lowerNeedle,false)]:[]),
+  ];
+  for(const hits of attempts){
+    if(hits.length===1)return {...span,start:hits[0].start,end:hits[0].end,exact:true};
+    if(hits.length>1)return span;
+  }
+  return span;
 }
 
 function viewportPdfTop(viewport){
@@ -83,7 +281,7 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
   if(!container||typeof getSource!=='function')throw TypeError('PDF sync needs a preview container and its current source.');
   const doc=container.ownerDocument||document,abort=new AbortController(),pages=new Map(),wordPages=new Map();
   if(!doc.querySelector('link[data-pdf-sync],link[href$="pdf-sync.css"]')){const link=doc.createElement('link');link.rel='stylesheet';link.href=new URL('./pdf-sync.css',import.meta.url).href;link.dataset.pdfSync='true';doc.head.append(link);}
-  let navigation=null,navigationError='',navigationNoteId=null,regions=[],pageAnchors=new Map(),savedSelection=null,destroyed=false,timer=null,request=0,bindingsDirty=true,measureContext=null;
+  let navigation=null,navigationError='',navigationNoteId=null,regions=[],pageAnchors=new Map(),savedSelection=null,savedSynctexSelection=null,destroyed=false,timer=null,request=0,bindingsDirty=true,measureContext=null;
   const sharedMeasureContext=()=>measureContext||(measureContext=doc.createElement('canvas').getContext('2d'));
   const current=()=>!destroyed&&navigation&&navigation.source===String(getSource()??'')&&(!getNoteId||navigationNoteId==null||String(getNoteId())===String(navigationNoteId));
   function applyPageAnchor(pageNumber,viewport){
@@ -107,7 +305,11 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
       }
     }
     if(changed){
-      for(const region of regions)if(region.boxes?.some(box=>box.page===num))delete region.boxes;
+      for(const region of regions){
+        if(region.boxes?.some(box=>box.page===num))delete region.boxes;
+        if(region.boundEnd?.page===num||region.end?.page===num)delete region.boundEnd;
+        if(region.mathBounds&&(region.start?.page===num||region.end?.page===num))delete region.mathBounds;
+      }
       bindingsDirty=true;
     }
   }
@@ -117,7 +319,7 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
   }
   function unavailable(text=positionMessage()){onUnavailable(text);return null;}
   function clearHighlight(){clearTimeout(timer);timer=null;for(const view of pages.values())view.overlay.replaceChildren();}
-  function clearPages(){clearHighlight();for(const view of pages.values())view.overlay.remove();pages.clear();savedSelection=null;}
+  function clearPages(){clearHighlight();for(const view of pages.values())view.overlay.remove();pages.clear();savedSelection=null;savedSynctexSelection=null;}
   function setNavigation(value,error='',noteId=null,{preservePages=false}={}){
     navigationError=String(error||'');navigationNoteId=noteId??(typeof getNoteId==='function'?getNoteId():null);request++;
     if(preservePages)clearHighlight();else clearPages();
@@ -131,7 +333,7 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
       }
       if(preservePages)for(const [number,view] of pages)applyPageAnchor(number,view.viewport);
     }
-    savedSelection=null;bindingsDirty=true;
+    savedSelection=null;savedSynctexSelection=null;bindingsDirty=true;
   }
   function ensurePageWords(number){
     const existing=wordPages.get(number);
@@ -150,7 +352,11 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
   }
   function unregisterPage(number){
     number=Number(number);pages.get(number)?.overlay.remove();pages.delete(number);wordPages.delete(number);bindingsDirty=true;
-    for(const region of regions)if(region.boxes?.some(box=>box.page===number))delete region.boxes;
+    for(const region of regions){
+      if(region.boxes?.some(box=>box.page===number))delete region.boxes;
+      if(region.boundEnd?.page===number||region.end?.page===number)delete region.boundEnd;
+      if(region.mathBounds&&(region.start?.page===number||region.end?.page===number))delete region.mathBounds;
+    }
   }
   function updatePageViewport(pageNumber,viewport){
     if(destroyed||!viewport)return;
@@ -204,22 +410,119 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
     }
     return combineSourceHits(hits,navigation);
   }
-  function readSelection(event){
-    if(destroyed||!pages.size||!navigation){if(!navigation)savedSelection=null;return null;}
-    const target=event?.target;
-    if(target?.nodeName==='TEXTAREA'||target?.nodeName==='INPUT')return savedSelection;
-    const activeEl=doc.activeElement;
-    if(activeEl&&!container.contains(activeEl)&&(activeEl.nodeName==='TEXTAREA'||activeEl.nodeName==='INPUT'||activeEl.isContentEditable))return savedSelection;
-    if(!current()){savedSelection=null;return null;}
+  function readSelection(event,passive=false){
+    if(destroyed||!pages.size||!navigation){if(!navigation){savedSelection=null;savedSynctexSelection=null;}return null;}
+    // Only ignore passive selectionchange notifications originating from an
+    // external editor (textarea/input/contenteditable). Explicit capture calls
+    // and PDF pointer/key events must still read an active DOM Selection inside
+    // this PDF container even when a paired Source textarea retains focus.
+    if(passive||event?.type==='selectionchange'){
+      const target=event?.target;
+      if(target?.nodeName==='TEXTAREA'||target?.nodeName==='INPUT')return savedSelection;
+      const activeEl=doc.activeElement;
+      if(activeEl&&!container.contains(activeEl)&&(activeEl.nodeName==='TEXTAREA'||activeEl.nodeName==='INPUT'||activeEl.isContentEditable))return savedSelection;
+    }
+    if(!current()){savedSelection=null;savedSynctexSelection=null;return null;}
     const selection=doc.getSelection();
     if(!selection?.rangeCount)return savedSelection;
     const range=selection.getRangeAt(0);
     if(!container.contains(range.startContainer)||!container.contains(range.endContainer))return savedSelection;
+    if(navigation.synctex&&!regions.length){
+      if(range.collapsed){savedSynctexSelection=null;savedSelection=null;return null;}
+      const geom=synctexSelectionGeometry(range);
+      if(geom){savedSynctexSelection={...geom,source:navigation.source};savedSelection=null;}
+      return savedSelection;
+    }
     savedSelection=sourceRangeForSelection(range);return savedSelection;
   }
   function captureSelection(){
     if(!current())return unavailable(navigation?'The document has changed. Compile it before locating corresponding text.':positionMessage());
     return readSelection()||unavailable('Select text in the PDF preview before using the arrow. Generated titles, page numbers, and unsupported commands have no editable source position.');
+  }
+  function synctexPointForClient(clientX,clientY,fallbackNode=null){
+    if(![clientX,clientY].every(finite))return null;
+    let chosenNumber=null,chosenView=null;
+    for(const [number,view] of pages){
+      const b=view.wrapper?.getBoundingClientRect?.();
+      if(b&&b.width>0&&b.height>0&&clientX>=b.left-2&&clientX<=b.right+2&&clientY>=b.top-2&&clientY<=b.bottom+2){
+        chosenNumber=number;chosenView=view;break;
+      }
+    }
+    if(!chosenView&&fallbackNode){
+      for(const [number,view] of pages){
+        if(view.wrapper?.contains?.(fallbackNode)){chosenNumber=number;chosenView=view;break;}
+      }
+    }
+    if(!chosenView||!Number.isInteger(chosenNumber)||chosenNumber<1)return null;
+    const bounds=chosenView.wrapper.getBoundingClientRect();
+    if(!(bounds.width>0&&bounds.height>0))return null;
+    const [x,y]=chosenView.viewport.convertToPdfPoint((clientX-bounds.left)*chosenView.viewport.width/bounds.width,(clientY-bounds.top)*chosenView.viewport.height/bounds.height);
+    const vb=chosenView.viewport.viewBox||[0,0,chosenView.viewport.width,chosenView.viewport.height];
+    const minX=vb[0]??0,maxY=vb[3]??chosenView.viewport.height;
+    return {pageIndex:chosenNumber-1,hBp:Math.max(0,x-minX),vBp:Math.max(0,maxY-y)};
+  }
+  function synctexSelectionGeometry(range){
+    if(!range||range.collapsed||!container.contains(range.startContainer)||!container.contains(range.endContainer))return null;
+    const rawRects=typeof range.getClientRects==='function'?[...range.getClientRects()]:[];
+    const rects=rawRects.filter(r=>r&&r.width>0&&r.height>0);
+    if(!rects.length&&typeof range.getBoundingClientRect==='function'){
+      const fallback=range.getBoundingClientRect();
+      if(fallback&&fallback.width>0&&fallback.height>0)rects.push(fallback);
+    }
+    if(!rects.length)return null;
+    const firstRect=rects[0],lastRect=rects[rects.length-1];
+    const firstPt=synctexPointForClient(firstRect.left+firstRect.width/2,firstRect.top+firstRect.height/2,range.startContainer);
+    if(!firstPt)return null;
+    const lastPt=rects.length>1?synctexPointForClient(lastRect.left+lastRect.width/2,lastRect.top+lastRect.height/2,range.endContainer):null;
+    const samePoint=!lastPt||(lastPt.pageIndex===firstPt.pageIndex&&Math.abs(lastPt.vBp-firstPt.vBp)<4&&Math.abs(lastPt.hBp-firstPt.hBp)<4);
+    return {firstPt,lastPt,samePoint,selectedText:range.toString()};
+  }
+  async function captureSelectionAsync(){
+    if(!navigation?.synctex||regions.length||typeof navigation.synctex.backwardSearch!=='function')return captureSelection();
+    if(!current())return unavailable(navigation?'The document has changed. Compile it before locating corresponding text.':positionMessage());
+    const selection=doc.getSelection?.(),range=selection?.rangeCount?selection.getRangeAt(0):null;
+    let geom=synctexSelectionGeometry(range);
+    if(!geom){
+      if(savedSynctexSelection&&savedSynctexSelection.source===navigation.source){
+        geom=savedSynctexSelection;
+      }else if(savedSelection&&savedSelection.source===navigation.source){
+        return savedSelection;
+      }else{
+        return unavailable('Select text in the PDF preview before using the arrow. Generated titles, page numbers, and unsupported commands have no editable source position.');
+      }
+    }
+    const {firstPt,lastPt,samePoint,selectedText}=geom;
+    const snapshot=navigation;
+    try{
+      const hitStart=await snapshot.synctex.backwardSearch(firstPt.pageIndex,firstPt.hBp,firstPt.vBp);
+      if(destroyed||navigation!==snapshot||!current())return null;
+      const startPath=String(hitStart?.path||'main.tex').replace(/^\/doc\/|^\.\//,'');
+      if(startPath&&startPath!=='main.tex'&&Number.isInteger(hitStart?.line)){
+        return unavailable(`This output comes from included file ${startPath} (line ${hitStart.line}).`);
+      }
+      const startSpan=hitStart&&Number.isInteger(hitStart.line)?sourceRangeForCompiledLine(snapshot,hitStart.line):null;
+      if(!startSpan)return unavailable('This output has no reliable source position. Generated headings and page numbers are edited in the document settings.');
+      let endSpan=startSpan;
+      if(!samePoint){
+        const hitEnd=await snapshot.synctex.backwardSearch(lastPt.pageIndex,lastPt.hBp,lastPt.vBp);
+        if(destroyed||navigation!==snapshot||!current())return null;
+        const endPath=String(hitEnd?.path||'main.tex').replace(/^\/doc\/|^\.\//,'');
+        if(endPath&&endPath!=='main.tex'&&Number.isInteger(hitEnd?.line)){
+          return unavailable(`This output comes from included file ${endPath} (line ${hitEnd.line}).`);
+        }
+        const resolvedEnd=hitEnd&&Number.isInteger(hitEnd.line)?sourceRangeForCompiledLine(snapshot,hitEnd.line):null;
+        if(resolvedEnd)endSpan=resolvedEnd;
+      }
+      let found;
+      if(startSpan.start===endSpan.start&&startSpan.end===endSpan.end){
+        found=narrowSynctexLineSpan(startSpan,selectedText);
+      }else{
+        found={start:Math.min(startSpan.start,endSpan.start),end:Math.max(startSpan.end,endSpan.end),source:snapshot.source,exact:false,kind:'synctex'};
+      }
+      savedSelection=found;return found;
+    }catch{
+      return unavailable('SyncTeX source lookup could not locate this selection.');
+    }
   }
   /** A native double-click is not a reliable promise that Selection already
    * contains exactly one PDF text run. Ligatures, punctuation, styled spans and
@@ -319,6 +622,19 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
     const vb=view.viewport.viewBox||[0,0,view.viewport.width,view.viewport.height];
     const minX=vb[0]??0,maxY=vb[3]??view.viewport.height;
     const hBp=Math.max(0,x-minX),vBp=Math.max(0,maxY-y);
+    // Capture clicked/selected word text synchronously before awaiting SyncTeX
+    // so a unique match on the resolved source line can be highlighted precisely.
+    let candidateText='';
+    const selection=doc.getSelection?.(),selRange=selection?.rangeCount?selection.getRangeAt(0):null;
+    const onSelection=selRange&&!selRange.collapsed&&container.contains(selRange.startContainer)&&container.contains(selRange.endContainer)&&
+      (typeof selRange.getClientRects==='function'?[...selRange.getClientRects()].some(rect=>event.clientX>=rect.left-1&&event.clientX<=rect.right+1&&event.clientY>=rect.top-1&&event.clientY<=rect.bottom+1):false);
+    if(onSelection){
+      candidateText=selRange.toString();
+    }else if(view.rawItems?.length){
+      const underPointer=ensurePageWords(number).filter(word=>x>=word.left-.6&&x<=word.right+.6&&y>=word.y-word.fontHeight*.3&&y<=word.y+word.fontHeight*1.05)
+        .sort((a,b)=>Math.abs(y-(a.y+a.fontHeight*.35))/a.fontHeight-Math.abs(y-(b.y+b.fontHeight*.35))/b.fontHeight);
+      if(underPointer.length)candidateText=underPointer[0].text;
+    }
     const snapshot=navigation;
     try{
       const hit=await snapshot.synctex.backwardSearch(number-1,hBp,vBp);
@@ -327,13 +643,15 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
       if(normPath&&normPath!=='main.tex'&&Number.isInteger(hit?.line)){
         return unavailable(`This output comes from included file ${normPath} (line ${hit.line}).`);
       }
-      const found=hit&&Number.isInteger(hit.line)?sourceRangeForCompiledLine(snapshot,hit.line):null;
+      const lineSpan=hit&&Number.isInteger(hit.line)?sourceRangeForCompiledLine(snapshot,hit.line):null;
+      const found=lineSpan?narrowSynctexLineSpan(lineSpan,candidateText):null;
       if(!found)return unavailable('This output has no reliable source position. Generated headings and page numbers are edited in the document settings.');
-      savedSelection=found;return found;
+      savedSynctexSelection=null;savedSelection=found;return found;
     }catch{
       return unavailable('SyncTeX source lookup could not locate this point.');
     }
   }
+  const needsPageRequest=page=>!pages.has(page)||Boolean(pages.get(page)?.wrapper?.hidden);
   async function highlightSourceRange(range,frameId=range?.frameId){
     if(!current())return unavailable(navigation?'The document has changed. Compile it before locating corresponding text.':positionMessage());
     const snapshot=navigation,revision=++request,source=frameId?navigation.frames?.[frameId]?.source:navigation.source;
@@ -346,7 +664,7 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
       const boxes=normalizeSynctexBoxes(located);
       if(!boxes.length)return unavailable();
       const firstPageNum=boxes[0].pageIndex+1;
-      if(onPageRequest&&!pages.has(firstPageNum))await onPageRequest(firstPageNum);
+      if(onPageRequest&&needsPageRequest(firstPageNum))await onPageRequest(firstPageNum);
       if(destroyed||revision!==request||navigation!==snapshot||!current())return null;
       clearHighlight();
       let firstPoly=null,count=0;
@@ -381,7 +699,7 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
         const ids=candidates.get(page)||new Set();ids.add(region.entry.id);candidates.set(page,ids);
       }
       const currentPage=Number(getCurrentPage?.()),ordered=[...candidates].sort((a,b)=>b[1].size-a[1].size||(a[0]===currentPage?-1:b[0]===currentPage?1:a[0]-b[0]));
-      if(ordered.length&&!pages.has(ordered[0][0]))await onPageRequest(ordered[0][0]);
+      if(ordered.length&&needsPageRequest(ordered[0][0]))await onPageRequest(ordered[0][0]);
     }
     if(destroyed||revision!==request||navigation!==snapshot||!current())return null;
     finalize();clearHighlight();let first=null,count=0;const seen=new Set();
@@ -396,10 +714,10 @@ export function createPDFSync({container,getSource,getNoteId,onUnavailable=()=>{
     first.scrollIntoView?.({block:'center',inline:'nearest',behavior:'auto'});timer=setTimeout(clearHighlight,3000);
     return {count,frameId:frameId||null};
   }
-  doc.addEventListener('selectionchange',readSelection,{signal:abort.signal});
-  container.addEventListener('pointerup',readSelection,{signal:abort.signal});
-  container.addEventListener('keyup',readSelection,{signal:abort.signal});
-  return {setNavigation,registerPage,unregisterPage,updatePageViewport,finalize,clearPages,captureSelection,resolveDoubleClick,resolveDoubleClickAsync,highlightSourceRange,clearHighlight,
+  doc.addEventListener('selectionchange',event=>readSelection(event,true),{signal:abort.signal});
+  container.addEventListener('pointerup',event=>readSelection(event,false),{signal:abort.signal});
+  container.addEventListener('keyup',event=>readSelection(event,false),{signal:abort.signal});
+  return {setNavigation,registerPage,unregisterPage,updatePageViewport,finalize,clearPages,captureSelection,captureSelectionAsync,resolveDoubleClick,resolveDoubleClickAsync,highlightSourceRange,clearHighlight,
     destroy(){destroyed=true;request++;abort.abort();clearPages();wordPages.clear();pageAnchors.clear();regions=[];navigation=null;},
   };
 }

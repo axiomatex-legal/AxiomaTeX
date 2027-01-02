@@ -242,22 +242,31 @@ export class LiveEditor {
     return result;
   }
   selection(visible = false, providedRange = null) {
-    const s = window.getSelection();
+    const doc = this.el.ownerDocument || document;
+    const win = doc.defaultView || window;
+    const s = win.getSelection();
     if (!providedRange&&(!s.rangeCount || !this.el.contains(s.anchorNode) || !this.el.contains(s.focusNode))) return null;
     const r = providedRange||s.getRangeAt(0);
     if(!this.el.contains(r.startContainer)||!this.el.contains(r.endContainer))return null;
     const prefixLength=(node,offset)=>serializedLivePrefixLength(this.el,node,offset,{includeHidden:!visible,atomSource});
+    const ATOM_SEL='[data-embed-source], [data-tex], [data-wiki-source], [data-source-hidden]';
+    const parseAnchored=raw=>typeof raw==='string'&&/^\d+$/.test(raw)?Number(raw):NaN;
     const offset = (node, i, edge) => {
-      // A native selection may start inside a rendered label. Snap a partial
-      // atom to its source boundary, instead of copying a truncated link label
-      // or treating a cloned data attribute as an extra copy of the source.
+      // A native selection may start inside a rendered label or nested composite
+      // callout child. Always snap to the outermost atom inside this.el to match
+      // serialize() and serializedLivePrefixLength().
       const parent=node.nodeType===1?node:node.parentElement;
-      const atom=parent?.closest('[data-embed-source], [data-tex], [data-wiki-source], [data-source-hidden]');
+      let atom=parent?.closest?.(ATOM_SEL)||null;
+      while(atom&&this.el.contains(atom)){
+        const outer=atom.parentElement?.closest?.(ATOM_SEL)||null;
+        if(outer&&this.el.contains(outer))atom=outer;else break;
+      }
       if(atom&&this.el.contains(atom)) {
-        const anchored=atom.hasAttribute('data-embed-source')?Number(atom.dataset.embedStart):atom.hasAttribute('data-tex')?Number(atom.dataset.start):atom.hasAttribute('data-wiki-source')?Number(atom.dataset.wikiStart):NaN;
+        const rawAnchored=this._inNativeInput?undefined:(atom.hasAttribute('data-embed-source')?atom.dataset.embedStart:atom.hasAttribute('data-tex')?atom.dataset.start:atom.hasAttribute('data-wiki-source')?atom.dataset.wikiStart:undefined);
+        const anchored=parseAnchored(rawAnchored);
         const start=Number.isInteger(anchored)?(visible?sourceOffsetToLive(projectLiveSource(this.source),anchored):anchored):prefixLength(atom.parentNode,Array.prototype.indexOf.call(atom.parentNode.childNodes,atom));
         if(visible&&atom.hasAttribute('data-source-hidden'))return start;
-        const visibleRange=document.createRange();visibleRange.selectNodeContents(atom);visibleRange.setEnd(node,i);
+        const visibleRange=doc.createRange();visibleRange.selectNodeContents(atom);visibleRange.setEnd(node,i);
         const progress=visibleRange.toString().length,total=atom.textContent.length;
         const atEnd=total>0&&progress===total;
         const include=atEnd||(progress>0&&(r.collapsed||edge==='end'))||(total===0&&edge==='end'&&!r.collapsed);
@@ -322,7 +331,9 @@ export class LiveEditor {
     const pending=this.pendingNativeEdit;this.pendingNativeEdit=null;
     let value=raw, sel,sourceEdit=null;
     if(projection.hidden.length) {
-      const visible=this.serialize(this.el,false),nativeSelection=this.selection(true);
+      const visible=this.serialize(this.el,false);
+      let nativeSelection;
+      this._inNativeInput=true;try{nativeSelection=this.selection(true);}finally{this._inNativeInput=false;}
       // Browsers may remove a contenteditable=false node during Ctrl+A, cut,
       // backspace, spellcheck replacement or IME composition. Reconcile their
       // visible edit against the authoritative source, never against whichever
@@ -344,7 +355,7 @@ export class LiveEditor {
           Math.max(first,map(nativeSelection.end,'left'))};
       }
     } else {
-      sel=this.selection();
+      this._inNativeInput=true;try{sel=this.selection();}finally{this._inNativeInput=false;}
       if(pending?.source===this.source&&pending.expected===raw)sourceEdit={start:pending.range.start,end:pending.range.end,text:pending.text};
       else if(sel&&sel.start===sel.end&&this.nativePaint?.source===this.source&&raw!==this.source) {
         // Recover exact plain-prose edit span anchored at the post-edit caret

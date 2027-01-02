@@ -1,5 +1,6 @@
 import {analyzeLiveSource,parseLiveSource,liveRenderContext} from './live-source.mjs';
 import {extractLatexContext} from './core.mjs';
+import {createSourceMirror,measureSourceMirrorCaret} from './source-mirror.mjs';
 
 // The hover is an equation aid. Prose environments, headings, and formatting
 // have their own Live rendering and never create an unsolicited floating panel.
@@ -114,7 +115,13 @@ export class EquationPreview {
     this.panel.style.maxWidth=Math.max(120,Math.min(380,viewportWidth-16))+'px';
     this.panel.style.maxHeight='204px';this.image.style.maxHeight='154px';
     let bounds=this.panel.getBoundingClientRect();
-    const above=Math.max(0,anchor.top-17),below=Math.max(0,viewportHeight-anchor.bottom-17);
+    let topInset=8;
+    if(this.document?.documentElement?.dataset?.nativeTitlebar==='overlay'&&this.document?.body?.dataset?.focusMode==='true'){
+      const ws=this.document.querySelector?.('.modular-workspace');
+      const pad=ws&&typeof this.window?.getComputedStyle==='function'?Number.parseFloat(this.window.getComputedStyle(ws).paddingTop):NaN;
+      topInset=Math.max(44,Number.isFinite(pad)&&pad>0?Math.ceil(pad)+5:44);
+    }
+    const above=Math.max(0,anchor.top-topInset-9),below=Math.max(0,viewportHeight-anchor.bottom-17);
     const placeAbove=above>=bounds.height||(below<bounds.height&&above>=below);
     const available=placeAbove?above:below;
     // Short windows shrink the preview instead of placing it over the line the
@@ -125,7 +132,7 @@ export class EquationPreview {
     bounds=this.panel.getBoundingClientRect();
     const left=Math.max(8,Math.min(anchor.left,viewportWidth-bounds.width-8));
     // Prefer the space above the caret, then below it. Never cover its line.
-    const top=placeAbove?anchor.top-bounds.height-9:anchor.bottom+9;
+    const top=placeAbove?Math.max(topInset,anchor.top-bounds.height-9):anchor.bottom+9;
     this.panel.style.left=left+'px';this.panel.style.top=top+'px';
   }
   hide(reset=false) {
@@ -136,27 +143,12 @@ export class EquationPreview {
   destroy(){this.abort.abort();this.panel.remove();}
 }
 
-/** A textarea needs a mirror because its selection has no browser DOM range. */
-function textareaCaretRect(element,mirror) {
-  const document=element.ownerDocument,style=document.defaultView.getComputedStyle(element),rect=element.getBoundingClientRect();
-  const properties=['boxSizing','fontFamily','fontSize','fontStyle','fontWeight','fontVariant','lineHeight','letterSpacing','wordSpacing','textTransform','textIndent','textAlign','tabSize','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderStyle'];
-  for(const property of properties)mirror.style[property]=style[property];
-  // clientWidth excludes a vertical scrollbar; retain borders to keep wrapping
-  // at the same content width as the textarea under zoom and pane resizing.
-  const scale=element.offsetWidth?rect.width/element.offsetWidth:1;
-  mirror.style.width=(element.clientWidth+parseFloat(style.borderLeftWidth||0)+parseFloat(style.borderRightWidth||0))+'px';
-  mirror.style.transform=`scale(${scale})`;mirror.style.transformOrigin='top left';
-  mirror.style.whiteSpace=element.wrap==='off'?'pre':'pre-wrap';
-  mirror.style.left=(rect.left-element.scrollLeft*scale)+'px';mirror.style.top=(rect.top-element.scrollTop*scale)+'px';
-  const marker=document.createElement('span');marker.textContent=element.value.slice(element.selectionEnd)||'\u200b';
-  mirror.replaceChildren(document.createTextNode(element.value.slice(0,element.selectionEnd)),marker);
-  const caret=[...marker.getClientRects()][0]||marker.getBoundingClientRect();
-  return {left:caret.left,right:caret.left,top:caret.top,bottom:caret.bottom,height:caret.height,width:0};
-}
+const PREVIEW_MIRROR_PROPERTIES=['boxSizing','fontFamily','fontSize','fontStyle','fontWeight','fontVariant','lineHeight','letterSpacing','wordSpacing','textTransform','textIndent','textAlign','tabSize','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderStyle'];
 
 export function bindTextareaPreview({element,getSource=()=>element.value,getPreamble=()=>'',getRenderContext=()=>undefined,getCache=()=>new Map(),onNeedRender=()=>{},isSuppressed=()=>false,getError=()=>''}) {
   const preview=new EquationPreview(element,{isSuppressed}),abort=new AbortController();
   const mirror=element.ownerDocument.createElement('div');mirror.className='equation-preview-caret-mirror';mirror.setAttribute('aria-hidden','true');element.ownerDocument.body.append(mirror);
+  const sourceMirror=createSourceMirror(mirror),mirrorCache={styleKey:''};
   let timer=null,lastRequested=null,disposed=false,composing=false;
   const refresh=()=>{
     clearTimeout(timer);if(disposed||composing)return;
@@ -164,7 +156,8 @@ export function bindTextareaPreview({element,getSource=()=>element.value,getPrea
     const token=closedTokenAt(getSource(),{start:element.selectionStart,end:element.selectionEnd},getPreamble(),getRenderContext(),{isSuppressed});
     if(!token){preview.hide(true);lastRequested=null;return;}
     const cached=getCache()?.get(token.renderKey),error=getError(token);
-    preview.update(token,cached,textareaCaretRect(element,mirror),{pendingText:error?'Preview unavailable · edit the LaTeX':'Updating…',error});
+    const caret=measureSourceMirrorCaret({element,mirrorEl:mirror,sourceMirror,offset:element.selectionEnd,properties:PREVIEW_MIRROR_PROPERTIES,cache:mirrorCache,includeBorders:true});
+    preview.update(token,cached,caret,{pendingText:error?'Preview unavailable · edit the LaTeX':'Updating…',error});
     if(!cached&&!error&&lastRequested!==token.renderKey){lastRequested=token.renderKey;onNeedRender(token);}
   };
   const schedule=event=>{if(composing||event?.isComposing){clearTimeout(timer);preview.hide();return;}clearTimeout(timer);timer=setTimeout(refresh,260);};

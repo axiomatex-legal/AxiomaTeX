@@ -119,6 +119,15 @@ export async function prepareNoteResources(names,fontFamily='lmodern',{retry=fal
       try{
         if(native?.ensurePackages){
           result=engine==='pdflatex'?await native.ensurePackages(packages):await native.ensurePackages(packages,{compiler:engine});
+        }else if(engine!=='pdflatex'){
+          const requestedStatus=packages.map(name=>({
+            name,
+            status:'missing',
+            message:engine==='texyon'
+              ?`Package ${name} is not included in TeXyoN’s offline pack. Add ${name}.sty in Project files or switch this note’s compiler to PDFLaTeX, XeLaTeX, or LuaLaTeX.`
+              :`Package ${name} is not included in the TeX Live 2026 pack. Add ${name}.sty in Project files or switch this note’s compiler to PDFLaTeX.`,
+          }));
+          result={ok:false,requested:requestedStatus,texResources:[],errors:requestedStatus.map(r=>r.message)};
         }else{
           result={ok:true,requested:packages.map(name=>({name,status:'checked by compiler'})),texResources:[],errors:[],message:'Install missing packages using the Windows app.'};
         }

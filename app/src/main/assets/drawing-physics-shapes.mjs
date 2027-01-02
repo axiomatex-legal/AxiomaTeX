@@ -961,7 +961,7 @@ export const DRAWING_TEMPLATES = Object.freeze([
         { id: id(), type: 'line', layerId, color: '#2563eb', thickness: 2.6, x1: cx, y1: cy, x2: px, y2: cy },
         { id: id(), type: 'line', layerId, color: '#dc2626', thickness: 2.6, x1: px, y1: cy, x2: px, y2: py },
         // Right-angle square
-        { id: id(), type: 'right-angle', layerId, color: '#475569', thickness: 1.6, x1: px - 14, y1: cy - 14, x2: px, y2: cy },
+        { id: id(), type: 'right-angle', layerId, color: '#475569', thickness: 1.6, x1: px - 14, y1: cy, x2: px, y2: cy - 14 },
         // Radius vector
         { id: id(), type: 'line', layerId, color: '#111827', thickness: 2.6, x1: cx, y1: cy, x2: px, y2: py, arrowEnd: 'stealth' },
         // Angle arc

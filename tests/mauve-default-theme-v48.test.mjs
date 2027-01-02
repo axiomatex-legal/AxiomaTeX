@@ -157,6 +157,9 @@ test('Logo vector artwork uses the transparent Editorial Flat Linework Euclidean
   const shadowBlock = extractGroup(desktopSvg, 'axiomatex-compass-shadow');
   const compassBlock = extractGroup(desktopSvg, 'axiomatex-compass');
   assert.ok(compassBlock.length > 0, 'Expected #axiomatex-compass content');
+  assert.match(compassBlock, /fill="#c3b5c6"/, 'Expected luminous silver-mauve vertical compass leg');
+  assert.match(compassBlock, /fill="#a393a6"/, 'Expected luminous silver-mauve caliper beam');
+  assert.match(compassBlock, /stroke-width="1\.86"/, 'Expected refined 1.86px editorial outer ink contour');
   assert.match(desktopSvg, /<mask id="axiomatex-compass-pivot" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">/);
   assert.match(desktopSvg, /<mask id="axiomatex-compass-bar-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">/);
 

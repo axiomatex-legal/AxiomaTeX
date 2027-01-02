@@ -610,15 +610,22 @@ export function compileLatexSuiteSnippets(snippets = DEFAULT_LATEX_SUITE_SNIPPET
 }
 
 const DEFAULT_COMPILED_SNIPPETS = compileLatexSuiteSnippets();
+const VERBATIM_ENVIRONMENTS = new Set(['verbatim', 'Verbatim', 'BVerbatim', 'LVerbatim', 'SaveVerbatim', 'lstlisting', 'minted', 'comment']);
 
 /**
  * Determine all LaTeX commands whose `{...}` argument currently encloses `offset`.
  */
 export function enclosingMacrosAt(source, offset) {
   const limit = Math.max(0, Math.min(source.length, Number(offset) || 0));
-  const scanStart = Math.max(0, limit - 4096);
+  let scanStart = Math.max(0, limit - 4096);
+  if (scanStart > 0) {
+    const prevNl = source.lastIndexOf('\n', scanStart - 1);
+    if (prevNl >= 0 && scanStart - (prevNl + 1) <= 4096) scanStart = prevNl + 1;
+    else if (prevNl < 0 && scanStart <= 4096) scanStart = 0;
+  }
   const stack = [];
   let pendingMacro = null;
+  const cmdRe = /\\([A-Za-z@]+)\*?/y;
   for (let i = scanStart; i < limit; i++) {
     const ch = source[i];
     if (ch === '%' && !escaped(source, i)) {
@@ -629,9 +636,151 @@ export function enclosingMacrosAt(source, offset) {
       continue;
     }
     if (ch === '\\' && !escaped(source, i)) {
-      const m = /^\\([A-Za-z@]+)\*?/.exec(source.slice(i, limit));
-      if (m) {
-        pendingMacro = m[1];
+      cmdRe.lastIndex = i;
+      const m = cmdRe.exec(source);
+      if (m && m.index + m[0].length <= limit) {
+        const name = m[1];
+        if (name === 'verb') {
+          const dp = i + m[0].length;
+          if (dp < limit && source[dp] !== '\n' && source[dp] !== '\r') {
+            const delim = source[dp];
+            const close = source.indexOf(delim, dp + 1);
+            const nl = source.indexOf('\n', dp + 1);
+            const end = close >= 0 && (nl < 0 || close < nl) ? close : (nl >= 0 ? nl : limit);
+            i = Math.min(end, limit - 1);
+          } else {
+            i = Math.min(dp, limit) - 1;
+          }
+          pendingMacro = null;
+          continue;
+        }
+        if (name === 'url' || name === 'nolinkurl' || name === 'path' || name === 'href') {
+          // Literal URL arguments allow unescaped `%` (e.g. `%20`) without
+          // starting a TeX comment; scan them directly so closing `}` is never lost.
+          let cursor = i + m[0].length;
+          const skipUrlTrivia = () => {
+            while (cursor < limit) {
+              if (/\s/.test(source[cursor])) { cursor++; continue; }
+              if (source[cursor] === '%') {
+                const nl = source.indexOf('\n', cursor);
+                cursor = nl < 0 || nl >= limit ? limit : nl + 1;
+                continue;
+              }
+              break;
+            }
+          };
+          skipUrlTrivia();
+          if (name === 'href' && cursor < limit && source[cursor] === '[') {
+            let depth = 1, j = cursor + 1;
+            while (j < limit && depth > 0) {
+              if (source[j] === '\\') { j += 2; continue; }
+              if (source[j] === '%') {
+                const nl = source.indexOf('\n', j);
+                j = nl < 0 || nl >= limit ? limit : nl + 1;
+                continue;
+              }
+              if (source[j] === '[') depth++;
+              else if (source[j] === ']') depth--;
+              j++;
+            }
+            if (depth > 0) { pendingMacro = null; break; }
+            cursor = j;
+            skipUrlTrivia();
+          }
+          if (cursor < limit && source[cursor] === '{') {
+            let depth = 1, j = cursor + 1;
+            const allowEscapes = name === 'href';
+            while (j < limit && depth > 0) {
+              if (allowEscapes && source[j] === '\\') { j += 2; continue; }
+              if (source[j] === '{') depth++;
+              else if (source[j] === '}') depth--;
+              j++;
+            }
+            if (depth > 0) {
+              stack.push(name);
+              pendingMacro = null;
+              break;
+            }
+            pendingMacro = null;
+            i = j - 1;
+            continue;
+          }
+          if (name !== 'href' && cursor < limit && !/[\sA-Za-z0-9{}[\]()$%.,;:?\\]/u.test(source[cursor])) {
+            const delim = source[cursor];
+            const close = source.indexOf(delim, cursor + 1);
+            const nl = source.indexOf('\n', cursor + 1);
+            if (close < 0 || close >= limit || (nl >= 0 && nl < close)) {
+              if (nl < 0 || nl >= limit) stack.push(name);
+              pendingMacro = null;
+              if (nl >= 0 && nl < limit) { i = nl; continue; }
+              break;
+            }
+            pendingMacro = null;
+            i = close;
+            continue;
+          }
+          pendingMacro = name;
+          i += m[0].length - 1;
+          continue;
+        }
+        if (name === 'Verb' || name === 'lstinline' || name === 'mintinline') {
+          let cursor = i + m[0].length;
+          while (cursor < limit && (source[cursor] === ' ' || source[cursor] === '\t')) cursor++;
+          if (cursor < limit && source[cursor] === '[') {
+            let depth = 1, j = cursor + 1;
+            while (j < limit && depth > 0) {
+              if (source[j] === '\\') { j += 2; continue; }
+              if (source[j] === '[') depth++;
+              else if (source[j] === ']') depth--;
+              j++;
+            }
+            cursor = depth === 0 ? j : limit;
+            while (cursor < limit && (source[cursor] === ' ' || source[cursor] === '\t')) cursor++;
+          }
+          if (name === 'mintinline' && cursor < limit && source[cursor] === '{') {
+            let depth = 1, j = cursor + 1;
+            while (j < limit && depth > 0) {
+              if (source[j] === '\\') { j += 2; continue; }
+              if (source[j] === '{') depth++;
+              else if (source[j] === '}') depth--;
+              j++;
+            }
+            cursor = depth === 0 ? j : limit;
+            while (cursor < limit && (source[cursor] === ' ' || source[cursor] === '\t')) cursor++;
+          }
+          if ((name === 'lstinline' || name === 'mintinline') && cursor < limit && source[cursor] === '{') {
+            let depth = 1, j = cursor + 1;
+            while (j < limit && depth > 0) {
+              if (source[j] === '{') depth++;
+              else if (source[j] === '}') depth--;
+              j++;
+            }
+            i = Math.min(j - 1, limit - 1);
+          } else if (cursor < limit && source[cursor] !== '\n' && source[cursor] !== '\r' && !/\s/.test(source[cursor])) {
+            const delim = source[cursor];
+            const close = source.indexOf(delim, cursor + 1);
+            const nl = source.indexOf('\n', cursor + 1);
+            const end = close >= 0 && (nl < 0 || close < nl) ? close : (nl >= 0 ? nl : limit);
+            i = Math.min(end, limit - 1);
+          } else {
+            i = Math.min(cursor, limit) - 1;
+          }
+          pendingMacro = null;
+          continue;
+        }
+        if (m[0] === '\\begin') {
+          const envMatch = /^\s*\{\s*([A-Za-z][A-Za-z0-9*@:_-]*)\s*\}/.exec(source.slice(i + m[0].length, limit));
+          if (envMatch && VERBATIM_ENVIRONMENTS.has(envMatch[1].replace(/\*$/, ''))) {
+            const bodyStart = i + m[0].length + envMatch[0].length;
+            const endRe = new RegExp('\\\\end\\s*\\{\\s*' + envMatch[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\}');
+            const endMatch = endRe.exec(source.slice(bodyStart, limit));
+            pendingMacro = null;
+            if (!endMatch) break;
+            i = bodyStart + endMatch.index + endMatch[0].length - 1;
+            continue;
+          }
+        }
+        pendingMacro = name;
         i += m[0].length - 1;
         continue;
       }

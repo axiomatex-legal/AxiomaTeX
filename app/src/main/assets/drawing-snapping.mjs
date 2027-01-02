@@ -12,7 +12,7 @@ export function createDrawingSnapIndex(project,{exclude=new Set(),boundsFor=draw
   const rotatePt=(pt,center,deg)=>{const rad=deg*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad),dx=pt.x-center.x,dy=pt.y-center.y;return {x:center.x+dx*cos-dy*sin,y:center.y+dx*sin+dy*cos};};
   for(const item of project.items){
     if(exclude.has(item.id)||!visible.has(item.layerId||'layer-1')||item.type==='eraser'||item.type==='fill')continue;
-    const b=item.type==='line'?{x:Math.min(item.x1,item.x2),y:Math.min(item.y1,item.y2),width:Math.abs(item.x2-item.x1),height:Math.abs(item.y2-item.y1)}:boundsFor(item);if(!b)continue;
+    const b=(item.type==='line'&&!(Array.isArray(item.clip)&&item.clip.length>=3)&&!item.rotation)?{x:Math.min(item.x1,item.x2),y:Math.min(item.y1,item.y2),width:Math.abs(item.x2-item.x1),height:Math.abs(item.y2-item.y1)}:boundsFor(item);if(!b)continue;
     for(const value of [b.x,b.x+b.width/2,b.x+b.width])x.push({value,id:item.id,kind:'alignment'});
     for(const value of [b.y,b.y+b.height/2,b.y+b.height])y.push({value,id:item.id,kind:'alignment'});
     const center={x:b.x+b.width/2,y:b.y+b.height/2};
@@ -65,19 +65,22 @@ export function createDrawingSnapIndex(project,{exclude=new Set(),boundsFor=draw
   x.sort((a,b)=>a.value-b.value);y.sort((a,b)=>a.value-b.value);
   return {x,y,points,cells,cellSize};
 }
-function nearestAxis(rows,value,tolerance){let best=null,distance=tolerance;for(let i=lowerBound(rows,value-tolerance);i<rows.length&&rows[i].value<=value+tolerance;i++){const candidate=rows[i],d=Math.abs(candidate.value-value);if(d<=distance){best=candidate;distance=d;}}return best;}
+const EMPTY_SNAP_INDEX={x:[],y:[],points:[],cells:new Map(),cellSize:64};
+function nearestAxis(rows,value,tolerance){if(!Array.isArray(rows)||!rows.length)return null;let best=null,distance=tolerance;for(let i=lowerBound(rows,value-tolerance);i<rows.length&&rows[i].value<=value+tolerance;i++){const candidate=rows[i],d=Math.abs(candidate.value-value);if(d<=distance){best=candidate;distance=d;}}return best;}
 function nearestPoint(index,point,tolerance){
+  if(!index?.cells||!index.cellSize)return null;
   let best=null,distance=tolerance;const {cells,cellSize}=index;
   for(let x=Math.floor((point.x-tolerance)/cellSize);x<=Math.floor((point.x+tolerance)/cellSize);x++)for(let y=Math.floor((point.y-tolerance)/cellSize);y<=Math.floor((point.y+tolerance)/cellSize);y++)for(const candidate of cells.get(`${x},${y}`)||[]){const d=Math.hypot(candidate.x-point.x,candidate.y-point.y);if(d<=distance){best=candidate;distance=d;}}
   return best;
 }
 export function snapDrawingPoint(point,index,{enabled=true,bypass=false,scale=1,grid=20,gridEnabled=false,objects=true,alignment=true,angles=false,origin=null,held=null,tolerance=DRAWING_SNAP_TOLERANCE}={}){
   if(!enabled||bypass)return {point:{...point},guides:[],held:null};
+  const safeIndex=index&&typeof index==='object'?index:EMPTY_SNAP_INDEX;
   const threshold=tolerance/Math.max(.05,scale),release=threshold*1.5;let p={...point},guides=[],nextHeld={};
   if(held?.point&&objects&&Math.hypot(point.x-held.point.x,point.y-held.point.y)<=release){p={x:held.point.x,y:held.point.y};guides.push({kind:'point',...p});return {point:p,guides,held:{point:held.point}};}
-  if(objects){const target=nearestPoint(index,point,threshold);if(target){p={x:target.x,y:target.y};guides.push({kind:'point',...p});return {point:p,guides,held:{point:target}};}}
+  if(objects){const target=nearestPoint(safeIndex,point,threshold);if(target){p={x:target.x,y:target.y};guides.push({kind:'point',...p});return {point:p,guides,held:{point:target}};}}
   for(const axis of ['x','y']){
-    let target=alignment?nearestAxis(index[axis],point[axis],threshold):null;
+    let target=alignment?nearestAxis(safeIndex[axis],point[axis],threshold):null;
     if(alignment&&held?.[axis]&&Math.abs(point[axis]-held[axis].value)<=release)target=held[axis];
     if(!target&&gridEnabled&&Number.isFinite(grid)&&grid>0){const value=Math.round(point[axis]/grid)*grid;if(Math.abs(value-point[axis])<=threshold)target={value,kind:'grid'};}
     if(target){p[axis]=target.value;nextHeld[axis]=target;guides.push({kind:axis,value:target.value,source:target.kind});}
@@ -88,7 +91,13 @@ export function snapDrawingPoint(point,index,{enabled=true,bypass=false,scale=1,
 /** Moving groups snap their near edge, center, or far edge as one selection. */
 export function snapDrawingTranslation(bounds,delta,index,options={}){
   if(options.enabled===false||options.bypass)return {delta:{...delta},guides:[],held:null};
-  const references=[{x:bounds.x,y:bounds.y},{x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2},{x:bounds.x+bounds.width,y:bounds.y+bounds.height}],release=(options.tolerance||DRAWING_SNAP_TOLERANCE)*1.5/Math.max(.05,options.scale||1);
+  const references=[
+    {x:bounds.x,y:bounds.y},
+    {x:bounds.x+bounds.width,y:bounds.y},
+    {x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2},
+    {x:bounds.x,y:bounds.y+bounds.height},
+    {x:bounds.x+bounds.width,y:bounds.y+bounds.height},
+  ],release=(options.tolerance||DRAWING_SNAP_TOLERANCE)*1.5/Math.max(.05,options.scale||1);
   let x=null,y=null,dx=Infinity,dy=Infinity;
   for(const axis of ['x','y']){const held=options.held?.[axis];if(held&&Math.abs(held.offset+delta[axis]-held.value)<=release){const row={correction:held.value-held.offset-delta[axis],guide:{kind:axis,value:held.value},held};if(axis==='x'){x=row;dx=-1;}else{y=row;dy=-1;}}}
   for(const ref of references){const moved={x:ref.x+delta.x,y:ref.y+delta.y},result=snapDrawingPoint(moved,index,{...options,angles:false,held:null});for(const guide of result.guides){

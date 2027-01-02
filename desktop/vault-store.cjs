@@ -80,6 +80,21 @@ const fileStamp = stat => [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.cti
 
 const RESERVED_WINDOWS_NAMES = /^(?:con|prn|aux|nul|com[1-9\u00b9\u00b2\u00b3]|lpt[1-9\u00b9\u00b2\u00b3])(?:\..*)?$/i;
 
+function sliceUtf16Safe(value, max) {
+  const str = String(value ?? '');
+  if (max <= 0) return '';
+  if (str.length <= max) return str;
+  let end = max;
+  const code = str.charCodeAt(end - 1);
+  if (code >= 0xd800 && code <= 0xdbff) end--;
+  return str.slice(0, end);
+}
+
+function winLongPath(filePath) {
+  if (process.platform !== 'win32' || typeof filePath !== 'string') return filePath;
+  return filePath.length >= 240 ? path.toNamespacedPath(filePath) : filePath;
+}
+
 function safeRelative(relative) {
   return typeof relative === 'string' && relative.length > 0 && relative.length <= 600 &&
     !relative.includes('\\') && !/[\x00-\x1f:]/.test(relative) && !path.posix.isAbsolute(relative) &&
@@ -430,30 +445,73 @@ function unwrapManagedNoteTex(diskText) {
   if (bodyEnd < 0) {
     return {source: text, unwrapped: false};
   }
+  const stripEdgeNewlines = value => {
+    let out = value;
+    if (out.startsWith('\r\n')) out = out.slice(2);
+    else if (out.startsWith('\n')) out = out.slice(1);
+    if (out.endsWith('\r\n')) out = out.slice(0, -2);
+    else if (out.endsWith('\n')) out = out.slice(0, -1);
+    return out;
+  };
   let preamble;
   const preBegin = findStandaloneMarker(text, PREAMBLE_BEGIN_MARKER);
-  const preEnd = preBegin >= 0 && preBegin < bodyEnd
-    ? findStandaloneMarker(text, PREAMBLE_END_MARKER, preBegin + PREAMBLE_BEGIN_MARKER.length)
-    : -1;
+  let preEnd = -1;
+  let bodyBegin = -1;
+  if (preBegin >= 0 && preBegin < bodyEnd) {
+    const preambleContentStart = preBegin + PREAMBLE_BEGIN_MARKER.length;
+    const candidates = [];
+    for (let pos = preambleContentStart; pos < bodyEnd;) {
+      const idx = findStandaloneMarker(text, PREAMBLE_END_MARKER, pos);
+      if (idx < 0 || idx >= bodyEnd) break;
+      candidates.push(idx);
+      pos = idx + PREAMBLE_END_MARKER.length;
+    }
+    // Evaluate all standalone PREAMBLE_END_MARKER candidates before bodyEnd so
+    // a spoofed end-marker inside the note's own preamble cannot prematurely
+    // truncate it, while verifying wrapper structure / raw-source SHA-256 so a
+    // spoofed marker pair inside the note body cannot steal the boundary.
+    const prefixBeforePreamble = preBegin > 0 ? text.slice(0, preBegin).replace(/\s*$/, '') : '';
+    let best = null;
+    for (const cand of candidates) {
+      const searchFrom = cand + PREAMBLE_END_MARKER.length;
+      const candBodyBegin = findStandaloneMarker(text, BODY_BEGIN_MARKER, searchFrom);
+      if (candBodyBegin < 0 || candBodyBegin >= bodyEnd) continue;
+      const between = text.slice(searchFrom, candBodyBegin);
+      const candBody = stripEdgeNewlines(text.slice(candBodyBegin + BODY_BEGIN_MARKER.length, bodyEnd));
+      const isFragmentWrapper = /\\begin\s*\{document\}/.test(between);
+      const isFullDocCand = !isFragmentWrapper && preBegin > 0 && /^\s*\\begin\s*\{document\}/.test(candBody);
+      const isFullDocWrapper = isFullDocCand &&
+        /^(?:[ \t]*\r?\n)*(?:% axiom-raw-source(?:-gz)?-sha256: [a-f0-9]{64} [A-Za-z0-9+/=]+[ \t]*\r?\n)?[ \t]*$/.test(between);
+      let rank = (isFragmentWrapper || isFullDocWrapper) ? 2 : 1;
+      const rawMarkerMatch = /^% axiom-raw-source(?:-gz)?-sha256: ([a-f0-9]{64}) [A-Za-z0-9+/=]+$/m.exec(between);
+      if (rawMarkerMatch) {
+        const expectedHash = rawMarkerMatch[1];
+        const candFull = isFullDocCand ? prefixBeforePreamble + '\n' + candBody : candBody;
+        if (hash(candFull) === expectedHash || (isFullDocCand && hash(candBody) === expectedHash)) {
+          rank = 3;
+        }
+      }
+      if (!best ||
+        rank > best.rank ||
+        (rank === best.rank && (candBodyBegin < best.bodyBegin || (candBodyBegin === best.bodyBegin && cand > best.preEnd)))) {
+        best = {preEnd: cand, bodyBegin: candBodyBegin, rank};
+      }
+    }
+    if (best) {
+      preEnd = best.preEnd;
+      bodyBegin = best.bodyBegin;
+    }
+  }
   const hasPreambleBlock = preBegin >= 0 && preEnd > preBegin && preEnd < bodyEnd;
   if (hasPreambleBlock) {
-    let pre = text.slice(preBegin + PREAMBLE_BEGIN_MARKER.length, preEnd);
-    if (pre.startsWith('\r\n')) pre = pre.slice(2);
-    else if (pre.startsWith('\n')) pre = pre.slice(1);
-    if (pre.endsWith('\r\n')) pre = pre.slice(0, -2);
-    else if (pre.endsWith('\n')) pre = pre.slice(0, -1);
-    preamble = pre;
+    preamble = stripEdgeNewlines(text.slice(preBegin + PREAMBLE_BEGIN_MARKER.length, preEnd));
   }
   const bodySearchFrom = hasPreambleBlock ? preEnd + PREAMBLE_END_MARKER.length : 0;
-  const bodyBegin = findStandaloneMarker(text, BODY_BEGIN_MARKER, bodySearchFrom);
+  if (bodyBegin < 0) bodyBegin = findStandaloneMarker(text, BODY_BEGIN_MARKER, bodySearchFrom);
   if (bodyBegin < 0 || bodyEnd < bodyBegin) {
     return {source: text, unwrapped: false};
   }
-  let body = text.slice(bodyBegin + BODY_BEGIN_MARKER.length, bodyEnd);
-  if (body.startsWith('\r\n')) body = body.slice(2);
-  else if (body.startsWith('\n')) body = body.slice(1);
-  if (body.endsWith('\r\n')) body = body.slice(0, -2);
-  else if (body.endsWith('\n')) body = body.slice(0, -1);
+  const body = stripEdgeNewlines(text.slice(bodyBegin + BODY_BEGIN_MARKER.length, bodyEnd));
 
   const headerSlice = text.slice(bodySearchFrom, bodyBegin);
   const isFullDocManaged = /^\s*\\begin\s*\{document\}/.test(body) && hasPreambleBlock && preBegin > 0 && !/\\begin\s*\{document\}/.test(headerSlice);
@@ -508,15 +566,16 @@ function checkedPath(root, relative, {createParents = false, directory = false, 
   if (!rootVerified && fs.realpathSync(root) !== root) throw new Error('The vault folder changed. Open it again before saving.');
   for (let i = 0; i < parts.length; i++) {
     current = path.join(current, parts[i]);
+    const currentTarget = winLongPath(current);
     const wantDirectory = i < parts.length - 1 || directory;
     let stat;
     const statOptions = readStat && i === parts.length - 1 ? {bigint: true} : undefined;
-    try { stat = fs.lstatSync(current, statOptions); }
+    try { stat = fs.lstatSync(currentTarget, statOptions); }
     catch (error) {
       if (error.code !== 'ENOENT') throw error;
       if (wantDirectory && createParents) {
-        fs.mkdirSync(current, {mode: 0o700});
-        stat = fs.lstatSync(current, statOptions);
+        fs.mkdirSync(currentTarget, {mode: 0o700});
+        stat = fs.lstatSync(currentTarget, statOptions);
       } else if (i < parts.length - 1) {
         // Missing parents are safe for read/existence checks, but no write will
         // use this return value until parent containment has been checked again.
@@ -533,9 +592,10 @@ function checkedPath(root, relative, {createParents = false, directory = false, 
 function containedPath(root, relative, options) { return checkedPath(root, relative, options).file; }
 
 function readBounded(file, limit = MAX_VAULT) {
-  const stat = fs.lstatSync(file);
+  const target = winLongPath(file);
+  const stat = fs.lstatSync(target);
   if (!stat.isFile() || stat.isSymbolicLink() || stat.size > limit) throw new Error('A vault file is unreadable or too large.');
-  return fs.readFileSync(file);
+  return fs.readFileSync(target);
 }
 
 const RENAME_RETRY_DELAYS = [15, 30, 60, 120];
@@ -551,8 +611,9 @@ function fsyncSafeSync(fd) {
   }
 }
 function unlinkWithRetrySync(file) {
+  const target = winLongPath(file);
   for (let attempt = 0; ; attempt++) {
-    try { fs.unlinkSync(file); return; }
+    try { fs.unlinkSync(target); return; }
     catch (error) {
       if (process.platform !== 'win32' || (error?.code !== 'EPERM' && error?.code !== 'EBUSY') || attempt >= RENAME_RETRY_DELAYS.length) throw error;
       sleepSync(RENAME_RETRY_DELAYS[attempt]);
@@ -560,8 +621,11 @@ function unlinkWithRetrySync(file) {
   }
 }
 function renameWithRetrySync(temp, full) {
+  const useLong = process.platform === 'win32' && (temp.length >= 240 || full.length >= 240);
+  const src = useLong ? path.toNamespacedPath(temp) : temp;
+  const dst = useLong ? path.toNamespacedPath(full) : full;
   for (let attempt = 0; ; attempt++) {
-    try { fs.renameSync(temp, full); return; }
+    try { fs.renameSync(src, dst); return; }
     catch (error) {
       if (process.platform !== 'win32' || (error?.code !== 'EPERM' && error?.code !== 'EBUSY') || attempt >= RENAME_RETRY_DELAYS.length) throw error;
       sleepSync(RENAME_RETRY_DELAYS[attempt]);
@@ -574,7 +638,7 @@ function atomicWrite(root, relative, bytes) {
   const temp = path.join(path.dirname(full), '.tmp-' + randomUUID().slice(0, 12));
   let fd;
   try {
-    fd = fs.openSync(temp, 'wx', 0o600);
+    fd = fs.openSync(winLongPath(temp), 'wx', 0o600);
     fs.writeFileSync(fd, bytes); fsyncSafeSync(fd); fs.closeSync(fd); fd = undefined;
     containedPath(root, relative, {createParents: true});
     renameWithRetrySync(temp, full);
@@ -587,6 +651,35 @@ function atomicWrite(root, relative, bytes) {
 function safeStem(value) {
   const stem = String(value || 'Note').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^[_-]+|[_-]+$/g, '').slice(0, 70) || 'Note';
   return /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(stem) ? 'Note-' + stem : stem;
+}
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function managedDirAndStem(note, existingPath = null) {
+  const markdownPath = note.markdownImport?.schemaVersion === 1 && safeRelative(note.markdownImport.path) && /\.md$/i.test(note.markdownImport.path)
+    ? note.markdownImport.path
+    : null;
+  if (existingPath && typeof existingPath === 'string') {
+    const dir = path.posix.dirname(existingPath);
+    const prefix = markdownPath && dir && dir !== '.' ? dir + '/' : '';
+    return {prefix, stem: safeStem(String(note.title || '').replace(/\.tex$/i, '')), isMarkdown: Boolean(markdownPath)};
+  }
+  const folders = markdownPath ? markdownPath.split('/').slice(0, -1).map(safeStem) : [];
+  while (folders.length && ('imported-notes/' + folders.join('/') + '/').length > 420) folders.pop();
+  const prefix = markdownPath ? 'imported-notes/' + (folders.length ? folders.join('/') + '/' : '') : '';
+  const stem = markdownPath ? safeStem(path.posix.basename(markdownPath, '.md')) : safeStem(String(note.title || '').replace(/\.tex$/i, ''));
+  return {prefix, stem, isMarkdown: Boolean(markdownPath)};
+}
+
+function managedPathMatchesStem(relativePath, prefix, stem, {allowSuffix = true} = {}) {
+  if (typeof relativePath !== 'string' || !relativePath.startsWith(prefix)) return false;
+  const rest = relativePath.slice(prefix.length);
+  if (rest.includes('/') || !rest.endsWith('.tex')) return false;
+  const base = rest.slice(0, -4);
+  if (base === stem) return true;
+  return allowSuffix ? new RegExp('^' + escapeRegExp(stem) + '-[1-9]\\d*$').test(base) : false;
 }
 
 function isExistingVaultDirectory(folderPath) {
@@ -762,17 +855,17 @@ class VaultStore {
   }
   persistRegistry() { atomicWrite(this.userData, 'vaults.json', this.registryBytes()); }
 
-  activate(entry) {
+  activate(entry, {recordExternalPreserved = false} = {}) {
     const root = fs.realpathSync(entry.path);
     if (!fs.statSync(root).isDirectory()) throw new Error('Choose a folder for the vault.');
-    const old = this.active ? {active: this.active, token: this.token, state: this.state, recovery: this.recoveryRequired, virgin: this.virginLegacy, stateHash: this.stateHash, legacyHash: this.legacyHash, diskFiles: this.diskFiles, renderedManagedCache: this.renderedManagedCache, validStateBytes: this.validStateBytes, validLegacyBytes: this.validLegacyBytes, committedRaw:this.committedRaw,validatedSources:this.validatedSources} : null;
+    const old = this.active ? {active: this.active, token: this.token, state: this.state, recovery: this.recoveryRequired, virgin: this.virginLegacy, stateHash: this.stateHash, legacyHash: this.legacyHash, diskFiles: this.diskFiles, renderedManagedCache: this.renderedManagedCache, validStateBytes: this.validStateBytes, validLegacyBytes: this.validLegacyBytes, committedRaw:this.committedRaw, validatedSources:this.validatedSources, externallyModifiedPreserved: this.externallyModifiedPreserved} : null;
     try {
       this.active = {...entry, path: root, legacy: !!entry.legacy}; this.pendingDeletion = null;
       this.token = randomUUID(); this.lastError = ''; this.recoveryRequired = false;
-      this.loadState();
+      this.loadState({recordExternalPreserved});
       try{this.pdfs?.activate();}catch(error){this.lastError='PDF copies need attention: '+error.message;}
     } catch (error) {
-      if (old) { this.active = old.active; this.token = old.token; this.state = old.state; this.recoveryRequired = old.recovery; this.virginLegacy = old.virgin; this.stateHash = old.stateHash; this.legacyHash = old.legacyHash; this.diskFiles = old.diskFiles; this.renderedManagedCache = old.renderedManagedCache; this.validStateBytes = old.validStateBytes; this.validLegacyBytes = old.validLegacyBytes; this.committedRaw=old.committedRaw; this.validatedSources=old.validatedSources; }
+      if (old) { this.active = old.active; this.token = old.token; this.state = old.state; this.recoveryRequired = old.recovery; this.virginLegacy = old.virgin; this.stateHash = old.stateHash; this.legacyHash = old.legacyHash; this.diskFiles = old.diskFiles; this.renderedManagedCache = old.renderedManagedCache; this.validStateBytes = old.validStateBytes; this.validLegacyBytes = old.validLegacyBytes; this.committedRaw=old.committedRaw; this.validatedSources=old.validatedSources; this.externallyModifiedPreserved = old.externallyModifiedPreserved; }
       throw error;
     }
   }
@@ -821,7 +914,8 @@ class VaultStore {
       let chosen = null;
       for (let index = 1; index <= 1000; index++) {
         const suffix = index === 1 ? '' : ' ' + index;
-        const candidate = validateNewVaultFolderName(baseName.slice(0, Math.max(1, 120 - suffix.length)).trim() + suffix);
+        const prefix = sliceUtf16Safe(baseName, Math.max(1, 120 - suffix.length)).trim() || 'New Vault';
+        const candidate = validateNewVaultFolderName(prefix + suffix);
         if (!existsInParent(candidate)) { chosen = candidate; break; }
       }
       if (!chosen) throw new Error('Could not choose an unused vault folder name in that location.');
@@ -858,25 +952,26 @@ class VaultStore {
   }
 
   result() { return {ok: true, vault: this.info(), raw: this.read()}; }
-  reload(token) { this.assertToken(token); this.activate(this.active); return this.result(); }
+  reload(token) { this.assertToken(token); this.activate(this.active, {recordExternalPreserved: true}); return this.result(); }
   read() {
     if (this.recoveryRequired) return '{"recoveryRequired":true}';
     return this.virginLegacy ? '' : JSON.stringify(this.state.data);
   }
 
-  loadState({readOnly = false} = {}) {
+  loadState({readOnly = false, recordExternalPreserved = false} = {}) {
     const root = this.active.path;
     this.state = {schemaVersion: 1, data: emptyVault(), files: {}, ignored: []};
     this.virginLegacy = false;
     this.committedRaw = null;
     this.validatedSources = null;
+    this.externallyModifiedPreserved = new Map();
     this.diskFiles = new Map(); this.renderedManagedCache = new Map(); this.validStateBytes = null; this.validLegacyBytes = null;
     this.stateHash = this.diskHash('.axiom/state.json', 2 * MAX_VAULT);
     this.legacyHash = this.active.legacy ? this.diskHash('vault.json') : null;
     let existed = false, loaded = false;
     for (const relative of ['.axiom/state.json', '.axiom/state.backup.json']) {
       const full = containedPath(root, relative);
-      if (!fs.existsSync(full)) continue;
+      if (!fs.existsSync(winLongPath(full))) continue;
       existed = true;
       try {
         const bytes = this.diskRecord(relative, 2 * MAX_VAULT, {read: true}).bytes;
@@ -896,7 +991,7 @@ class VaultStore {
         // backup when a crash interrupted the final legacy JSON replacement.
         if (relative === 'vault.backup.json' && loaded) break;
         const full = containedPath(root, relative);
-        if (!fs.existsSync(full)) continue;
+        if (!fs.existsSync(winLongPath(full))) continue;
         legacyExists = true;
         try {
           const bytes = this.diskRecord(relative, MAX_VAULT, {read: true}).bytes, data = parseVault(bytes.toString('utf8'));
@@ -904,7 +999,7 @@ class VaultStore {
             let splitCommitStaleLegacy = false;
             if (loaded && relative === 'vault.json' && JSON.stringify(data) !== JSON.stringify(this.state.data)) {
               const backupFull = containedPath(root, '.axiom/state.backup.json');
-              if (fs.existsSync(backupFull)) {
+              if (fs.existsSync(winLongPath(backupFull))) {
                 try {
                   const backupSaved = JSON.parse(this.diskRecord('.axiom/state.backup.json', 2 * MAX_VAULT, {read: true}).bytes.toString('utf8'));
                   if (backupSaved?.schemaVersion === 1 && validVaultData(backupSaved.data) && JSON.stringify(backupSaved.data) === JSON.stringify(data)) {
@@ -935,6 +1030,39 @@ class VaultStore {
     if (!this.recoveryRequired) {
       this.scan({readOnly});
       this.validatedSources=new Map(this.state.data.notes.map(note=>[note.id,note.source]));
+      if (recordExternalPreserved && !readOnly) {
+        const fileKey = value => { const n = String(value).replace(/\\/g, '/'); return process.platform === 'win32' ? n.toLowerCase() : n; };
+        const activeKeys = new Set(Object.values(this.state.files || {}).filter(f => f && !f.missing && f.path).map(f => fileKey(f.path)));
+        const retired = this.state.retiredManaged;
+        if (retired && typeof retired === 'object' && !Array.isArray(retired)) {
+          for (const [relative, file] of Object.entries(retired)) {
+            if (!safeRelative(relative) || !/\.tex$/i.test(relative) || !file || !/^[a-f0-9]{64}$/.test(file.hash) || activeKeys.has(fileKey(relative))) continue;
+            try {
+              const full = containedPath(root, relative, {rootVerified: true});
+              if (!fs.existsSync(winLongPath(full))) continue;
+              const diskDigest = hash(readBounded(full, MAX_MANAGED_TEX_BYTES));
+              if (diskDigest !== file.hash) this.externallyModifiedPreserved.set(fileKey(relative), diskDigest);
+            } catch {}
+          }
+        }
+        try {
+          const manifestFull = containedPath(root, '.axiom/attachment-index.json', {rootVerified: true});
+          if (fs.existsSync(winLongPath(manifestFull))) {
+            const manifest = JSON.parse(readBounded(manifestFull, 1024 * 1024).toString('utf8'));
+            if (manifest && typeof manifest === 'object' && !Array.isArray(manifest)) {
+              for (const [relative, file] of Object.entries(manifest)) {
+                if (!/^attachments\/[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpe?g)$/i.test(relative) || !file || !/^[a-f0-9]{64}$/.test(file.hash)) continue;
+                try {
+                  const full = containedPath(root, relative, {rootVerified: true});
+                  if (!fs.existsSync(winLongPath(full))) continue;
+                  const diskDigest = hash(readBounded(full, 20 * 1024 * 1024));
+                  if (diskDigest !== file.hash) this.externallyModifiedPreserved.set(fileKey(relative), diskDigest);
+                } catch {}
+              }
+            }
+          }
+        } catch {}
+      }
     }
   }
 
@@ -954,8 +1082,9 @@ class VaultStore {
     if (!stat.isFile() || stat.isSymbolicLink() || stat.size > BigInt(limit)) throw new Error('A vault file is unreadable or too large.');
     const stamp = fileStamp(stat), cached = this.diskFiles.get(relative);
     if (cached?.stamp === stamp && (!read || cached.bytes)) return cached;
-    const bytes = fs.readFileSync(full);
-    if (fileStamp(fs.lstatSync(full, {bigint: true})) !== stamp) throw new Error('A vault file changed while it was being read. Reload the vault before saving.');
+    const target = winLongPath(full);
+    const bytes = fs.readFileSync(target);
+    if (fileStamp(fs.lstatSync(target, {bigint: true})) !== stamp) throw new Error('A vault file changed while it was being read. Reload the vault before saving.');
     const record = {stamp, hash: hash(bytes), bytes, mtimeMs: Number(stat.mtimeMs)};
     this.diskFiles.set(relative, ['.axiom/state.json', 'vault.json'].includes(relative) ? record : {stamp, hash: record.hash});
     return record;
@@ -995,7 +1124,7 @@ class VaultStore {
     const walk = (relative, depth) => {
       if (depth > 8) return;
       const folder = relative ? containedPath(root, relative, {directory: true}) : root;
-      for (const item of fs.readdirSync(folder, {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name))) {
+      for (const item of fs.readdirSync(winLongPath(folder), {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name))) {
         if (++visited > 25000) throw new Error('This folder has too many files. Choose a smaller notes folder.');
         if (item.name.startsWith('.') || item.isSymbolicLink() || ['attachments', 'node_modules', 'pdfs', 'project-files'].includes(item.name.toLowerCase())) continue;
         const rel = relative ? relative + '/' + item.name : item.name;
@@ -1019,7 +1148,7 @@ class VaultStore {
     for (let index = 0; index < 10000; index++) {
       const relative = prefix + stem + (index ? '-' + index : '') + '.' + extension;
       const full = containedPath(this.active.path, relative);
-      if (!reserved.has(relative.toLowerCase()) && !fs.existsSync(full)) { reserved.add(relative.toLowerCase()); return relative; }
+      if (!reserved.has(relative.toLowerCase()) && !fs.existsSync(winLongPath(full))) { reserved.add(relative.toLowerCase()); return relative; }
     }
     throw new Error('Could not choose an unused filename.');
   }
@@ -1055,6 +1184,9 @@ class VaultStore {
   // local/read-only preparation; the final currency check and every history,
   // backup, source and metadata mutation run in one uninterrupted step.
   *saveTransaction(raw, token) {
+    let stateCommitted = false;
+    let txRoot = null;
+    const writtenNewRenames = [];
     try {
       this.assertToken(token);
       if (this.recoveryRequired) throw new Error('Restore a valid backup before saving this vault.');
@@ -1069,6 +1201,7 @@ class VaultStore {
       const persistedRaw = unchanged || raw.isWellFormed() ? raw : JSON.stringify(data);
       if (persistedRaw !== raw && (persistedRaw.length > MAX_VAULT_CHARACTERS || Buffer.byteLength(persistedRaw, 'utf8') > MAX_VAULT)) throw new Error('The encoded notes exceed the vault size limit. Split them into separate vaults before saving.');
       const root = this.active.path;
+      txRoot = root;
       const verifyCurrency=()=>{
         this.assertToken(token);
         if(this.diskHash('.axiom/state.json',2*MAX_VAULT)!==this.stateHash||
@@ -1191,14 +1324,32 @@ class VaultStore {
         if (this.renderedManagedCache.size >= 16) this.renderedManagedCache.delete(this.renderedManagedCache.keys().next().value);
         this.renderedManagedCache.set(relPath, {hash: contentHash, source: renderedText});
       };
+      const pathMatchKey = value => process.platform === 'win32' ? String(value).toLowerCase() : String(value);
+      const clearRetiredPath = relative => {
+        const key = pathMatchKey(relative);
+        if (next.retiredManaged) {
+          for (const existing of Object.keys(next.retiredManaged)) {
+            if (pathMatchKey(existing) === key) delete next.retiredManaged[existing];
+          }
+        }
+        if (ignored.size) {
+          const beforeLen = next.ignored.length;
+          next.ignored = next.ignored.filter(item => pathMatchKey(item) !== key);
+          if (next.ignored.length !== beforeLen) {
+            ignored.clear();
+            for (const item of next.ignored) ignored.add(item);
+          }
+        }
+      };
       for (const note of data.notes) {
         if(note.kind==='pdf')continue;
         let file = next.files[note.id];
         const prior = previousNotes.get(note.id);
         const sourceChanged = !prior || prior.source !== note.source;
+        const titleChanged = Boolean(prior && (prior.title ?? '') !== (note.title ?? ''));
         const managedMetaChanged = Boolean(file?.managed && prior && (
           preambleKey(prior) !== preambleKey(note) ||
-          (prior.title ?? '') !== (note.title ?? '') ||
+          titleChanged ||
           (prior.compiler ?? 'pdflatex') !== (note.compiler ?? 'pdflatex') ||
           !sameOptionalJson(prior.pdfSettings, note.pdfSettings) ||
           !sameOptionalJson(prior.pdfAppearance, note.pdfAppearance) ||
@@ -1217,32 +1368,73 @@ class VaultStore {
         const changed = sourceChanged || managedMetaChanged || embedDependentChanged;
         if (!file || file.missing || (sourceChanged && !file.managed)) {
           if (file) ignore(file.path);
-          const markdownPath=note.markdownImport?.schemaVersion===1&&safeRelative(note.markdownImport.path)&&/\.md$/i.test(note.markdownImport.path)?note.markdownImport.path:null;
-          const folders=markdownPath?markdownPath.split('/').slice(0,-1).map(safeStem):[];
-          while(folders.length&&('imported-notes/'+folders.join('/')+'/').length>420)folders.pop();
-          const prefix=markdownPath?'imported-notes/'+(folders.length?folders.join('/')+'/':''):'';
-          const stem=markdownPath?safeStem(path.posix.basename(markdownPath,'.md')):safeStem(String(note.title||'').replace(/\.tex$/i,''));
+          const {prefix, stem} = managedDirAndStem(note);
           const rendered = diskSource ?? formatManagedNoteTex(note, data);
           if (Buffer.byteLength(rendered, 'utf8') > MAX_MANAGED_TEX_BYTES) {
             throw new Error('A generated LaTeX note exceeds the 16 MiB managed-file limit. Split it into linked notes before saving.');
           }
           const renderedHash = hash(rendered);
-          file = {path: this.uniquePath(stem, 'tex', prefix, reserved), hash: renderedHash, managed: true};
+          const allocated = this.uniquePath(stem, 'tex', prefix, reserved);
+          clearRetiredPath(allocated);
+          file = {path: allocated, hash: renderedHash, managed: true};
           next.files[note.id] = file;
-          plans.push({path: file.path, source: rendered, hash: renderedHash, prior: null, id: note.id});
+          plans.push({path: file.path, source: rendered, hash: renderedHash, prior: null, id: note.id, isNewPath: true, oldPath: null, oldHash: null, caseOnlyRename: false});
         } else if (changed && file.managed) {
           const rendered = diskSource ?? formatManagedNoteTex(note, data);
           if (Buffer.byteLength(rendered, 'utf8') > MAX_MANAGED_TEX_BYTES) {
             throw new Error('A generated LaTeX note exceeds the 16 MiB managed-file limit. Split it into linked notes before saving.');
           }
           const nextHash = hash(rendered);
-          if (nextHash !== file.hash) {
+          const {prefix: desiredPrefix, stem: desiredStem, isMarkdown} = managedDirAndStem(note, file.path);
+          const desiredPath = desiredPrefix + desiredStem + '.tex';
+          const exactMatch = file.path === desiredPath;
+          const suffixMatch = !exactMatch && managedPathMatchesStem(file.path, desiredPrefix, desiredStem, {allowSuffix: true});
+          const wantsRename = !exactMatch && (titleChanged || (!isMarkdown && !suffixMatch));
+          let targetPath = file.path;
+          let caseOnlyRename = false;
+          if (wantsRename) {
+            const desiredOccupied = reserved.has(desiredPath.toLowerCase()) || fs.existsSync(winLongPath(containedPath(root, desiredPath)));
+            if (suffixMatch && desiredOccupied) {
+              targetPath = file.path;
+            } else if (file.path.toLowerCase() === desiredPath.toLowerCase()) {
+              if (process.platform === 'win32') {
+                targetPath = desiredPath;
+                caseOnlyRename = true;
+              } else {
+                const desiredFull = containedPath(root, desiredPath);
+                const otherUsesLower = Object.entries(next.files).some(([otherId, otherFile]) =>
+                  otherId !== note.id && otherFile && !otherFile.missing && typeof otherFile.path === 'string' && otherFile.path.toLowerCase() === desiredPath.toLowerCase()
+                );
+                if (!otherUsesLower && !fs.existsSync(winLongPath(desiredFull))) {
+                  targetPath = desiredPath;
+                  reserved.add(targetPath.toLowerCase());
+                } else {
+                  targetPath = this.uniquePath(desiredStem, 'tex', desiredPrefix, reserved);
+                }
+              }
+            } else {
+              targetPath = this.uniquePath(desiredStem, 'tex', desiredPrefix, reserved);
+            }
+          }
+          const pathChanged = targetPath !== file.path;
+          if (nextHash !== file.hash || pathChanged) {
+            if (pathChanged && !caseOnlyRename) clearRetiredPath(targetPath);
             const cachedPrior = this.renderedManagedCache?.get(file.path);
             const priorDisk = cachedPrior && cachedPrior.hash === file.hash
               ? cachedPrior.source
               : (prior ? formatManagedNoteTex(prior, this.state.data) : '');
-            plans.push({path: file.path, source: rendered, hash: nextHash, prior: priorDisk, id: note.id});
-            next.files[note.id] = {...file, hash: nextHash};
+            plans.push({
+              path: targetPath,
+              source: rendered,
+              hash: nextHash,
+              prior: priorDisk,
+              id: note.id,
+              isNewPath: pathChanged && !caseOnlyRename,
+              oldPath: pathChanged ? file.path : null,
+              oldHash: pathChanged ? file.hash : null,
+              caseOnlyRename,
+            });
+            next.files[note.id] = {...file, path: targetPath, hash: nextHash};
           }
         }
       }
@@ -1258,12 +1450,12 @@ class VaultStore {
       // Allocation happened before the pause. Preserve a file that appeared
       // since then, including case variants on case-sensitive test systems.
       const destinationNames=new Map();
-      for(const plan of plans)if(plan.prior===null){
+      for(const plan of plans)if(plan.isNewPath){
         const checked=checkedPath(root,plan.path,{rootVerified:true,readStat:true});
         if(checked.stat)throw Error('A note destination changed while saving. Reload the vault before saving again.');
         const parent=path.dirname(checked.file);
         if(!destinationNames.has(parent)){
-          let names=[];try{names=fs.readdirSync(parent);}catch(error){if(error.code!=='ENOENT')throw error;}
+          let names=[];try{names=fs.readdirSync(winLongPath(parent));}catch(error){if(error.code!=='ENOENT')throw error;}
           destinationNames.set(parent,new Set(names.map(name=>name.toLowerCase())));
         }
         const name=path.basename(checked.file).toLowerCase(),names=destinationNames.get(parent);
@@ -1282,12 +1474,74 @@ class VaultStore {
       if (this.validStateBytes) atomicWrite(root, '.axiom/state.backup.json', this.validStateBytes);
       for (const plan of plans) {
         if (plan.prior !== null) atomicWrite(root, '.axiom/backups/' + hash(plan.id).slice(0, 24) + '.tex', plan.prior);
-        atomicWrite(root, plan.path, plan.source);
+        const writeRel = plan.caseOnlyRename ? plan.oldPath : plan.path;
+        atomicWrite(root, writeRel, plan.source);
+        if (plan.isNewPath && plan.oldPath) writtenNewRenames.push({path: writeRel, hash: plan.hash});
       }
       atomicWrite(root, '.axiom/state.json', stateBytes);
       if (this.diskHash('.axiom/state.json', 2 * MAX_VAULT) !== expectedStateHash) throw new Error('The vault metadata changed while saving. Reload it before saving again.');
+      stateCommitted = true;
       this.stateHash = expectedStateHash;
-      const nextValidStateBytes = this.diskFiles.get('.axiom/state.json').bytes;
+      let nextValidStateBytes = this.diskFiles.get('.axiom/state.json').bytes;
+      const priorData = this.state.data;
+      // Keep in-memory state and file hashes synchronized with the already-committed
+      // .axiom/state.json and managed .tex files while deferring validStateBytes,
+      // legacyHash, and committedRaw until legacy vault.json commits. This preserves
+      // v31/v56/v72.5a transient-retry self-healing and 5B-6b split-commit recovery
+      // even when managed .tex files were written before vault.json failed.
+      this.state = next;
+      this.virginLegacy = false;
+      for (const plan of plans) {
+        if (plan.oldPath && plan.oldPath !== plan.path) {
+          this.renderedManagedCache?.delete(plan.oldPath);
+          this.diskFiles.delete(plan.oldPath);
+        }
+        cacheManagedRender(plan.path, plan.hash, plan.source);
+      }
+      let retiredFallbackDirty = false;
+      for (const plan of plans) {
+        if (!plan.oldPath || plan.oldPath === plan.path) continue;
+        if (plan.caseOnlyRename) {
+          try {
+            const oldFull = containedPath(root, plan.oldPath, {rootVerified: true});
+            const newFull = containedPath(root, plan.path, {rootVerified: true});
+            renameWithRetrySync(oldFull, newFull);
+            this.diskFiles.delete(plan.oldPath);
+            this.diskFiles.delete(plan.path);
+          } catch {}
+        } else {
+          let removedOld = false;
+          try {
+            const {file: oldFull, stat: oldStat} = checkedPath(root, plan.oldPath, {rootVerified: true, readStat: true});
+            if (!oldStat) {
+              removedOld = true;
+            } else if (oldStat.isFile() && !oldStat.isSymbolicLink() && oldStat.size <= BigInt(MAX_MANAGED_TEX_BYTES)) {
+              if (hash(fs.readFileSync(winLongPath(oldFull))) === plan.oldHash) {
+                unlinkWithRetrySync(oldFull);
+                removedOld = true;
+              }
+            }
+          } catch {}
+          if (!removedOld) {
+            if (!this.state.ignored.includes(plan.oldPath)) this.state.ignored.push(plan.oldPath);
+            this.state.retiredManaged ||= {};
+            this.state.retiredManaged[plan.oldPath] = {hash: plan.oldHash, id: plan.id};
+            retiredFallbackDirty = true;
+          }
+        }
+      }
+      if (retiredFallbackDirty) {
+        try {
+          const fallbackEnvelope = JSON.stringify({...this.state, data: undefined});
+          const fallbackBytes = Buffer.from(fallbackEnvelope.slice(0, -1) + ',"data":' + persistedRaw + '}');
+          const fallbackHash = hash(fallbackBytes);
+          atomicWrite(root, '.axiom/state.json', fallbackBytes);
+          if (this.diskHash('.axiom/state.json', 2 * MAX_VAULT) === fallbackHash) {
+            this.stateHash = fallbackHash;
+            nextValidStateBytes = this.diskFiles.get('.axiom/state.json').bytes;
+          }
+        } catch {}
+      }
       if (this.active.legacy) {
         if (this.validLegacyBytes) atomicWrite(root, 'vault.backup.json', this.validLegacyBytes);
         atomicWrite(root, 'vault.json', persistedRaw);
@@ -1295,20 +1549,30 @@ class VaultStore {
         this.legacyHash = expectedLegacyHash; this.validLegacyBytes = this.diskFiles.get('vault.json').bytes;
       }
       this.validStateBytes = nextValidStateBytes;
-      const priorData=this.state.data;this.state = next; this.virginLegacy = false; this.lastError = '';this.committedRaw=persistedRaw;
-      for (const plan of plans) cacheManagedRender(plan.path, plan.hash, plan.source);
+      this.lastError = '';this.committedRaw=persistedRaw;
       this.recordActivity(this.active.id);
       // Publish only fully validated, successfully committed immutable strings.
       // The cache is bounded to this revision's notes and never trusts edits.
       this.validatedSources=new Map(data.notes.map(note=>[note.id,note.source]));
       try{this.pdfs?.onVaultSaved(priorData,data);}catch(error){this.lastError='PDF copy needs attention: '+error.message;}
       return true;
-    } catch (error) { this.committedRaw=null;this.validatedSources=null;this.lastError = error.message; return false; }
+    } catch (error) {
+      if (!stateCommitted && txRoot && writtenNewRenames.length) {
+        for (const created of writtenNewRenames) {
+          try {
+            const full = containedPath(txRoot, created.path);
+            const target = winLongPath(full);
+            if (fs.existsSync(target) && hash(readBounded(full, MAX_MANAGED_TEX_BYTES)) === created.hash) unlinkWithRetrySync(full);
+          } catch {}
+        }
+      }
+      this.committedRaw=null;this.validatedSources=null;this.lastError = error.message; return false;
+    }
   }
 
   readAttachmentManifest(root) {
     const full = containedPath(root, '.axiom/attachment-index.json');
-    if (!fs.existsSync(full)) return {};
+    if (!fs.existsSync(winLongPath(full))) return {};
     let value;
     try {
       value = JSON.parse(readBounded(full, 1024 * 1024).toString('utf8'));
@@ -1331,8 +1595,9 @@ class VaultStore {
     // Exclusive creation prevents replacement even if another process adds an
     // attachment after filename selection.
     const full = containedPath(root, relative, {createParents: true});
+    const fullTarget = winLongPath(full);
     let written = false;
-    const fd = fs.openSync(full, 'wx', 0o600);
+    const fd = fs.openSync(fullTarget, 'wx', 0o600);
     try {
       fs.writeFileSync(fd, image.bytes);
       fsyncSafeSync(fd);
@@ -1346,7 +1611,7 @@ class VaultStore {
     try {
       atomicWrite(root, '.axiom/attachment-index.json', JSON.stringify(manifest, null, 2));
     } catch (error) {
-      try { if (fs.existsSync(full) && hash(fs.readFileSync(full)) === digest) unlinkWithRetrySync(full); } catch {}
+      try { if (fs.existsSync(fullTarget) && hash(fs.readFileSync(fullTarget)) === digest) unlinkWithRetrySync(full); } catch {}
       throw error;
     }
     return {ok: true, path: relative, name: path.basename(relative), mime: image.mime, base64: image.bytes.toString('base64'), width: image.width, height: image.height};
@@ -1381,6 +1646,7 @@ class VaultStore {
         validLegacyBytes: this.validLegacyBytes,
         committedRaw: this.committedRaw,
         validatedSources: this.validatedSources,
+        externallyModifiedPreserved: this.externallyModifiedPreserved,
         lastError: this.lastError,
         historyWarning: this.historyWarning,
       };
@@ -1411,16 +1677,24 @@ class VaultStore {
     this.registryBytes({...this.registry, recent: this.registry.recent.filter(item => item.id !== this.active.id)});
     if (this.recoveryRequired) throw new Error('Recover or export this vault before deleting its managed files.');
     if (this.diskHash('.axiom/state.json',2*MAX_VAULT)!==this.stateHash || (this.active.legacy&&this.diskHash('vault.json')!==this.legacyHash)) throw new Error('The vault changed in another application. Reload it before deleting.');
-    const root=this.active.path,files=new Map();let bytes=0,managedNoteFiles=0,attachmentCount=0,projectFileCount=0,pdfDocumentCount=0;
+    const root=this.active.path,files=new Map(),preservedExternalKeys=new Set();let bytes=0,managedNoteFiles=0,attachmentCount=0,projectFileCount=0,pdfDocumentCount=0,preservedExternalCount=0;
     const fileKey=value=>{const normalized=String(value).replace(/\\/g,'/');return process.platform==='win32'?normalized.toLowerCase():normalized;};
-    const add=(relative,{expected,kind='metadata',limit=2*MAX_VAULT}={})=>{
-      const key=fileKey(relative),full=containedPath(root,relative);if(!fs.existsSync(full))return;
+    const add=(relative,{expected,kind='metadata',limit=2*MAX_VAULT,allowExternalPreserved=false}={})=>{
+      const key=fileKey(relative),full=containedPath(root,relative);if(!fs.existsSync(winLongPath(full)))return;
+      if(preservedExternalKeys.has(key))return;
       if(files.has(key)){
-        if(expected&&files.get(key).hash!==expected)throw new Error('A vault file changed outside Axiom. Reload the vault before deleting it.');
+        if(expected&&files.get(key).hash!==expected)throw new Error(`"${relative}" changed outside Axiom. Reload the vault before deleting it.`);
         return;
       }
       const content=readBounded(full,limit),digest=hash(content);
-      if(expected&&digest!==expected)throw new Error('A vault file changed outside Axiom. Reload the vault before deleting it.');
+      if(expected&&digest!==expected){
+        if(allowExternalPreserved&&this.externallyModifiedPreserved?.get(key)===digest){
+          preservedExternalKeys.add(key);
+          preservedExternalCount++;
+          return;
+        }
+        throw new Error(`"${relative}" changed outside Axiom. Reload the vault before deleting it.`);
+      }
       bytes+=content.length;if(bytes>MAX_DELETION_BACKUP_BYTES)throw new Error('This vault is too large for automatic deletion. Copy the vault folder as a backup and manage its files in Windows Explorer.');
       files.set(key,{path:relative,hash:digest,bytes:content.length,kind});if(kind==='note')managedNoteFiles++;if(kind==='attachment')attachmentCount++;if(kind==='project')projectFileCount++;
     };
@@ -1430,16 +1704,17 @@ class VaultStore {
       if(file.managed&&!file.missing)add(file.path,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES});
     }
     const retired=this.state.retiredManaged;
-    if(retired&&typeof retired==='object'&&!Array.isArray(retired))for(const [relative,file] of Object.entries(retired))if(safeRelative(relative)&&/\.tex$/i.test(relative)&&file&&/^[a-f0-9]{64}$/.test(file.hash)&&!activeFileKeys.has(fileKey(relative)))add(relative,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES});
+    if(retired&&typeof retired==='object'&&!Array.isArray(retired))for(const [relative,file] of Object.entries(retired))if(safeRelative(relative)&&/\.tex$/i.test(relative)&&file&&/^[a-f0-9]{64}$/.test(file.hash)&&!activeFileKeys.has(fileKey(relative)))add(relative,{expected:file.hash,kind:'note',limit:MAX_MANAGED_TEX_BYTES,allowExternalPreserved:true});
     const noteIds=new Set([...Object.keys(this.state.files),...Object.values(retired||{}).map(value=>value?.id).filter(value=>typeof value==='string')]);
     for(const id of noteIds)add('.axiom/backups/'+hash(id).slice(0,24)+'.tex',{limit:MAX_MANAGED_TEX_BYTES});
     let manifest={};try { manifest=JSON.parse(readBounded(containedPath(root,'.axiom/attachment-index.json'),1024*1024).toString('utf8')); } catch {}
-    if(manifest&&typeof manifest==='object'&&!Array.isArray(manifest))for(const [relative,file] of Object.entries(manifest))if(/^attachments\/[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpe?g)$/i.test(relative)&&file&&/^[a-f0-9]{64}$/.test(file.hash))add(relative,{expected:file.hash,kind:'attachment',limit:20*1024*1024});
+    if(manifest&&typeof manifest==='object'&&!Array.isArray(manifest))for(const [relative,file] of Object.entries(manifest))if(/^attachments\/[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpe?g)$/i.test(relative)&&file&&/^[a-f0-9]{64}$/.test(file.hash))add(relative,{expected:file.hash,kind:'attachment',limit:20*1024*1024,allowExternalPreserved:true});
     // Older releases used this explicit attachment convention without keeping
     // an ownership manifest. Unreferenced, untracked files remain untouched.
     const references=this.state.data.notes.map(note=>note.source+'\n'+(note.preamble||'')).join('\n')+'\n'+(this.state.data.settings?.preamble||'');
     for(const matched of new Set(references.match(/(?:attachments|figures)\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g)\b/gi)||[])){
       const relative=/^figures\//i.test(matched)?'attachments/'+matched.slice(8):matched;
+      if(!safeRelative(relative))continue;
       add(relative,{kind:'attachment',limit:20*1024*1024});
     }
     // Only explicitly imported/created support files belong to the app. Files
@@ -1447,7 +1722,7 @@ class VaultStore {
     // the user subsequently edits them in AxiomaTeX. Every removed byte first
     // enters the same exact-file recovery snapshot as notes and attachments.
     let projectManifest={};const projectIndex=containedPath(root,'.axiom/project-file-index.json');
-    if(fs.existsSync(projectIndex)){
+    if(fs.existsSync(winLongPath(projectIndex))){
       try{projectManifest=JSON.parse(readBounded(projectIndex,1024*1024).toString('utf8'));}catch{throw Error('The project-file ownership index needs recovery before deleting this vault.');}
       if(!projectManifest||typeof projectManifest!=='object'||Array.isArray(projectManifest)||Object.keys(projectManifest).length>5000)throw Error('The project-file ownership index is invalid. Nothing was deleted.');
       for(const [name,owned] of Object.entries(projectManifest))if(owned===true&&/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/.test(name)&&!name.includes('..')){
@@ -1459,7 +1734,7 @@ class VaultStore {
     for(const file of this.history?.ownedPaths(vaultToken)||[])add(file.path,{expected:file.hash,kind:'history',limit:file.bytes});
     if(this.pdfs){const owned=this.pdfs.ownedPaths(vaultToken);pdfDocumentCount=owned.documentCount;for(const file of owned.files)add(file.path,{expected:file.hash,kind:file.kind,limit:file.bytes});}
     if(this.active.legacy)for(const relative of ['vault.json','vault.backup.json'])add(relative);
-    const id=randomUUID(),plan={id,token:vaultToken,created:Date.now(),isActiveTarget:true,targetEntry:{...this.active},stateHash:hash(JSON.stringify(this.state)),files:[...files.values()],name:this.active.name,path:root,noteCount:this.state.data.notes.length,managedNoteFiles,attachmentCount,projectFileCount,fileCount:files.size,bytes,preservedOriginalFiles:Object.values(this.state.files).filter(file=>!file.managed).length};this.pendingDeletion=plan;
+    const id=randomUUID(),plan={id,token:vaultToken,created:Date.now(),isActiveTarget:true,targetEntry:{...this.active},stateHash:hash(JSON.stringify(this.state)),files:[...files.values()],name:this.active.name,path:root,noteCount:this.state.data.notes.length,managedNoteFiles,attachmentCount,projectFileCount,fileCount:files.size,bytes,preservedOriginalFiles:Object.values(this.state.files).filter(file=>!file.managed).length+preservedExternalCount};this.pendingDeletion=plan;
     return {id,name:plan.name,path:root,noteCount:plan.noteCount,managedNoteFiles,attachmentCount,projectFileCount,pdfDocumentCount,fileCount:files.size,bytes,preservedOriginalFiles:plan.preservedOriginalFiles,backupParent:path.join(this.userData,'deleted-vaults'),scope:'Only AxiomaTeX-managed notes, vault PDF copies, version history, referenced/imported attachments, managed project files, and metadata are removed. The vault folder, imported original notes, and unrelated files are kept. A complete recovery copy is saved first.'};
   }
 
@@ -1501,7 +1776,7 @@ class VaultStore {
       this.pendingDeletion=null;
       return {...this.result(),deleted:true,deletedInactive:true,deletedVaultId:deletedEntry.id,deletedName:deletedEntry.name,backupPath};
     } catch(error) {
-      let recoveryFailed=false;for(const file of removed)try{const content=readBounded(containedPath(backupPath,file.path),Math.max(file.bytes,1));const full=containedPath(root,file.path,{createParents:true}),fd=fs.openSync(full,'wx',0o600);try{fs.writeFileSync(fd,content);fsyncSafeSync(fd);}finally{fs.closeSync(fd);}}catch{recoveryFailed=true;}
+      let recoveryFailed=false;for(const file of removed)try{const content=readBounded(containedPath(backupPath,file.path),Math.max(file.bytes,1));const full=containedPath(root,file.path,{createParents:true}),fd=fs.openSync(winLongPath(full),'wx',0o600);try{fs.writeFileSync(fd,content);fsyncSafeSync(fd);}finally{fs.closeSync(fd);}}catch{recoveryFailed=true;}
       this.registry=registry;this.activityOrder=activityOrder;try{this.persistRegistry();}catch{}
       // A failed IPC call leaves the renderer on its old identity. Preserve its
       // token and pre-deletion hashes so stale source never overwrites newer work.
@@ -1513,9 +1788,9 @@ class VaultStore {
   listAttachmentPaths(vaultToken) {
     this.assertToken(vaultToken);
     const folder = containedPath(this.active.path, 'attachments', {directory: true});
-    if (!fs.existsSync(folder)) return [];
+    if (!fs.existsSync(winLongPath(folder))) return [];
     const out = [];
-    for (const entry of fs.readdirSync(folder, {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const entry of fs.readdirSync(winLongPath(folder), {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name))) {
       if (out.length >= 2000) break;
       if (entry.isSymbolicLink() || !entry.isFile()) continue;
       const relative = 'attachments/' + entry.name;
@@ -1554,9 +1829,10 @@ class VaultStore {
       if (!expectedHash) continue;
       try {
         const full = containedPath(root, relative);
-        const stat = fs.lstatSync(full);
+        const fullTarget = winLongPath(full);
+        const stat = fs.lstatSync(fullTarget);
         if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 20 * 1024 * 1024) continue;
-        if (hash(fs.readFileSync(full)) !== expectedHash) continue;
+        if (hash(fs.readFileSync(fullTarget)) !== expectedHash) continue;
         unlinkWithRetrySync(full);
         removed++;
       } catch (error) {
@@ -1610,7 +1886,7 @@ class VaultStore {
     // are copied beside it so the exported .tex is a portable document.
     containedPath(root, filename);
     const pattern = texAttachmentPattern();
-    const generalGraphicsPattern = () => /\\includegraphics\s*\*?\s*(?:(?:<[^<>{}\r\n]*>|\[[^\]]*\])\s*){0,3}\{([^{}\r\n]+)\}/gi;
+    const generalGraphicsPattern = () => /(\\includegraphics\s*\*?\s*(?:(?:<[^<>{}\r\n]*>|\[[^\]]*\])\s*){0,3}\{)([^{}\r\n]+)(\})/gi;
     const renderFolderLookup = new Map();
     const indexRenderTree = (tree, extraAttachments = []) => {
       if (!tree || typeof tree !== 'object') return;
@@ -1659,7 +1935,7 @@ class VaultStore {
       }
     }
     const rawRefs = [...new Set([...source.matchAll(pattern)].map(match => match[1]))];
-    const extraRefs = [...new Set([...source.matchAll(generalGraphicsPattern())].map(match => match[1]))];
+    const extraRefs = [...new Set([...source.matchAll(generalGraphicsPattern())].map(match => match[2]))];
     const rawToCanonical = new Map(), rasterCanonicals = new Set();
     for (const rawRef of rawRefs) {
       const cleaned = rawRef.replace(/^\.\/+/, '');
@@ -1672,7 +1948,7 @@ class VaultStore {
         if (safeRelative(canonical)) {
           try {
             const existing = containedPath(this.active.path, canonical);
-            if (fs.existsSync(existing)) {
+            if (fs.existsSync(winLongPath(existing))) {
               rawToCanonical.set(rawRef, canonical);
               rasterCanonicals.add(canonical);
             }
@@ -1691,7 +1967,7 @@ class VaultStore {
         if (!canonical) continue;
         try {
           const existing = containedPath(this.active.path, canonical);
-          if (fs.existsSync(existing)) {
+          if (fs.existsSync(winLongPath(existing))) {
             rawToCanonical.set(rawRef, canonical);
             rasterCanonicals.add(canonical);
           }
@@ -1708,7 +1984,7 @@ class VaultStore {
         const relative = 'attachments/' + stem + (index ? '-' + index : '') + extension;
         if (reserved.has(relative.toLowerCase())) continue;
         const full = containedPath(root, relative);
-        if (!fs.existsSync(full)) { chosen = relative; copies.push({relative, bytes, digest: hash(bytes)}); break; }
+        if (!fs.existsSync(winLongPath(full))) { chosen = relative; copies.push({relative, bytes, digest: hash(bytes)}); break; }
         if (hash(readBounded(full, limit)) === hash(bytes)) { chosen = relative; break; }
       }
       if (!chosen) throw new Error('Could not choose an unused attachment filename for export.');
@@ -1719,7 +1995,7 @@ class VaultStore {
       const chosen = canonicalRemap.get(canonical);
       if (chosen) remap.set(rawRef, chosen);
     }
-    const output = source.replace(generalGraphicsPattern(), (whole, relative) => remap.has(relative) ? whole.replace(relative, remap.get(relative)) : whole);
+    const output = source.replace(generalGraphicsPattern(), (whole, prefix, relative, suffix) => remap.has(relative) ? prefix + remap.get(relative) + suffix : whole);
     return {root, filename, copies, output, attachmentCount: files.length};
   }
 
@@ -1730,7 +2006,7 @@ class VaultStore {
       if (plan.copies.length) containedPath(plan.root, 'attachments', {createParents: true, directory: true});
       for (const copy of plan.copies) {
         const full = containedPath(plan.root, copy.relative, {createParents: true});
-        const fd = fs.openSync(full, 'wx', 0o600);
+        const fd = fs.openSync(winLongPath(full), 'wx', 0o600);
         try { fs.writeFileSync(fd, copy.bytes); fsyncSafeSync(fd); } finally { fs.closeSync(fd); }
         created.push(copy);
       }
@@ -1740,7 +2016,8 @@ class VaultStore {
       for (const copy of created) {
         try {
           const full = containedPath(plan.root, copy.relative);
-          if (fs.existsSync(full) && hash(fs.readFileSync(full)) === copy.digest) unlinkWithRetrySync(full);
+          const fullTarget = winLongPath(full);
+          if (fs.existsSync(fullTarget) && hash(fs.readFileSync(fullTarget)) === copy.digest) unlinkWithRetrySync(full);
         } catch {}
       }
       throw error;

@@ -731,7 +731,7 @@ export function createEditorAssist({tabSize=2,latexSuite=false}={}) {
     if(collapsed)for(const marker of markers) {
       if(!marker.closeText.startsWith('\\')||marker.closeStart<start||!/^\s*$/.test(source.slice(start,marker.closeStart)))continue;
       for(let length=Math.min(marker.closeText.length-1,start);length>0;length--) {
-        if(source.slice(start-length,start)!==marker.closeText.slice(0,length)||typed!==marker.closeText[length])continue;
+        if(source.slice(start-length,start)!==marker.closeText.slice(0,length)||typed!==marker.closeText[length]||escaped(source,start-length))continue;
         if(length+1<marker.closeText.length)return null;
         markers=markers.filter(item=>item!==marker);
         return commit(source,{range:{start:start-length,end:marker.closeEnd},text:marker.closeText,
@@ -748,7 +748,7 @@ export function createEditorAssist({tabSize=2,latexSuite=false}={}) {
         const emptyScript=markers.find(item=>item.kind==='script-brace'&&item.openEnd===start&&item.closeStart===start&&!item.absorbedBrace);
         if(emptyScript){emptyScript.absorbedBrace=true;return navigation(start);}
       }
-      if(typed==='$'&&(context.math==='$'||context.math==='$$')) {
+      if(typed==='$'&&!escaped(source,start)&&(context.math==='$'||context.math==='$$')) {
         let cursor=start;const passed=[];
         for(;;) {
           const sb=markers.find(item=>item.kind==='script-brace'&&item.closeStart===cursor&&item.closeEnd===cursor+1&&source[cursor]==='}');
@@ -762,7 +762,7 @@ export function createEditorAssist({tabSize=2,latexSuite=false}={}) {
           }
         }
       }
-      const marker=markers.find(marker=>!marker.closeText.startsWith('\\')&&start>=marker.closeStart&&start<marker.closeEnd&&source[start]===typed);
+      const marker=!escaped(source,start)&&markers.find(marker=>!marker.closeText.startsWith('\\')&&start>=marker.closeStart&&start<marker.closeEnd&&source[start]===typed);
       if(marker){if(start+1===marker.closeEnd)markers=markers.filter(item=>item!==marker);return navigation(start+1);}
     }
     if(context.opaque==='definition'&&typed!=='{'&&typed!=='}')return null;

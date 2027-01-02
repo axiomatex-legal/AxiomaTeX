@@ -9,7 +9,9 @@
 .local-pdf-page canvas{position:absolute;inset:0;display:block;max-width:none;margin:0;box-shadow:none}.local-pdf-page:not(.rendered):before{content:'Loading page ' attr(data-page) '…';position:absolute;top:30px;left:20px;right:20px;text-align:center;color:#777;font:13px system-ui}
 .local-pdf-status{flex:none;margin:0;padding:6px 12px;font-size:10px;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--muted);border-top:1px solid var(--craft-hairline,var(--line));background:var(--paper)}
 .local-pdf-password{display:flex;gap:10px;align-items:center;padding:12px;background:var(--paper);border-bottom:1px solid var(--craft-hairline,var(--line));font-size:12px}.local-pdf-password label{display:flex;gap:8px;align-items:center}.local-pdf-password[hidden]{display:none}
-:root[data-color-scheme=dark] .local-pdf-viewer:not(.original-colors) .local-pdf-page{filter:invert(.89) hue-rotate(180deg)}
+:root[data-color-scheme=dark] .local-pdf-viewer:not(.original-colors) .local-pdf-page{background:var(--paper)}
+:root[data-color-scheme=dark] .local-pdf-viewer:not(.original-colors) .local-pdf-page:not(.rendered):before{color:var(--muted)}
+:root[data-color-scheme=dark] .local-pdf-viewer:not(.original-colors) .local-pdf-page canvas{filter:invert(.89) hue-rotate(180deg)}
 .local-pdf-annotation-toolbar{display:flex;flex:none;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 12px;border-bottom:1px solid var(--craft-hairline,var(--line));background:var(--paper);font-size:11px;color:var(--ink)}
 .local-pdf-annotation-toolbar[hidden],.local-pdf-annotations[hidden]{display:none}
 .local-pdf-annotation-toolbar button,.local-pdf-annotation-toolbar select,.local-pdf-annotation-card button{font:inherit;background-color:var(--paper);color:var(--ink);border:1px solid var(--craft-border,var(--line));border-radius:var(--craft-r-sm,5px);padding:4px 7px;max-width:100%}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AxiomaTeX UI Craft & Presentation Polish Layer (v1.22.0)
+   AxiomaTeX UI Craft & Presentation Polish Layer (v1.22.1)
    Strictly presentation-layer only: derives every hairline, hover/press wash,
    focus ring, and scrollbar thumb dynamically from existing theme CSS tokens
    without altering any base theme palette, syntax highlight color, or feature.
@@ -419,6 +419,20 @@ html:root body :where(.modal, dialog, .packages-panel) :is(.button, .iw-button):
   [data-vault-close]
 )) {
   background-color: var(--craft-active-accent);
+}
+
+/* PDF Page Layout secondary action buttons (e.g. "Use theme font and colors") stay responsive above custom-theme toolbar fills */
+html:root body :where(.pdf-appearance-actions) .button:hover:not(:where(:disabled, .apply-layout)) {
+  background-color: var(--craft-hover-accent);
+  border-color: var(--craft-border-hover);
+  color: var(--teal);
+}
+
+html:root body :where(.pdf-appearance-actions) .button:active:not(:where(:disabled, .apply-layout)) {
+  background-color: var(--craft-active-accent);
+  border-color: var(--craft-border-active);
+  color: var(--teal);
+  transform: translateY(0.5px);
 }
 
 /* Primary accent CTA buttons: theme-harmonized hover & press (never filter brightness) */
@@ -2011,7 +2025,7 @@ html:root body .modular-workspace:has(> .workspace-pane:not([hidden]) ~ .workspa
   }
 
   html:root body .workspace-menu {
-    top: 40px;
+    top: var(--workspace-menu-top, 40px);
   }
 }
 
@@ -2075,7 +2089,7 @@ html:root[data-native-titlebar="overlay"] body header.topbar :is(
 }
 
 html:root[data-native-titlebar="overlay"] body .workspace-menu {
-  top: calc(max(36px, env(titlebar-area-height, 36px)) + 6px);
+  top: var(--workspace-menu-top, calc(max(36px, env(titlebar-area-height, 36px)) + 6px));
   right: clamp(148px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 138px)) + 10px), 210px);
 }
 
@@ -2116,6 +2130,20 @@ html:root[data-native-titlebar="overlay"] body .beamer-preview.presentation-wind
 html:root[data-native-titlebar="overlay"] body .beamer-preview.presentation-window .beamer-preview-toolbar :is(button, input, label, select) {
   -webkit-app-region: no-drag;
   app-region: no-drag;
+}
+
+/* --------------------------------------------------------------------------
+   6d. Opt-In Custom Toolbar Surface (Only when user customizes colors.toolbar)
+   Built-in presets stay on quiet unified --paper chrome (data-toolbar-color="original").
+   header.topbar stays synced with Win32 titleBarOverlay color-mix().
+   -------------------------------------------------------------------------- */
+html:root[data-toolbar-color="custom"] body .modular-workspace .workspace-pane :is(
+  .workspace-pane-toolbar,
+  .pane-body .note-header-row,
+  .pane-body .formula-tools,
+  .pane-body .note-footer
+) {
+  background: var(--appearance-toolbar);
 }
 
 /* --------------------------------------------------------------------------

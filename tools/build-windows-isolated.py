@@ -116,6 +116,15 @@ def run_logged(command, cwd, env, log):
         raise RuntimeError(f'Command failed ({result.returncode}); log: {log}')
 
 
+def resolve_seven_zip(seven_root):
+    candidates = ('bin/7za.exe', '7za.exe', 'bin/7z.exe', '7z.exe') if os.name == 'nt' else ('bin/7za', '7za', 'bin/7z', '7z')
+    for rel in candidates:
+        candidate = seven_root / rel
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(f'Could not find 7-Zip executable inside {seven_root} (checked {", ".join(candidates)})')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='Directory for the verified installer')
@@ -148,7 +157,7 @@ def main():
         shutil.copyfile(PROJECT / name, project / name)
     verify_frozen_inputs(PROJECT, project, frozen, frozen_build_inputs,
                          'while creating the build snapshot')
-    shutil.copytree(PROJECT / 'node_modules', project / 'node_modules', symlinks=True)
+    shutil.copytree(PROJECT / 'node_modules', project / 'node_modules', symlinks=(os.name != 'nt'))
     evidence = project / 'tests'
     evidence.mkdir()
     env = dict(os.environ)
@@ -178,7 +187,7 @@ def main():
         seven_root = toolchain / '7zip'
         shutil.copytree(args.nsis_dir, nsis)
         shutil.copytree(args.seven_zip, seven_root)
-        seven = seven_root / 'bin/7za'
+        seven = resolve_seven_zip(seven_root)
         env.update({'AXIOM_ELECTRON_DIST': str(electron), 'ELECTRON_BUILDER_NSIS_DIR': str(nsis),
                     'ELECTRON_BUILDER_NSIS_RESOURCES_DIR': str(nsis), 'ELECTRON_BUILDER_7ZIP_PATH': str(seven)})
         provenance = {'mode': 'official-distributions', 'electronArchiveSha256': sha(electron)}

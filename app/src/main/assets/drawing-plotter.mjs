@@ -5,15 +5,15 @@
 const MAX_TOKENS = 512;
 const MAX_AST_DEPTH = 64;
 
-const CONSTANTS = Object.freeze({
+const CONSTANTS = Object.freeze(Object.assign(Object.create(null), {
   pi: Math.PI,
   '\u03c0': Math.PI,
   tau: Math.PI * 2,
   '\u03c4': Math.PI * 2,
   e: Math.E,
-});
+}));
 
-const FUNCTIONS = Object.freeze({
+const FUNCTIONS = Object.freeze(Object.assign(Object.create(null), {
   sin: { arity: 1, fn: Math.sin },
   cos: { arity: 1, fn: Math.cos },
   tan: { arity: 1, fn: Math.tan },
@@ -45,7 +45,7 @@ const FUNCTIONS = Object.freeze({
   sinc: { arity: 1, fn: x => (Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x) },
   min: { arity: 2, fn: Math.min },
   max: { arity: 2, fn: Math.max },
-});
+}));
 
 const KNOWN_VARS = new Set(['x', 't', 'theta', '\u03b8', 'r']);
 
@@ -168,13 +168,13 @@ function tokenizeMath(source) {
       while (i < input.length && /[A-Za-z0-9_\u03c0\u03c4\u03b8]/.test(input[i])) i++;
       const word = input.slice(start, i).toLowerCase();
       // Support implicit multiplication like `2x` handled later, or `xsin(x)` / `pi` / `theta`
-      if (FUNCTIONS[word] || Object.hasOwn(CONSTANTS, word) || KNOWN_VARS.has(word)) {
+      if (Object.hasOwn(FUNCTIONS, word) || Object.hasOwn(CONSTANTS, word) || KNOWN_VARS.has(word)) {
         raw.push({ type: 'ident', value: word });
       } else {
         // Check if word is a single known variable followed by a known function/constant (e.g., xsin -> x * sin)
         const first = word[0];
         const rest = word.slice(1);
-        if (KNOWN_VARS.has(first) && (FUNCTIONS[rest] || Object.hasOwn(CONSTANTS, rest))) {
+        if (KNOWN_VARS.has(first) && (Object.hasOwn(FUNCTIONS, rest) || Object.hasOwn(CONSTANTS, rest))) {
           raw.push({ type: 'ident', value: first });
           raw.push({ type: 'ident', value: rest });
         } else {
@@ -197,7 +197,7 @@ function tokenizeMath(source) {
     const curr = raw[idx];
     if (tokens.length) {
       const prev = tokens[tokens.length - 1];
-      const prevIsValue = prev.type === 'num' || prev.type === 'rparen' || (prev.type === 'ident' && !FUNCTIONS[prev.value]);
+      const prevIsValue = prev.type === 'num' || prev.type === 'rparen' || (prev.type === 'ident' && !Object.hasOwn(FUNCTIONS, prev.value));
       const currStartsTerm = curr.type === 'lparen' || curr.type === 'ident' || curr.type === 'num';
       if (prevIsValue && currStartsTerm) tokens.push({ type: 'op', value: '*' });
     }
@@ -275,7 +275,7 @@ export function parseMathExpression(source) {
     if (tok.type === 'ident') {
       next();
       const name = tok.value;
-      if (FUNCTIONS[name]) {
+      if (Object.hasOwn(FUNCTIONS, name)) {
         const spec = FUNCTIONS[name];
         if (peek()?.type !== 'lparen') throw new Error(`Function "${name}" requires parentheses, e.g. ${name}(x).`);
         next();
@@ -311,7 +311,7 @@ export function evaluateMathExpression(ast, vars = {}) {
   switch (ast.kind) {
     case 'num': return ast.value;
     case 'var': {
-      const v = vars[ast.name];
+      const v = Object.hasOwn(vars, ast.name) ? vars[ast.name] : NaN;
       return Number.isFinite(v) ? v : NaN;
     }
     case 'neg': return -evaluateMathExpression(ast.arg, vars);
@@ -350,16 +350,32 @@ export function parseMathConstant(value, fallback = NaN) {
 function niceStep(span, targetTicks = 6) {
   if (!Number.isFinite(span) || span <= 0) return 1;
   const raw = span / Math.max(2, targetTicks);
+  if (!Number.isFinite(raw) || raw <= 0) return span;
   const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  if (!Number.isFinite(mag) || mag <= 0) return raw;
   const norm = raw / mag;
   const mult = norm <= 1.4 ? 1 : norm <= 3 ? 2 : norm <= 7 ? 5 : 10;
-  return mult * mag;
+  const step = mult * mag;
+  return Number.isFinite(step) && step > 0 ? step : raw;
 }
 
-function formatNumericTick(val) {
-  if (Math.abs(val) < 1e-9) return '0';
-  const rounded = Math.round(val * 1e6) / 1e6;
-  return String(rounded);
+function formatNumericTick(val, step = 1, asLatex = false) {
+  const zeroTol = Number.isFinite(step) && step > 0 ? step * 1e-6 : 1e-9;
+  if (Math.abs(val) < zeroTol) return '0';
+  const abs = Math.abs(val);
+  if (abs >= 1e-4 && abs < 1e7) {
+    const rounded = Math.round(val * 1e6) / 1e6;
+    return Object.is(rounded, -0) ? '0' : String(rounded);
+  }
+  const [rawMant, rawExp] = val.toExponential(2).split('e');
+  const mant = rawMant.replace(/\.?0+$/, '');
+  const exp = Number(rawExp);
+  if (asLatex) {
+    if (mant === '1') return `10^{${exp}}`;
+    if (mant === '-1') return `-10^{${exp}}`;
+    return `${mant}\\times 10^{${exp}}`;
+  }
+  return `${mant}e${exp}`;
 }
 
 function formatPiTick(k, denom, asLatex) {
@@ -380,28 +396,52 @@ function formatPiTick(k, denom, asLatex) {
 function computeTicks(min, max, { piMode = false, asLatex = true } = {}) {
   const span = max - min;
   if (!Number.isFinite(span) || span <= 0) return [];
+  const eps = span * 1e-9;
   const ticks = [];
   if (piMode) {
     const piSpan = span / Math.PI;
     const denom = piSpan <= 1.6 ? 4 : piSpan <= 3.1 ? 2 : 1;
     const step = Math.PI / denom;
-    const startK = Math.ceil((min - 1e-9) / step);
-    const endK = Math.floor((max + 1e-9) / step);
+    const startK = Math.ceil((min - eps) / step);
+    const endK = Math.floor((max + eps) / step);
     const stride = Math.max(1, Math.ceil((endK - startK) / 6));
-    for (let k = startK; k <= endK; k += stride) {
-      const value = k * step;
-      if (Math.abs(value) < step * 0.25) continue;
-      ticks.push({ value, label: formatPiTick(k, denom, asLatex) });
+    if (
+      Number.isFinite(startK) && Number.isFinite(endK) && Number.isFinite(stride) &&
+      Math.abs(startK) <= Number.MAX_SAFE_INTEGER && Math.abs(endK) <= Number.MAX_SAFE_INTEGER
+    ) {
+      let guard = 0;
+      for (let k = startK; k <= endK && ticks.length < 12 && guard++ < 64; ) {
+        const value = k * step;
+        if (value >= min - eps && value <= max + eps && Math.abs(value) >= step * 0.25) {
+          ticks.push({ value, label: formatPiTick(k, denom, asLatex) });
+        }
+        const nextK = k + stride;
+        if (!(nextK > k)) break;
+        k = nextK;
+      }
+      return ticks;
+    }
+  }
+  const step = niceStep(span, 6);
+  if (!Number.isFinite(step) || step <= 0) return [];
+  const start = Math.ceil((min - eps) / step);
+  const end = Math.floor((max + eps) / step);
+  if (
+    !Number.isFinite(start) || !Number.isFinite(end) ||
+    Math.abs(start) > Number.MAX_SAFE_INTEGER || Math.abs(end) > Number.MAX_SAFE_INTEGER
+  ) {
+    for (let i = 1; i <= 5; i++) {
+      const value = min + (span * i) / 6;
+      if (Number.isFinite(value)) ticks.push({ value, label: formatNumericTick(value, step, asLatex) });
     }
     return ticks;
   }
-  const step = niceStep(span, 6);
-  const start = Math.ceil((min - 1e-9) / step);
-  const end = Math.floor((max + 1e-9) / step);
-  for (let i = start; i <= end && ticks.length < 12; i++) {
+  let guard = 0;
+  for (let i = start; i <= end && ticks.length < 12 && guard++ < 64; i++) {
     const value = i * step;
+    if (value < min - eps || value > max + eps) continue;
     if (Math.abs(value) < step * 0.25) continue;
-    ticks.push({ value, label: formatNumericTick(value) });
+    ticks.push({ value, label: formatNumericTick(value, step, asLatex) });
   }
   return ticks;
 }
@@ -478,13 +518,14 @@ function sampleExplicitSegments(ast, xMin, xMax, yMin, yMax, toScreen, samples =
 
 /** Clip a general parametric/polar sample sequence to [xMin,xMax] x [yMin,yMax]. */
 function sampleParametricSegments(evalPoint, tMin, tMax, xMin, xMax, yMin, yMax, toScreen, samples = 260) {
-  const xSpan = xMax - xMin, ySpan = yMax - yMin;
+  const xSpan = xMax - xMin, ySpan = yMax - yMin, tSpan = tMax - tMin;
+  if (!Number.isFinite(xSpan) || !Number.isFinite(ySpan) || !Number.isFinite(tSpan) || xSpan <= 0 || ySpan <= 0 || tSpan <= 0) return [];
   const segments = [];
   let current = [];
   const flush = () => { if (current.length >= 2) segments.push(current); current = []; };
   let prev = null;
   for (let i = 0; i <= samples; i++) {
-    const t = tMin + ((tMax - tMin) * i) / samples;
+    const t = tMin + (tSpan * i) / samples;
     const pt = evalPoint(t);
     const valid = pt && Number.isFinite(pt.x) && Number.isFinite(pt.y);
     const inBox = valid && pt.x >= xMin - xSpan * 0.02 && pt.x <= xMax + xSpan * 0.02 && pt.y >= yMin - ySpan * 0.02 && pt.y <= yMax + ySpan * 0.02;
@@ -504,8 +545,8 @@ export function buildMathPlotItems(config = {}) {
   const xMax = parseMathConstant(config.xMax, 6.2831853);
   const yMin = parseMathConstant(config.yMin, -2);
   const yMax = parseMathConstant(config.yMax, 2);
-  if (!Number.isFinite(xMin) || !Number.isFinite(xMax) || xMax <= xMin) throw new Error('Set a valid x range where x_min < x_max.');
-  if (!Number.isFinite(yMin) || !Number.isFinite(yMax) || yMax <= yMin) throw new Error('Set a valid y range where y_min < y_max.');
+  if (!Number.isFinite(xMin) || !Number.isFinite(xMax) || xMax <= xMin || !Number.isFinite(xMax - xMin)) throw new Error('Set a valid x range where x_min < x_max.');
+  if (!Number.isFinite(yMin) || !Number.isFinite(yMax) || yMax <= yMin || !Number.isFinite(yMax - yMin)) throw new Error('Set a valid y range where y_min < y_max.');
 
   const box = config.box || { x: 160, y: 100, width: 640, height: 420 };
   const layerId = config.layerId || 'layer-1';
@@ -570,40 +611,71 @@ export function buildMathPlotItems(config = {}) {
     if (config.integral?.enabled) {
       let a = parseMathConstant(config.integral.a, 0);
       let b = parseMathConstant(config.integral.b, Math.PI);
-      if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(b - a) > 1e-6) {
+      const minSpan = (xMax - xMin) * 1e-9;
+      if (Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(b - a) && Math.abs(b - a) > minSpan) {
         if (a > b) [a, b] = [b, a];
         a = Math.max(xMin, Math.min(xMax, a));
         b = Math.max(xMin, Math.min(xMax, b));
         if (b > a) {
           const steps = 80;
-          const topPts = [];
-          const botPts = [];
+          const ySpan = yMax - yMin;
+          const shadeColor = config.integral.color || primary.color;
+          const fillAlpha = Math.max(0.08, Math.min(0.65, Number(config.integral.fillOpacity) || 0.22));
           const useBetween = Boolean(config.integral.betweenCurves && secondary);
+          let topPts = [];
+          let botPts = [];
+          let prevX = null, prevY1 = null, prevY2 = null;
+          const flushIntegralRun = () => {
+            if (topPts.length >= 2) {
+              const poly = [...topPts, ...botPts.reverse()];
+              items.push(wrapGroup({
+                id: nextId('integral'),
+                type: 'polyline',
+                layerId,
+                color: shadeColor,
+                fill: shadeColor,
+                fillOpacity: fillAlpha,
+                thickness: 1,
+                opacity: 0.55,
+                closed: true,
+                points: poly,
+              }));
+            }
+            topPts = [];
+            botPts = [];
+            prevX = null;
+            prevY1 = null;
+            prevY2 = null;
+          };
+          const hasDiscontinuity = (ast, px, py, cx, cy) => {
+            if (Math.abs(cy - py) <= ySpan * 0.72) return false;
+            const midY = evaluateMathExpression(ast, { x: (px + cx) / 2 });
+            return !Number.isFinite(midY)
+              || Math.abs(midY - (py + cy) / 2) > ySpan * 0.25
+              || ((py - yMin) * (cy - yMax) < 0 && Math.abs(midY) > Math.max(Math.abs(yMin), Math.abs(yMax)) * 1.4);
+          };
           for (let i = 0; i <= steps; i++) {
             const wx = a + ((b - a) * i) / steps;
             const y1 = evaluateMathExpression(primary.ast, { x: wx });
             const y2 = useBetween ? evaluateMathExpression(secondary.ast, { x: wx }) : 0;
-            if (!Number.isFinite(y1) || !Number.isFinite(y2)) continue;
+            if (!Number.isFinite(y1) || !Number.isFinite(y2)) {
+              flushIntegralRun();
+              continue;
+            }
+            if (
+              prevX !== null &&
+              (hasDiscontinuity(primary.ast, prevX, prevY1, wx, y1) ||
+                (useBetween && hasDiscontinuity(secondary.ast, prevX, prevY2, wx, y2)))
+            ) {
+              flushIntegralRun();
+            }
             topPts.push(toScreen(wx, clampY(y1)));
             botPts.push(toScreen(wx, clampY(y2)));
+            prevX = wx;
+            prevY1 = y1;
+            prevY2 = y2;
           }
-          if (topPts.length >= 2) {
-            const poly = [...topPts, ...botPts.reverse()];
-            const shadeColor = config.integral.color || primary.color;
-            const fillAlpha = Math.max(0.08, Math.min(0.65, Number(config.integral.fillOpacity) || 0.22));
-            items.push(wrapGroup({
-              id: nextId('integral'),
-              type: 'polyline',
-              layerId,
-              color: shadeColor,
-              fill: shadeColor,
-              fillOpacity: fillAlpha,
-              thickness: 1,
-              opacity: 0.55,
-              closed: true,
-              points: poly,
-            }));
-          }
+          flushIntegralRun();
         }
       }
     }
@@ -613,18 +685,24 @@ export function buildMathPlotItems(config = {}) {
       let b = parseMathConstant(config.riemann.b, 3);
       const n = Math.max(1, Math.min(40, Math.round(Number(config.riemann.n) || 6)));
       const method = ['left', 'midpoint', 'right'].includes(config.riemann.method) ? config.riemann.method : 'midpoint';
-      if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(b - a) > 1e-6) {
+      const minSpan = (xMax - xMin) * 1e-9;
+      if (Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(b - a) && Math.abs(b - a) > minSpan) {
         if (a > b) [a, b] = [b, a];
         const barW = (b - a) / n;
         const barColor = config.riemann.color || '#d97706';
         for (let i = 0; i < n; i++) {
           const lx = a + i * barW;
           const rx = lx + barW;
+          const clx = Math.max(xMin, lx);
+          const crx = Math.min(xMax, rx);
+          if (crx <= clx) continue;
           const sx = method === 'left' ? lx : method === 'right' ? rx : (lx + rx) / 2;
           const sy = evaluateMathExpression(primary.ast, { x: sx });
           if (!Number.isFinite(sy)) continue;
-          const p0 = toScreen(Math.max(xMin, Math.min(xMax, lx)), clampY(0));
-          const p1 = toScreen(Math.max(xMin, Math.min(xMax, rx)), clampY(sy));
+          const cy0 = clampY(0), cys = clampY(sy);
+          if (cy0 === cys && (sy < yMin || sy > yMax)) continue;
+          const p0 = toScreen(clx, cy0);
+          const p1 = toScreen(crx, cys);
           items.push(wrapGroup({
             id: nextId('riemann'),
             type: 'rectangle',
@@ -736,7 +814,7 @@ export function buildMathPlotItems(config = {}) {
     const astY = parseMathExpression(config.paramY || 'sin(t)');
     const tMin = parseMathConstant(config.tMin, 0);
     const tMax = parseMathConstant(config.tMax, Math.PI * 2);
-    if (!Number.isFinite(tMin) || !Number.isFinite(tMax) || tMax <= tMin) throw new Error('Set a valid parameter range t_min < t_max.');
+    if (!Number.isFinite(tMin) || !Number.isFinite(tMax) || tMax <= tMin || !Number.isFinite(tMax - tMin)) throw new Error('Set a valid parameter range t_min < t_max.');
     const segs = sampleParametricSegments(
       t => ({ x: evaluateMathExpression(astX, { t }), y: evaluateMathExpression(astY, { t }) }),
       tMin, tMax, xMin, xMax, yMin, yMax, toScreen,
@@ -749,7 +827,7 @@ export function buildMathPlotItems(config = {}) {
     const astR = parseMathExpression(config.polarR || '1 + cos(theta)');
     const thMin = parseMathConstant(config.thetaMin, 0);
     const thMax = parseMathConstant(config.thetaMax, Math.PI * 2);
-    if (!Number.isFinite(thMin) || !Number.isFinite(thMax) || thMax <= thMin) throw new Error('Set a valid angle range θ_min < θ_max.');
+    if (!Number.isFinite(thMin) || !Number.isFinite(thMax) || thMax <= thMin || !Number.isFinite(thMax - thMin)) throw new Error('Set a valid angle range θ_min < θ_max.');
     const segs = sampleParametricSegments(
       theta => {
         const r = evaluateMathExpression(astR, { theta, t: theta, x: theta });
@@ -1156,6 +1234,8 @@ export function createPlotterDialog({ doc, renderPreview, onInsert, hasMathRende
   const close = () => { if (dialog.open) dialog.close(); };
   closeBtn.addEventListener('click', close);
   cancelBtn.addEventListener('click', close);
+  dialog.addEventListener('keydown', event => { event.stopPropagation?.(); });
+  dialog.addEventListener('paste', event => { event.stopPropagation?.(); });
   form.addEventListener('submit', event => {
     event.preventDefault();
     try {

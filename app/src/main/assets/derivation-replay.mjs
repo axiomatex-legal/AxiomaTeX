@@ -6,7 +6,32 @@ import {createBeamerDeck,parseBeamerDeck,updateBeamerFrame,insertBeamerFrame,
 import {readResearchTarget} from './research-context.mjs';
 import {remapCallouts} from './callouts.mjs';
 
-export const MAX_REPLAY_SOURCE=80000, MAX_REPLAY_STEPS=80;
+export const MAX_REPLAY_SOURCE=80000, MAX_REPLAY_STEPS=80, MAX_REPLAY_TITLE=120;
+const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase();
+export function sanitizeDerivationTitle(raw,fallback='Derivation') {
+  const cleaned=String(raw??'').normalize('NFC').replace(/[\[\]\r\n|]/g,' ').replace(/\s+/g,' ').trim();
+  return (cleaned||fallback).slice(0,MAX_REPLAY_TITLE).trim()||fallback;
+}
+export function validateDerivationTitle(raw) {
+  const normalized=String(raw??'').normalize('NFC').trim();
+  if(!normalized)throw Error('Give your presentation a name.');
+  if(normalized.length>MAX_REPLAY_TITLE)throw Error('Use a presentation name of at most 120 characters.');
+  if(/[\[\]\r\n|]/.test(normalized))throw Error('Use a presentation name without brackets, line breaks, or | so note links stay clear.');
+  return normalized;
+}
+export function uniqueDerivationTitle(notes,raw,fallback='Derivation',{suffix=''}={}) {
+  const tail=String(suffix||'').normalize('NFC');
+  const maxBase=Math.max(1,MAX_REPLAY_TITLE-tail.length);
+  const baseCore=sanitizeDerivationTitle(raw,fallback).slice(0,maxBase).trimEnd()||fallback.slice(0,maxBase);
+  const base=(baseCore+tail).slice(0,MAX_REPLAY_TITLE).trim();
+  const used=new Set((notes||[]).map(n=>titleKey(n?.title)));
+  let title=base,index=2;
+  while(used.has(titleKey(title))){
+    const tag=` (${index++})`;
+    title=base.slice(0,Math.max(1,MAX_REPLAY_TITLE-tag.length)).trimEnd()+tag;
+  }
+  return title;
+}
 const idPattern=/^[a-z][a-zA-Z0-9-]{5,79}$/;
 const newId=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
 const clone=value=>structuredClone(value);
@@ -205,7 +230,8 @@ export function makeDerivationPresentation({sourceTarget,anchor,label='Derivatio
   if(!sourceTarget?.noteId)throw Error('The source note is missing.');
   validateReplaySteps(anchor.text,steps);
   if(mode==='progressive'&&/\\(?:pause|onslide|only|uncover|visible|invisible|alt|temporal)\b|\\begin\s*\{(?:onlyenv|uncoverenv|visibleenv|invisibleenv|altenv|overprint|overlayarea)\}/.test(anchor.text))throw Error('This source already contains overlay commands. Use separate slides or remove those commands before generating progressive reveals.');
-  const now=new Date().toISOString(),record={version:1,id:recordId,label:String(label||'Derivation').slice(0,1000),mode,sourceTarget:{noteId:sourceTarget.noteId,frameId:sourceTarget.frameId||null},anchor:clone(anchor),sourcePreamble:String(sourcePreamble),steps:clone(steps),frameRefs:[],pinned:false,createdAt:now,updatedAt:now,notationChoices:clone(notationChoices)};
+  const validLabel=validateDerivationTitle(label===undefined?'Derivation':label);
+  const now=new Date().toISOString(),record={version:1,id:recordId,label:validLabel,mode,sourceTarget:{noteId:sourceTarget.noteId,frameId:sourceTarget.frameId||null},anchor:clone(anchor),sourcePreamble:String(sourcePreamble),steps:clone(steps),frameRefs:[],pinned:false,createdAt:now,updatedAt:now,notationChoices:clone(notationChoices)};
   let deck=createBeamerDeck({title:record.label,settings,includeTitlePage:false});
   if(mergedPreamble!==undefined)deck={...deck,...updateBeamerPreamble(deck.source,deck.beamer,mergedPreamble)};
   const generated=record.steps.map(step=>{const result=generatedStep(record,step,transformSource);step.generated=result.source;return result.body;});

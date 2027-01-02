@@ -72,7 +72,7 @@ export function compilerError(value, diagnostics = null) {
     if(bangIsFatal||/\n(?:stack traceback:|l\.\d+\b)/.test(luaSlice))first=luaAt;
   }
   if(first<0){
-    const unprefixed=/^(?:(?:x?dvipdfmx|kpathsea):.*fatal:|I couldn't open (?:database|style) file\b|I found no \\(?:bibstyle|bibdata) command\b|Syntax error\b|Illegal,\s+another\s+\\bib|[^\r\n]*:\s*fatal error:)/im.exec(log);
+    const unprefixed=/^(?:(?:x?dvipdfmx|kpathsea):.*fatal:|I couldn't open (?:database|style|auxiliary) file\b|I found no \\(?:bibstyle|bibdata) command\b|Syntax error\b|Illegal,\s+another\s+\\bib|You're missing\b|Repeated entry\b|Sorry---|I was expecting\b|Unbalanced braces\b|A bad cross reference\b|Illegal end of database file\b|White space in argument\b|Case mismatch error\b|Too many commas in name\b|[^\r\n]+---line \d+ of file\b|[^\r\n]*:\s*fatal error:)/im.exec(log);
     if(unprefixed)first=unprefixed.index;
   }
   const prefix=first<0?'':log.slice(0,first),after=first<0?log:log.slice(first);

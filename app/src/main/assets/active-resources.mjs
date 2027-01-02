@@ -16,7 +16,7 @@ function normalizeTreeFolder(raw){
   return parts.join('/');
 }
 function buildAttachmentAliases(knownAttachments=[],folderMap=null,displayNames=null){
-  const qualified=new Map(),imageOnly=new Map();
+  const qualified=new Map(),exactImage=new Map(),fallbackImage=new Map();
   const add=(map,key,canonical)=>{const k=String(key||'').toLowerCase();if(k&&!map.has(k))map.set(k,canonical);};
   const list=Array.isArray(knownAttachments)?knownAttachments:[];
   for(const item of list){
@@ -32,25 +32,48 @@ function buildAttachmentAliases(knownAttachments=[],folderMap=null,displayNames=
       const noExt=name.replace(/\.(?:png|jpe?g)$/i,'');
       add(qualified,'figures/'+name,canonical);
       if(folder&&folder.toLowerCase()!=='figures')add(qualified,folder+'/'+name,canonical);
-      for(const key of [canonical,'attachments/'+noExt,'figures/'+name,'figures/'+noExt,name,noExt])add(imageOnly,key,canonical);
-      if(folder&&folder.toLowerCase()!=='figures'){
-        add(imageOnly,folder+'/'+name,canonical);
-        add(imageOnly,folder+'/'+noExt,canonical);
-      }
+      const assignedPath=folder?folder+'/'+name:name;
+      const assignedNoExt=folder?folder+'/'+noExt:noExt;
+      for(const key of [canonical,'attachments/'+noExt,assignedPath,assignedNoExt])add(exactImage,key,canonical);
+      for(const key of ['figures/'+name,'figures/'+noExt,name,noExt])add(fallbackImage,key,canonical);
     }
   }
-  return {qualified,imageOnly};
+  return {qualified,exactImage,fallbackImage};
+}
+function findMatchingBrace(source,start){
+  if(source[start]!=='{')return -1;
+  let depth=1;
+  for(let index=start+1;index<source.length;index++){
+    if(source[index]==='\\'){index++;continue;}
+    if(source[index]==='{')depth++;else if(source[index]==='}'&&!--depth)return index;
+  }
+  return -1;
 }
 function extractGraphicsPaths(source){
   const dirs=[];
-  const re=/\\graphicspath\s*\{([\s\S]*?)\}/g;
-  for(const match of source.matchAll(re)){
-    const inner=match[1]||'';
-    for(const grp of inner.matchAll(/\{([^{}\r\n]+)\}/g)){
-      const cleaned=cleanArgument(grp[1]).replace(/\/+$/,'');
-      const norm=normalizeTreeFolder(cleaned);
-      if(norm&&!dirs.includes(norm))dirs.push(norm);
+  const re=/\\graphicspath(?![A-Za-z@])\s*\{/g;
+  for(let match;(match=re.exec(source));){
+    let bs=0;
+    for(let i=match.index-1;i>=0&&source[i]==='\\';i--)bs++;
+    if(bs%2===1)continue;
+    const open=re.lastIndex-1,outerEnd=findMatchingBrace(source,open);
+    if(outerEnd<0)continue;
+    let at=open+1;
+    while(at<outerEnd){
+      while(at<outerEnd&&/\s/.test(source[at]))at++;
+      if(at>=outerEnd)break;
+      if(source[at]==='{'){
+        const innerEnd=findMatchingBrace(source,at);
+        if(innerEnd<0||innerEnd>=outerEnd)break;
+        const cleaned=cleanArgument(source.slice(at+1,innerEnd)).replace(/\\/g,'/').replace(/^\.\/+/,'').replace(/\/+$/,'');
+        const norm=normalizeTreeFolder(cleaned);
+        if(norm&&!dirs.includes(norm))dirs.push(norm);
+        at=innerEnd+1;
+      }else{
+        at++;
+      }
     }
+    re.lastIndex=outerEnd+1;
   }
   return dirs;
 }
@@ -142,12 +165,14 @@ export function activeAttachmentPaths(value='',{knownAttachments=[],folderMap=nu
     if(!arg)return null;
     if(localPath(arg))return arg;
     if(allowImageAlias){
-      const hit=aliases.imageOnly.get(arg.toLowerCase());if(hit)return hit;
+      const lower=arg.toLowerCase();
+      const hit=aliases.exactImage.get(lower);if(hit)return hit;
       for(const dir of gpaths){
         const prefixed=(dir+'/'+arg).toLowerCase();
-        const gpHit=aliases.imageOnly.get(prefixed)||aliases.qualified.get(prefixed);
+        const gpHit=aliases.exactImage.get(prefixed)||aliases.qualified.get(prefixed)||aliases.fallbackImage.get(prefixed);
         if(gpHit)return gpHit;
       }
+      const fallbackHit=aliases.fallbackImage.get(lower);if(fallbackHit)return fallbackHit;
     }
     if(allowQualified){const hit=aliases.qualified.get(arg.toLowerCase());if(hit)return hit;}
     return null;

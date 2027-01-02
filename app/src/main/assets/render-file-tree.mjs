@@ -49,6 +49,19 @@ function validTrackedAttachmentPath(p){
   return typeof p==='string'&&(VALID_RASTER_PATH_RE.test(p)||MANAGED_PDF_PATH_RE.test(p));
 }
 
+export function isValidTreeItemKey(key){
+  if(typeof key!=='string'||!key||key.length>160||FORBIDDEN_KEYS.has(key))return false;
+  if(key.startsWith('note:')){
+    const id=key.slice(5);
+    return Boolean(id)&&id.length<=155&&!FORBIDDEN_KEYS.has(id)&&!/[\r\n\0\t]/.test(id);
+  }
+  if(key.startsWith('project:'))return validProjectFileName(key.slice(8));
+  if(key.startsWith('attachment:'))return validTrackedAttachmentPath(key.slice(11));
+  return false;
+}
+
+let activeInternalTreeDrag=null;
+
 export function normalizeRenderProjectRecord(raw,id){
   const safeId=typeof id==='string'&&VALID_PROJECT_ID_RE.test(id.trim())&&!FORBIDDEN_KEYS.has(id.trim())?id.trim():'';
   if(!safeId)return null;
@@ -226,12 +239,19 @@ export function getRenderProjectAttachments(store,projectId='',allVaultAttachmen
     }
     const pdfNotesById=new Map();
     for(const n of notes)if(n&&n.kind==='pdf'&&n.id)pdfNotesById.set(n.id,n);
-    return [...paths].map(p=>{
+    const out=[];
+    for(const p of paths){
       const m=MANAGED_PDF_PATH_RE.exec(p);
-      const pdfNote=m?pdfNotesById.get(m[1]):null;
-      const name=pdfNote?(pdfNote.pdfDocument?.fileName||(String(pdfNote.title||'document').trim().replace(/\.pdf$/i,'')+'.pdf')):'';
-      return name?{path:p,name}:{path:p};
-    });
+      if(m){
+        const pdfNote=pdfNotesById.get(m[1]);
+        if(!pdfNote)continue;
+        const name=pdfNote.pdfDocument?.fileName||(String(pdfNote.title||'document').trim().replace(/\.pdf$/i,'')+'.pdf');
+        out.push(name?{path:p,name}:{path:p});
+        continue;
+      }
+      out.push({path:p});
+    }
+    return out;
   }
   // Legacy default project (''): keep all non-isolated vault attachments, excluding
   // attachments owned exclusively by isolated renderProjects unless used by legacy notes.
@@ -341,6 +361,17 @@ export function deleteRenderProjectFile(store,projectId,{name,expectedHash,save=
   return {ok:true,revision};
 }
 
+function rawMountPathFor(folder,fileName,safeMountPath){
+  const raw=folder?`${folder}/${fileName}`:String(fileName||'');
+  const trimmed=raw.trim();
+  if(!trimmed||trimmed!==raw||trimmed.length>260)return '';
+  if(trimmed.startsWith('/')||trimmed.endsWith('/')||trimmed.includes('\\'))return '';
+  if(/[\x00-\x1f\x7f:"{}%]/.test(trimmed))return '';
+  const parts=trimmed.split('/');
+  if(!parts.length||!parts.every(seg=>seg&&seg===seg.trim()&&seg!=='.'&&seg!=='..'))return '';
+  return trimmed!==safeMountPath?trimmed:'';
+}
+
 export function buildRenderProjectFileResources(store,projectId){
   const proj=getRenderProject(store,projectId);
   if(!proj)return {texResources:[],revision:''};
@@ -352,7 +383,9 @@ export function buildRenderProjectFileResources(store,projectId){
     const folder=normalizeTreeFolderPath(folderMap['project:'+file.name]??'');
     if(folder){
       const safeFolder=folder.split('/').map(safeResourceSegment).join('/');
-      texResources.push({path:`texmf/axiom-render/${safeFolder}/${file.name}`,base64});
+      const safeMount=`${safeFolder}/${file.name}`;
+      const rawMount=rawMountPathFor(folder,file.name,safeMount);
+      texResources.push({path:`texmf/axiom-render/${safeMount}`,base64,...(rawMount?{rawMountPath:rawMount}:{})});
     }
   }
   const revision=listRenderProjectFiles(store,projectId).revision;
@@ -421,7 +454,7 @@ export function normalizeRenderFileTreeState(raw){
   const fileFolders={};
   if(obj.fileFolders&&typeof obj.fileFolders==='object'&&!Array.isArray(obj.fileFolders)){
     for(const [k,v] of Object.entries(obj.fileFolders)){
-      if(typeof k!=='string'||k.length>160)continue;
+      if(!isValidTreeItemKey(k))continue;
       const folder=normalizeTreeFolderPath(v);
       if(folder)fileFolders[k]=folder;
       else if(k.startsWith('attachment:')&&typeof v==='string'&&/^[\s/\\]*$/.test(v))fileFolders[k]='';
@@ -622,11 +655,19 @@ export function buildRenderFileTree({notes=[],projectFiles=[],attachments=[],tre
 
 export function assignFileToRenderFolder(store,itemKey,folderPath,{projectId}={}){
   const real=realStore(store);if(!real?.current)return false;
+  if(!isValidTreeItemKey(itemKey))return false;
   real.current.settings=real.current.settings||{};
   let pid=projectId!==undefined?String(projectId||''):'';
-  if(projectId===undefined&&itemKey.startsWith('note:')){
-    const note=real.current.notes.find(n=>n.id===itemKey.slice(5));
-    if(note)pid=getNoteRenderProjectId(note);
+  let targetNote=null;
+  if(itemKey.startsWith('note:')){
+    const noteId=itemKey.slice(5);
+    targetNote=real.current.notes.find(n=>n.id===noteId)||null;
+    if(targetNote){
+      if(targetNote.kind!=='render')return false;
+      const notePid=getNoteRenderProjectId(targetNote);
+      if(projectId!==undefined&&notePid!==pid)return false;
+      if(projectId===undefined)pid=notePid;
+    }
   }
   const state=getRenderProjectTreeState(real,pid);
   const norm=normalizeTreeFolderPath(folderPath);
@@ -637,13 +678,9 @@ export function assignFileToRenderFolder(store,itemKey,folderPath,{projectId}={}
     delete state.fileFolders[itemKey];
     if(itemKey.startsWith('attachment:'))state.fileFolders[itemKey]='';
   }
-  if(itemKey.startsWith('note:')){
-    const noteId=itemKey.slice(5);
-    const note=real.current.notes.find(n=>n.id===noteId);
-    if(note){
-      if(norm)note.renderFolder=norm;
-      else delete note.renderFolder;
-    }
+  if(targetNote){
+    if(norm)targetNote.renderFolder=norm;
+    else delete targetNote.renderFolder;
   }
   return writeRenderProjectTreeState(real,pid,state);
 }
@@ -797,6 +834,41 @@ export function renderTreeRevision(store,projectId=''){
   return (h[0]>>>0).toString(16).padStart(8,'0')+(h[1]>>>0).toString(16).padStart(8,'0');
 }
 
+const docClassCache=new WeakMap();
+function cachedHasDocumentClass(note){
+  const src=typeof note?.source==='string'?note.source:'';
+  if(!src)return false;
+  const cacheable=!!note&&typeof note==='object';
+  if(cacheable){
+    const hit=docClassCache.get(note);
+    if(hit){
+      if(hit.src===src)return hit.value;
+      if(hit.value&&hit.stablePrefix&&src.startsWith(hit.stablePrefix))return true;
+    }
+  }
+  if(!src.includes('\\documentclass')){
+    if(cacheable)docClassCache.set(note,{src,value:false,stablePrefix:''});
+    return false;
+  }
+  const value=hasDocumentClass(src);
+  let stablePrefix='';
+  if(value){
+    const idx=src.indexOf('\\documentclass');
+    if(idx>=0){
+      const lineEnd=src.indexOf('\n',idx);
+      const candEnd=lineEnd>=0?Math.min(src.length,lineEnd+1):src.length;
+      const cand=src.slice(0,candEnd);
+      if(hasDocumentClass(cand)&&hasDocumentClass(cand+'['))stablePrefix=cand;
+      else{
+        const cand2=src.slice(0,Math.min(src.length,idx+512));
+        if(hasDocumentClass(cand2)&&hasDocumentClass(cand2+'['))stablePrefix=cand2;
+      }
+    }
+  }
+  if(cacheable)docClassCache.set(note,{src,value,stablePrefix});
+  return value;
+}
+
 /** Structural revision for the Render file tree UI: omits note body source so
  * ordinary keystrokes inside a .tex document never trigger redundant sidebar
  * IPC/DOM refreshes unless titles, folders, main-file status, or files change. */
@@ -813,7 +885,7 @@ export function renderTreeStructureRevision(store,projectId=''){
   for(const note of real.current.notes||[]){
     if(!note||note.kind!=='render'||getNoteRenderProjectId(note)!==pid)continue;
     const folder=normalizeTreeFolderPath(note.renderFolder??state.fileFolders['note:'+note.id]??'');
-    const hasClass=typeof note.source==='string'&&note.source.includes('\\documentclass')?'1':'0';
+    const hasClass=cachedHasDocumentClass(note)?'1':'0';
     hashStep(h,note.id+'\0'+String(note.title||'')+'\0'+String(note.renderFileName||'')+'\0'+folder+'\0'+hasClass+'\0');
   }
   for(const [k,v] of Object.entries(state.fileFolders)){
@@ -853,14 +925,14 @@ export function resolveRenderRootNote(store,activeNote=null,{projectId}={}){
   const pid=projectId!==undefined?String(projectId||''):(activeNote?getNoteRenderProjectId(activeNote):'');
   const renderNotes=(real?.current?.notes||[]).filter(n=>n&&n.kind==='render'&&getNoteRenderProjectId(n)===pid);
   if(!renderNotes.length)return null;
-  const fullDocs=renderNotes.filter(n=>hasDocumentClass(n.source));
+  const fullDocs=renderNotes.filter(n=>cachedHasDocumentClass(n));
   if(!fullDocs.length)return null;
   const explicitId=pid?getRenderProject(real,pid)?.mainNoteId:real?.current?.settings?.renderMainNoteId;
   if(explicitId){
     const explicit=fullDocs.find(n=>n.id===explicitId);
-    if(explicit&&(!activeNote||!hasDocumentClass(activeNote.source)||activeNote.id===explicit.id))return explicit;
+    if(explicit&&(!activeNote||!cachedHasDocumentClass(activeNote)||activeNote.id===explicit.id))return explicit;
   }
-  if(activeNote&&activeNote.kind==='render'&&getNoteRenderProjectId(activeNote)===pid&&hasDocumentClass(activeNote.source))return activeNote;
+  if(activeNote&&activeNote.kind==='render'&&getNoteRenderProjectId(activeNote)===pid&&cachedHasDocumentClass(activeNote))return activeNote;
   if(activeNote&&activeNote.kind==='render'&&getNoteRenderProjectId(activeNote)===pid){
     const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     const dispStem=renderNoteDisplayName(activeNote).trim().replace(/\.tex$/i,'');
@@ -939,15 +1011,18 @@ export function buildRenderTreeTexResources(store,activeNoteId,{sourceOverrides=
     const candidates=[];
     if(folder){
       const safeFolder=folder.split('/').map(safeResourceSegment).join('/');
-      candidates.push(`texmf/axiom-render/${safeFolder}/${safeName}`);
-      if(!rootSafeNames.has(safeName.toLowerCase()))candidates.push(`texmf/axiom-render/${safeName}`);
+      const safeMount=`${safeFolder}/${safeName}`;
+      candidates.push({path:`texmf/axiom-render/${safeMount}`,rawMountPath:rawMountPathFor(folder,display,safeMount)});
+      if(!rootSafeNames.has(safeName.toLowerCase())){
+        candidates.push({path:`texmf/axiom-render/${safeName}`,rawMountPath:rawMountPathFor('',display,safeName)});
+      }
     }else{
-      candidates.push(`texmf/axiom-render/${safeName}`);
+      candidates.push({path:`texmf/axiom-render/${safeName}`,rawMountPath:rawMountPathFor('',display,safeName)});
     }
-    for(const path of candidates){
-      if(seen.has(path.toLowerCase()))continue;
-      seen.add(path.toLowerCase());
-      resources.push({path,base64:cached.base64,sourceText:cached.body,noteId:note.id,title:note.title,folder});
+    for(const cand of candidates){
+      if(seen.has(cand.path.toLowerCase()))continue;
+      seen.add(cand.path.toLowerCase());
+      resources.push({path:cand.path,base64:cached.base64,sourceText:cached.body,noteId:note.id,title:note.title,folder,...(cand.rawMountPath?{rawMountPath:cand.rawMountPath}:{})});
     }
   }
   return resources;
@@ -967,27 +1042,54 @@ export function buildRenderTreeProjectAliases(store,projectResources=[],{project
     const folder=normalizeTreeFolderPath(state.fileFolders['project:'+base]??'');
     if(!folder)continue;
     const safeFolder=folder.split('/').map(safeResourceSegment).join('/');
-    const aliasPath=`texmf/axiom-render/${safeFolder}/${base}`;
+    const safeMount=`${safeFolder}/${base}`;
+    const aliasPath=`texmf/axiom-render/${safeMount}`;
+    const rawMount=rawMountPathFor(folder,base,safeMount);
     if(hasBytes){
       const bytes=res.bytes instanceof Uint8Array?res.bytes:res.bytes instanceof ArrayBuffer?new Uint8Array(res.bytes):new Uint8Array(res.bytes.buffer,res.bytes.byteOffset,res.bytes.byteLength);
-      out.push({path:aliasPath,bytes,...(typeof res.sha256==='string'?{sha256:res.sha256}:{})});
+      out.push({path:aliasPath,bytes,...(typeof res.sha256==='string'?{sha256:res.sha256}:{}),...(rawMount?{rawMountPath:rawMount}:{})});
     }else{
-      out.push({path:aliasPath,base64:res.base64,...(typeof res.sha256==='string'?{sha256:res.sha256}:{})});
+      out.push({path:aliasPath,base64:res.base64,...(typeof res.sha256==='string'?{sha256:res.sha256}:{}),...(rawMount?{rawMountPath:rawMount}:{})});
     }
   }
   return out;
 }
 
+function findMatchingBrace(src,start){
+  if(src[start]!=='{')return -1;
+  let depth=1;
+  for(let i=start+1;i<src.length;i++){
+    if(src[i]==='\\'){i++;continue;}
+    if(src[i]==='{')depth++;else if(src[i]==='}'&&!--depth)return i;
+  }
+  return -1;
+}
+
 function extractGraphicsPaths(src){
   const dirs=[];
-  const re=/\\graphicspath\s*\{([\s\S]*?)\}/g;
-  for(const match of src.matchAll(re)){
-    const inner=match[1]||'';
-    for(const grp of inner.matchAll(/\{([^{}\r\n]+)\}/g)){
-      const cleaned=grp[1].trim().replace(/^"+|"+$/g,'').replace(/\\/g,'/').replace(/^\.\/+/,'').replace(/^\/+|\/+$/g,'');
-      const norm=normalizeTreeFolderPath(cleaned);
-      if(norm&&!dirs.includes(norm))dirs.push(norm);
+  const re=/\\graphicspath(?![A-Za-z@])\s*\{/g;
+  for(let match;(match=re.exec(src));){
+    let bs=0;
+    for(let i=match.index-1;i>=0&&src[i]==='\\';i--)bs++;
+    if(bs%2===1)continue;
+    const open=re.lastIndex-1,outerEnd=findMatchingBrace(src,open);
+    if(outerEnd<0)continue;
+    let at=open+1;
+    while(at<outerEnd){
+      while(at<outerEnd&&/\s/.test(src[at]))at++;
+      if(at>=outerEnd)break;
+      if(src[at]==='{'){
+        const innerEnd=findMatchingBrace(src,at);
+        if(innerEnd<0||innerEnd>=outerEnd)break;
+        const cleaned=src.slice(at+1,innerEnd).trim().replace(/^\\detokenize\s*\{([\s\S]*)\}$/,'$1').trim().replace(/^"+|"+$/g,'').replace(/\\/g,'/').replace(/^\.\/+/,'').replace(/^\/+|\/+$/g,'');
+        const norm=normalizeTreeFolderPath(cleaned);
+        if(norm&&!dirs.includes(norm))dirs.push(norm);
+        at=innerEnd+1;
+      }else{
+        at++;
+      }
     }
+    re.lastIndex=outerEnd+1;
   }
   return dirs;
 }
@@ -1541,9 +1643,58 @@ export function createRenderFileTree({
     return false;
   }
 
+  let renderedItemKeys=new Set();
+
+  function isSupportedTreeDrag(dataTransfer){
+    if(isExternalFileDrag(dataTransfer))return true;
+    if(!dataTransfer?.types)return false;
+    const types=Array.from(dataTransfer.types);
+    if(!types.includes('application/x-axiom-tree-item'))return false;
+    if(activeInternalTreeDrag){
+      const curToken=String(real()?.info?.token||'');
+      if(activeInternalTreeDrag.token!==curToken||activeInternalTreeDrag.projectId!==activeProjectId())return false;
+    }
+    return true;
+  }
+
   function getInternalDragKey(dataTransfer){
     if(!dataTransfer?.getData)return '';
-    return dataTransfer.getData('application/x-axiom-tree-item')||dataTransfer.getData('text/plain')||'';
+    const key=String(dataTransfer.getData('application/x-axiom-tree-item')||'');
+    if(!isValidTreeItemKey(key))return '';
+    const rawScope=String(dataTransfer.getData('application/x-axiom-tree-scope')||'');
+    if(rawScope){
+      try{
+        const scope=JSON.parse(rawScope);
+        if(String(scope?.token||'')!==String(real()?.info?.token||''))return '';
+        if(String(scope?.projectId||'')!==activeProjectId())return '';
+      }catch{return '';}
+    }
+    if(!renderedItemKeys.has(key))return '';
+    return key;
+  }
+
+  const captureContext=()=>({token:real()?.info?.token,pid:activeProjectId()});
+  const contextAlive=ctx=>!disposed&&real()?.info?.token===ctx.token&&activeProjectId()===ctx.pid;
+
+  async function moveInternalItemToFolder(key,targetFolder){
+    const ctx=captureContext();
+    if(!key||!contextAlive(ctx))return false;
+    const pid=ctx.pid;
+    const snap=snapshotTreeState();
+    if(!assignFileToRenderFolder(store,key,targetFolder,{projectId:pid})){
+      restoreTreeState(snap);
+      return false;
+    }
+    if(!saveTreeState()){
+      restoreTreeState(snap);
+      onToast(real()?.error||'Could not move this file. Your vault is unchanged.');
+      await refresh();
+      return false;
+    }
+    await refresh();
+    if(!contextAlive(ctx))return false;
+    onCompile?.();
+    return true;
   }
 
   async function transcodeImageFileToPng(file){
@@ -1588,7 +1739,8 @@ export function createRenderFileTree({
     }
   }
 
-  async function extractDroppedEntries(dataTransfer){
+  async function extractDroppedEntries(dataTransfer,{isAlive=()=>!disposed}={}){
+    if(!isAlive())return [];
     const MAX_DROP_FILES=200,MAX_DROP_DEPTH=8;
     const items=dataTransfer?.items?Array.from(dataTransfer.items):[];
     const hasWebkitEntries=items.some(item=>typeof item?.webkitGetAsEntry==='function'&&item.webkitGetAsEntry());
@@ -1596,18 +1748,23 @@ export function createRenderFileTree({
       const collected=[];
       const readAllDirEntries=reader=>new Promise((resolve,reject)=>{
         const batch=[];
-        const step=()=>reader.readEntries(chunk=>{
-          if(!chunk||!chunk.length){resolve(batch);return;}
-          batch.push(...chunk);
-          if(batch.length>=MAX_DROP_FILES){resolve(batch);return;}
-          step();
-        },reject);
+        const step=()=>{
+          if(!isAlive()){resolve([]);return;}
+          reader.readEntries(chunk=>{
+            if(!isAlive()){resolve([]);return;}
+            if(!chunk||!chunk.length){resolve(batch);return;}
+            batch.push(...chunk);
+            if(batch.length>=MAX_DROP_FILES){resolve(batch);return;}
+            step();
+          },reject);
+        };
         step();
       });
       const walkEntry=async(entry,relFolder,depth)=>{
-        if(!entry||collected.length>=MAX_DROP_FILES||depth>MAX_DROP_DEPTH)return;
+        if(!entry||!isAlive()||collected.length>=MAX_DROP_FILES||depth>MAX_DROP_DEPTH)return;
         if(entry.isFile){
           const file=await new Promise((resolve,reject)=>entry.file(resolve,reject));
+          if(!isAlive())return;
           if(file)collected.push({file,relFolder});
         }else if(entry.isDirectory){
           const seg=normalizeTreeFolderPath(entry.name);
@@ -1615,31 +1772,34 @@ export function createRenderFileTree({
           const nextFolder=relFolder?`${relFolder}/${seg}`:seg;
           const reader=entry.createReader();
           const children=await readAllDirEntries(reader);
+          if(!isAlive())return;
           if(!children.length)collected.push({emptyFolder:nextFolder});
           for(const child of children){
-            if(collected.length>=MAX_DROP_FILES)break;
+            if(!isAlive()||collected.length>=MAX_DROP_FILES)break;
             await walkEntry(child,nextFolder,depth+1);
           }
         }
       };
       const roots=items.map(item=>item?.webkitGetAsEntry?.()).filter(Boolean);
       for(const entry of roots){
-        if(collected.length>=MAX_DROP_FILES)break;
+        if(!isAlive()||collected.length>=MAX_DROP_FILES)break;
         try{await walkEntry(entry,'',0);}catch{}
       }
+      if(!isAlive())return [];
       if(collected.length)return collected;
     }
+    if(!isAlive())return [];
     return [...(dataTransfer?.files||[])].slice(0,MAX_DROP_FILES).map(file=>({file,relFolder:''}));
   }
 
-  async function importFilesIntoFolder(entries,baseFolder,{explicitRoot=false}={}){
-    if(!entries?.length||disposed)return;
-    const token=real()?.info?.token;
-    const pid=activeProjectId();
-    const isAlive=()=>!disposed&&real()?.info?.token===token;
+  async function importFilesIntoFolder(entries,baseFolder,{explicitRoot=false,ctx=captureContext()}={}){
+    if(!entries?.length||!contextAlive(ctx))return;
+    const pid=ctx.pid;
+    const isAlive=()=>contextAlive(ctx);
     const normBase=normalizeTreeFolderPath(baseFolder);
     let uploaded=0,foldersCreated=0;
     const snap=snapshotTreeState(),addedTexNotes=[],rejectedNames=[];
+    let estimatedVaultLen=typeof real().serializedLength==='number'&&real().serializedLength>0?real().serializedLength:JSON.stringify(real().current).length;
     for(const entry of entries){
       if(!isAlive())break;
       if(entry.emptyFolder){
@@ -1664,6 +1824,7 @@ export function createRenderFileTree({
             :await saveVaultProjectFile(store,{name:rawName,source:text,defaultExt:ext});
           if(!isAlive())break;
           if(targetFolder)assignFileToRenderFolder(store,'project:'+saved.file.name,targetFolder,{projectId:pid});
+          estimatedVaultLen+=text.length+256;
           uploaded++;
         }else if((DIRECT_IMAGE_EXT.has(ext)||TRANSCODABLE_IMAGE_EXT.has(ext))&&importAttachmentFile){
           let uploadFile=file;
@@ -1705,10 +1866,17 @@ export function createRenderFileTree({
             ...(renderFileName?{renderFileName}:{}),
             ...(targetFolder?{renderFolder:targetFolder}:{}),
           };
+          const createdJsonLen=JSON.stringify(created).length+64;
           notes.push(created);
-          if(JSON.stringify(real().current).length>MAX_VAULT){
-            notes.pop();
-            throw new Error('This vault is full. Move or delete some notes before uploading more files.');
+          if(estimatedVaultLen+createdJsonLen>MAX_VAULT-2*1024*1024){
+            const exactLen=JSON.stringify(real().current).length;
+            estimatedVaultLen=exactLen;
+            if(exactLen>MAX_VAULT){
+              notes.pop();
+              throw new Error('This vault is full. Move or delete some notes before uploading more files.');
+            }
+          }else{
+            estimatedVaultLen+=createdJsonLen;
           }
           if(targetFolder)assignFileToRenderFolder(store,'note:'+created.id,targetFolder,{projectId:pid});
           addedTexNotes.push(created);
@@ -1717,10 +1885,20 @@ export function createRenderFileTree({
           rejectedNames.push(rawName||'file');
         }
       }catch(err){
-        if(!disposed)onToast(err.message||String(err));
+        if(isAlive())onToast(err.message||String(err));
       }
     }
-    if((uploaded||foldersCreated)&&isAlive()){
+    if(!isAlive()){
+      if((addedTexNotes.length||uploaded||foldersCreated)&&real()?.info?.token===ctx.token){
+        const notes=real()?.current?.notes;
+        if(Array.isArray(notes)){
+          for(const created of addedTexNotes){const at=notes.indexOf(created);if(at>=0)notes.splice(at,1);}
+        }
+        restoreTreeState(snap);
+      }
+      return;
+    }
+    if(uploaded||foldersCreated){
       if(normBase){
         updateProjectTreeState(pid,s=>{s.collapsedFolders=s.collapsedFolders.filter(p=>p!==normBase);});
         selectedFolder=normBase;
@@ -1755,7 +1933,8 @@ export function createRenderFileTree({
 
   function openNewFileForm(defaultFolder=selectedFolder,defaultKind='subtex'){
     const form=panel('inline-form');if(!form)return;
-    const pid=activeProjectId();
+    const openCtx=captureContext();
+    const pid=openCtx.pid;
     const state=getTreeState(pid);
     form.hidden=false;
     form.innerHTML=`
@@ -1804,13 +1983,13 @@ export function createRenderFileTree({
     form.querySelectorAll('[data-form-cancel]').forEach(btn=>btn.onclick=closeInlineForm);
     form.onsubmit=async e=>{
       e.preventDefault();
+      if(!contextAlive(openCtx)){closeInlineForm();return;}
       const kind=kindSelect.value;
       const folder=normalizeTreeFolderPath(folderSelect.value);
       let rawName=nameInput.value.normalize('NFC').trim();
       if(!rawName){onToast('Enter a file name.');return;}
       try{
         if(kind==='sty'||kind==='cls'||kind==='bib'){
-          const token=real()?.info?.token;
           if(!/\.[A-Za-z0-9]+$/.test(rawName))rawName+='.'+kind;
           const initialSource=kind==='sty'?styleFileTemplate(rawName):kind==='cls'?`\\NeedsTeXFormat{LaTeX2e}\n\\ProvidesClass{${rawName.replace(/\.cls$/i,'')}}[Custom class]\n\\LoadClass{article}\n`:'@article{sample2026,\n  author = {Author Name},\n  title = {Article Title},\n  journal = {Journal},\n  year = {2026}\n}\n';
           if(pid){
@@ -1824,19 +2003,19 @@ export function createRenderFileTree({
             }
             closeInlineForm();
             await refresh();
-            if(disposed||real()?.info?.token!==token)return;
+            if(!contextAlive(openCtx))return;
             onCompile?.();
             onToast(`Created ${saved.file.name}${folder?' in '+folder:''}.`);
             onOpenProjectFile?.(saved.file.name);
             return;
           }
           const saved=await saveVaultProjectFile(store,{name:rawName,source:initialSource,defaultExt:kind});
-          if(disposed||real()?.info?.token!==token)return;
+          if(!contextAlive(openCtx))return;
           if(folder)assignFileToRenderFolder(store,'project:'+saved.file.name,folder,{projectId:''});
           saveTreeState();
           closeInlineForm();
           await refresh();
-          if(disposed||real()?.info?.token!==token)return;
+          if(!contextAlive(openCtx))return;
           onCompile?.();
           onToast(`Created ${saved.file.name}${folder?' in '+folder:''}.`);
           onOpenProjectFile?.(saved.file.name);
@@ -1868,10 +2047,11 @@ export function createRenderFileTree({
         }
         closeInlineForm();
         await refresh();
+        if(!contextAlive(openCtx))return;
         onOpenNote?.(note.id);
         onToast(`Created ${displayName}${folder?' in '+folder:''}.`);
       }catch(err){
-        onToast(err.message||String(err));
+        if(contextAlive(openCtx))onToast(err.message||String(err));
       }
     };
     nameInput.focus();nameInput.select();
@@ -1879,7 +2059,8 @@ export function createRenderFileTree({
 
   function openNewFolderForm(defaultParent=selectedFolder){
     const form=panel('inline-form');if(!form)return;
-    const pid=activeProjectId();
+    const openCtx=captureContext();
+    const pid=openCtx.pid;
     const state=getTreeState(pid);
     form.hidden=false;
     form.innerHTML=`
@@ -1907,16 +2088,19 @@ export function createRenderFileTree({
     parentSelect.value=state.folders.includes(defaultParent)?defaultParent:'';
     form.querySelectorAll('[data-form-cancel]').forEach(btn=>btn.onclick=closeInlineForm);
     form.querySelector('[data-preset-folders]').onclick=async()=>{
+      if(!contextAlive(openCtx)){closeInlineForm();return;}
       const snap=snapshotTreeState();
       for(const preset of ['1. Introduction','2. Methodology','3. Experimental Setup','4. Results and Discussion','5. Conclusion','figures']){
         createRenderFolder(store,preset,{projectId:pid});
       }
       if(!saveTreeState()){restoreTreeState(snap);onToast(real().error||'Could not save the new folders. Your vault is unchanged.');return;}
       closeInlineForm();await refresh();
+      if(!contextAlive(openCtx))return;
       onToast('Created standard paper folders.');
     };
     form.onsubmit=async e=>{
       e.preventDefault();
+      if(!contextAlive(openCtx)){closeInlineForm();return;}
       const parent=normalizeTreeFolderPath(parentSelect.value);
       const name=folderInput.value.normalize('NFC').trim();
       if(!name){onToast('Enter a folder name.');return;}
@@ -1930,7 +2114,7 @@ export function createRenderFileTree({
         await refresh();
       }catch(err){
         restoreTreeState(snap);selectedFolder=prevSelected;
-        onToast(err.message||String(err));
+        if(contextAlive(openCtx))onToast(err.message||String(err));
       }
     };
     folderInput.focus();
@@ -1938,7 +2122,8 @@ export function createRenderFileTree({
 
   function openMoveOrRenameForm(item){
     const form=panel('inline-form');if(!form)return;
-    const pid=activeProjectId();
+    const openCtx=captureContext();
+    const pid=openCtx.pid;
     const state=getTreeState(pid);
     form.hidden=false;
     const canRename=item.kind==='tex'||item.kind==='folder';
@@ -1966,6 +2151,7 @@ export function createRenderFileTree({
     form.querySelectorAll('[data-form-cancel]').forEach(btn=>btn.onclick=closeInlineForm);
     form.onsubmit=async e=>{
       e.preventDefault();
+      if(!contextAlive(openCtx)){closeInlineForm();return;}
       try{
         const r=real();
         if(item.kind==='folder'){
@@ -2069,9 +2255,9 @@ export function createRenderFileTree({
             return;
           }
         }
-        closeInlineForm();await refresh();onCompile?.();
+        closeInlineForm();await refresh();if(!contextAlive(openCtx))return;onCompile?.();
       }catch(err){
-        onToast(err.message||String(err));
+        if(contextAlive(openCtx))onToast(err.message||String(err));
       }
     };
     (nameInput||folderSelect)?.focus();
@@ -2110,7 +2296,7 @@ export function createRenderFileTree({
     }
   }
 
-  function renderFolderNode(folderNode){
+  function renderFolderNode(folderNode,renderCtx=null){
     const group=doc.createElement('div');
     group.className='oft-folder-group';
     group.dataset.folderPath=folderNode.path;
@@ -2205,15 +2391,20 @@ export function createRenderFileTree({
       e.preventDefault();
       e.stopPropagation();
       clearDropHighlight();
+      activeInternalTreeDrag=null;
+      const ctx=captureContext();
+      if(!contextAlive(ctx))return;
       if(isExternalFileDrag(e.dataTransfer)){
-        const dropped=await extractDroppedEntries(e.dataTransfer);
-        if(dropped.length)await importFilesIntoFolder(dropped,folderNode.path,{explicitRoot:false});
+        const dropped=await extractDroppedEntries(e.dataTransfer,{isAlive:()=>contextAlive(ctx)});
+        if(!contextAlive(ctx)||!dropped.length)return;
+        await importFilesIntoFolder(dropped,folderNode.path,{explicitRoot:false,ctx});
         return;
       }
       const key=getInternalDragKey(e.dataTransfer);
-      if(key){assignFileToRenderFolder(store,key,folderNode.path,{projectId:activeProjectId()});saveTreeState();await refresh();onCompile?.();}
+      if(key)await moveInternalItemToFolder(key,folderNode.path);
     };
     row.addEventListener('dragover',e=>{
+      if(!isSupportedTreeDrag(e.dataTransfer))return;
       e.preventDefault();
       e.stopPropagation();
       if(e.dataTransfer)e.dataTransfer.dropEffect=isExternalFileDrag(e.dataTransfer)?'copy':'move';
@@ -2225,7 +2416,7 @@ export function createRenderFileTree({
     });
     row.addEventListener('drop',handleFolderDrop);
     children.addEventListener('dragover',e=>{
-      if(e.target!==children)return;
+      if(e.target!==children||!isSupportedTreeDrag(e.dataTransfer))return;
       e.preventDefault();
       e.stopPropagation();
       if(e.dataTransfer)e.dataTransfer.dropEffect=isExternalFileDrag(e.dataTransfer)?'copy':'move';
@@ -2240,15 +2431,15 @@ export function createRenderFileTree({
       await handleFolderDrop(e);
     });
 
-    for(const sub of folderNode.folders)children.append(renderFolderNode(sub));
-    for(const file of folderNode.files)children.append(renderFileNode(file));
+    for(const sub of folderNode.folders)children.append(renderFolderNode(sub,renderCtx));
+    for(const file of folderNode.files)children.append(renderFileNode(file,renderCtx));
 
     group.append(row,children);
     return group;
   }
 
-  function renderFileNode(item){
-    const activeId=getActiveNoteId?.();
+  function renderFileNode(item,renderCtx=null){
+    const activeId=renderCtx?renderCtx.activeId:getActiveNoteId?.();
     const isActive=item.kind==='tex'&&item.id===activeId;
     const row=doc.createElement('div');
     row.className='oft-row oft-file-row'+(isActive?' is-active':'');
@@ -2259,10 +2450,17 @@ export function createRenderFileTree({
     row.draggable=true;
 
     row.addEventListener('dragstart',e=>{
-      e.dataTransfer?.setData('application/x-axiom-tree-item',item.key);
-      e.dataTransfer?.setData('text/plain',item.key);
+      const token=String(real()?.info?.token||'');
+      const projectId=activeProjectId();
+      activeInternalTreeDrag={key:item.key,token,projectId,owner:events};
+      if(e.dataTransfer){
+        e.dataTransfer.effectAllowed='move';
+        e.dataTransfer.setData('application/x-axiom-tree-item',item.key);
+        e.dataTransfer.setData('application/x-axiom-tree-scope',JSON.stringify({token,projectId}));
+      }
     });
     row.addEventListener('dragover',e=>{
+      if(!isSupportedTreeDrag(e.dataTransfer))return;
       e.preventDefault();
       e.stopPropagation();
       if(e.dataTransfer)e.dataTransfer.dropEffect=isExternalFileDrag(e.dataTransfer)?'copy':'move';
@@ -2280,13 +2478,17 @@ export function createRenderFileTree({
       e.stopPropagation();
       row.classList.remove('is-drag-over');
       updateTargetFolderLabel();
+      activeInternalTreeDrag=null;
+      const ctx=captureContext();
+      if(!contextAlive(ctx))return;
       if(isExternalFileDrag(e.dataTransfer)){
-        const dropped=await extractDroppedEntries(e.dataTransfer);
-        if(dropped.length)await importFilesIntoFolder(dropped,item.folder||'',{explicitRoot:!item.folder});
+        const dropped=await extractDroppedEntries(e.dataTransfer,{isAlive:()=>contextAlive(ctx)});
+        if(!contextAlive(ctx)||!dropped.length)return;
+        await importFilesIntoFolder(dropped,item.folder||'',{explicitRoot:!item.folder,ctx});
         return;
       }
       const key=getInternalDragKey(e.dataTransfer);
-      if(key&&key!==item.key){assignFileToRenderFolder(store,key,item.folder||'',{projectId:activeProjectId()});saveTreeState();await refresh();onCompile?.();}
+      if(key&&key!==item.key)await moveInternalItemToFolder(key,item.folder||'');
     });
 
     const spacer=doc.createElement('span');
@@ -2301,11 +2503,10 @@ export function createRenderFileTree({
     label.textContent=item.name;
     label.title=item.folder?`${item.folder}/${item.name}`:item.name;
 
-    const pid=activeProjectId();
-    const projectRenderNotes=(real().current.notes||[]).filter(n=>n&&n.kind==='render'&&getNoteRenderProjectId(n)===pid);
-    const mainRoot=projectRenderNotes.length>1?resolveRenderRootNote(store,null,{projectId:pid}):null;
-    const isFullTex=item.kind==='tex'&&hasDocumentClass(item.note?.source);
-    const isMainTex=item.kind==='tex'&&mainRoot&&mainRoot.id===item.id;
+    const projectRenderCount=renderCtx?renderCtx.projectRenderCount:(real().current.notes||[]).filter(n=>n&&n.kind==='render'&&getNoteRenderProjectId(n)===activeProjectId()).length;
+    const mainRootId=renderCtx?renderCtx.mainRootId:(projectRenderCount>1?(resolveRenderRootNote(store,null,{projectId:activeProjectId()})?.id||null):null);
+    const isFullTex=item.kind==='tex'&&cachedHasDocumentClass(item.note);
+    const isMainTex=item.kind==='tex'&&!!mainRootId&&mainRootId===item.id;
     let mainBadge=null;
     if(isMainTex){
       mainBadge=doc.createElement('span');
@@ -2317,15 +2518,18 @@ export function createRenderFileTree({
     const actions=doc.createElement('span');
     actions.className='oft-row-actions';
 
-    if(isFullTex&&projectRenderNotes.length>1&&!isMainTex){
+    if(isFullTex&&projectRenderCount>1&&!isMainTex){
       const mainBtn=doc.createElement('button');
       mainBtn.type='button';mainBtn.className='oft-mini-btn';mainBtn.textContent='★';
       mainBtn.title=`Set ${item.name} as main project document`;
       mainBtn.onclick=async e=>{
         e.stopPropagation();
-        setRenderMainNoteId(store,item.id,{projectId:pid});
+        const ctx=captureContext();
+        if(!contextAlive(ctx))return;
+        setRenderMainNoteId(store,item.id,{projectId:ctx.pid});
         saveTreeState();
         await refresh();
+        if(!contextAlive(ctx))return;
         onCompile?.();
         onToast(`Set ${item.name} as main document.`);
       };
@@ -2347,15 +2551,17 @@ export function createRenderFileTree({
     actions.append(moveBtn);
 
     if(item.kind==='tex'){
-      const renderCount=projectRenderNotes.length;
+      const renderCount=projectRenderCount;
       if(renderCount>1){
         const delBtn=doc.createElement('button');
         delBtn.type='button';delBtn.className='oft-mini-btn';delBtn.textContent='×';
         delBtn.title=`Delete ${item.name}`;
         delBtn.onclick=async e=>{
           e.stopPropagation();
+          const ctx=captureContext();
+          if(!contextAlive(ctx))return;
           const r=real();
-          const curPid=activeProjectId();
+          const curPid=ctx.pid;
           const snap=snapshotTreeState();
           const tx=deleteNoteTransaction(r.current,item.id,{emptyId:uid()});
           if(!tx)return;
@@ -2383,6 +2589,7 @@ export function createRenderFileTree({
             if(next)onOpenNote?.(next.id);
           }
           await refresh();
+          if(!contextAlive(ctx))return;
           onCompile?.();
         };
         actions.append(delBtn);
@@ -2393,8 +2600,9 @@ export function createRenderFileTree({
       delBtn.title=`Delete ${item.name}`;
       delBtn.onclick=async e=>{
         e.stopPropagation();
-        const token=real()?.info?.token;
-        const curPid=activeProjectId();
+        const ctx=captureContext();
+        if(!contextAlive(ctx))return;
+        const curPid=ctx.pid;
         try{
           if(curPid){
             const snap=snapshotTreeState();
@@ -2405,18 +2613,18 @@ export function createRenderFileTree({
               return;
             }
             await refresh();
-            if(disposed||real()?.info?.token!==token)return;
+            if(!contextAlive(ctx))return;
             onCompile?.();
             return;
           }
           await deleteVaultProjectFile(store,{name:item.name});
-          if(disposed||real()?.info?.token!==token)return;
+          if(!contextAlive(ctx))return;
           updateProjectTreeState('',s=>{delete s.fileFolders[item.key];});
           saveTreeState();
           await refresh();
-          if(disposed||real()?.info?.token!==token)return;
+          if(!contextAlive(ctx))return;
           onCompile?.();
-        }catch(err){if(!disposed)onToast(err.message||String(err));}
+        }catch(err){if(contextAlive(ctx))onToast(err.message||String(err));}
       };
       actions.append(delBtn);
     }
@@ -2472,12 +2680,16 @@ export function createRenderFileTree({
       treeState:state,
       projectId:pid,
     });
+    renderedItemKeys=new Set(tree.items.map(it=>it.key));
 
     const treeRoot=panel('tree-root');
     if(!treeRoot)return;
+    const projectRenderCount=(real().current.notes||[]).filter(n=>n&&n.kind==='render'&&getNoteRenderProjectId(n)===pid).length;
+    const mainRootId=projectRenderCount>1?(resolveRenderRootNote(store,null,{projectId:pid})?.id||null):null;
+    const renderCtx={activeId:getActiveNoteId?.(),projectRenderCount,mainRootId};
     const frag=doc.createDocumentFragment();
-    for(const folderNode of tree.root.folders)frag.append(renderFolderNode(folderNode));
-    for(const fileNode of tree.root.files)frag.append(renderFileNode(fileNode));
+    for(const folderNode of tree.root.folders)frag.append(renderFolderNode(folderNode,renderCtx));
+    for(const fileNode of tree.root.files)frag.append(renderFileNode(fileNode,renderCtx));
     treeRoot.replaceChildren(frag);
     updateTargetFolderLabel();
   }
@@ -2582,20 +2794,22 @@ export function createRenderFileTree({
 
   const uploadInput=panel('upload-input');
   uploadInput?.addEventListener('change',async()=>{
+    const ctx=captureContext();
     const files=[...(uploadInput.files||[])];
     uploadInput.value='';
     const targetFolder=pendingUploadFolder!==null?pendingUploadFolder:selectedFolder;
     pendingUploadFolder=null;
-    if(!files.length||disposed)return;
+    if(!files.length||!contextAlive(ctx))return;
     await importFilesIntoFolder(
       files.map(file=>({file,relFolder:''})),
       targetFolder,
-      {explicitRoot:targetFolder===''}
+      {explicitRoot:targetFolder==='',ctx}
     );
   },{signal:events.signal});
 
   const treeScroll=panel('tree-scroll');
   treeScroll?.addEventListener('dragover',e=>{
+    if(!isSupportedTreeDrag(e.dataTransfer))return;
     e.preventDefault();
     e.stopPropagation();
     if(e.dataTransfer)e.dataTransfer.dropEffect=isExternalFileDrag(e.dataTransfer)?'copy':'move';
@@ -2613,15 +2827,20 @@ export function createRenderFileTree({
     e.stopPropagation();
     treeScroll.classList.remove('is-drag-over');
     updateTargetFolderLabel();
+    activeInternalTreeDrag=null;
+    const ctx=captureContext();
+    if(!contextAlive(ctx))return;
     if(isExternalFileDrag(e.dataTransfer)){
-      const dropped=await extractDroppedEntries(e.dataTransfer);
-      if(dropped.length)await importFilesIntoFolder(dropped,'',{explicitRoot:true});
+      const dropped=await extractDroppedEntries(e.dataTransfer,{isAlive:()=>contextAlive(ctx)});
+      if(!contextAlive(ctx)||!dropped.length)return;
+      await importFilesIntoFolder(dropped,'',{explicitRoot:true,ctx});
       return;
     }
     const key=getInternalDragKey(e.dataTransfer);
-    if(key){assignFileToRenderFolder(store,key,'',{projectId:activeProjectId()});saveTreeState();await refresh();onCompile?.();}
+    if(key)await moveInternalItemToFolder(key,'');
   },{signal:events.signal});
   sidebar.addEventListener('dragend',()=>{
+    activeInternalTreeDrag=null;
     sidebar.querySelectorAll('.is-drag-over').forEach(el=>el.classList.remove('is-drag-over'));
     updateTargetFolderLabel();
   },{signal:events.signal});
@@ -2639,6 +2858,7 @@ export function createRenderFileTree({
     openNewFolder:(parent=selectedFolder)=>openNewFolderForm(parent),
     destroy(){
       disposed=true;
+      if(activeInternalTreeDrag?.owner===events)activeInternalTreeDrag=null;
       if(resizeRaf){cancelAnimationFrame(resizeRaf);resizeRaf=0;}
       events.abort();
       headerToggleBtn?.remove();

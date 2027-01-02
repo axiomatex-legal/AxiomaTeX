@@ -135,6 +135,14 @@ function parseStoreAssetsArg(argv = process.argv, root = ROOT, platform = proces
   return resolved;
 }
 
+function buildElectronSpawnEnv(baseEnv = process.env, extra = {}) {
+  const env = { ...baseEnv, ...extra };
+  for (const key of Object.keys(env)) {
+    if (key.toUpperCase() === 'ELECTRON_RUN_AS_NODE') delete env[key];
+  }
+  return env;
+}
+
 function main() {
   if (!fs.existsSync(MASTER_SVG)) {
     throw new Error(`Master SVG not found: ${MASTER_SVG}`);
@@ -234,7 +242,7 @@ app.whenReady().then(async () => {
 
     const electronExe = resolveElectronBinary();
     const run = cp.spawnSync(electronExe, [mainPath], {
-      env: { ...process.env, GEN_DATA: dataPath, GEN_HTML: htmlPath, GEN_TEMP: tempDir },
+      env: buildElectronSpawnEnv(process.env, { GEN_DATA: dataPath, GEN_HTML: htmlPath, GEN_TEMP: tempDir }),
       encoding: 'utf8',
       timeout: 30000,
     });
@@ -312,4 +320,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { isPathInsideRoot, parseStoreAssetsArg };
+module.exports = { isPathInsideRoot, parseStoreAssetsArg, buildElectronSpawnEnv };

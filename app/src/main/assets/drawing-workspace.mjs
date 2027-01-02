@@ -10,19 +10,36 @@ import {explicitPackages} from './package-preamble.mjs';
 import {beamerTexResources} from './bundled-tex-resources.mjs';
 import {loadEmbeddedFiles} from './embed-integration.mjs';
 
+function drawingBaseContextRevision(store,reference){
+  const note=reference?.noteId?store.current.notes.find(note=>note.id===reference.noteId):null;
+  return JSON.stringify([store.info.token,reference||null,note?.source,note?.preamble,
+    reference?.frameId?note?.beamer:null,store.current.settings.preamble]);
+}
+
 export function drawingContextRevision(store,reference){
   const note=reference?.noteId?store.current.notes.find(note=>note.id===reference.noteId):null;
   return JSON.stringify([store.info.token,reference||null,note?.source,note?.preamble,
     reference?.frameId?note?.beamer:null,store.current.settings.preamble,projectFilesRevision(store)]);
 }
 
+function stripUnescapedLatexComments(text){
+  return String(text||'').split(/\r?\n/).map(line=>{
+    for(let i=0;i<line.length;i++){
+      if(line[i]==='%'){
+        let bs=0;for(let j=i-1;j>=0&&line[j]==='\\';j--)bs++;
+        if(bs%2===0)return line.slice(0,i);
+      }
+    }
+    return line;
+  }).join('\n');
+}
+
 export function createDrawingContextProvider({store,getAux=()=>''}={}){
   if(!store)throw TypeError('Drawing math needs its vault.');
   return async(reference,{sources=[]}={})=>{
-    const token=store.info.token,signature=drawingContextRevision(store,reference),target=reference?readResearchTarget(store.current,reference):null;
+    const token=store.info.token,baseSignature=drawingBaseContextRevision(store,reference),target=reference?readResearchTarget(store.current,reference):null;
     if(reference&&!target)throw Error('The drawing’s math context note or slide is no longer available. Choose another context before rendering this label.');
     if(target?.kind==='pdf')throw Error('A PDF file has no editable LaTeX context. Use a note, Annotation Note, or slide as the math context.');
-    const current=()=>{if(token!==store.info.token||signature!==drawingContextRevision(store,reference))throw Error('The drawing’s LaTeX context changed. Preview the label again.');};
     const note=target?.note,isBeamer=note?.kind==='beamer';
     let preamble;
     if(isBeamer){
@@ -33,13 +50,18 @@ export function createDrawingContextProvider({store,getAux=()=>''}={}){
       const document=extractDocumentBody(target.source),context=extractLatexContext(target.source,document.isFullDocument?document.endOffset:target.source.length);
       preamble=[target.kind==='render'?'':(target.preamble||''),context.preamble,context.definitions].filter(Boolean).join('\n');
     }else preamble='';
-    const project=await loadVaultProjectResources(store);current();
+    const project=await loadVaultProjectResources(store);
+    if(token!==store.info.token||baseSignature!==drawingBaseContextRevision(store,reference)||projectFilesRevision(store)!==project.revision){
+      throw Error('The drawing’s LaTeX context changed. Preview the label again.');
+    }
+    const signature=drawingContextRevision(store,reference);
+    const current=()=>{if(token!==store.info.token||signature!==drawingContextRevision(store,reference))throw Error('The drawing’s LaTeX context changed. Preview the label again.');};
     const bundled=isBeamer?await beamerTexResources():[];current();
     const names=explicitPackages(sources.join('\n'),preamble),resources=await prepareNoteResources(names,'lmodern',{providedResources:[...bundled,...project.texResources]});current();
     if(!resources.packageResult.ok)throw Error((resources.packageResult.errors||[]).join('\n')||'The drawing’s required LaTeX packages are unavailable.');
     const source=sources.join('\n'),files=await loadEmbeddedFiles({store,expansion:{files:[],source,preamble},source,preamble});current();
     const aux=target?String(getAux(reference)||''):'';
-    if(/\\(?:ref|eqref|pageref|autoref|cref|Cref|cite|citet|citep)\b/.test(source)&&!aux)throw Error('Compile the original context note or presentation before previewing labels that use references or citations.');
+    if(/\\(?:ref|eqref|pageref|autoref|cref|Cref|cite|citet|citep)\b/.test(stripUnescapedLatexComments(source))&&!aux)throw Error('Compile the original context note or presentation before previewing labels that use references or citations.');
     return {preamble,aux,files,texResources:resources.texResources,signature};
   };
 }

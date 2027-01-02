@@ -184,11 +184,18 @@ export function inspectImageHeader(input) {
 function jpegOrientation(b) {
   const d = new DataView(b.buffer, b.byteOffset, b.byteLength);
   let offset = 2;
-  while (offset + 4 < b.length && b[offset] === 255) {
-    const marker = b[offset + 1], length = d.getUint16(offset + 2);
-    if (marker === 218 || marker === 217 || length < 2 || offset + 2 + length > b.length) break;
-    if (marker === 225 && length >= 16 && String.fromCharCode(...b.subarray(offset + 4, offset + 10)) === 'Exif\0\0') {
-      const start = offset + 10, end = offset + 2 + length;
+  while (offset + 1 < b.length) {
+    while (offset < b.length && b[offset] !== 255) offset++;
+    while (offset < b.length && b[offset] === 255) offset++;
+    if (offset >= b.length) break;
+    const marker = b[offset++];
+    if (marker === 0 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) continue;
+    if (marker === 218 || marker === 217) break;
+    if (offset + 2 > b.length) break;
+    const length = d.getUint16(offset);
+    if (length < 2 || offset + length > b.length) break;
+    if (marker === 225 && length >= 16 && String.fromCharCode(...b.subarray(offset + 2, offset + 8)) === 'Exif\0\0') {
+      const start = offset + 8, end = offset + length;
       const little = d.getUint16(start) === 0x4949;
       if (!little && d.getUint16(start) !== 0x4d4d) return 1;
       if (d.getUint16(start + 2, little) !== 42) return 1;
@@ -204,7 +211,7 @@ function jpegOrientation(b) {
         }
       }
     }
-    offset += length + 2;
+    offset += length;
   }
   return 1;
 }
@@ -261,9 +268,9 @@ async function prepareImage(file, ownerDocument) {
 async function prepareRecognitionImage(prepared, ownerDocument) {
   if (prepared.base64.length <= IMAGE_LIMITS.ocrBase64) return {base64: prepared.base64, mime: prepared.mime};
   const bitmap = await createImageBitmap(prepared.blob, {imageOrientation: 'from-image'});
+  const canvas = ownerDocument.createElement('canvas');
   try {
     let scale = Math.min(1, 2600 / Math.max(bitmap.width, bitmap.height));
-    const canvas = ownerDocument.createElement('canvas');
     for (let attempt = 0; attempt < 7; attempt++) {
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -272,10 +279,10 @@ async function prepareRecognitionImage(prepared, ownerDocument) {
       context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       const blob = await canvasBlob(canvas, 'image/jpeg', attempt === 0 ? 0.94 : 0.86);
       const base64 = encodeBase64(new Uint8Array(await blob.arrayBuffer()));
-      if (base64.length <= IMAGE_LIMITS.ocrBase64) { canvas.width = canvas.height = 1; return {base64, mime: 'image/jpeg'}; }
+      if (base64.length <= IMAGE_LIMITS.ocrBase64) return {base64, mime: 'image/jpeg'};
       scale *= 0.78;
     }
-  } finally { bitmap.close(); }
+  } finally { canvas.width = canvas.height = 1; bitmap.close(); }
   throw new Error('This image is too complex for recognition at the service size limit. Crop it to the text or equations you want to convert.');
 }
 

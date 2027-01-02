@@ -1,6 +1,6 @@
 /* Axiom Notes offline PDFLaTeX adapter. SPDX-License-Identifier: AGPL-3.0-only */
 import {normalizeCompileFiles, normalizeCompileFileAliases, knownAttachmentDigest, registerAttachmentDigest} from './attachments.mjs';
-import {normalizeTeXResources,immutableTeXDigest} from './resources.mjs';
+import {normalizeTeXResources,immutableTeXDigest,captureByteCanary,matchesByteCanary} from './resources.mjs';
 export {normalizeCompileFiles, normalizeCompileFileAliases, validCompileAliasPath, validAttachmentPath, COMPILE_ATTACHMENT_LIMITS, registerAttachmentDigest, knownAttachmentDigest} from './attachments.mjs';
 export {normalizeTeXResources, validTeXResourcePath, TEX_RESOURCE_LIMITS, registerImmutableTeXBytes, immutableTeXDigest} from './resources.mjs';
 
@@ -172,17 +172,19 @@ export class AxiomTeXEngine {
             }, options.timeoutMs || this.timeoutMs, [], options.onProgress);
             let result;
             try {
-              result = await runCompileRequest(reuseResources,reuseFiles);
-              if (this._generation === generation && this.worker === worker) {
-                this._syncedResourceSignature = typeof result.resourceSignature === 'string' && result.resourceSignature ? result.resourceSignature : null;
-                this._syncedFilesSignature = typeof result.filesSignature === 'string' && result.filesSignature ? result.filesSignature : null;
-              }
-              if ((reuseResources && result.resourceOutOfSync || reuseFiles && result.filesOutOfSync) && epoch === this._queueEpoch && (!isCurrent || isCurrent()) && this._generation === generation && this.worker === worker) {
-                result = await runCompileRequest(reuseResources && !result.resourceOutOfSync, reuseFiles && !result.filesOutOfSync);
+              let tryRes = reuseResources, tryAtt = reuseFiles;
+              for (let attempt = 0; attempt < 3; attempt++) {
+                result = await runCompileRequest(tryRes, tryAtt);
                 if (this._generation === generation && this.worker === worker) {
                   this._syncedResourceSignature = typeof result.resourceSignature === 'string' && result.resourceSignature ? result.resourceSignature : null;
                   this._syncedFilesSignature = typeof result.filesSignature === 'string' && result.filesSignature ? result.filesSignature : null;
                 }
+                const needResRetry = tryRes && Boolean(result.resourceOutOfSync);
+                const needAttRetry = tryAtt && Boolean(result.filesOutOfSync);
+                if ((!needResRetry && !needAttRetry) || attempt >= 2) break;
+                if (epoch !== this._queueEpoch || (isCurrent && !isCurrent()) || this._generation !== generation || this.worker !== worker) break;
+                if (needResRetry) tryRes = false;
+                if (needAttRetry) tryAtt = false;
               }
             } catch (reqError) {
               if (this._generation === generation && this.worker === worker) {
@@ -252,14 +254,21 @@ function cacheStringDigest(key,value) {
   if(stringDigestCache.size>=64)stringDigestCache.delete(stringDigestCache.keys().next().value);
   stringDigestCache.set(key,value);return value;
 }
+/** SHA-256 bytes with O(1) canary-validated WeakMap caching; callers must not mutate cached Uint8Arrays in place. */
 async function digestBytesShared(bytes) {
   const immutable=immutableTeXDigest(bytes);
   if(immutable)return immutable;
   const knownAtt=knownAttachmentDigest(bytes);
   if(knownAtt)return knownAtt;
-  if(bytes instanceof Uint8Array&&byteDigestCache.has(bytes))return byteDigestCache.get(bytes);
+  if(bytes instanceof Uint8Array){
+    const cached=byteDigestCache.get(bytes);
+    if(cached){
+      if(matchesByteCanary(bytes,cached))return cached.digest;
+      byteDigestCache.delete(bytes);
+    }
+  }
   const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),value=>value.toString(16).padStart(2,'0')).join('');
-  if(bytes instanceof Uint8Array){byteDigestCache.set(bytes,hex);registerAttachmentDigest(bytes,hex);}
+  if(bytes instanceof Uint8Array){byteDigestCache.set(bytes,{digest:hex,...captureByteCanary(bytes)});registerAttachmentDigest(bytes,hex);}
   return hex;
 }
 async function digestTextShared(text) {

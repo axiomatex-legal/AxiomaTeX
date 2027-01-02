@@ -33,7 +33,7 @@ function refreshRecoveredAsarIntegrity(directory) {
 }
 
 function verifyAsarIntegrity(directory) {
-  const executable = NtExecutable.from(fs.readFileSync(path.join(directory, 'AxiomaTeX.exe')));
+  const executable = NtExecutable.from(fs.readFileSync(path.join(directory, 'AxiomaTeX.exe')), {ignoreCert: true});
   const entries = NtExecutableResource.from(executable).entries.filter(isIntegrity);
   if (entries.length !== 1) throw Error('Expected exactly one Electron ASAR integrity resource');
   const records = JSON.parse(Buffer.from(entries[0].bin).toString('utf8'));

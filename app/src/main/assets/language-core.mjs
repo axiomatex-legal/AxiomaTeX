@@ -5,6 +5,66 @@ const MATH_ENVIRONMENTS = new Set(('math displaymath equation align alignat xali
 const CODE_ENVIRONMENTS = new Set(('verbatim Verbatim BVerbatim LVerbatim SaveVerbatim lstlisting minted comment filecontents filecontentsdef luacode').split(' '));
 const PROSE_COMMANDS = new Set(('text textbf textit textsl textsc textup textrm textsf textnormal textmd emph underline sout section subsection subsubsection paragraph subparagraph chapter part title subtitle author date caption captionof footnote footnotetext thanks frametitle framesubtitle item alert only uncover visible invisible alt temporal beamerbutton beamergotobutton beamerskipbutton beamerreturnbutton').split(' '));
 const SKIP_THEN_PROSE = new Map([['href',1],['hyperlink',1],['hypertarget',1],['textcolor',1],['colorbox',1],['fcolorbox',2],['parbox',1],['raisebox',1],['rotatebox',1],['resizebox',2],['scalebox',1],['foreignlanguage',1],['texorpdfstring',0],['captionof',1]]);
+const ENV_SETUP_OPTIONAL_ARGS = new Set(('figure table sidewaysfigure sidewaystable tabular tabular* tabularx tabulary longtable supertabular xtabular minipage columns column subfigure subtable wrapfigure wraptable frame block alertblock exampleblock itemize enumerate description multicols tcolorbox mdframed overpic adjustbox onlyenv uncoverenv visibleenv actionenv overprint spacing list').split(' '));
+const ENV_SETUP_MANDATORY_ARGS = new Map([
+  ['tabular',1],['tabular*',2],['tabularx',2],['tabulary',2],['longtable',1],['supertabular',1],['xtabular',1],
+  ['minipage',1],['column',1],['subfigure',1],['subtable',1],['wrapfigure',2],['wraptable',2],
+  ['multicols',1],['thebibliography',1],['adjustbox',1],['adjustwidth',2],['lrbox',1],['savebox',1],
+  ['overpic',1],['otherlanguage',1],['selectlanguage',1],['spacing',1],['list',2],['overlayarea',2],
+]);
+
+function skipSetupSpace(source, start, maxEnd) {
+  let i = start, newlines = 0;
+  while (i < maxEnd) {
+    const ch = source[i];
+    if (ch === ' ' || ch === '\t' || ch === '\r') { i++; continue; }
+    if (ch === '\n') { if (++newlines > 1) return start; i++; continue; }
+    if (ch === '%') {
+      const nl = source.indexOf('\n', i);
+      if (nl < 0 || nl >= maxEnd) return maxEnd;
+      if (++newlines > 1) return start;
+      i = nl + 1;
+      continue;
+    }
+    break;
+  }
+  return i;
+}
+function environmentSetupEnd(source, start, envName, maxEnd = source.length) {
+  const raw = String(envName || '').trim(), base = raw.replace(/\*$/, '');
+  const allowOpt = ENV_SETUP_OPTIONAL_ARGS.has(raw) || ENV_SETUP_OPTIONAL_ARGS.has(base);
+  let mandatory = ENV_SETUP_MANDATORY_ARGS.has(raw) ? ENV_SETUP_MANDATORY_ARGS.get(raw) : (ENV_SETUP_MANDATORY_ARGS.get(base) || 0);
+  let cursor = start;
+  const consumeOverlay = () => {
+    const next = skipSetupSpace(source, cursor, maxEnd);
+    const ov = /^<[^>\r\n]*>/u.exec(source.slice(next, maxEnd));
+    if (ov) { cursor = next + ov[0].length; return true; }
+    return false;
+  };
+  const consumeOptionals = () => {
+    if (!allowOpt) return;
+    while (cursor < maxEnd) {
+      const next = skipSetupSpace(source, cursor, maxEnd);
+      if (next >= maxEnd || source[next] !== '[' || source[next + 1] === '[') break;
+      const end = Math.min(maxEnd, groupEnd(source, next));
+      if (end <= next) break;
+      cursor = end;
+    }
+  };
+  consumeOverlay();
+  consumeOptionals();
+  consumeOverlay();
+  while (mandatory > 0 && cursor < maxEnd) {
+    const next = skipSetupSpace(source, cursor, maxEnd);
+    if (next >= maxEnd || source[next] !== '{') break;
+    const end = Math.min(maxEnd, groupEnd(source, next));
+    if (end <= next) break;
+    cursor = end;
+    mandatory--;
+    if (mandatory > 0) consumeOptionals();
+  }
+  return cursor;
+}
 
 const commandAt = (source, start) => {
   const match = /^\\(?:[A-Za-z@]+\*?|[^\r\n])/u.exec(source.slice(start));
@@ -49,13 +109,14 @@ export function proseWords(value,{maxWords=50000}={}) {
       if(token.type!=='environment')continue;
       const env=token.env.replace(/\*$/,'');
       if(MATH_ENVIRONMENTS.has(env)||CODE_ENVIRONMENTS.has(env)){hide(start,end);continue;}
-      const open=/^\\begin\s*\{[^}]*\}/u.exec(token.source);
+      const open=/^\\begin\s*\{([^}]*)\}/u.exec(token.source);
       if(!open){hide(start,end);continue;}
       const closing=/\\end\s*\{[^}]*\}\s*$/u.exec(token.source);
       const bodyEnd=closing?closing.index:token.source.length;
-      hide(start,start+open[0].length);
+      const setupEnd=environmentSetupEnd(source,start+open[0].length,open[1],start+bodyEnd);
+      hide(start,setupEnd);
       if(closing)hide(start+closing.index,end);
-      visit(token.source.slice(open[0].length,bodyEnd),start+open[0].length,depth+1);
+      visit(source.slice(setupEnd,start+bodyEnd),setupEnd,depth+1);
     }
   }
   visit(doc.isFullDocument?doc.body:source,doc.isFullDocument?doc.offset:0);
@@ -118,10 +179,17 @@ export function proseWords(value,{maxWords=50000}={}) {
     let skip=SKIP_THEN_PROSE.get(command.name);
     if(skip===undefined)skip=PROSE_COMMANDS.has(command.name)?0:Infinity;
     if(command.name==='begin'||command.name==='end')skip=1;
+    let beginEnv='';
     while(skip>0) {
       while(/\s/u.test(source[cursor]||'\0'))cursor++;
       if(source[cursor]!=='{')break;
-      const end=groupEnd(source,cursor);hide(cursor,end);cursor=end;skip--;
+      const end=groupEnd(source,cursor);
+      if(command.name==='begin'&&!beginEnv)beginEnv=source.slice(cursor+1,end-1).trim();
+      hide(cursor,end);cursor=end;skip--;
+    }
+    if(command.name==='begin'&&beginEnv) {
+      const setupEnd=environmentSetupEnd(source,cursor,beginEnv,source.length);
+      if(setupEnd>cursor){hide(cursor,setupEnd);cursor=setupEnd;}
     }
   }
   const words=[];

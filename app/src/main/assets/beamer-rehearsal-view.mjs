@@ -63,7 +63,7 @@ function historyDialog(parent,session,controller,closed){
 /** Owns only rehearsal controls and the one-page look-ahead. The existing
  * preview continues to own its current PDF, text selection and navigation. */
 export function createBeamerRehearsalView({section,body,toolbar,session,store,controller,getDocument,openResult,restoreLatest,onError=()=>{}}){
- const id=crypto.randomUUID(),abort=new AbortController(),vaultToken=store.info.token;let visible=false,preparing=false,destroyed=false,operation=0,interval=null,nextGeneration=0,nextTask=null,nextKey='',dialogClose=null,notesSnapshot=null,notesFrame=null;
+ const id=crypto.randomUUID(),abort=new AbortController(),vaultToken=store.info.token;let visible=false,paneVisible=true,preparing=false,destroyed=false,operation=0,interval=null,nextGeneration=0,nextTask=null,nextKey='',dialogClose=null,notesSnapshot=null,notesFrame=null,lastRenderedSnapshot=null;
  const toggle=button('Rehearse','Open presentation rehearsal tools',()=>setVisible(!visible));toggle.setAttribute('aria-pressed','false');toolbar.append(toggle);
  const controls=element('section','beamer-rehearsal-controls');controls.hidden=true;controls.setAttribute('aria-label','Presentation rehearsal controls');
  const actions=element('div','beamer-rehearsal-actions'),start=button('Start','Start a new presentation rehearsal',startRun),pause=button('Pause','Pause rehearsal timing',()=>safe(()=>controller.pause())),resume=button('Resume','Resume rehearsal timing',()=>safe(()=>controller.resume())),finish=button('Finish','Finish and save this rehearsal',()=>safe(()=>controller.finish()));
@@ -78,14 +78,24 @@ export function createBeamerRehearsalView({section,body,toolbar,session,store,co
  const notesBox=element('section','beamer-rehearsal-notes'),notesHeading=element('h3','','Speaker notes'),notes=element('pre'),pageLabel=element('p','beamer-rehearsal-page-label');notesBox.append(notesHeading,pageLabel,notes);aside.append(nextBox,notesBox);body.append(aside);
  const current=()=>!destroyed&&visible&&store.info.token===vaultToken&&controller.owner===id;
  function safe(action){try{return action();}catch(error){onError(error.message);state.textContent=error.message;return false;}}
+ function syncClockInterval(){
+  const shouldRun=!destroyed&&visible&&paneVisible&&controller.timer.phase==='running';
+  if(shouldRun&&!interval)interval=setInterval(clocks,250);
+  else if(!shouldRun&&interval){clearInterval(interval);interval=null;}
+ }
+ function clearNextStage(){
+  for(const canvas of nextStage.querySelectorAll?.('canvas')||[]){canvas.width=0;canvas.height=0;}
+  nextStage.replaceChildren();
+ }
  function stopNext(){nextGeneration++;nextTask?.cancel();nextTask=null;nextKey='';}
  async function renderNext(){
   if(!current())return;const document=getDocument(),snapshot=controller.snapshot,pdf=document.pdf,page=document.page+1,signature=document.signature,width=Math.round(nextStage.clientWidth);
-  if(nextKey&&pdf===nextKey.pdf&&page===nextKey.page&&width===nextKey.width&&signature===nextKey.signature)return;
-  stopNext();nextKey={pdf,page,width,signature};const generation=nextGeneration;const valid=()=>current()&&generation===nextGeneration&&getDocument().pdf===pdf&&getDocument().signature===signature;
-  nextStage.replaceChildren();nextLabel.textContent='';if(!pdf||!snapshot){nextStage.textContent='Start rehearsal to preview the next page.';return;}if(page>pdf.numPages){nextStage.textContent='End of presentation';return;}
+  if(nextKey&&pdf===nextKey.pdf&&snapshot===nextKey.snapshot&&page===nextKey.page&&width===nextKey.width&&signature===nextKey.signature)return;
+  stopNext();const generation=nextGeneration;const valid=()=>current()&&generation===nextGeneration&&getDocument().pdf===pdf&&getDocument().signature===signature;
+  clearNextStage();nextLabel.textContent='';if(!pdf||!snapshot){nextStage.textContent='Start rehearsal to preview the next page.';return;}if(page>pdf.numPages){nextKey={pdf,snapshot,page,width,signature};nextStage.textContent='End of presentation';return;}
+  nextKey={pdf,snapshot,page,width,signature};
   nextLabel.textContent=rehearsalPageLabel(snapshot,page);nextStage.textContent='Preparing next page…';
-  let pdfPage=null;try{pdfPage=await pdf.getPage(page);if(!valid())return;const natural=pdfPage.getViewport({scale:1}),scale=Math.min(1.5,Math.max(100,nextStage.clientWidth)/natural.width,210/natural.height),viewport=pdfPage.getViewport({scale}),ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1500000/(viewport.width*viewport.height))),bitmap=pdfPage.getViewport({scale:scale*ratio}),canvas=element('canvas');canvas.width=Math.ceil(bitmap.width);canvas.height=Math.ceil(bitmap.height);canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Next: '+rehearsalPageLabel(snapshot,page));const task=pdfPage.render({canvasContext:canvas.getContext('2d'),viewport:bitmap});nextTask=task;await task.promise;if(nextTask===task)nextTask=null;if(valid())nextStage.replaceChildren(canvas);}catch(error){if(valid()&&!['RenderingCancelledException','AbortException'].includes(error?.name)){nextStage.textContent='Next-page preview unavailable. You can still navigate the current slides.';nextLabel.textContent=error.message;}}finally{try{pdfPage?.cleanup();}catch{}}
+  let pdfPage=null,canvas=null;try{pdfPage=await pdf.getPage(page);if(!valid())return;const natural=pdfPage.getViewport({scale:1}),scale=Math.min(1.5,Math.max(100,nextStage.clientWidth)/natural.width,210/natural.height),viewport=pdfPage.getViewport({scale}),ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1500000/(viewport.width*viewport.height))),bitmap=pdfPage.getViewport({scale:scale*ratio});canvas=element('canvas');canvas.width=Math.ceil(bitmap.width);canvas.height=Math.ceil(bitmap.height);canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Next: '+rehearsalPageLabel(snapshot,page));const task=pdfPage.render({canvasContext:canvas.getContext('2d'),viewport:bitmap});nextTask=task;await task.promise;if(nextTask===task)nextTask=null;if(valid()){clearNextStage();nextStage.replaceChildren(canvas);canvas=null;}}catch(error){if(valid()&&!['RenderingCancelledException','AbortException'].includes(error?.name)){clearNextStage();nextStage.textContent='Next-page preview unavailable. You can still navigate the current slides.';nextLabel.textContent=error.message;}}finally{if(canvas){canvas.width=0;canvas.height=0;}try{pdfPage?.cleanup();}catch{}}
  }
  function clocks(){
   if(!current())return;const view=controller.timer.view(),snapshot=controller.snapshot,setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -97,46 +107,48 @@ export function createBeamerRehearsalView({section,body,toolbar,session,store,co
   // can scroll and select their cues while the small clock displays refresh.
   if(notesSnapshot!==snapshot||notesFrame!==view.frame||!notes.textContent){notesSnapshot=snapshot;notesFrame=view.frame;notes.textContent=!snapshot?'Start rehearsal to capture the current PDF and its speaker notes.':view.frame?(view.frame.notesEditable?(view.frame.notes||'No speaker notes for this slide.'):'This slide uses multiple or overlay-specific notes. Read them in Source; the captured slide is unchanged.'):'This is a generated PDF page with no editable slide notes.';}
  }
- function update(){
+ function update({refreshNext=true}={}){
   if(destroyed)return;const view=controller.timer.view(),has=!!controller.snapshot;toggle.setAttribute('aria-pressed',String(visible));toggle.textContent=visible?'Close rehearsal':'Rehearse';toggle.setAttribute('aria-label',visible?'Close presentation rehearsal tools':'Open presentation rehearsal tools');section.classList.toggle('rehearsing',visible);controls.hidden=!visible;aside.hidden=!visible;
   start.disabled=preparing||view.phase==='running';start.textContent=preparing?'Preparing…':has?'New rehearsal':'Start';pause.hidden=view.phase!=='running';resume.hidden=view.phase!=='paused';resume.disabled=view.stale&&!view.acceptedCaptured;finish.disabled=!has||['finished','interrupted'].includes(view.phase)||preparing;targets.disabled=preparing;history.disabled=preparing;fromCurrent.disabled=preparing||view.phase==='running';
   const issueCount=controller.snapshot?.targets.issues.length||0;state.textContent=preparing?'Preparing a consistent PDF and speaker notes…':has?(view.phase==='running'?'Rehearsing · P pauses. Arrow keys change PDF pages.':view.phase==='finished'?'Rehearsal finished. Review History for slide and section timings.':view.phase==='interrupted'?'This rehearsal was interrupted. Its saved timings are in History.':'Paused · '+(view.reason||'Resume when you are ready.'))+(issueCount?' '+issueCount+' timing target'+(issueCount===1?' needs':'s need')+' review; open Timing targets.':''):'Compile once, then rehearse with a timer, next-page preview, and your speaker notes. Slides advance only when you navigate.';
   stale.hidden=!visible||!view.stale;keep.hidden=view.acceptedCaptured||view.phase!=='paused';restart.disabled=preparing;staleText.textContent=view.acceptedCaptured?'Using the captured revision. Your updated slides are kept for the next rehearsal.':'The presentation changed. Timing paused; the PDF and notes below still belong to the captured revision.';
   unsaved.hidden=!controller.unsaved;saveMessage.textContent=controller.error||'Rehearsal timing changes are waiting to be saved.';retry.disabled=preparing;
-  clocks();if(visible)renderNext();
+  syncClockInterval();
+  clocks();
+  if(visible&&(refreshNext||controller.snapshot!==lastRenderedSnapshot)){lastRenderedSnapshot=controller.snapshot;renderNext();}
  }
  async function setVisible(value){
   if(destroyed||value===visible)return;
-  if(value){if(!safe(()=>controller.claim(id)))return;visible=true;update();interval=setInterval(clocks,250);if(controller.snapshot){preparing=true;update();try{await openResult(controller.snapshot.result,controller.timer.page);if(current())controller.pageDisplayed(id,getDocument().page,getDocument().signature);}catch(error){if(!destroyed)onError(error.message);}finally{preparing=false;update();}}else renderNext();}
-  else{if(preparing){operation++;preparing=false;}if(!safe(()=>controller.release(id)))return;visible=false;clearInterval(interval);interval=null;stopNext();dialogClose?.();dialogClose=null;nextStage.replaceChildren();update();await restoreLatest();}
+  if(value){if(!safe(()=>controller.claim(id)))return;visible=true;update();if(controller.snapshot){preparing=true;update();try{await openResult(controller.snapshot.result,controller.timer.page);if(current())controller.pageDisplayed(id,getDocument().page,getDocument().signature);}catch(error){if(!destroyed)onError(error.message);}finally{preparing=false;update();}}else renderNext();}
+  else{if(preparing){operation++;preparing=false;}if(!safe(()=>controller.release(id)))return;visible=false;lastRenderedSnapshot=null;syncClockInterval();stopNext();dialogClose?.();dialogClose=null;clearNextStage();update();await restoreLatest();}
  }
  async function startRun(){
   if(!current()||preparing)return;const revision=++operation;
   if(controller.timer.snapshot&&!['finished','interrupted'].includes(controller.timer.phase)&&!safe(()=>controller.finish({interrupted:true,reason:'A new rehearsal was started.'})))return;
   preparing=true;update();const valid=()=>current()&&operation===revision;
-  try{const result=await ensureRehearsalCompilation(session,{isCurrent:valid,signal:abort.signal});if(!valid())return;const page=fromCurrent.checked?getDocument().page:1;await openResult(result,page);if(!valid())return;const document=getDocument(),snapshot=await controller.capture(result,document.pdf?.numPages);if(!valid())return;if(document.signature!==snapshot.signature||!document.ready)throw Error('Wait for the slide preview to finish rendering, then start again.');controller.start(id,snapshot,document.page);nextKey='';}
+  try{const result=await ensureRehearsalCompilation(session,{isCurrent:valid,signal:abort.signal});if(!valid())return;const page=fromCurrent.checked?getDocument().page:1;await openResult(result,page);if(!valid())return;const document=getDocument(),snapshot=await controller.capture(result,document.pdf?.numPages);if(!valid())return;if(document.signature!==snapshot.signature||!document.ready)throw Error('Wait for the slide preview to finish rendering, then start again.');controller.start(id,snapshot,document.page);lastRenderedSnapshot=null;nextKey='';}
   catch(error){if(valid()){state.textContent=error.message;onError(error.message);}}
   finally{if(valid()){preparing=false;update();}}
  }
  section.addEventListener('keydown',event=>{if(!visible||section.classList.contains('presenting')||event.target.closest('input,textarea,select,button,summary,a,[contenteditable="true"]')||dialogClose)return;if(event.key.toLowerCase()==='p'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&controller.snapshot){event.preventDefault();event.stopPropagation();safe(()=>controller.timer.phase==='running'?controller.pause():controller.resume());}},{signal:abort.signal});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&current()&&controller.timer.phase==='running')safe(()=>controller.pause('Application hidden.'));},{signal:abort.signal});
- const resize=new ResizeObserver(()=>{if(current()){nextKey='';renderNext();}});resize.observe(nextStage);const unsubscribe=controller.subscribe(update);
+ const resize=new ResizeObserver(()=>{if(current()){nextKey='';renderNext();}});resize.observe(nextStage);const unsubscribe=controller.subscribe(()=>update());
  return {toggle:()=>setVisible(!visible),isOpen:()=>visible,isPreparing:()=>preparing,isPinned:()=>visible&&!!controller.snapshot,getSnapshot:()=>visible?controller.snapshot:null,
   pageDisplayed(page,signature){if(current()){controller.pageDisplayed(id,page,signature);clocks();renderNext();}},
-  handleSourceEvent(){if(current())update();},
+  handleSourceEvent(){if(current())update({refreshNext:false});},
   setPaneVisible(paneVis){
    if(destroyed)return;
-   if(!paneVis){
+   paneVisible=!!paneVis;
+   if(!paneVisible){
     if(current()&&controller.timer.phase==='running')safe(()=>controller.pause('Rehearsal pane hidden.'));
-    dialogClose?.();dialogClose=null;clearInterval(interval);interval=null;stopNext();
+    dialogClose?.();dialogClose=null;syncClockInterval();stopNext();
     return;
    }
-   if(visible&&!interval)interval=setInterval(clocks,250);
    if(visible)update();
   },
   onPresenting(presenting){if(presenting&&current()&&controller.timer.phase==='running')safe(()=>controller.pause('Presentation mode opened.'));},
   flush({save=true}={}){return controller.owner===id?controller.flush({save}):true;},
   getController:()=>controller,
-  destroy({save=true}={}){if(destroyed)return;operation++;if(controller.owner===id){if(save){if(controller.timer.phase==='running')controller.pause('Rehearsal preview closed.');if(!controller.release(id,{force:true}))onError(controller.error||'Rehearsal timings remain unsaved in this vault. Retry its save or export a backup.');}else controller.release(id,{force:true,save:false});}destroyed=true;visible=false;abort.abort();clearInterval(interval);stopNext();resize.disconnect();unsubscribe();dialogClose?.();dialogClose=null;controls.remove();aside.remove();toggle.remove();}
+  destroy({save=true}={}){if(destroyed)return;operation++;if(controller.owner===id){if(save){if(controller.timer.phase==='running')controller.pause('Rehearsal preview closed.');if(!controller.release(id,{force:true}))onError(controller.error||'Rehearsal timings remain unsaved in this vault. Retry its save or export a backup.');}else controller.release(id,{force:true,save:false});}destroyed=true;visible=false;lastRenderedSnapshot=null;abort.abort();syncClockInterval();stopNext();clearNextStage();resize.disconnect();unsubscribe();dialogClose?.();dialogClose=null;controls.remove();aside.remove();toggle.remove();}
  };
 }

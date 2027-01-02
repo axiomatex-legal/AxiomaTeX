@@ -1,6 +1,7 @@
 'use strict';
-const fs=require('node:fs/promises'),path=require('node:path');
+const fs=require('node:fs/promises'),path=require('node:path'),net=require('node:net');
 const {randomBytes}=require('node:crypto');
+const {publicAddress}=require('./fonts.cjs');
 const {LIMITS,NAME,sha512,runtimePath,xzDecode,parseTlpdb,extractRuntimeTar}=require('./tex-archive.cjs');
 // Keep the historic repository generation compatible with the frozen kernel.
 const REPOSITORIES=Object.freeze([
@@ -33,6 +34,17 @@ function normalizeNames(names) {
   return [...new Set(names.map(name=>{if(typeof name!=='string'||!NAME.test(name)||name.endsWith('.sty'))throw new Error('Enter package names only, such as amsmath, graphicx or hyperref.');return name;}))];
 }
 function errorMessage(error){return error?.name==='AbortError'||error?.name==='TimeoutError'?'The package server timed out. Try again when the internet connection is available.':String(error?.message||error);}
+function validatePackageUrl(value,base){
+  let parsed;
+  try{parsed=base?new URL(value,base):new URL(String(value));}
+  catch{throw new Error('The package server returned an invalid redirect.');}
+  if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw new Error('The package server redirected to an insecure connection.');
+  const host=parsed.hostname.replace(/^\[|\]$/g,'').toLowerCase();
+  if(!host||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||(!net.isIP(host)&&!host.includes('.'))||(net.isIP(host)&&!publicAddress(host))){
+    throw new Error('The package server redirected to a private or invalid host.');
+  }
+  return parsed;
+}
 function literalPackageDependencies(resources,entryNames,compiler='pdflatex') {
   const result=new Set(),styles=new Map(),seen=new Set();
   for(const resource of resources)if(/\.(?:sty|cls)$/.test(resource.path))styles.set(path.posix.basename(resource.path),resource);
@@ -102,17 +114,29 @@ class TexPackageManager {
   async _read(relative,maxBytes){const filename=await this._safePath(relative,{create:false}),stat=await fs.stat(filename);if(stat.size>maxBytes)throw new Error('A package cache file exceeds its size limit.');return fs.readFile(filename);}
   async _fetch(url,maxBytes,{signal}={}) {
     const timeout=AbortSignal.timeout(this.timeoutMs),requestSignal=signal?AbortSignal.any([timeout,signal]):timeout;
-    const response=await this.fetchImpl(url,{signal:requestSignal,redirect:'follow'});let reader;
+    let currentUrl=validatePackageUrl(url).href,response=null,reader;
     try{
-      requestSignal.throwIfAborted();
+      for(let redirects=0;;redirects++){
+        response=await this.fetchImpl(currentUrl,{signal:requestSignal,redirect:'manual'});
+        requestSignal.throwIfAborted();
+        if([301,302,303,307,308].includes(response.status)){
+          await response.body?.cancel?.().catch(()=>{});
+          if(redirects>=5)throw new Error('The package server redirected too many times.');
+          const location=response.headers?.get?.('location')||response.headers?.get?.('Location');
+          if(!location)throw new Error('The package server returned an invalid redirect.');
+          currentUrl=validatePackageUrl(location,currentUrl).href;
+          continue;
+        }
+        break;
+      }
       if(!response.ok)throw new Error('The package server returned HTTP '+response.status+'.');
-      if(response.url&&!response.url.startsWith('https://'))throw new Error('The package server redirected to an insecure connection.');
-      const declared=Number(response.headers?.get('content-length'));if(Number.isFinite(declared)&&declared>maxBytes)throw new Error('The package download exceeds its size limit.');
+      if(response.url)validatePackageUrl(response.url);
+      const declared=Number(response.headers?.get?.('content-length'));if(Number.isFinite(declared)&&declared>maxBytes)throw new Error('The package download exceeds its size limit.');
       reader=response.body?.getReader();if(!reader)throw new Error('The package server returned an empty response.');
       let total=0;const chunks=[];
       for(;;){const {done,value}=await reader.read();requestSignal.throwIfAborted();if(done)break;total+=value.byteLength;if(total>maxBytes)throw new Error('The package download exceeds its size limit.');chunks.push(Buffer.from(value));}
       return Buffer.concat(chunks,total);
-    }catch(error){if(reader)await reader.cancel().catch(()=>{});else await response.body?.cancel().catch(()=>{});throw error;}
+    }catch(error){if(reader)await reader.cancel().catch(()=>{});else await response?.body?.cancel?.().catch(()=>{});throw error;}
     finally{reader?.releaseLock();}
   }
   // A stalled historic mirror must not hold the next one behind a 45-second
@@ -212,12 +236,13 @@ class TexPackageManager {
   async status(names=[],options={}) {
     try {
       const compiler=normalizeCompilerId(options?.compiler);
-      names=normalizeNames(names);const builtins=await this._builtIn(compiler);let catalog;try{catalog=await this._catalogue({network:false});}catch{}
+      names=normalizeNames(names);const builtins=await this._builtIn(compiler);let catalog;if(compiler==='pdflatex'){try{catalog=await this._catalogue({network:false});}catch{}}
       const requested=[];
       for(const name of names){
         const unsupported=unsupportedReasonFor(name,compiler);
         if(unsupported){requested.push({name,status:'unsupported',message:unsupported});continue;}
         if(builtins.has(name+'.sty')||builtins.has(name+'.cls')||builtins.has(name+'.bst')){requested.push({name,status:'bundled'});continue;}
+        if(compiler!=='pdflatex'){requested.push({name,status:'missing'});continue;}
         const owner=catalog&&this._owner(catalog,name);if(!owner){requested.push({name,status:'missing'});continue;}
         try{const work=this._packageWork(catalog,owner,name,builtins,compiler);let complete=true;for(let i=0;i<work.items.length;i++){const item=work.items[i],entries=await this._installed(item);if(!entries){complete=false;break;}this._appendLiteralDependencies(catalog,item,entries,builtins,work,compiler);}requested.push({name,status:complete?'installed':'missing',package:owner});}
         catch(error){requested.push({name,status:'unsupported',message:errorMessage(error)});}
@@ -230,11 +255,19 @@ class TexPackageManager {
     const requested=[],downloaded=[],resources=new Map(),errors=[];
     try {
       const compiler=normalizeCompilerId(options?.compiler);
-      names=normalizeNames(names);await this._folder();const builtins=await this._builtIn(compiler);let catalog,catalogError,total=0;const installedThisCall=new Map();
+      names=normalizeNames(names);if(compiler==='pdflatex')await this._folder();const builtins=await this._builtIn(compiler);let catalog,catalogError,total=0;const installedThisCall=new Map();
       for(const name of names){
         const unsupported=unsupportedReasonFor(name,compiler);
         if(unsupported){requested.push({name,status:'unsupported',message:unsupported});errors.push(unsupported);continue;}
         if(builtins.has(name+'.sty')||builtins.has(name+'.cls')||builtins.has(name+'.bst')){requested.push({name,status:'bundled'});continue;}
+        if(compiler!=='pdflatex'){
+          const message=compiler==='texyon'
+            ?`Package ${name} is not included in TeXyoN’s offline pack. Add ${name}.sty in Project files or switch this note’s compiler to PDFLaTeX, XeLaTeX, or LuaLaTeX.`
+            :`Package ${name} is not included in the TeX Live 2026 pack. Add ${name}.sty in Project files or switch this note’s compiler to PDFLaTeX.`;
+          requested.push({name,status:'missing',message});
+          errors.push(message);
+          continue;
+        }
         try {
           if(catalogError)throw catalogError;if(!catalog)try{catalog=await this._catalogue();}catch(error){catalogError=error;throw error;}
           const owner=this._owner(catalog,name);if(!owner)throw new Error('No LaTeX package named '+name+' was found in TeX Live 2023. Check the name.');

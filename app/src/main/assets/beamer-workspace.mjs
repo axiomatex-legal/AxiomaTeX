@@ -45,12 +45,23 @@ function uniqueBeamerTitle(notes,raw,fallback='Imported presentation'){
   return title;
 }
 
-export function newBeamerNote(store,rawTitle='Untitled presentation') {
+export function newBeamerNote(store,rawTitle='Untitled presentation',{onError}={}) {
+  if((store.current?.notes?.length||0)>=MAX_NOTES){
+    onError?.('This vault has 10,000 notes. Use another vault to create a new presentation.');
+    return null;
+  }
   const title=uniqueBeamerTitle(store.current?.notes,rawTitle,'Untitled presentation');
-  const appearance=normalizeAppearance(store.current.settings.appearance,store.current.settings.fontSize);
+  const appearance=normalizeAppearance(store.current.settings?.appearance,store.current.settings?.fontSize);
   const deck=createBeamerDeck({title,settings:{followAppearance:true,fontFamily:appearance.pdf.fontFamily==='lmodern'?'lm-sans':appearance.pdf.fontFamily,paperColor:appearance.pdf.paperColor,textColorMode:appearance.pdf.textColorMode,textColor:appearance.pdf.textColor,accentColor:appearance.colors.accent}});
   const note={id:uid(),title,...deck,preamble:'',updatedAt:now()};
-  store.current.notes.push(note);store.save('beamer-create');return note;
+  store.current.notes.push(note);
+  if(store.save('beamer-create')===false){
+    store.current.notes=store.current.notes.filter(item=>item.id!==note.id);
+    store.notify?.('beamer-create-rollback');
+    onError?.(store.error||'The presentation could not be saved. Your existing notes are unchanged.');
+    return null;
+  }
+  return note;
 }
 
 /** One compile session serves every editor/preview for the same presentation. */
@@ -68,9 +79,9 @@ export function createBeamerWorkspace({store,createNotePane,template,onError=()=
     },
     createPreview({root,noteId,zoom=1}) {
       const lease=acquire(noteId),session=lease.session;
-      const identityUI=createDocumentIdentityUI({root,getContext:()=>({vaultId:store.info.token,noteId,title:session.note.title,isBeamer:true,documentIdentity:resolveDocumentIdentity(session.note),source:session.note.source,paperColor:session.parsed.settings.paperColor}),onError,
-        apply:(identity,context)=>{if(context.vaultId!==store.info.token||context.noteId!==noteId||context.source!==session.note.source){onError('The presentation changed. Reopen Watermark before applying.');return false;}const note=session.note,old=note.documentIdentity,updated=note.updatedAt;note.documentIdentity=normalizeDocumentIdentity(identity);if(JSON.stringify(store.current).length>MAX_VAULT){note.documentIdentity=old;onError('The vault is full. Move some notes before adding more settings.');return false;}note.updatedAt=now();if(!store.save('beamer-identity')){note.documentIdentity=old;note.updatedAt=updated;store.notify('beamer-identity-rollback');onError(store.error||'Could not save the presentation watermark.');return false;}return true;}});
-      const preview=createBeamerPreview({root,session,store,zoom,onError,onOpenSource:location=>openDeckSource(session,root,onError,location),createSettings:()=>createSlideSettings(session,store,onError,()=>identityUI.open())});
+      const identityUI=createDocumentIdentityUI({root,getContext:()=>{const note=session.note;if(!note)return null;return {vaultId:store.info.token,noteId,title:note.title,isBeamer:true,documentIdentity:resolveDocumentIdentity(note),source:note.source,paperColor:session.parsed.settings.paperColor};},onError,
+        apply:(identity,context)=>{const note=session.note;if(!note||context.vaultId!==store.info.token||context.noteId!==noteId||context.source!==note.source)throw Error('The presentation changed. Reopen Watermark before applying.');const old=note.documentIdentity,updated=note.updatedAt;note.documentIdentity=normalizeDocumentIdentity(identity);if(JSON.stringify(store.current).length>MAX_VAULT){note.documentIdentity=old;throw Error('The vault is full. Move some notes before adding more settings.');}note.updatedAt=now();if(!store.save('beamer-identity')){note.documentIdentity=old;note.updatedAt=updated;store.notify('beamer-identity-rollback');throw Error(store.error||'Could not save the presentation watermark.');}return true;}});
+      const preview=createBeamerPreview({root,session,store,zoom,onError,onOpenSource:location=>openDeckSource(session,root,onError,location),createSettings:()=>createSlideSettings(session,store,onError,()=>{if(!session.note){onError('This presentation is no longer in this vault.');return;}identityUI.open();})});
       return {...preview,getNoteId:()=>noteId,setVisible(value){preview.setVisible(value);lease.setVisible(value);},flush:({save=true}={})=>preview.flush({save:false})&&(!save||store.save('beamer-preview')),destroy(options){root.querySelectorAll('.modal-backdrop').forEach(modal=>modal._axiomClose?.());preview.destroy(options);identityUI.dispose();lease.release(options);}};
     },
     destroy(options){for(const session of sessions.values())session.destroy(options);sessions.clear();},
@@ -190,7 +201,7 @@ export class DeckSession {
       note.frameCallouts=retained;
       if(save&&!this.store.save(origin)){if(retainOnFailure){this.emit({type:'source',origin});this.schedule();return false;}Object.assign(note,previous);this.refresh();this.store.notify('beamer-rollback');throw new Error(this.store.error||'The presentation could not be saved.');}
       if(!save)this.store.notify(origin);
-      this.emit({type:'source',origin});this.schedule();return true;
+      this.emit({type:'source',origin,...(!save?{staged:true}:{})});this.schedule();return true;
     }catch(error){this.onError(error.message);return false;}
   }
   hasVisibleView(){return !this.views.size||[...this.views.values()].some(Boolean);}
@@ -294,14 +305,15 @@ export class DeckSession {
       });
       if(!isCurrent())return null;
       if(result.status!==0||!result.pdf){this.errorFrameId=result.errorFrameId||null;this.errorLocation=result.errorLocation?{...result.errorLocation,signature}:null;throw new Error(result.log||'The Beamer document did not compile.');}
-      const hasNavContext=Boolean(result._navContext);
-      this.result={...result,source,signature,navigation:null,navigationError:hasNavContext?'Source positions are being verified.':'',pendingNavigation:hasNavContext};
+      const hasVerifiedNav=Boolean(result.navigation||result.navigationError);
+      const needsBgNav=!hasVerifiedNav&&Boolean(result._navContext);
+      this.result={...result,source,signature,navigation:hasVerifiedNav?(result.navigation||null):null,navigationError:hasVerifiedNav?(result.navigationError||''):(needsBgNav?'Source positions are being verified.':''),pendingNavigation:needsBgNav};
       this.warning=formatWarning(result.log);
-      this.status=hasNavContext?'Slides ready · verifying navigation…':(this.warning?'Slides ready · check warnings':'Slides are up to date');
+      this.status=needsBgNav?'Slides ready · verifying navigation…':(this.warning?'Slides ready · check warnings':'Slides are up to date');
       this.error='';this.errorFrameId=null;this.errorLocation=null;
       const page=result.pageFrames?.indexOf(this.selectedId);if(page>=0)this.page=page+1;
-      this.emit({type:'compiled',early:hasNavContext});
-      if(hasNavContext){
+      this.emit({type:'compiled',early:needsBgNav});
+      if(needsBgNav){
         navTarget={plainResult:result,source,signature,generation,token};
         this._navTarget=navTarget;
       }else{
@@ -415,30 +427,49 @@ function createFrameEditor({root,paneId,session,store,createNotePane,template,zo
   title.addEventListener('input',()=>{titleDirty=true;title.removeAttribute('aria-invalid');});
   title.addEventListener('change',()=>{if(editor.flush())commitTitle();});
   title.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(editor.flush())commitTitle();}});
-  function commitTitle(){if(!titleDirty)return true;const ok=session.mutate((source,metadata)=>setBeamerFrameTitle(source,metadata,titleFrameId,title.value,{latex:true}),{flush:false});if(ok){titleDirty=false;title.removeAttribute('aria-invalid');}else title.setAttribute('aria-invalid','true');return ok;}
+  function commitTitle({save=true}={}){if(!titleDirty)return true;const ok=session.mutate((source,metadata)=>setBeamerFrameTitle(source,metadata,titleFrameId,title.value,{latex:true}),{flush:false,save});if(ok){titleDirty=false;title.removeAttribute('aria-invalid');}else title.setAttribute('aria-invalid','true');return ok;}
   const actions=document.createElement('details');actions.className='beamer-frame-actions';const summary=document.createElement('summary');summary.textContent='Slide ▾';actions.append(summary);
-  const menu=document.createElement('div');menu.append(button('Duplicate slide','Duplicate this slide after the original',()=>{actions.open=false;session.mutate((source,metadata)=>duplicateBeamerFrame(source,metadata,session.selectedId));}),button('Delete slide','Delete the current slide; undo is available',()=>{actions.open=false;if(!session.flushEditors())return;const before={source:session.note.source,beamer:structuredClone(session.note.beamer),frameCallouts:structuredClone(session.note.frameCallouts||{}),selectedFrameId:session.selectedId};if(session.mutate((source,metadata)=>deleteBeamerFrame(source,metadata,session.selectedId))){undoState={before,after:session.note.source};undo.hidden=false;}}),button('Export .tex','Download the complete Beamer source',()=>{actions.open=false;exportDeckSource(session,store,onError);}));actions.append(menu);heading.append(title,actions);
+  const menuEvents=new AbortController();
+  const menu=document.createElement('div');menu.append(button('Duplicate slide','Duplicate this slide after the original',()=>{actions.open=false;session.mutate((source,metadata)=>duplicateBeamerFrame(source,metadata,session.selectedId));}),button('Delete slide','Delete the current slide; undo is available',()=>{actions.open=false;if(!session.note||!session.flushEditors())return;const before={source:session.note.source,beamer:structuredClone(session.note.beamer),frameCallouts:structuredClone(session.note.frameCallouts||{}),selectedFrameId:session.selectedId};if(session.mutate((source,metadata)=>deleteBeamerFrame(source,metadata,session.selectedId))){undoState={before,after:session.note?.source||''};undo.hidden=false;}}),button('Export .tex','Download the complete Beamer source',()=>{actions.open=false;exportDeckSource(session,store,onError);}));actions.append(menu);
+  actions.addEventListener('toggle',()=>{
+    if(!actions.open){actions.classList.remove('opens-up');return;}
+    for(const other of document.querySelectorAll('.pane-options[open],.beamer-frame-actions[open]'))if(other!==actions)other.open=false;
+    actions.classList.remove('opens-up');
+    const rect=menu.getBoundingClientRect();
+    if(rect.bottom>window.innerHeight-12)actions.classList.add('opens-up');
+  },{signal:menuEvents.signal});
+  actions.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&actions.open){event.preventDefault();event.stopPropagation();actions.open=false;summary.focus();}
+  },{signal:menuEvents.signal});
+  document.addEventListener('pointerdown',event=>{
+    if(actions.open&&!actions.contains(event.target))actions.open=false;
+  },{signal:menuEvents.signal});
+  heading.append(title,actions);
   const undo=document.createElement('div');undo.className='beamer-frame-undo';undo.hidden=true;let undoState=null;
   const fontSizeButton=button('Font size for this slide…','Change the font size of this slide only',()=>{actions.open=false;openFrameFontSize(session,section);});menu.prepend(fontSizeButton,button('Speaker notes…','Edit speaker notes for this slide',()=>{actions.open=false;openSpeakerNotes(session,section);}));
-  undo.append(document.createTextNode('Slide deleted. '),button('Undo','Restore deleted slide if the presentation is unchanged',()=>{if(!undoState)return;if(session.note.source!==undoState.after){onError('The presentation has changed. Use your vault backup to recover an older slide.');return;}if(session.mutate(()=>({...undoState.before,frameCallouts:restoreDeletedFrameCallouts(session.note.frameCallouts,undoState.before.frameCallouts,undoState.before.selectedFrameId)}))){undo.hidden=true;undoState=null;}}),button('×','Dismiss slide deletion undo',()=>{undo.hidden=true;undoState=null;}));
+  undo.append(document.createTextNode('Slide deleted. '),button('Undo','Restore deleted slide if the presentation is unchanged',()=>{if(!undoState||!session.note)return;if(session.note.source!==undoState.after){onError('The presentation has changed. Use your vault backup to recover an older slide.');return;}if(session.mutate(()=>({...undoState.before,frameCallouts:restoreDeletedFrameCallouts(session.note.frameCallouts,undoState.before.frameCallouts,undoState.before.selectedFrameId)}))){undo.hidden=true;undoState=null;}}),button('×','Dismiss slide deletion undo',()=>{undo.hidden=true;undoState=null;}));
   const newPresentationButton=button('+','New presentation',()=>section.dispatchEvent(new CustomEvent('axiom-new-presentation',{bubbles:true})));newPresentationButton.className='beamer-title-button beamer-new-presentation-button';newPresentationButton.dataset.id='new-presentation';
   heading.insertBefore(newPresentationButton,actions);
   heading.insertBefore(titlePage,actions);const deckSource=button('Deck source','Edit the complete Beamer document and preamble',()=>{actions.open=false;openDeckSource(session,section,onError);});deckSource.className='beamer-title-button';heading.insertBefore(deckSource,actions);
   const warning=document.createElement('div');warning.className='beamer-frame-warning';warning.hidden=true;
   const warningText=document.createElement('span'),openSource=button('Deck source','Open advanced source for this presentation',()=>openDeckSource(session,section,onError));warning.append(warningText,openSource);
-  const original=button('Download original source','Download source preserved before automatic recovery',async()=>{const backup=session.note.beamerRecovery;if(backup)try{await exportBeamerFile(store,cleanFileName(session.note.title)+'-before-recovery.tex','text/x-tex',new TextEncoder().encode(backup.source));}catch(error){onError(error.message);}actions.open=false;});menu.append(original);
+  const original=button('Download original source','Download source preserved before automatic recovery',async()=>{const note=session.note,backup=note?.beamerRecovery;if(backup)try{await exportBeamerFile(store,cleanFileName(note.title)+'-before-recovery.tex','text/x-tex',new TextEncoder().encode(backup.source));}catch(error){onError(error.message);}actions.open=false;});menu.append(original);
   const editorRoot=document.createElement('div');editorRoot.className='beamer-note-host';editorRoot.append(template('note',paneId));
   section.append(strip,heading,undo,warning,editorRoot);root.append(section);
   const adapter=frameStore(session,store);
   const titleCard=document.createElement('div');titleCard.className='beamer-title-card';titleCard.hidden=true;editorRoot.querySelector('[data-id="editor-scroll"]').append(titleCard);
-  const editor=createNotePane({root:editorRoot,store:adapter,paneId,initialNoteId:session.noteId,initialMode:initialMode==='source'?'source':'live',viewKind:'beamer-frame',getLinkNotes:()=>store.current.notes,renderContextPreamble:raw=>getBeamerLivePreamble(raw+'\n\\begin{document}\n\\end{document}',session.note.preamble??store.current.settings.preamble??''),getTexResources:()=>beamerTexResources(),getLiveAux:()=>session.result?.signature===session.signature?session.result?.aux||'':'',onChange:()=>{},onModeChange:mode=>{onModeChange(mode);queueMicrotask(renderTitleCard);},onFollowLink,onImportRequest});
-  function renderTitleCard(){const frame=session.frame,simple=frame?.isTitlePage&&/^\s*\\(?:titlepage|maketitle)\s*$/.test(frame.body.replace(/%[^\n]*/g,''));const show=simple&&editor.getMode()==='live';editorRoot.classList.toggle('beamer-title-live',show);titleCard.hidden=!show;if(!show)return;const data=beamerTitleDetails(session.note.source);titleCard.replaceChildren();const caption=document.createElement('small');caption.textContent='TITLE PAGE';const h=document.createElement('h2');h.textContent=data.title||session.note.title;titleCard.append(caption,h);for(const key of ['subtitle','author','institute','date'])if(data[key]){const p=document.createElement('p');p.textContent=data[key];titleCard.append(p);}titleCard.append(button('Edit title details','Edit title page details',()=>openTitlePage(session,section,onError)));const hint=document.createElement('small');hint.textContent='The Slides pane shows the typeset result. Use Source to customize this frame.';titleCard.append(hint);}
+  const editor=createNotePane({root:editorRoot,store:adapter,paneId,initialNoteId:session.noteId,initialMode:initialMode==='source'?'source':'live',viewKind:'beamer-frame',getLinkNotes:()=>store.current.notes,renderContextPreamble:raw=>getBeamerLivePreamble(raw+'\n\\begin{document}\n\\end{document}',session.note?.preamble??store.current.settings.preamble??''),getTexResources:()=>beamerTexResources(),getLiveAux:()=>session.result?.signature===session.signature?session.result?.aux||'':'',onChange:()=>{},onModeChange:mode=>{onModeChange(mode);queueMicrotask(renderTitleCard);},onFollowLink,onImportRequest});
+  function renderTitleCard(){const frame=session.frame,simple=frame?.isTitlePage&&/^\s*\\(?:titlepage|maketitle)\s*$/.test(frame.body.replace(/%[^\n]*/g,''));const show=simple&&editor.getMode()==='live'&&!!session.note;editorRoot.classList.toggle('beamer-title-live',show);titleCard.hidden=!show;if(!show)return;const data=beamerTitleDetails(session.note.source);titleCard.replaceChildren();const caption=document.createElement('small');caption.textContent='TITLE PAGE';const h=document.createElement('h2');h.textContent=data.title||session.note.title;titleCard.append(caption,h);for(const key of ['subtitle','author','institute','date'])if(data[key]){const p=document.createElement('p');p.textContent=data[key];titleCard.append(p);}titleCard.append(button('Edit title details','Edit title page details',()=>openTitlePage(session,section,onError)));const hint=document.createElement('small');hint.textContent='The Slides pane shows the typeset result. Use Source to customize this frame.';titleCard.append(hint);}
   editor.setZoom(zoom);const flush=(options)=>{
+    const save=options?.save!==false;
     if(!editor.flush(options))return false;
     // A frame is a projection, so a staged ordinary-editor change still needs
     // to enter the real deck transaction before the host saves the vault.
-    if(options?.save===false&&adapter.hasPendingChanges()&&!adapter.save('beamer-flush'))return false;
-    return commitTitle();
+    if(!save){
+      if(adapter.hasPendingChanges()&&!adapter.stage('beamer-flush'))return false;
+      session.reconcilePendingStructure();
+    }
+    return commitTitle({save});
   };session.beforeChange.add(flush);
   // Intercept only actual outer wrappers. Ordinary prose, equations, clipboard
   // images and literal code examples continue through the shared note editor.
@@ -468,7 +499,7 @@ function createFrameEditor({root,paneId,session,store,createNotePane,template,zo
   tabs.addEventListener('dragover',event=>{if(!dragId)return;event.preventDefault();event.dataTransfer.dropEffect='move';});
   tabs.addEventListener('drop',event=>{if(!dragId)return;event.preventDefault();const target=event.target.closest('[data-frame-id]');if(!target||target.dataset.frameId===dragId)return;const ids=session.parsed.frames.map(frame=>frame.id).filter(id=>id!==dragId);const rect=target.getBoundingClientRect();const index=ids.indexOf(target.dataset.frameId)+(event.clientX>rect.left+rect.width/2?1:0);ids.splice(index,0,dragId);session.mutate((source,metadata)=>reorderBeamerFrames(source,metadata,ids));dragId=null;});
   function render(event={}) {
-    if(!viewVisible)return;
+    if(!viewVisible||!session.note)return;
     if(!['source','selection'].includes(event.type)&&tabs.children.length)return;
     const parsed=session.parsed,tabKey=JSON.stringify([session.selectedId,parsed.frames.map(frame=>[frame.id,frame.title])]);
     if(tabKey!==renderedTabs){renderedTabs=tabKey;tabs.replaceChildren();
@@ -513,7 +544,7 @@ function createFrameEditor({root,paneId,session,store,createNotePane,template,zo
     getSourceSelection:()=>{const range=editor.getSourceSelection(),canonical=session.frame?.body;if(!range)return null;if(range.source!==canonical&&range.source+'\n'!==canonical){onError('This slide changed. Wait for it to finish saving, then select the text again.');return null;}return {...range,source:canonical,frameId:session.selectedId,signature:session.signature};},
     showSourceSelection:selection=>{if(selection?.documentId!==session.noteId||selection.signature!==session.signature||!session.parsed.frames.some(f=>f.id===selection.frameId&&f.body===selection.source)){onError('This presentation changed. Select text again after the slides update.');return false;}session.select(selection.frameId,{fromPage:true});const range=selection.signature===session.signature?frameEditorRange(selection):null;if(!range){onError('This slide changed. Select the PDF text again after compilation finishes.');return false;}return editor.showSourceSelection(range);},
     openDrawingImage:payload=>editor.openDrawingImage(payload),
-    destroy(options){section.querySelectorAll('.modal-backdrop').forEach(modal=>modal._axiomClose?.());session.beforeChange.delete(flush);editor.destroy(options);adapter.dispose();unsubscribe();onDestroy(options);section.remove();}};
+    destroy(options){menuEvents.abort();section.querySelectorAll('.modal-backdrop').forEach(modal=>modal._axiomClose?.());session.beforeChange.delete(flush);editor.destroy(options);adapter.dispose();unsubscribe();onDestroy(options);section.remove();}};
 }
 
 function modal(parent,title,onClose=()=>{}){const backdrop=document.createElement('div');backdrop.className='modal-backdrop beamer-modal';const panel=document.createElement('section');panel.className='modal';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',title);const heading=document.createElement('div');heading.className='modal-heading';const h=document.createElement('h2');h.textContent=title;const prior=document.activeElement;let closed=false;const close=()=>{if(closed)return;closed=true;onClose();backdrop.remove();if(prior?.isConnected&&!prior.closest('[inert],[hidden]'))prior.focus?.();};backdrop._axiomClose=close;heading.append(h,button('×','Close '+title,close));panel.append(heading);backdrop.append(panel);parent.append(backdrop);backdrop.addEventListener('click',event=>{if(event.target===backdrop)close();});backdrop.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();close();}if(event.key==='Tab'){const items=[...panel.querySelectorAll('button,input,textarea,select,[tabindex="0"]')].filter(el=>!el.disabled&&!el.hidden&&!el.closest('[hidden]'));const first=items[0],last=items.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});return{panel,close,heading};}
@@ -742,7 +773,7 @@ function openDeckSource(session,parent,onError,location=null){
   if(location?.reliable&&location.source===source.value){source.setSelectionRange(location.start,location.end);source.scrollTop=Math.max(0,(location.line-3)*(parseFloat(getComputedStyle(source).lineHeight)||22));source.dispatchEvent(new win.Event('select'));sourceSyntax?.refresh();}
 }
 
-export async function exportDeckSource(session,store,onError){try{if(!session.flushEditors())return;const note=session.note,extraPreamble=note.preamble??store.current.settings.preamble??'',embedExpansion=expandStoreEmbeds({store,note,preamble:extraPreamble});if(!session.guardEmbedExport(embedExpansion))return;const bytes=new TextEncoder().encode(beamerCompileSource(note,{mapFrames:false,extraPreamble,embedExpansion}).source);await exportBeamerFile(store,cleanFileName(note.title)+'.tex','text/x-tex',bytes);}catch(error){onError(error.message);}}
+export async function exportDeckSource(session,store,onError){try{if(!session.flushEditors())return;const note=session.note;if(!note){onError('This presentation is no longer in this vault.');return;}const extraPreamble=note.preamble??store.current.settings.preamble??'',embedExpansion=expandStoreEmbeds({store,note,preamble:extraPreamble});if(!session.guardEmbedExport(embedExpansion))return;const bytes=new TextEncoder().encode(beamerCompileSource(note,{mapFrames:false,extraPreamble,embedExpansion}).source);await exportBeamerFile(store,cleanFileName(note.title)+'.tex','text/x-tex',bytes);}catch(error){onError(error.message);}}
 export async function exportBeamerFile(store,name,mime,bytes){if(store.native?.exportFile)return store.native.exportFile(name,mime,toBase64(bytes),store.info.token);const blob=new Blob([bytes],{type:mime}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 
 function createSlideSettings(session,store,onError,onWatermark){

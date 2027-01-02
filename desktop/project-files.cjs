@@ -8,7 +8,7 @@ const {createHash} = require('node:crypto');
 const {containedPath, atomicWrite, fsyncSafeSync, unlinkWithRetrySync} = require('./vault-store.cjs');
 const PROJECT_LIMITS = Object.freeze({count:100,fileBytes:2*1024*1024,totalBytes:8*1024*1024});
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const validProjectName = name => typeof name === 'string' && name.length <= 100 && /^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/.test(name) && !name.includes('..') && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\./i.test(name);
+const validProjectName = name => typeof name === 'string' && name.length <= 100 && /^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/.test(name) && !name.includes('..') && !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\./i.test(name);
 
 function textBytes(source) {
   if(typeof source!=='string'||source.includes('\0'))throw Error('Use a UTF-8 text file without null characters.');
@@ -24,6 +24,9 @@ function readText(file,cache=null) {
     if(hit&&hit.mtimeNs===stat.mtimeNs&&hit.ctimeNs===stat.ctimeNs&&hit.size===stat.size&&hit.dev===stat.dev&&hit.ino===stat.ino)return hit.value;
   }
   const bytes=fs.readFileSync(file);
+  if(bytes.length>PROJECT_LIMITS.fileBytes)throw Error('Each project file must be no larger than 2 MiB.');
+  const after=fs.lstatSync(file,{bigint:true});
+  if(after.isSymbolicLink()||!after.isFile()||after.mtimeNs!==stat.mtimeNs||after.ctimeNs!==stat.ctimeNs||after.size!==stat.size||after.dev!==stat.dev||after.ino!==stat.ino)throw Error('A project file changed while it was being read. Refresh before continuing.');
   let source;try{source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw Error('Project files must use UTF-8 text encoding.');}
   textBytes(source);
   const value={bytes,source,hash:digest(bytes)};
@@ -127,7 +130,7 @@ class ProjectFileStore {
     return {ok:true,revision:snapshot.revision,texResources:snapshot.files.map(file=>{
       const raw=file._rawBytes||Buffer.from(file.source,'utf8');
       return binary
-        ? {path:'texmf/axiom-vault/'+file.name,bytes:raw,sha256:file.hash}
+        ? {path:'texmf/axiom-vault/'+file.name,bytes:Buffer.from(raw),sha256:file.hash}
         : {path:'texmf/axiom-vault/'+file.name,base64:raw.toString('base64'),sha256:file.hash};
     })};
   }

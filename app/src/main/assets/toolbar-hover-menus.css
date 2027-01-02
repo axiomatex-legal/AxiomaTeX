@@ -418,9 +418,37 @@ html:root body .modular-workspace .workspace-pane .pane-body .axiom-menu-trigger
   color: var(--ink);
   padding: 5px 9px;
   margin: 0;
+  transition: background-color var(--craft-fast, 130ms) var(--craft-ease, ease),
+              border-color var(--craft-fast, 130ms) var(--craft-ease, ease),
+              color var(--craft-fast, 130ms) var(--craft-ease, ease);
 }
 .axiom-latex-popover .preamble-tools > .research-tools-button.research-needs-review {
   border-color: var(--craft-border-active, color-mix(in srgb, var(--teal) 55%, var(--line)));
+  color: var(--teal);
+}
+.axiom-latex-popover .preamble-tools > details > summary:is(:hover, :focus-visible),
+.axiom-latex-popover .preamble-tools > .quick-sty-button:is(:hover, :focus-visible):not(:disabled),
+.axiom-latex-popover .preamble-tools > .project-files-button:is(:hover, :focus-visible):not(:disabled),
+.axiom-latex-popover .preamble-tools > .research-tools-button:is(:hover, :focus-visible):not(:disabled),
+.axiom-latex-popover .preamble-tools > .image-figure-size-button:is(:hover, :focus-visible):not(:disabled),
+.axiom-latex-popover .preamble-tools > .image-edit-drawing-button:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal) 10%, var(--paper)));
+  border-color: var(--craft-border-hover, color-mix(in srgb, var(--teal) 40%, var(--line)));
+  color: var(--teal);
+}
+.axiom-latex-popover .preamble-tools > details > summary:active,
+.axiom-latex-popover .preamble-tools > .quick-sty-button:active:not(:disabled),
+.axiom-latex-popover .preamble-tools > .project-files-button:active:not(:disabled),
+.axiom-latex-popover .preamble-tools > .research-tools-button:active:not(:disabled),
+.axiom-latex-popover .preamble-tools > .image-figure-size-button:active:not(:disabled),
+.axiom-latex-popover .preamble-tools > .image-edit-drawing-button:active:not(:disabled) {
+  background: var(--craft-active-accent, color-mix(in srgb, var(--teal) 16%, var(--paper)));
+  border-color: var(--craft-border-active, var(--teal));
+  color: var(--teal);
+}
+.axiom-latex-popover .preamble-tools > details[open] > summary {
+  background: var(--craft-hover-accent, color-mix(in srgb, var(--teal) 10%, var(--paper)));
+  border-color: var(--craft-border-active, color-mix(in srgb, var(--teal) 50%, var(--line)));
   color: var(--teal);
 }
 .axiom-latex-popover .preamble-tools > details[open] {
@@ -667,7 +695,13 @@ body[data-focus-mode="true"] .modular-workspace {
   padding: 4px 6px 5px;
 }
 @media (prefers-reduced-motion: reduce) {
-  body[data-focus-mode="true"] .topbar {
+  body[data-focus-mode="true"] .topbar,
+  .axiom-latex-popover .preamble-tools > details > summary,
+  .axiom-latex-popover .preamble-tools > .quick-sty-button,
+  .axiom-latex-popover .preamble-tools > .project-files-button,
+  .axiom-latex-popover .preamble-tools > .research-tools-button,
+  .axiom-latex-popover .preamble-tools > .image-figure-size-button,
+  .axiom-latex-popover .preamble-tools > .image-edit-drawing-button {
     transition: none;
   }
 }

@@ -1,4 +1,4 @@
-# Build AxiomaTeX 1.22.0 for Windows
+# Build AxiomaTeX 1.22.1 for Windows
 
 The desktop uses Electron **44.2.0**, electron-builder **26.15.3**, and Node.js
 **24** for development and builds. Normal release builds use the upstream NSIS
@@ -27,7 +27,7 @@ npm run test:node
 
 The source and operational limits for Note Taking, Beamer and Render are described
 in `README.md`. The verified 1.18.0 and 1.19.0 sources remain separate releases; this source
-kit's package version and generated artifact names are 1.22.0.
+kit's package version and generated artifact names are 1.22.1.
 
 ## Build on Windows
 
@@ -37,7 +37,7 @@ After `npm ci`:
 npm run build:win
 ```
 
-The installer is written to `dist/AxiomaTeX-Setup-1.22.0-x64.exe`. The build script
+The installer is written to `dist/AxiomaTeX-Setup-1.22.1-x64.exe`. The build script
 clears the generated `dist` directory first to prevent stale payloads. Keep
 personal files outside that directory. Missing npm/runtime/toolchain downloads
 require network access unless the exact dependencies and archives are cached.
@@ -49,7 +49,7 @@ By default, `signExecutable` is `false` so local builds succeed without a hardwa
 
 ### Upgrade and profile identity
 
-Version 1.22.0 retains the application ID `org.axiomnotes.app`, per-user scope and
+Version 1.22.1 retains the application ID `org.axiomnotes.app`, per-user scope and
 NSIS upgrade GUID `79b3cda7-901e-5580-9e51-a30b0a0bf17c`. Close the old app, make a
 portable backup, and update under the same Windows account and installation
 directory. `desktop/app-identity.cjs` pins both `userData` and Chromium
@@ -67,7 +67,7 @@ it does not establish a current Windows launch or upgrade.
 
 ```powershell
 node tools/verify-windows-package.cjs
-Get-FileHash dist/AxiomaTeX-Setup-1.22.0-x64.exe -Algorithm SHA256
+Get-FileHash dist/AxiomaTeX-Setup-1.22.1-x64.exe -Algorithm SHA256
 ```
 
 The verifier checks the strict production file allowlist against the packaged
@@ -166,10 +166,10 @@ After a successful isolated build and final documentation/evidence review:
 
 ```bash
 python3 tools/package-source.py \
-  --output /path/to/release/AxiomaTeX-Source-1.22.0.zip
+  --output /path/to/release/AxiomaTeX-Source-1.22.1.zip
 python3 tools/package-installer.py \
-  --installer /path/to/release/AxiomaTeX-Setup-1.22.0-x64.exe \
-  --output /path/to/release/AxiomaTeX-Windows-Installer-1.22.0.zip
+  --installer /path/to/release/AxiomaTeX-Setup-1.22.1-x64.exe \
+  --output /path/to/release/AxiomaTeX-Windows-Installer-1.22.1.zip
 ```
 
 The source packager includes application source/assets, `docs/`, tools, licenses,
@@ -228,7 +228,7 @@ python3 tools/build-windows-isolated.py \
 The entire prior installer must match its pinned hash before extraction. All 72
 unchanged Electron members must match the official member manifest, and the
 inherited customized executable must match its exact prior-release hash. Product
-resources and ASAR integrity hashes are regenerated for 1.22.0. The route retains
+resources and ASAR integrity hashes are regenerated for 1.22.1. The route retains
 the existing installer templates and identity and uses English to match the older
 compiler's language tables while preserving fatal warnings. The bounded reader
 in `tools/extract-nsis-uninstaller.cjs` supports Canonical's NSIS PE sections. No
@@ -236,7 +236,7 @@ system packages are installed by preparation.
 
 ## Verification scope and notices
 
-`VALIDATION.md` records the completed 1.21 regression and performance checks,
+`VALIDATION.md` records the completed release regression and performance checks,
 Linux desktop/packaged-module execution, and the verified Windows installer hash.
 Historical reports are retained separately and are not fresh results. Archive
 receipts and checksums identify the final source and installer ZIPs.

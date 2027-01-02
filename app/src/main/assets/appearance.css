@@ -50,6 +50,8 @@
 :root[data-theme-colors="custom"] .axiom-graph .ag-node:nth-of-type(3n):where(:not(.ag-annotation):not(.ag-pdf)) .ag-core{fill:color-mix(in srgb,var(--teal) 65%,var(--ink))}
 :root[data-theme-colors="custom"] .axiom-graph .ag-node.ag-annotation .ag-core{fill:color-mix(in srgb,var(--teal) 84%,var(--paper))}
 :root[data-theme-colors="custom"] .axiom-graph .ag-node.ag-pdf .ag-core{fill:color-mix(in srgb,var(--teal) 64%,var(--ink))}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.ag-beamer .ag-core{fill:color-mix(in srgb,var(--teal) 76%,var(--paper))}
+:root[data-theme-colors="custom"] .axiom-graph .ag-node.ag-render .ag-core{fill:color-mix(in srgb,var(--teal) 56%,var(--ink))}
 :root[data-theme-colors="custom"] .axiom-graph .ag-node.is-missing .ag-core{fill:var(--appearance-graph);stroke:var(--muted)}
 :root[data-theme-colors="custom"] .axiom-graph .ag-node.is-missing .ag-label,:root[data-theme-colors="custom"] .axiom-graph .ag-empty{fill:var(--muted);color:var(--muted)}
 :root[data-theme-colors="custom"] .axiom-graph .ag-node.is-active .ag-core{fill:#d4a757;stroke:var(--ink)}

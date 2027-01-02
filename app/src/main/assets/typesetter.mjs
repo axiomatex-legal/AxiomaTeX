@@ -4,6 +4,7 @@ import {normalizeCompiler, sanitizePreambleForPdflatexFragments, tokenRequiresNo
 import {renderWikiLinksToLatex, DEFAULT_MATH_PACKAGES, packageOptionPreamble, extractDocumentBody} from './core.mjs';
 import {defaultTheorems,defaultTheoremCounter} from './layout.mjs';
 import {navigationRegions, locatePDFSource, pdfRunWords, bindNavigationWords} from './pdf-navigation.mjs';
+import {installPDFTextLayerSelectionGuard} from './pdf-sync.mjs';
 import {renderFragmentWikiLinks, fragmentLinkRegions, fragmentHeadingContentRange} from './fragment-links.mjs';
 import {liveRenderContext} from './live-source.mjs';
 import {createFragmentCursorMap} from './fragment-cursor.mjs';
@@ -409,6 +410,7 @@ export class Typesetter {
         const layer=new this.pdfjs.TextLayer({textContentSource:content,container:textContainer,viewport:cssViewport});job.layers.add(layer);
         await layer.render();job.layers.delete(layer);
         if(!current())return null;
+        installPDFTextLayerSelectionGuard(textContainer);
         onPage?.({wrapper,textLayer:textContainer,textDivs:layer.textDivs,content,viewport:cssViewport,pageNumber:i});
         const measuring=document.createElement('canvas').getContext('2d');
         words.push(...pdfRunWords(content.items,i,(item,value)=>{measuring.font=Math.hypot(item.transform[2],item.transform[3])+'px '+(content.styles[item.fontName]?.fontFamily||'serif');return measuring.measureText(value).width;}));

@@ -1,7 +1,7 @@
 /** Shared, source-offset based editor tools. Painting never changes editable
  * DOM, source strings, native selections, history, or IME composition. */
 import {MAX_SOURCE,sourceLimitError} from './document-limits.mjs';
-import {createSourceMirror} from './source-mirror.mjs';
+import {createSourceMirror,measureSourceMirrorCaret} from './source-mirror.mjs';
 const VERBATIM=new Set('verbatim Verbatim BVerbatim LVerbatim SaveVerbatim lstlisting minted comment'.split(' '));
 const COMMAND_NAMES=('begin end section subsection subsubsection paragraph subparagraph chapter part sectionmark label ref pageref eqref autoref nameref cite citep citet nocite bibliography bibliographystyle title author date maketitle tableofcontents documentclass usepackage newcommand renewcommand providecommand DeclareRobustCommand newenvironment renewenvironment newtheorem def gdef edef xdef let input include includeonly includegraphics graphicspath caption centering textbf textit texttt textsf textrm textsc textsl textup textnormal textmd emph underline mbox hbox fbox text intertext shortintertext item footnote marginpar url href textcolor color colorbox pagecolor definecolor setlength addtolength newlength rule hspace vspace hfill vfill newline linebreak pagebreak newpage clearpage noindent indent smallskip medskip bigskip tiny scriptsize footnotesize small normalsize large Large LARGE huge Huge bfseries itshape scshape rmfamily sffamily ttfamily frac dfrac tfrac cfrac sqrt binom dbinom tbinom overline underbrace overbrace overset underset stackrel left right middle big Big bigg Bigg bigl bigr Bigl Bigr biggl biggr Biggl Biggr mathbb mathcal mathfrak mathrm mathbf mathit mathsf mathtt boldsymbol bm operatorname DeclareMathOperator limits nolimits displaystyle textstyle scriptstyle scriptscriptstyle sum prod coproduct int iint iiint oint lim limsup liminf sup inf max min arg det dim ker rank gcd log ln exp sin cos tan cot sec csc arcsin arccos arctan sinh cosh tanh alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho varrho sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega partial nabla infty ell hbar imath jmath Re Im wp emptyset varnothing aleph forall exists nexists neg land lor implies iff in notin ni subset supset subseteq supseteq cap cup setminus times div cdot ast star circ bullet pm mp le ge leq geq neq approx equiv sim simeq cong propto perp parallel mid nmid not to mapsto gets longrightarrow rightarrow leftarrow leftrightarrow Rightarrow Leftarrow Leftrightarrow hookrightarrow uparrow downarrow vec hat widehat bar tilde widetilde dot ddot check breve acute grave angle triangle lceil rceil lfloor rfloor langle rangle lvert rvert lVert rVert vert Vert ldots cdots vdots ddots dots quad qquad enspace thinspace negativeThinSpace phantom hphantom vphantom smash raisebox resizebox scalebox rotatebox ensuremath numberwithin tag notag nonumber substack multicolumn multirow hline cline toprule midrule bottomrule addlinespace rowcolor columncolor pause frame frametitle framesubtitle titlepage subtitle institute thanks today appendix only uncover visible invisible onslide alert structure mode setbeamertemplate setbeamercolor setbeamerfont usetheme usecolortheme usefonttheme useinnertheme useoutertheme').split(' ');
 const ENVIRONMENT_NAMES=('document equation equation* align align* alignat alignat* aligned alignedat gather gather* gathered multline multline* split displaymath math array matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix cases dcases rcases subequations proof theorem lemma corollary proposition definition example remark assumption notation itemize enumerate description center flushleft flushright quote quotation verse abstract figure figure* table table* tabular tabular* tabularx longtable minipage picture tikzpicture verbatim Verbatim lstlisting minted frame columns column block alertblock exampleblock overlayarea overprint thebibliography').split(' ');
@@ -239,6 +239,55 @@ const DELIMITER_CLOSERS=new Map([
   ['\\rVert',{family:'Vert',open:'\\lVert'}]
 ]);
 
+const STRETCHABLE_CHAR_DELIMS=new Set(['(',')','[',']','|','/','.']);
+const STRETCHABLE_CMD_DELIMS=new Set(['{','}','|','backslash','langle','rangle','lfloor','rfloor','lceil','rceil','lvert','rvert','lVert','rVert','uparrow','downarrow','updownarrow','Uparrow','Downarrow','Updownarrow','lmoustache','rmoustache','lgroup','rgroup','arrowvert','Arrowvert','bracevert']);
+
+function readStretchableDelimiter(source,fromIndex,inExplSyntax) {
+  let j=fromIndex;
+  while(j<source.length&&/[ \t]/.test(source[j]))j++;
+  if(j>=source.length)return null;
+  const ch=source[j];
+  if(STRETCHABLE_CHAR_DELIMS.has(ch))return {start:j,end:j+1,token:ch};
+  if(ch==='\\') {
+    const re=inExplSyntax?/\\([A-Za-z@:_]+|[^\r\n])/uy:/\\([A-Za-z@]+|[^\r\n])/uy;
+    re.lastIndex=j;const m=re.exec(source);
+    if(m&&STRETCHABLE_CMD_DELIMS.has(m[1]))return {start:j,end:re.lastIndex,token:source.slice(j,re.lastIndex)};
+  }
+  return null;
+}
+
+function isHalfOpenIntervalBody(source,start,end) {
+  if(end<=start||end-start>160)return false;
+  let depth=0,hasSep=false,beforeNonSpace=false,afterNonSpace=false,prevNewline=false;
+  for(let i=start;i<end;i++) {
+    const ch=source[i];
+    if(ch==='\n') {
+      if(prevNewline)return false;
+      prevNewline=true;continue;
+    }
+    if(ch==='\r'||ch===' '||ch==='\t')continue;
+    prevNewline=false;
+    if(ch==='%') {
+      const nl=source.indexOf('\n',i);
+      i=nl<0||nl>=end?end:nl-1;
+      continue;
+    }
+    if(ch==='\\') {
+      if(source.startsWith('\\begin',i)||source.startsWith('\\end',i))return false;
+      let j=i+1;
+      if(j<end&&/[A-Za-z@]/.test(source[j])){while(j<end&&/[A-Za-z@]/.test(source[j]))j++;i=j-1;}
+      else if(j<end)i=j;
+      if(!hasSep)beforeNonSpace=true;else afterNonSpace=true;
+      continue;
+    }
+    if(ch==='{'||ch==='('||ch==='['){depth++;if(!hasSep)beforeNonSpace=true;else afterNonSpace=true;continue;}
+    if(ch==='}'||ch===')'||ch===']'){if(depth===0)return false;depth--;if(!hasSep)beforeNonSpace=true;else afterNonSpace=true;continue;}
+    if(depth===0&&(ch===','||ch===';')){if(!beforeNonSpace)return false;hasSep=true;continue;}
+    if(!hasSep)beforeNonSpace=true;else afterNonSpace=true;
+  }
+  return depth===0&&hasSep&&beforeNonSpace&&afterNonSpace;
+}
+
 const delimiterIndexCache=[];
 function buildDelimiterIndex(source,tokens) {
   for(let i=0;i<delimiterIndexCache.length;i++) {
@@ -261,6 +310,19 @@ function buildDelimiterIndex(source,tokens) {
       const end=commandRe.lastIndex,name=match[1],raw=source.slice(i,end);
       if(name==='ExplSyntaxOn'&&source[end]!=='_'&&source[end]!==':')inExplSyntax=true;
       else if(name==='ExplSyntaxOff')inExplSyntax=false;
+      if(name==='left'||name==='right'||name==='middle') {
+        const delim=readStretchableDelimiter(source,end,inExplSyntax);
+        if(delim) {
+          if(name==='left') {
+            const isDot=delim.token==='.';
+            delimiters.push({start:isDot?i:delim.start,end:delim.end,token:isDot?'\\left.':delim.token,role:'open',family:'left-right',expected:'\\right'});
+          } else if(name==='right') {
+            const isDot=delim.token==='.';
+            delimiters.push({start:isDot?i:delim.start,end:delim.end,token:isDot?'\\right.':delim.token,role:'close',family:'left-right',expected:'\\left'});
+          }
+          i=delim.end;continue;
+        }
+      }
       const openInfo=DELIMITER_OPENERS.get(raw),closeInfo=DELIMITER_CLOSERS.get(raw);
       if(openInfo)delimiters.push({start:i,end,token:raw,role:'open',family:openInfo.family,expected:openInfo.close});
       else if(closeInfo)delimiters.push({start:i,end,token:raw,role:'close',family:closeInfo.family,expected:closeInfo.open});
@@ -274,6 +336,14 @@ function buildDelimiterIndex(source,tokens) {
   const stack=[],pairs=[],unmatched=[],byDelimiter=new Map();
   for(const item of delimiters) {
     if(item.role==='open'){stack.push(item);continue;}
+    // Mathematical half-open intervals `[a, b)` and `(a, b]` pair immediately
+    // with the top of the stack when separated by a top-level `,` or `;`.
+    const top=stack.length?stack[stack.length-1]:null;
+    if(top&&((top.token==='['&&item.token===')')||(top.token==='('&&item.token===']'))&&isHalfOpenIntervalBody(source,top.end,item.start)) {
+      const opener=stack.pop(),pair={open:{start:opener.start,end:opener.end,token:opener.token},close:{start:item.start,end:item.end,token:item.token},family:'interval'};
+      pairs.push(pair);byDelimiter.set(opener,{pair});byDelimiter.set(item,{pair});
+      continue;
+    }
     let matchIdx=-1;
     for(let s=stack.length-1;s>=0;s--)if(stack[s].family===item.family){matchIdx=s;break;}
     if(matchIdx<0) {
@@ -337,20 +407,42 @@ export function findDelimiterMatches(value,selection,{tokens}={}) {
   return {matched,unmatched,pairs,activePair};
 }
 
-function describeLabelContext(source,labelStart,labelEnd,labelName) {
-  const winStart=Math.max(0,labelStart-1600),before=source.slice(winStart,labelStart);
-  const after=source.slice(labelEnd,Math.min(source.length,labelEnd+800));
-  const stack=[];
-  const envRegex=/\\(begin|end)\s*\{\s*([A-Za-z0-9*@:_-]+)\s*\}/g;
-  for(const match of before.matchAll(envRegex)) {
-    const directive=match[1],env=match[2];
-    if(directive==='begin')stack.push({env,bodyStart:winStart+match.index+match[0].length});
-    else {
-      for(let i=stack.length-1;i>=0;i--)if(stack[i].env===env){stack.splice(i,1);break;}
+function stripCommentTokens(source,start,end,tokens,fromIndex=0) {
+  if(end<=start)return '';
+  if(!tokens||!tokens.length)return source.slice(start,end).replace(/(?<!\\)%[^\r\n]*/g,' ');
+  let out='',cursor=start;
+  for(let k=Math.max(0,fromIndex);k<tokens.length;k++) {
+    const tk=tokens[k];
+    if(tk.end<=start)continue;
+    if(tk.start>=end)break;
+    if(tk.type==='comment') {
+      if(tk.start>cursor)out+=source.slice(cursor,tk.start);
+      out+=' ';
+      cursor=Math.min(end,tk.end);
     }
   }
+  if(cursor<end)out+=source.slice(cursor,end);
+  return out;
+}
+
+function readBracedArg(source,fromIndex) {
+  let i=fromIndex;
+  while(i<source.length&&/[ \t\r\n]/.test(source[i]))i++;
+  if(source[i]==='[') {
+    let d=1;i++;
+    while(i<source.length&&d>0){if(source[i]==='\\'){i+=2;continue;}if(source[i]==='[')d++;else if(source[i]===']')d--;i++;}
+    while(i<source.length&&/[ \t\r\n]/.test(source[i]))i++;
+  }
+  if(source[i]!=='{')return null;
+  const contentStart=i+1;let d=1;i++;
+  while(i<source.length&&d>0){if(source[i]==='\\'){i+=2;continue;}if(source[i]==='{')d++;else if(source[i]==='}')d--;i++;}
+  if(d!==0)return null;
+  return {content:source.slice(contentStart,i-1),end:i};
+}
+
+function describeLabelContext(source,labelStart,labelEnd,labelName,{tokens=null,tokenIndex=0,envStack=null,lastSection=null}={}) {
   const cleanPreview=raw=>String(raw||'')
-    .replace(/%[^\r\n]*/g,' ')
+    .replace(/(?<!\\)%[^\r\n]*/g,' ')
     .replace(/\\label\s*\*?\s*\{[^{}]*\}/g,' ')
     .replace(/\\(?:tag|nonumber|notag)\s*\*?\s*(?:\{[^{}]*\})?/g,' ')
     .replace(/&/g,' ')
@@ -358,57 +450,99 @@ function describeLabelContext(source,labelStart,labelEnd,labelName) {
     .replace(/\s+/g,' ')
     .trim()
     .slice(0,56);
-  const inner=stack.at(-1);
-  if(inner) {
+  const inner=envStack&&envStack.length?envStack[envStack.length-1]:null;
+  if(inner&&tokens) {
     const env=inner.env,base=env.replace(/\*$/,'').toLowerCase();
-    const endMatch=new RegExp(`\\\\end\\s*\\{\\s*${env.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*\\}`).exec(after);
-    const bodyEnd=endMatch?labelEnd+endMatch.index:Math.min(source.length,labelEnd+240);
+    // Locate matching \end{env} via the lexical token stream (immune to comments,
+    // \verb, verbatim blocks, nested same-env blocks, and arbitrary env lengths).
+    let depth=1,bodyEnd=Math.min(source.length,labelEnd+240),bodyEndTokenIdx=tokens.length;
+    for(let k=tokenIndex+1;k<tokens.length;k++) {
+      const tk=tokens[k];
+      if(tk.type==='command'&&(tk.name==='begin'||tk.name==='end')&&tokens[k+2]?.type==='environment'&&tokens[k+2].name===env) {
+        if(tk.name==='begin')depth++;
+        else if(--depth===0){bodyEnd=tk.start;bodyEndTokenIdx=k;break;}
+      }
+    }
     if(/^(?:align|aligned|flalign|alignat|split|cases|empheq)$/.test(base)) {
-      const preBody=source.slice(inner.bodyStart,labelStart);
-      const lastBreak=preBody.lastIndexOf('\\\\');
-      const lineStart=lastBreak>=0?inner.bodyStart+lastBreak+2:inner.bodyStart;
-      const postBody=source.slice(labelEnd,bodyEnd);
-      const nextBreak=postBody.indexOf('\\\\');
-      const lineEnd=nextBreak>=0?labelEnd+nextBreak:bodyEnd;
-      return {kind:'align',category:'Aligned equation',preview:cleanPreview(source.slice(lineStart,lineEnd))};
+      let lineStart=inner.bodyStart,nestedDepth=0;
+      for(let k=inner.bodyTokenIndex;k<tokenIndex;k++) {
+        const tk=tokens[k];
+        if(tk.type==='command'&&tk.name==='begin'&&tokens[k+2]?.type==='environment')nestedDepth++;
+        else if(tk.type==='command'&&tk.name==='end'&&tokens[k+2]?.type==='environment'&&nestedDepth>0)nestedDepth--;
+        else if(nestedDepth===0&&tk.type==='command'&&tk.name==='\\')lineStart=tk.end;
+      }
+      let lineEnd=bodyEnd;nestedDepth=0;
+      for(let k=tokenIndex+1;k<bodyEndTokenIdx;k++) {
+        const tk=tokens[k];
+        if(tk.type==='command'&&tk.name==='begin'&&tokens[k+2]?.type==='environment')nestedDepth++;
+        else if(tk.type==='command'&&tk.name==='end'&&tokens[k+2]?.type==='environment'&&nestedDepth>0)nestedDepth--;
+        else if(nestedDepth===0&&tk.type==='command'&&tk.name==='\\'){lineEnd=tk.start;break;}
+      }
+      return {kind:'align',category:'Aligned equation',preview:cleanPreview(stripCommentTokens(source,lineStart,lineEnd,tokens,inner.bodyTokenIndex))};
     }
     if(/^(?:equation|gather|gathered|multline|eqnarray|math|displaymath|subequations)$/.test(base)) {
-      return {kind:'equation',category:'Equation',preview:cleanPreview(source.slice(inner.bodyStart,bodyEnd))};
+      return {kind:'equation',category:'Equation',preview:cleanPreview(stripCommentTokens(source,inner.bodyStart,bodyEnd,tokens,inner.bodyTokenIndex))};
     }
     if(/^(?:theorem|lemma|definition|corollary|proposition|claim|remark|example|exercise|conjecture|assumption|axiom|proof)$/.test(base)) {
       const category=base[0].toUpperCase()+base.slice(1);
-      return {kind:'statement',category,preview:cleanPreview(source.slice(inner.bodyStart,bodyEnd))};
+      return {kind:'statement',category,preview:cleanPreview(stripCommentTokens(source,inner.bodyStart,bodyEnd,tokens,inner.bodyTokenIndex))};
     }
     if(/^(?:figure|table|subfigure|subtable)$/.test(base)) {
       const category=base[0].toUpperCase()+base.slice(1);
-      const envSlice=source.slice(inner.bodyStart,bodyEnd);
-      const cap=/\\caption\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}/.exec(envSlice);
-      return {kind:'float',category,preview:cleanPreview(cap?cap[1]:envSlice)};
+      let capText=null;
+      for(let k=inner.bodyTokenIndex;k<bodyEndTokenIdx;k++) {
+        if(tokens[k].type==='command'&&tokens[k].name==='caption') {
+          const arg=readBracedArg(source,tokens[k].end);
+          if(arg){capText=arg.content;break;}
+        }
+      }
+      return {kind:'float',category,preview:cleanPreview(capText??stripCommentTokens(source,inner.bodyStart,bodyEnd,tokens,inner.bodyTokenIndex))};
     }
   }
-  const recentLines=before.slice(-320);
-  const secMatch=/\\(part|chapter|section|subsection|subsubsection|paragraph)\*?\s*(?:\[[^\]]*\])?\s*\{([^{}\r\n]*)\}[^{}\r\n]*$/.exec(recentLines);
-  if(secMatch) {
-    const secKind=secMatch[1][0].toUpperCase()+secMatch[1].slice(1);
-    return {kind:'section',category:secKind,preview:cleanPreview(secMatch[2])};
+  if(lastSection&&lastSection.envDepth===(envStack?envStack.length:0)&&labelStart-lastSection.end<=320) {
+    const gap=stripCommentTokens(source,lastSection.end,labelStart,tokens,lastSection.tokenIndex)
+      .replace(/\\label\s*\*?\s*\{[^{}]*\}/g,' ');
+    if(!/[{}\r\n]|[^\s]/.test(gap.replace(/[\r\n]/g,''))&&!/\r?\n\s*\r?\n/.test(source.slice(lastSection.end,labelStart))) {
+      return {kind:'section',category:lastSection.category,preview:cleanPreview(lastSection.title)};
+    }
   }
-  const lineStart=before.lastIndexOf('\n')>=0?winStart+before.lastIndexOf('\n')+1:winStart;
-  const lineEndOff=after.indexOf('\n')>=0?labelEnd+after.indexOf('\n'):Math.min(source.length,labelEnd+120);
-  const linePreview=cleanPreview(source.slice(lineStart,lineEndOff));
+  const lineStart=source.lastIndexOf('\n',Math.max(0,labelStart-1))+1;
+  const nextNl=source.indexOf('\n',labelEnd);
+  const lineEndOff=nextNl>=0?nextNl:Math.min(source.length,labelEnd+120);
+  const linePreview=cleanPreview(stripCommentTokens(source,lineStart,lineEndOff,tokens,Math.max(0,tokenIndex-8)));
   if(/^(?:eq|eqn|align)[:_.-]/i.test(labelName))return {kind:'equation',category:'Equation',preview:linePreview};
   return {kind:'label',category:'Label',preview:linePreview};
 }
+
+const SECTION_COMMANDS=new Set(['part','chapter','section','subsection','subsubsection','paragraph']);
 
 export function collectCommandUsage(values) {
   const commands=new Map(),environments=new Map(),signatures=new Map(),labels=new Map();
   const addSignature=(name,sig)=>{if(!sig)return;let set=signatures.get(name);if(!set){set=new Set();signatures.set(name,set);}set.add(sig);};
   for(const rawValue of Array.isArray(values)?values:[values]) {
     const value=String(rawValue??'');
-    let inExplSyntax=false;
-    for(const token of tokenizeLatex(value)) {
+    const tokens=tokenizeLatex(value);
+    const envStack=[];
+    let inExplSyntax=false,lastSection=null;
+    for(let t=0;t<tokens.length;t++) {
+      const token=tokens[t];
       if(token.type==='command') {
         if(token.name==='ExplSyntaxOn'&&value[token.end]!=='_'&&value[token.end]!==':')inExplSyntax=true;
         else if(token.name==='ExplSyntaxOff')inExplSyntax=false;
+        if((token.name==='begin'||token.name==='end')&&tokens[t+2]?.type==='environment') {
+          const envName=tokens[t+2].name;
+          if(token.name==='begin') {
+            const bodyStart=tokens[t+3]?.type==='delimiter'?tokens[t+3].end:tokens[t+2].end;
+            envStack.push({env:envName,bodyStart,bodyTokenIndex:Math.min(tokens.length,t+4)});
+          } else {
+            for(let s=envStack.length-1;s>=0;s--)if(envStack[s].env===envName){envStack.splice(s,1);break;}
+          }
+        } else if(SECTION_COMMANDS.has(token.name)) {
+          let afterCmd=token.end;
+          if(value[afterCmd]==='*')afterCmd++;
+          const arg=readBracedArg(value,afterCmd);
+          if(arg)lastSection={category:token.name[0].toUpperCase()+token.name.slice(1),title:arg.content,end:arg.end,tokenIndex:t,envDepth:envStack.length};
+        }
       }
       if(token.type==='command'&&(inExplSyntax?/^[A-Za-z@:_]+$/:/^[A-Za-z@]+$/).test(token.name)) {
         commands.set(token.name,(commands.get(token.name)||0)+1);
@@ -418,7 +552,7 @@ export function collectCommandUsage(values) {
           if(labelMatch) {
             const labelName=labelMatch[1].trim();
             if(labelName) {
-              const info=describeLabelContext(value,token.start,token.end+labelMatch[0].length,labelName);
+              const info=describeLabelContext(value,token.start,token.end+labelMatch[0].length,labelName,{tokens,tokenIndex:t,envStack,lastSection});
               const prev=labels.get(labelName);
               labels.set(labelName,{
                 count:(prev?.count||0)+1,
@@ -478,7 +612,7 @@ export function collectCommandUsage(values) {
 /** Keyed document counts can be seeded once for a vault, then updated for the
  * changed note only. Repeated refreshes and two panes never add duplicate use. */
 export function createCommandUsageIndex() {
-  const documents=new Map(),commands=new Map(),environments=new Map(),signatures=new Map(),labels=new Map();
+  const documents=new Map(),commands=new Map(),environments=new Map(),signatures=new Map(),signatureCounts=new Map(),labels=new Map();
   function adjust(counts,delta) {
     for(const [kind,target] of [['commands',commands],['environments',environments]])for(const [name,count] of counts[kind]) {
       const next=(target.get(name)||0)+count*delta;if(next>0)target.set(name,next);else target.delete(name);
@@ -495,10 +629,25 @@ export function createCommandUsageIndex() {
         else labels.delete(name);
       }
     }
-    if(delta>0&&counts.signatures) {
+    if(counts.signatures) {
       for(const [name,set] of counts.signatures) {
-        let targetSet=signatures.get(name);if(!targetSet){targetSet=new Set();signatures.set(name,targetSet);}
-        for(const sig of set)targetSet.add(sig);
+        if(delta>0) {
+          let targetSet=signatures.get(name);if(!targetSet){targetSet=new Set();signatures.set(name,targetSet);}
+          let sigMap=signatureCounts.get(name);if(!sigMap){sigMap=new Map();signatureCounts.set(name,sigMap);}
+          for(const sig of set) {
+            sigMap.set(sig,(sigMap.get(sig)||0)+delta);
+            targetSet.add(sig);
+          }
+        } else if(delta<0) {
+          const targetSet=signatures.get(name),sigMap=signatureCounts.get(name);
+          if(!targetSet||!sigMap)continue;
+          for(const sig of set) {
+            const next=(sigMap.get(sig)||0)+delta;
+            if(next>0)sigMap.set(sig,next);
+            else{sigMap.delete(sig);targetSet.delete(sig);}
+          }
+          if(!targetSet.size){signatures.delete(name);signatureCounts.delete(name);}
+        }
       }
     }
   }
@@ -508,7 +657,7 @@ export function createCommandUsageIndex() {
   function remove(key){const previous=documents.get(String(key));if(!previous)return false;adjust(previous.counts,-1);documents.delete(String(key));return true;}
   return {update,seed(records){const present=new Set();for(const record of records||[])if(record?.id!=null){present.add(String(record.id));update(record.id,record.source);}for(const key of documents.keys())if(!present.has(key))remove(key);return {commands,environments,signatures,labels};},
     remove,
-    snapshot:()=>({commands,environments,signatures,labels}),clear(){documents.clear();commands.clear();environments.clear();signatures.clear();labels.clear();}};
+    snapshot:()=>({commands,environments,signatures,labels}),clear(){documents.clear();commands.clear();environments.clear();signatures.clear();signatureCounts.clear();labels.clear();}};
 }
 /** The cheap caret check is shared by the UI and the source-only API. Ordinary
  * prose and selections need no document tokenization or frequency indexing. */
@@ -825,17 +974,69 @@ export function bindLiveSyntax(element,{getSource=()=>element.textContent,enable
 }
 
 function workerSearch(win) {
-  let worker=null,sequence=0;const pending=new Map();
-  const stop=()=>{worker?.terminate();worker=null;for(const request of pending.values()){win.clearTimeout(request.timer);request.resolve({error:'Search took too long. Simplify the regular expression.',matches:[],total:0});}pending.clear();};
-  return {run(type,source,query,replacement,options){
-    if(!options.regex)return Promise.resolve(type==='replace'?replaceLatexMatches(source,query,replacement,options):findLatexMatches(source,query,options));
-    if(!worker)try{
+  let worker=null,sequence=0,destroyed=false;const pending=new Map();
+  const TIMEOUT_MS=1200,MAX_REPLAYS=5;
+  const timeoutResult=()=>({error:'Search took too long. Simplify the regular expression.',matches:[],total:0});
+  const unavailableResult=()=>({error:'Regular-expression search is unavailable in this view.',matches:[],total:0});
+  const failAll=result=>{
+    worker?.terminate();worker=null;
+    for(const request of pending.values()){win.clearTimeout(request.timer);request.resolve(result);}
+    pending.clear();
+  };
+  const ensureWorker=()=>{
+    if(worker)return true;
+    try{
       worker=new win.Worker(new URL('./editor-tools.mjs?editor-search-worker',import.meta.url),{type:'module'});
-      worker.onmessage=event=>{const request=pending.get(event.data.id);if(!request)return;pending.delete(event.data.id);win.clearTimeout(request.timer);request.resolve(event.data.result);};
-      worker.onerror=()=>stop();
-    }catch{return Promise.resolve({error:'Regular-expression search is unavailable in this view.',matches:[],total:0});}
-    const id=++sequence;return new Promise(resolve=>{pending.set(id,{resolve,timer:win.setTimeout(stop,1200)});worker.postMessage({id,type,source,query,replacement,options});});
-  },destroy:stop};
+      worker.onmessage=event=>{
+        const request=pending.get(event.data.id);
+        if(!request)return;
+        pending.delete(event.data.id);
+        win.clearTimeout(request.timer);
+        request.resolve(event.data.result);
+      };
+      worker.onerror=()=>failAll(timeoutResult());
+      return true;
+    }catch{worker=null;return false;}
+  };
+  const onTimeout=timedOutId=>{
+    if(!pending.has(timedOutId))return;
+    worker?.terminate();worker=null;
+    const survivors=[];
+    for(const [reqId,request] of [...pending.entries()]){
+      win.clearTimeout(request.timer);
+      if(reqId<=timedOutId||destroyed||request.replays>=MAX_REPLAYS){
+        pending.delete(reqId);
+        request.resolve(timeoutResult());
+      }else{
+        request.replays++;
+        survivors.push(request);
+      }
+    }
+    if(!survivors.length)return;
+    if(!ensureWorker()){
+      for(const request of survivors){pending.delete(request.id);request.resolve(unavailableResult());}
+      return;
+    }
+    for(const request of survivors){
+      request.timer=win.setTimeout(()=>onTimeout(request.id),TIMEOUT_MS);
+      try{worker.postMessage(request.payload);}
+      catch{win.clearTimeout(request.timer);pending.delete(request.id);request.resolve(unavailableResult());}
+    }
+  };
+  return {
+    run(type,source,query,replacement,options){
+      if(!options.regex)return Promise.resolve(type==='replace'?replaceLatexMatches(source,query,replacement,options):findLatexMatches(source,query,options));
+      if(destroyed||!ensureWorker())return Promise.resolve(unavailableResult());
+      const id=++sequence,payload={id,type,source,query,replacement,options};
+      return new Promise(resolve=>{
+        const request={id,payload,resolve,replays:0,timer:win.setTimeout(()=>onTimeout(id),TIMEOUT_MS)};
+        pending.set(id,request);
+        try{worker.postMessage(payload);}
+        catch{win.clearTimeout(request.timer);pending.delete(id);resolve(unavailableResult());}
+      });
+    },
+    destroy(){destroyed=true;failAll(timeoutResult());},
+  };
 }
 if(typeof document==='undefined'&&typeof self!=='undefined'&&typeof self.postMessage==='function'&&typeof location!=='undefined'&&location.search.includes('editor-search-worker')) {
   self.addEventListener('message',event=>{const {id,type,source,query,replacement,options}=event.data;let result;
@@ -944,6 +1145,7 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
 
   const popup=node('div','editor-command-popup');popup.hidden=true;popup.id='editor-command-popup-'+id;popup.setAttribute('role','listbox');popup.setAttribute('aria-label','LaTeX command suggestions');doc.body.append(popup);
   const mirror=node('div','editor-command-mirror');mirror.setAttribute('aria-hidden','true');mirror.inert=true;doc.body.append(mirror);
+  const caretMirror=createSourceMirror(mirror),caretMirrorCache={styleKey:''};
   const listen=(target,event,handler,options={})=>target.addEventListener(event,handler,{...options,signal:abort.signal});
   const surface=()=>adapter.getElement?.()||(!adapter.getElement?element:null);
   let active=true,destroyed=false,composing=false,syntax=readSyntaxPreference(win),searchVersion=0,searchTimer=0,completionTimer=0,contextKey=getContextKey(),searchSource='',searchIdentity='',result={matches:[],total:0,error:''},current=-1;
@@ -1001,12 +1203,16 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
       clipList.append(rowEl);
     }
   }
+  const selectedSourceText=(value,selection)=>selection.end>selection.start
+    ?(typeof adapter.getSelectedText==='function'?String(adapter.getSelectedText(selection)??''):value.slice(selection.start,selection.end))
+    :'';
   function openClipboard() {
     if(!active||!surface())return false;
     clearCompletion();
     const value=source(),selection=normalizedRange(adapter.getSelection(),value.length);
-    if(selection.end>selection.start&&selection.end-selection.start<=5000) {
-      clipInput.value=value.slice(selection.start,selection.end);
+    const selected=selectedSourceText(value,selection);
+    if(selected.length&&selected.length<=5000) {
+      clipInput.value=selected;
     }
     clipboardPanel.hidden=false;
     clipboardButton.setAttribute('aria-expanded','true');
@@ -1044,10 +1250,7 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
       const selection=doc.getSelection();if(selection?.rangeCount&&editor.contains(selection.anchorNode)){const range=selection.getRangeAt(0).cloneRange();range.collapse(false);const rect=range.getClientRects()[0]||range.getBoundingClientRect();if(rect.height)return rect;}
       return editor.getBoundingClientRect();
     }
-    const style=win.getComputedStyle(editor),rect=editor.getBoundingClientRect(),scale=editor.offsetWidth?rect.width/editor.offsetWidth:1;
-    for(const property of mirrorProperties)mirror.style[property]=style[property];
-    mirror.style.whiteSpace=editor.wrap==='off'?'pre':'pre-wrap';mirror.style.width=editor.clientWidth+'px';mirror.style.left=(rect.left-editor.scrollLeft*scale)+'px';mirror.style.top=(rect.top-editor.scrollTop*scale)+'px';mirror.style.transform=`scale(${scale})`;
-    const marker=node('span','',editor.value.slice(editor.selectionEnd)||'\u200b');mirror.replaceChildren(doc.createTextNode(editor.value.slice(0,editor.selectionEnd)),marker);return marker.getClientRects()[0]||marker.getBoundingClientRect();
+    return measureSourceMirrorCaret({element:editor,mirrorEl:mirror,sourceMirror:caretMirror,offset:editor.selectionEnd,properties:mirrorProperties,cache:caretMirrorCache,includeBorders:false});
   }
   function positionPopup(){const editor=surface();if(!editor||popup.hidden)return;const rect=caretRect(editor),box=editor.getBoundingClientRect();if(rect.bottom<box.top||rect.top>box.bottom){clearCompletion();return;}const width=Math.min(310,win.innerWidth-20);popup.style.width=width+'px';popup.style.left=clamp(rect.left,10,win.innerWidth-width-10)+'px';const height=popup.offsetHeight;popup.style.top=(rect.bottom+height+10<win.innerHeight?rect.bottom+5:Math.max(10,rect.top-height-5))+'px';}
   function renderCompletion() {
@@ -1158,7 +1361,8 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
   function queueSearch(navigate=false){++searchVersion;win.clearTimeout(searchTimer);searchTimer=win.setTimeout(()=>search({navigate}),query.value.length?70:0);}
   function openFind({replace=false}={}) {
     if(!active||!surface())return false;clearCompletion();const value=source(),selection=normalizedRange(adapter.getSelection(),value.length);
-    if(panel.hidden&&selection.end>selection.start&&selection.end-selection.start<=500)query.value=value.slice(selection.start,selection.end);
+    const selected=selectedSourceText(value,selection);
+    if(panel.hidden&&selected.length&&selected.length<=500)query.value=selected;
     panel.hidden=false;replacementRow.hidden=!replace;replaceToggle.setAttribute('aria-expanded',String(replace));findButton.setAttribute('aria-expanded','true');query.focus({preventScroll:true});query.select();search();return true;
   }
   function closeFind({restoreFocus=true}={}){panel.hidden=true;++searchVersion;win.clearTimeout(searchTimer);findButton.setAttribute('aria-expanded','false');paintMatches();if(restoreFocus)focus();}
@@ -1195,7 +1399,8 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
   listen(clipSearch,'input',renderClipboard);
   listen(clipSaveSelectionBtn,'click',()=>{
     const value=source(),selection=normalizedRange(adapter.getSelection(),value.length);
-    const selectedText=selection.end>selection.start?value.slice(selection.start,selection.end):clipInput.value;
+    const fromSelection=selectedSourceText(value,selection);
+    const selectedText=fromSelection.trim()?fromSelection:clipInput.value;
     if(selectedText&&selectedText.trim()){saveClipboardItem(win,{label:clipLabelInput.value,text:selectedText});clipInput.value='';clipLabelInput.value='';renderClipboard();}
   });
   listen(clipClearUnpinnedBtn,'click',()=>{
@@ -1216,10 +1421,8 @@ export function createEditorTools({element,adapter,mount=element.parentElement,g
   for(const clipEvent of ['copy','cut'])listen(element,clipEvent,event=>{
     const editor=surface();if(!editor||!active||event.defaultPrevented||!(event.target===editor||editor.contains(event.target))||(event.target!==editor&&event.target?.closest?.('input,textarea,[data-embed-action]')))return;
     const value=source(),selection=normalizedRange(adapter.getSelection(),value.length);
-    if(selection.end>selection.start) {
-      const copied=adapter.getSelectedText?adapter.getSelectedText(selection):value.slice(selection.start,selection.end);
-      if(copied.trim().length>=2)saveClipboardItem(win,{text:copied});
-    }
+    const copied=selectedSourceText(value,selection);
+    if(copied.trim().length>=2)saveClipboardItem(win,{text:copied});
   },{capture:true});
   listen(doc,'axioma-clipboard-updated',()=>{if(!clipboardPanel.hidden)renderClipboard();});
   listen(popup,'pointerdown',event=>{event.preventDefault();const row=event.target.closest('[data-index]');if(row)acceptCompletion(Number(row.dataset.index));});

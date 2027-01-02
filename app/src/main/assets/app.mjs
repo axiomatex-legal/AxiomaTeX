@@ -6,7 +6,7 @@ import {createPagedPDFPreview} from './paged-pdf-preview.mjs';
 import {createTexyonLivePreview} from './texyon-live-preview.mjs';
 import {closeTexyonRasters} from './tex/texyon-engine.mjs';
 import {knownAttachmentDigest} from './tex/attachments.mjs';
-import {immutableTeXDigest} from './tex/resources.mjs';
+import {immutableTeXDigest,captureByteCanary,matchesByteCanary} from './tex/resources.mjs';
 import {prewarmCompilerEngine} from './tex/engine-pool.mjs';
 import {invalidateBeamerCompileCache} from './beamer-typesetter.mjs';
 import {graphFromNotes, renameWikiLinks, renameWikiLinksBatch, hasDocumentClass, plainFilenameFromTitle} from './core.mjs';
@@ -68,6 +68,7 @@ const wiredPDFTextLayers=new WeakSet();
 let resourceInvalidationEpoch=0;
 let globalTexyonCompileSeq=0;
 let sharedDocumentRenderer=null;
+let sharedCompilerAssetState=null,sharedCompilerStatusPromise=null;
 let cachedProjectResources={token:'',rev:'',epoch:-1,ts:0,value:null};
 const cachedPackageStatus=new Map();
 const IPC_CACHE_TTL_MS=5000;
@@ -90,12 +91,12 @@ function getCachedDocumentOutput(key,wantNavigation=false){
 function setCachedDocumentOutput(key,vaultToken,result,diagnostics=null){
   if(!key||!result||result.status!==0||!(result.pdf instanceof Uint8Array)||!result.pdf.byteLength)return;
   const bytes=result.pdf.byteLength;
-  if(bytes>DOCUMENT_CACHE_MAX_BYTES/2)return;
   const prev=documentOutputCache.get(key);
   if(prev){
     documentOutputCacheBytes=Math.max(0,documentOutputCacheBytes-(prev.bytes||0));
     documentOutputCache.delete(key);
   }
+  if(bytes>DOCUMENT_CACHE_MAX_BYTES/2)return;
   const entry={
     vaultToken,
     bytes,
@@ -177,8 +178,7 @@ function getSharedDocumentRenderer(){
   if(!sharedDocumentRenderer)sharedDocumentRenderer=new Typesetter({usePool:true});
   return sharedDocumentRenderer;
 }
-function invalidateCompiledCaches(vaultToken=''){
-  resourceInvalidationEpoch++;
+export function clearCompiledCaches(vaultToken=''){
   clearTransientIpcCaches();
   clearDocumentOutputCache(vaultToken);
   clearGlobalFragmentCache(vaultToken);
@@ -187,7 +187,12 @@ function invalidateCompiledCaches(vaultToken=''){
     if(!vaultToken||key.startsWith(vaultToken+':'))sharedDocumentCompiles.delete(key);
   }
 }
+function invalidateCompiledCaches(vaultToken=''){
+  resourceInvalidationEpoch++;
+  clearCompiledCaches(vaultToken);
+}
 onNoteResourcesInvalidated(()=>invalidateCompiledCaches());
+/** Fingerprint caller-immutable attachment/resource bytes with O(1) canary-validated WeakMap caching. */
 const bytesFingerprintCache=new WeakMap();
 function bytesFingerprint(data){
   if(typeof data==='string'){
@@ -200,11 +205,14 @@ function bytesFingerprint(data){
   const known=immutableTeXDigest(bytes)||knownAttachmentDigest(bytes);
   if(known)return 'd:'+bytes.length+':'+known;
   const cached=bytesFingerprintCache.get(bytes);
-  if(cached)return cached;
+  if(cached){
+    if(matchesByteCanary(bytes,cached))return cached.fp;
+    bytesFingerprintCache.delete(bytes);
+  }
   let h=2166136261;
   for(let i=0;i<bytes.length;i++){h^=bytes[i];h=Math.imul(h,16777619);}
   const fp='b:'+bytes.length+':'+(h>>>0).toString(16);
-  bytesFingerprintCache.set(bytes,fp);
+  bytesFingerprintCache.set(bytes,{fp,...captureByteCanary(bytes)});
   return fp;
 }
 function compileAssetsSignature(files,texResources,fileAliases=null){
@@ -366,7 +374,7 @@ if(!isFrame&&$('pane-header-menus')){
     if(destroyed||!paneVisible||mode!=='pdf'||effectivePDFViewMode()!=='single-page'||pdfPageTotal<=1)return;
     if(event.ctrlKey||event.metaKey||event.altKey||event.defaultPrevented)return;
     const tag=event.target?.nodeName;
-    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||event.target?.isContentEditable)return;
     if(event.key==='ArrowRight'||event.key==='PageDown'||(event.key===' '&&!event.shiftKey)){event.preventDefault();stepCompiledPDFPage(1);}
     else if(event.key==='ArrowLeft'||event.key==='PageUp'||(event.key===' '&&event.shiftKey)){event.preventDefault();stepCompiledPDFPage(-1);}
     else if(event.key==='Home'){event.preventDefault();jumpCompiledPDFPage(1);}
@@ -399,7 +407,7 @@ let latestPDFMetrics=null,latestPDFLog='',latestDocumentAux='',pendingManualComp
 let latestTexyonPreview=null,latestTexyonUnsupported=false,lastPaintedTexyonSeq=0;
 let pendingTexyonCompile=false,texyonIdleExportTimer=null,texyonErrorTimer=null,texyonExportPromise=null;
 let texyonObserverKey='',texyonObserverHandle=null;
-let compilerAssetState=null,compilerDownloadActive=false,unsubscribeCompilerProgress=null;
+let compilerAssetState=sharedCompilerAssetState,compilerDownloadActive=false,unsubscribeCompilerProgress=null;
 for(const radio of root.querySelectorAll('input[type="radio"][data-id^="compiler-radio-"]'))radio.name='axiom-compiler-'+paneId;
 let lastStyleListRev='',lastStyleIncludedKey='',lastPkgSource=null,lastPkgPreamble=null,lastExplicitPkgs=[];
 let bgNavTimer=null,bgNavPromise=null,bgNavPendingContext=null,bgNavRunningContext=null;
@@ -460,6 +468,7 @@ const activeCompiler=(n=activeNote())=>isFrame?DEFAULT_COMPILER:noteCompiler(com
 const isAutoCompileEnabled=(n=activeNote())=>isFrame?true:noteAutoCompile(compilerTargetNote(n));
 const readyStatusLabel=(targetTitle='')=>isFrame?'Live preview · up to date':compilerReadyStatus(activeCompiler(),targetTitle);
 const defaultEditMode=()=>isRender?'source':'live';
+let lastEditMode=initialMode==='source'?'source':defaultEditMode();
 const renderer = new Typesetter({lazyEngine:isRender||isFrame,usePool:true});
 let shownPagedNavigation=null,shownPagedNavigationError='';
 const pagedPDF=!isFrame?createPagedPDFPreview({typesetter:renderer,container:$('pdf-preview'),scrollRoot:$('editor-scroll'),
@@ -472,8 +481,8 @@ const pagedPDF=!isFrame?createPagedPDFPreview({typesetter:renderer,container:$('
 }):null;
 const texyonPreview=!isFrame?createTexyonLivePreview({typesetter:renderer,container:$('pdf-preview'),scrollRoot:$('editor-scroll'),
   pageLabelPrefix:isRender?'Typeset document, page ':'Typeset note, page ',
-  onDocument:(context,{preservePages}={})=>{
-    highlighter?.clearPages();
+  onDocument:(context,{preservePages,preserveHydration}={})=>{
+    if(!preserveHydration)highlighter?.clearPages();
     pdfSync?.setNavigation(context.navigation,context.navigationError,context.navigationNoteId||context.noteId,{preservePages:Boolean(preservePages)});
     shownPagedNavigation=context.navigation;
     shownPagedNavigationError=context.navigationError;
@@ -573,7 +582,7 @@ async function materializeTeXyoNPDF({force=false}={}){
   if(latestPDF&&texyonPreviewIsCurrent())return latestPDF;
   if(!latestTexyonPreview||!latestTexyonPreview.slotKey)return null;
   const previewSnapshot=latestTexyonPreview;
-  if(texyonExportPromise&&texyonExportPromise.slotKey===previewSnapshot.slotKey&&texyonExportPromise.compileToken===previewSnapshot.compileToken){
+  if(texyonExportPromise&&!texyonExportPromise.cancelRequested&&texyonExportPromise.slotKey===previewSnapshot.slotKey&&texyonExportPromise.compileToken===previewSnapshot.compileToken){
     if(force)texyonExportPromise.forced=true;
     return texyonExportPromise.promise;
   }
@@ -585,6 +594,7 @@ async function materializeTeXyoNPDF({force=false}={}){
     slotKey:previewSnapshot.slotKey,
     compileToken:previewSnapshot.compileToken,
     forced:Boolean(force),
+    cancelRequested:false,
     promise:(async()=>{
       try{
         const sharedKey=getTexyonSharedKey();
@@ -651,8 +661,10 @@ const live = new LiveEditor($('live-editor'), {onChange:updateSource,onNeedRende
     pendingText:failedFragments.get(token.renderKey)||'',onSource,onEdit:(ref)=>embedWorkflow?.open(ref||token.embed),
     onRename:(nextAlias,ref)=>{
       flush({save:false});
-      const currentRef=ref||token.embed,target=currentRef?.target||currentRef?.reference||'',selector=currentRef?.target?(currentRef?.fragment||''):'';
+      const currentRef=ref||token.embed,rawRef=typeof currentRef?.reference==='string'?currentRef.reference.trim():'';
+      const target=rawRef||currentRef?.target||'',selector=rawRef?'':(currentRef?.target?(currentRef?.fragment||''):'');
       if(!target)return false;
+      if(typeof currentRef?.source==='string'&&activeNote().source.slice(currentRef.start,currentRef.end)!==currentRef.source)return false;
       const pdf=currentRef.pdf==='include'||currentRef.pdf==='omit'?currentRef.pdf:'pending';
       try{
         const text=makeEmbedReference({target,selector,alias:nextAlias,pdf,allowPending:true});
@@ -757,7 +769,8 @@ function updateSource(value,{callouts,sourceEdit}={}) {
     toast(sourceLimitError(value)||'That edit exceeds the vault limit. Your previous text is kept; move some notes to another vault.');return false;
   }
   const existingCallouts=currentCallouts();
-  const nextCallouts=callouts===undefined?(existingCallouts.length?remapCallouts(note.source,value,existingCallouts,sourceEdit):[]):normalizeCallouts(callouts,value);
+  const emptyCallouts=Array.isArray(note.callouts)&&note.callouts.length===0?note.callouts:[];
+  const nextCallouts=callouts===undefined?(existingCallouts.length?remapCallouts(note.source,value,existingCallouts,sourceEdit):emptyCallouts):normalizeCallouts(callouts,value);
   if(value===note.source&&(!existingCallouts.length&&!nextCallouts.length||JSON.stringify(nextCallouts)===JSON.stringify(existingCallouts)))return true;
   if(!applyingHistory){sourceUndo.push(sourceState());if(sourceUndo.length>100)sourceUndo.shift();sourceRedo=[];}
   note.callouts=nextCallouts;note.source = value; note.updatedAt = now(); generation++;
@@ -782,10 +795,25 @@ if(noteHeading){
   $('note-title').title='Note title — LaTeX equations supported in PDF (e.g. $E=mc^2$ or \\(x\\in\\mathbb{R}\\))';
 }
 
+function maybePrewarmBusyTex(compilerId){
+  if(destroyed||isFrame||(compilerId!=='xelatex'&&compilerId!=='lualatex'))return;
+  const cached=compilerAssetState||sharedCompilerAssetState;
+  if(cached){
+    compilerAssetState=cached;
+    if(Boolean(cached.dataPack?.ready||cached.engines?.xelatex?.ready))prewarmCompilerEngine(compilerId);
+    return;
+  }
+  if(!window.Native?.compilerStatus)return;
+  void refreshCompilerAssetStatus().then(res=>{
+    if(destroyed||activeCompiler()!==compilerId)return;
+    if(Boolean(res?.dataPack?.ready||res?.engines?.xelatex?.ready))prewarmCompilerEngine(compilerId);
+  });
+}
+
 function prewarmAndHydrateOpenNote(n){
   const openCompiler=activeCompiler(n);
   if(!isFrame&&openCompiler==='texyon'){prewarmCompilerEngine('texyon');}
-  else if(!isFrame&&(openCompiler==='xelatex'||openCompiler==='lualatex')&&Boolean(compilerAssetState?.dataPack?.ready||compilerAssetState?.engines?.xelatex?.ready)){prewarmCompilerEngine(openCompiler);}
+  else if(!isFrame&&(openCompiler==='xelatex'||openCompiler==='lualatex')){maybePrewarmBusyTex(openCompiler);}
   if(!isRender&&mode==='live'&&globalFragmentCache.size&&!sourceLimitError(n.source)){
     const openLook=appearance(),openInk=(openLook.preset==='default'||openLook.preset==='mauve')?'#000000':openLook.liveColor;
     const openProjRev=effectiveProjectRevision(),openPreamble=livePreamble();
@@ -799,6 +827,8 @@ function prewarmAndHydrateOpenNote(n){
     }
   }
 }
+
+let syncObservedNoteState=()=>{};
 
 function openNote(id,{persistChange=true}={}) {
   if (!vault.notes.some(n => n.id === id)) return;
@@ -821,7 +851,7 @@ function openNote(id,{persistChange=true}={}) {
   prewarmAndHydrateOpenNote(n);
   setLiveSource(n.source);$('source-editor').value=n.source;$('editor-scroll').scrollTop=0;
   $('pdf-preview').replaceChildren();const empty=document.createElement('p');empty.className='empty-preview';empty.textContent=isAutoCompileEnabled()?'Typesetting your note…':'Auto compile is off for this note.';$('pdf-preview').append(empty);
-  $('compile-error').hidden=true;syncPDFControls();syncPackageControls();syncCompilerControls();syncHeaderBarForMode();syncManualCompileUI();void renderFileTree?.refresh();updateWordCount(true);updateGraph();if(persistChange)persist();closeModals();language?.refresh();images?.refreshFigureButtons?.();refreshEditorPosition();scheduleCompile(0);
+  $('compile-error').hidden=true;syncPDFControls();syncPackageControls();syncCompilerControls();syncHeaderBarForMode();syncManualCompileUI();void renderFileTree?.refresh();updateWordCount(true);updateGraph();syncObservedNoteState();if(persistChange)persist();closeModals();language?.refresh();images?.refreshFigureButtons?.();refreshEditorPosition();scheduleCompile(0);
 }
 
 function scheduleCompile(delay) {
@@ -847,7 +877,8 @@ function scheduleCompile(delay) {
   }
   const compiler=activeCompiler();
   if(!isFrame&&compiler==='texyon'){
-    if(texyonExportPromise&&!texyonExportPromise.forced&&texyonExportPromise.slotKey){
+    if(texyonExportPromise&&!texyonExportPromise.forced&&!texyonExportPromise.cancelRequested&&texyonExportPromise.slotKey){
+      texyonExportPromise.cancelRequested=true;
       renderer.cancelTeXyoN(texyonExportPromise.slotKey);
     }
     compilePending=true;
@@ -929,7 +960,9 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
   }
   if(contextRefreshTimer)refreshContextNow();
   clearTimeout(scheduled);scheduled=null;if(!effectiveFragmentsOnly){clearTimeout(bgNavTimer);bgNavTimer=null;clearTimeout(fullDocTimer);fullDocTimer=null;clearTimeout(texyonIdleExportTimer);texyonIdleExportTimer=null;}compilePending=false;
-  const note=activeNote(), snapshot=note.source, title=note.title, preamble=compilePreamble(),pdfStyle=pdfAppearance(note),layout=noteLayoutSignature(note);
+  const note=activeNote();
+  if(!note)return;
+  const snapshot=note.source, title=note.title, preamble=compilePreamble(),pdfStyle=pdfAppearance(note),layout=noteLayoutSignature(note);
   const look=appearance(),ink=(look.preset==='default'||look.preset==='mauve')?'#000000':look.liveColor;
   if(sourceLimitError(snapshot)){status('error','Note too long — split into linked notes');return;}
   const subfileRoot=isRender&&!hasDocumentClass(snapshot)?resolveRenderRootNote(store,note):null;
@@ -938,8 +971,9 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
   const compileTargetTitle=compileTargetNote.id===note.id?title:compileTargetNote.title;
   const compiler=isFrame?DEFAULT_COMPILER:noteCompiler(compileTargetNote);
   if(compileTargetNote.id!==note.id&&sourceLimitError(compileTargetSource)){status('error','Main document too long — split into sub-files');return;}
-  const job=generation, vaultToken=store.info.token, isCurrent=()=>!destroyed && store.info.token===vaultToken && generation===job && activeNote().id===note.id;
+  const job=generation, vaultToken=store.info.token, isCurrent=()=>!destroyed && store.info.token===vaultToken && generation===job && activeNote()?.id===note.id;
   const isNoteAlive=()=>!destroyed && store.info.token===vaultToken && activeNote()?.id===note.id && activeCompiler()===compiler;
+  const texyonSiblingPdf=!isFrame&&compiler==='texyon'&&mode!=='pdf'&&hasSiblingPDFPane(vaultToken,compileTargetNote.id);
   const isTexyonFastPath=!isFrame&&compiler==='texyon'&&!effectiveFragmentsOnly;
   const wantTexyonPreview=isTexyonFastPath&&!latestTexyonUnsupported;
   const compileAlive=wantTexyonPreview&&!force?isNoteAlive:isCurrent;
@@ -955,7 +989,7 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
   const renderTokens=[...(paneVisible&&mode==='live'?(parsed.renderTokens||parsed.tokens):[]),...(paneVisible?previewRequests.values():[])];typesetting=true;
   syncManualCompileUI();
   const workingText=effectiveFragmentsOnly&&!autoOn?'Rendering live math…':(wantTexyonPreview&&texyonPreview?.isMounted()?'Updating live preview…':`Typesetting with ${compilerDisplayName(compiler)}…`);
-  status('working',workingText);
+  if(!(texyonSiblingPdf&&effectiveFragmentsOnly))status('working',workingText);
   if(mode==='pdf'&&wantTexyonPreview)broadcastTexyonObserver(sharedKey,'onStatus','working',workingText);
   try {
     if(force)failedFragments.clear();
@@ -1123,13 +1157,25 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
     }
     // Render self-contained Live fragments immediately so the user sees math
     // previews without waiting for full-document PDF + navigation compilation.
-    if(paneVisible&&effectiveFragmentsOnly&&!autoOn)await renderFragmentBatch(getLiveAux?.()||latestLiveAux,{skipRefs:false});
+    if(texyonSiblingPdf){
+      const siblingAux=sharedDocumentCompiles.get(sharedKey)?.result?.aux||sharedDocumentCompiles.get(sharedKey)?.ready?.aux||'';
+      if(siblingAux&&siblingAux!==latestLiveAux){
+        const prevDigest=extractAuxLabelDigest(latestLiveAux),nextDigest=extractAuxLabelDigest(siblingAux);
+        if(prevDigest!==nextDigest){
+          const customMacros=findCustomRefMacros(fragmentPreamble+'\n'+snapshot);
+          for(const t of renderTokens)if(tokenUsesAux(t.source,customMacros))live.cache.delete(t.renderKey);
+          failedFragments.clear();
+        }
+        latestLiveAux=siblingAux;
+      }
+    }
+    if(paneVisible&&effectiveFragmentsOnly&&(!autoOn||texyonSiblingPdf))await renderFragmentBatch(getLiveAux?.()||latestLiveAux,{skipRefs:false});
     else if(paneVisible&&mode==='live')await renderFragmentBatch(getLiveAux?.()||latestLiveAux,{skipRefs:true});
     if(!compileAlive())return;
     let assetsSig=compileAssetsSignature(files,resources.texResources,renderFileAliases);
     const hasCurrentArtifact=compiler==='texyon'&&!latestTexyonUnsupported?Boolean(latestTexyonPreview||latestPDF):Boolean(latestPDF);
     const documentCurrent=hasCurrentArtifact&&latestPDFSource===snapshot&&latestPDFTargetId===compileTargetNote.id&&latestPDFTargetSource===compileTargetSource&&latestPDFTitle===title&&latestPDFPreamble===preamble&&latestPDFLayout===layout&&latestPDFCompiler===compiler&&latestPDFProjectRevision===project.revision&&latestPDFEmbedSignature===expanded.signature&&latestPDFAssetsSig===assetsSig&&latestPDFAssetsEpoch===resourceInvalidationEpoch;
-    if(effectiveFragmentsOnly&&!force&&(!autoOn||(mode==='live'&&!needsPDFNavigation(vaultToken,compileTargetNote.id)))){
+    if(effectiveFragmentsOnly&&!force&&(!autoOn||texyonSiblingPdf||(mode==='live'&&!needsPDFNavigation(vaultToken,compileTargetNote.id)))){
       if(!autoOn){
         const failures=renderTokens.filter(t=>failedFragments.has(t.renderKey));
         if(mode==='live'&&failures.length){
@@ -1144,6 +1190,19 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
           }
           if(documentCurrent)status('ready',readyStatusLabel(compileTargetNote.id!==note.id?compileTargetTitle:''));
           else status('waiting',`${compilerDisplayName(compiler)} · Auto compile off (click Compile in PDF)`);
+        }
+        return;
+      }
+      if(texyonSiblingPdf){
+        const failures=renderTokens.filter(t=>failedFragments.has(t.renderKey));
+        if(mode==='live'&&failures.length){
+          lastLog=failures[0].source+'\n\n'+failedFragments.get(failures[0].renderKey);
+          status('error',`Live preview · ${failures.length} formula${failures.length===1?' needs':'s need'} attention`);
+          showCompileError(lastLog,null,{kind:'source',line:snapshot.slice(0,failures[0].start).split('\n').length,source:snapshot,preamble});
+        }else if(!skipLiveScan){
+          const activeKeys=new Set([...(parsed.renderTokens||parsed.tokens),...previewRequests.values()].map(t=>t.renderKey));
+          for(const key of live.cache.keys())if(!activeKeys.has(key))live.cache.delete(key);
+          for(const key of failedFragments.keys())if(!activeKeys.has(key))failedFragments.delete(key);
         }
         return;
       }
@@ -1185,12 +1244,16 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
           latestTexyonPreview=strippedPreview;
           clearTimeout(texyonErrorTimer);texyonErrorTimer=null;
           if(mode==='pdf'&&paneVisible&&texyonPreview){
+            let handoffOpts=currentPDFPreviewOpts();
+            if(!texyonPreview.isMounted()&&pagedPDF?.getPageCount?.()>0){
+              handoffOpts={...handoffOpts,initialPage:pagedPDF.getCurrentPage(),initialScrollTop:$('editor-scroll').scrollTop,initialScrollLeft:$('editor-scroll').scrollLeft};
+            }
             pagedPDF?.cancel();
             const width=pdfRenderWidth();
             const context={data:latestPDF,preview:strippedPreview,source:snapshot,noteId:activeId,navigationNoteId:compileTargetNote.id,targetSource:compileTargetSource,token:vaultToken,title,preamble,layout,compiler,projectRevision:project.revision,embedSignature:expanded.signature,navigation:latestNavigation,navigationError:latestNavigationError};
             // Synchronously draw shared ImageBitmaps before any await so all
             // sibling PDF panes paint (<0.5ms) before microtask bitmap disposal.
-            if(texyonPreview.applyPreview(ready.preview,width,context,currentPDFPreviewOpts())){
+            if(texyonPreview.applyPreview(ready.preview,width,context,handoffOpts)){
               lastSuccessfulPreview=latestPDF||strippedPreview;
               lastPreviewWidth=width;
             }
@@ -1220,6 +1283,7 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
       const sharedSig=JSON.stringify([compileTargetSource,compileTargetTitle,preamble,layout,compiler,project.revision,expanded.signature,assetsSig]);
       const targetLayout=compileTargetNote.id===note.id?layout:noteLayoutSignature(compileTargetNote);
       const docCacheKey=JSON.stringify([vaultToken,isRender?'render':isFrame?'frame':'note',compileTargetNote.id,compiler,compileTargetSource,compileTargetTitle,preamble,expanded.preamble,targetLayout,project.revision,expanded.signature,assetsSig,resourceInvalidationEpoch]);
+      let finalSharedSig=sharedSig,finalDocCacheKey=docCacheKey;
       const allowDocCacheHit=!force&&!(wantTexyonPreview&&mode==='pdf');
       const cachedDoc=allowDocCacheHit?getCachedDocumentOutput(docCacheKey,wantNavigation):null;
       const sharedExisting=!force?sharedDocumentCompiles.get(sharedKey):null;
@@ -1238,7 +1302,14 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
           let sharedResult=null;
           try{sharedResult=await sharedExisting.promise;}catch{sharedResult=null;}finally{sharedExisting.listeners.delete(listener);}
           const usable=sharedResult&&sharedResult.status!==-254&&!sharedResult.superseded&&(!sharedExisting.aborted||(sharedResult.status===0&&(sharedResult.pdf||sharedResult.preview)))&&(!wantNavigation||sharedResult.navigation||sharedResult.navigationError);
-          if(usable)result=sharedResult;
+          if(usable){
+            result=sharedResult;
+            if(sharedExisting.sig!==sharedSig){
+              finalSharedSig=sharedExisting.sig;
+              if(typeof sharedExisting.assetsSig==='string')assetsSig=sharedExisting.assetsSig;
+              finalDocCacheKey=JSON.stringify([vaultToken,isRender?'render':isFrame?'frame':'note',compileTargetNote.id,compiler,compileTargetSource,compileTargetTitle,preamble,expanded.preamble,targetLayout,project.revision,expanded.signature,assetsSig,resourceInvalidationEpoch]);
+            }
+          }
           else if(sharedDocumentCompiles.get(sharedKey)===sharedExisting)sharedDocumentCompiles.delete(sharedKey);
         }
       }
@@ -1262,7 +1333,7 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
           const texyonSeq=wantTexyonPreview?++globalTexyonCompileSeq:0;
           const texyonViewport=wantTexyonPreview?(mode==='pdf'&&texyonPreview?texyonPreview.getViewportRange():[0,0]):undefined;
           const texyonScale=wantTexyonPreview?(mode==='pdf'&&texyonPreview?texyonPreview.getRasterScale(pdfRenderWidth(),isRender?595.28:419.53,isRender?841.89:595.28,currentPDFPreviewOpts()):undefined):undefined;
-          const sharedEntry={sig:sharedSig,hasNavigation:wantNavigation||compiler==='texyon',aborted:false,texyonSeq,diagnostics:documentSource.diagnostics,ready:null,result:null,listeners:new Set([{onReady:handleDocumentReady,onProgress:handleProgress,isCurrent:compileAlive}]),promise:null};
+          const sharedEntry={sig:sharedSig,assetsSig,hasNavigation:wantNavigation||compiler==='texyon',aborted:false,texyonSeq,diagnostics:documentSource.diagnostics,ready:null,result:null,listeners:new Set([{onReady:handleDocumentReady,onProgress:handleProgress,isCurrent:compileAlive}]),promise:null};
           const sharedCurrent=()=>[...sharedEntry.listeners].some(l=>l.isCurrent());
           while(sharedDocumentCompiles.size>=8&&!sharedDocumentCompiles.has(sharedKey))sharedDocumentCompiles.delete(sharedDocumentCompiles.keys().next().value);
           sharedDocumentCompiles.set(sharedKey,sharedEntry);
@@ -1301,6 +1372,7 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
               if(resources.packageResult?.requested?.some(item=>item?.status==='installed'||item?.status==='downloaded'))cachedPackageStatus.clear();
               if(!sharedCurrent()){sharedEntry.aborted=true;return compiled;}
               assetsSig=compileAssetsSignature(files,resources.texResources,renderFileAliases);
+              sharedEntry.assetsSig=assetsSig;
               sharedEntry.sig=JSON.stringify([compileTargetSource,compileTargetTitle,preamble,layout,compiler,project.revision,expanded.signature,assetsSig]);
               if(isCurrent())showPackageStatus(resources.packageResult);
               if(!resources.packageResult.ok)break;
@@ -1314,7 +1386,8 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
               sharedEntry.result=cachedRes;
               sharedEntry.hasNavigation=Boolean(result.navigation||result.navigationError||compiler==='texyon');
               result=cachedRes;
-              const finalDocCacheKey=sharedEntry.sig===sharedSig
+              finalSharedSig=sharedEntry.sig;
+              finalDocCacheKey=sharedEntry.sig===sharedSig
                 ?docCacheKey
                 :JSON.stringify([vaultToken,isRender?'render':isFrame?'frame':'note',compileTargetNote.id,compiler,compileTargetSource,compileTargetTitle,preamble,expanded.preamble,targetLayout,project.revision,expanded.signature,assetsSig,resourceInvalidationEpoch]);
               if(cachedRes.pdf)setCachedDocumentOutput(finalDocCacheKey,vaultToken,cachedRes,documentSource.diagnostics);
@@ -1337,17 +1410,18 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
       }
       if(!compileAlive())return;
       // Automatic PDF.js escalation when TeXyoN encounters an unsupported page primitive.
+      // Keep mounted TeXyoN pages visible until pagedPDF commits the fallback PDF so
+      // scrollTop never clamps to 0 during export.
       if(result?.status===0&&result?.preview&&Number(result.preview.unsupportedPages||0)>0&&!result.pdf){
         latestTexyonUnsupported=true;
         latestTexyonPreview=null;
-        texyonPreview?.cancel();
         const exported=await renderer.exportTeXyoNPDF(result.preview.slotKey,{expectedToken:result.preview.compileToken,isCurrent:compileAlive});
         if(!compileAlive())return;
         if(exported?.status===0&&exported?.pdf){
           result={...result,pdf:exported.pdf,preview:null};
           const cachedEntry=sharedDocumentCompiles.get(sharedKey);
-          if(cachedEntry&&cachedEntry.sig===sharedSig)cachedEntry.result=result;
-          setCachedDocumentOutput(docCacheKey,vaultToken,result,lastDiagnostics);
+          if(cachedEntry&&cachedEntry.sig===finalSharedSig)cachedEntry.result=result;
+          setCachedDocumentOutput(finalDocCacheKey,vaultToken,result,lastDiagnostics);
         }else{
           result={status:exported?.status||1,pdf:null,preview:null,log:exported?.log||result.log||'TeXyoN could not export PDF for this document.'};
         }
@@ -1472,7 +1546,7 @@ async function compileCurrent(force=false,{fragmentsOnly=false}={}) {
       if(mode==='pdf'&&!latestTexyonUnsupported)queueMicrotask(()=>compileCurrent(false));
       else scheduleCompile(latestTexyonUnsupported?240:60);
     }
-    else if(!isCurrent()){
+    else if(!isCurrent()&&activeNote()){
       if(!isFrame&&activeCompiler()==='texyon'&&isAutoCompileEnabled()&&paneVisible&&mode==='pdf'&&!latestTexyonUnsupported)queueMicrotask(()=>compileCurrent(false));
       else scheduleCompile(32);
     }
@@ -1647,7 +1721,7 @@ function wirePDFPage(page){
     const detail={...range,documentId:navDocId,viewKind:isRender?'render':'note'};
     if(!root.dispatchEvent(new CustomEvent('axiom-navigate-source',{bubbles:true,cancelable:true,detail})))return;
     if(navDocId!==activeId){openNote(navDocId);if(activeId!==navDocId)return;}
-    setMode(defaultEditMode());showSourceSelection(detail);
+    setMode(lastEditMode);showSourceSelection(detail);
   });
 }
 async function showPDF() {
@@ -1669,13 +1743,24 @@ async function showPDF() {
       }
       return;
     }
+    let handoffOpts=previewOpts;
+    if(!texyonPreview.isMounted()&&pagedPDF?.getPageCount?.()>0){
+      handoffOpts={...previewOpts,initialPage:pagedPDF.getCurrentPage(),initialScrollTop:$('editor-scroll').scrollTop,initialScrollLeft:$('editor-scroll').scrollLeft};
+    }
     pagedPDF?.cancel();
     const context={data:latestPDF,preview:latestTexyonPreview,source:latestPDFSource,noteId:activeId,navigationNoteId:latestPDFTargetId||activeId,targetSource:latestPDFTargetSource,token:store.info.token,title:latestPDFTitle,preamble:latestPDFPreamble,layout:latestPDFLayout,compiler:'texyon',projectRevision:latestPDFProjectRevision,embedSignature:latestPDFEmbedSignature,navigation:latestNavigation,navigationError:latestNavigationError};
-    if(texyonPreview.applyPreview(latestTexyonPreview,width,context,previewOpts)){
+    if(texyonPreview.applyPreview(latestTexyonPreview,width,context,handoffOpts)){
       lastSuccessfulPreview=latestPDF||latestTexyonPreview;
       lastPreviewWidth=width;
       if(latestPDF)await texyonPreview.hydratePDFBytes(latestPDF,context);
     }
+    return;
+  }
+  if(compiler==='texyon'&&!latestTexyonUnsupported&&!latestTexyonPreview&&texyonPreview?.isMounted()){
+    const width=pdfRenderWidth();
+    texyonPreview.rescale(width,previewOpts);
+    lastPreviewWidth=width;
+    if(isAutoCompileEnabled()&&!typesetting)scheduleCompile(0);
     return;
   }
   if(!latestPDF) {
@@ -1683,11 +1768,12 @@ async function showPDF() {
     if(!typesetting)scheduleCompile(0);
     return;
   }
-  if(texyonPreview?.isMounted())texyonPreview.cancel();
+  const texyonMounted=Boolean(texyonPreview?.isMounted());
+  if(texyonMounted&&!pagedPDF)texyonPreview.cancel();
   const data=latestPDF,width=pdfRenderWidth(),navigation=latestNavigation,navigationError=latestNavigationError;
   if(!pagedPDF&&lastSuccessfulPreview===data&&lastPreviewWidth===width&&lastPreviewNavigation===navigation&&lastPreviewNavigationError===navigationError)return;
-  if(activePDFPaint&&activePDFPaint.data===data&&activePDFPaint.width===width&&activePDFPaint.viewMode===previewOpts.viewMode&&activePDFPaint.viewportHeight===previewOpts.viewportHeight&&activePDFPaint.zoom===previewOpts.zoom&&activePDFPaint.navigation===navigation&&activePDFPaint.navigationError===navigationError)return activePDFPaint.promise;
-  const request={data,width,viewMode:previewOpts.viewMode,viewportHeight:previewOpts.viewportHeight,zoom:previewOpts.zoom,navigation,navigationError,promise:null};activePDFPaint=request;
+  if(activePDFPaint&&activePDFPaint.data===data&&activePDFPaint.width===width&&activePDFPaint.viewMode===previewOpts.viewMode&&activePDFPaint.viewportHeight===previewOpts.viewportHeight&&activePDFPaint.zoom===previewOpts.zoom&&activePDFPaint.navigation===navigation&&activePDFPaint.navigationError===navigationError&&activePDFPaint.texyonMounted===texyonMounted)return activePDFPaint.promise;
+  const request={data,width,viewMode:previewOpts.viewMode,viewportHeight:previewOpts.viewportHeight,zoom:previewOpts.zoom,navigation,navigationError,texyonMounted,promise:null};activePDFPaint=request;
   request.promise=paintPDF(width,previewOpts);
   try{return await request.promise;}finally{if(activePDFPaint===request)activePDFPaint=null;}
 }
@@ -1703,10 +1789,17 @@ async function paintPDF(width,previewOpts=currentPDFPreviewOpts()) {
   try{
     if(pagedPDF){
       if(!isCurrent())return;
-      if(pagedPDF.matches(data,width,previewOpts)&&(shownPagedNavigation!==navigation||shownPagedNavigationError!==navigationError)){
+      const handoffFromTexyon=Boolean(texyonPreview?.isMounted());
+      const handoffOpts=handoffFromTexyon?{
+        initialPage:texyonPreview.getCurrentPage(),
+        initialScrollTop:$('editor-scroll').scrollTop,
+        initialScrollLeft:$('editor-scroll').scrollLeft,
+        onBeforeCommit:()=>{if(texyonPreview?.isMounted())texyonPreview.cancel();},
+      }:{};
+      if(!handoffFromTexyon&&pagedPDF.matches(data,width,previewOpts)&&(shownPagedNavigation!==navigation||shownPagedNavigationError!==navigationError)){
         pdfSync?.setNavigation(navigation,navigationError,navigationNoteId);for(const page of pagedPDF.getPages())pdfSync?.registerPage(page,{defer:true});shownPagedNavigation=navigation;shownPagedNavigationError=navigationError;
       }
-      if(await pagedPDF.show(data,width,{...previewOpts,isCurrent,isVisible:()=>!destroyed&&paneVisible&&mode==='pdf'&&token===store.info.token&&noteId===activeId,
+      if(await pagedPDF.show(data,width,{...previewOpts,...handoffOpts,isCurrent,isVisible:()=>!destroyed&&paneVisible&&mode==='pdf'&&token===store.info.token&&noteId===activeId,
         context:{data,source,noteId,navigationNoteId,targetSource,token,title,preamble,layout,compiler,projectRevision,embedSignature,navigation,navigationError}})&&isCurrent())lastSuccessfulPreview=data;
       return;
     }
@@ -1728,7 +1821,7 @@ async function paintPDF(width,previewOpts=currentPDFPreviewOpts()) {
         const detail={...range,documentId:navigationNoteId,viewKind:isRender?'render':'note'};
         if(!root.dispatchEvent(new CustomEvent('axiom-navigate-source',{bubbles:true,cancelable:true,detail})))return;
         if(navigationNoteId!==activeId){openNote(navigationNoteId);if(activeId!==navigationNoteId)return;}
-        setMode(defaultEditMode());showSourceSelection(detail);
+        setMode(lastEditMode);showSourceSelection(detail);
       });
     }});
     if(nodes&&isCurrent()){
@@ -1762,7 +1855,7 @@ function setMode(next) {
   if(mode==='live')flush();
   closeHeaderPopovers();
   if(mode==='pdf'&&next!=='pdf'){renderer.cancelPages();pagedPDF?.cancel();clearTexyonTimers();texyonExportPromise=null;texyonPreview?.cancel();lastPreviewWidth=0;activePDFPaint=null;}
-  mode=next;updatePDFPaneRegistry();typedLinks?.refresh();root.dataset.editorMode=mode;renderFileTree?.setMode?.(mode);previewGeneration++;live.preview?.dismiss();sourcePreview.dismiss();onModeChange?.(mode);
+  mode=next;if(next==='live'||next==='source')lastEditMode=next;updatePDFPaneRegistry();typedLinks?.refresh();root.dataset.editorMode=mode;renderFileTree?.setMode?.(mode);previewGeneration++;live.preview?.dismiss();sourcePreview.dismiss();onModeChange?.(mode);
   for(const m of ['live','source','pdf'])$(m+'-tab').setAttribute('aria-selected',String(m===mode));
   $('live-editor').hidden=mode!=='live';$('source-editor').hidden=mode!=='source';$('pdf-preview').hidden=mode!=='pdf';
   $('pdf-layout-toolbar').hidden=mode!=='pdf'||isRender;root.querySelector('.formula-tools').hidden=mode==='pdf';
@@ -1773,11 +1866,13 @@ function setMode(next) {
   syncHeaderBarForMode();
   syncPackageControls();syncCompilerControls();editorTools?.setActive(paneVisible&&mode!=='pdf');if(mode==='source')sourceSyntax?.refresh();
   calloutButton.hidden=mode!=='live'||!calloutCandidate;
-  if(mode==='live'){
-    setLiveSource(activeNote().source,false);if(!isRender)live.forcePaint();
-    if(live.analyzeSource().tokens.some(token=>token.type!=='text'&&token.complete&&!live.cache.has(token.renderKey)))scheduleCompile(0);
+  const curNote=activeNote();
+  if(mode==='live'&&curNote){
+    setLiveSource(curNote.source,false);if(!isRender)live.forcePaint();
+    const analyzed=live.analyzeSource();
+    if((analyzed.renderTokens||analyzed.tokens).some(token=>token.type!=='text'&&token.complete&&!live.cache.has(token.renderKey)))scheduleCompile(0);
   }
-  if(mode==='source')$('source-editor').value=activeNote().source;
+  if(mode==='source'&&curNote)$('source-editor').value=curNote.source;
   if(mode==='pdf'){
     detachTexyonObserver();clearTimeout(fullDocTimer);fullDocTimer=null;syncPDFControls();syncManualCompileUI();void showPDF();
     if(isAutoCompileEnabled()&&(!pdfIsCurrent()||latestNavigationPending))scheduleCompile(0);
@@ -1828,7 +1923,7 @@ function currentSelection(){
 function restoreEditorSelection(range){
   if(destroyed)return;
   lastSelection={...range};
-  if(mode==='source'){$('source-editor').focus();$('source-editor').setSelectionRange(range.start,range.end);}
+  if(mode==='source'){const el=$('source-editor');el.focus({preventScroll:true});el.setSelectionRange(range.start,range.end);}
   else if(mode==='live')live.revealRange(range);
 }
 function replaceSourceRange(range,text,selectionStart=text.length,selectionEnd=selectionStart){
@@ -2106,15 +2201,25 @@ function renderCompilerAssetBar(progress=null){
   latexMenuPopover?.reposition?.();
 }
 async function refreshCompilerAssetStatus(){
-  if(destroyed||!window.Native?.compilerStatus)return;
+  if(destroyed||!window.Native?.compilerStatus)return null;
+  const force=Boolean(arguments[0]?.force);
   try{
-    const res=await window.Native.compilerStatus();
-    if(destroyed)return;
+    let promise=sharedCompilerStatusPromise;
+    if(force||!promise){
+      promise=Promise.resolve(window.Native.compilerStatus()).finally(()=>{
+        if(sharedCompilerStatusPromise===promise)sharedCompilerStatusPromise=null;
+      });
+      sharedCompilerStatusPromise=promise;
+    }
+    const res=await promise;
+    if(destroyed)return null;
     if(res?.ok){
+      sharedCompilerAssetState=res;
       compilerAssetState=res;compilerDownloadActive=Boolean(res.downloading);renderCompilerAssetBar();
       if(Boolean(res.dataPack?.ready||res.engines?.xelatex?.ready)&&$('pdf-preview')?.querySelector('[data-missing-data-pack]'))syncManualCompileUI();
     }
-  }catch{}
+    return res?.ok?res:null;
+  }catch{return null;}
 }
 async function startBusyTexDataDownload(){
   if(destroyed||compilerDownloadActive)return;
@@ -2126,14 +2231,14 @@ async function startBusyTexDataDownload(){
     if(destroyed)return;
     compilerDownloadActive=false;
     if(res?.ok){
-      await refreshCompilerAssetStatus();
+      await refreshCompilerAssetStatus({force:true});
       toast('TeX Live 2026 pack verified and ready offline.');
       if(isAutoCompileEnabled()||mode==='pdf')void compileCurrent(true);
     }else if(res?.cancelled){
-      await refreshCompilerAssetStatus();
+      await refreshCompilerAssetStatus({force:true});
       toast('TeX Live 2026 pack download cancelled.');
     }else{
-      await refreshCompilerAssetStatus();
+      await refreshCompilerAssetStatus({force:true});
       toast(res?.error||'Could not download the TeX Live 2026 pack.');
     }
   }catch(error){
@@ -2208,7 +2313,7 @@ for(const id of COMPILER_IDS){
     syncManualCompileUI();
     if(COMPILERS[id]?.requiresDataPack)void refreshCompilerAssetStatus();
     if(id==='texyon'){prewarmCompilerEngine('texyon');}
-    else if((id==='xelatex'||id==='lualatex')&&Boolean(compilerAssetState?.dataPack?.ready||compilerAssetState?.engines?.xelatex?.ready)){prewarmCompilerEngine(id);}
+    else if(id==='xelatex'||id==='lualatex'){maybePrewarmBusyTex(id);}
     if(isAutoCompileEnabled()){
       scheduleCompile(0);
       toast(`Switched this ${isRender?'document':'note'} to ${compilerDisplayName(id)}.`);
@@ -2297,7 +2402,7 @@ $('package-apply').onclick=applyPackageNames;
 $('package-names').addEventListener('change',applyPackageNames);
 $('package-names').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyPackageNames();}});
 $('source-preamble').addEventListener('input',()=>applyPreamble($('source-preamble').value));
-$('package-retry').onclick=()=>{invalidateNoteResources();latestPDFSource='';scheduleCompile(0);};
+$('package-retry').onclick=()=>{invalidateNoteResources();latestPDFSource='';void compileCurrent(true);};
 if($('upload-sty-button'))$('upload-sty-button').onclick=()=>$('sty-file-input')?.click();
 if($('new-sty-button'))$('new-sty-button').onclick=()=>projectFilesUI?.open({kind:'sty',createNew:true});
 if($('manage-sty-button'))$('manage-sty-button').onclick=()=>projectFilesUI?.open({kind:'sty'});
@@ -2387,7 +2492,15 @@ $('pdf-layout-toolbar').addEventListener('input',event=>{
   if(!event.target.matches('input,select'))return;
   $('pdf-layout-toolbar').dataset.dirty='true';$('pdf-layout-hint').textContent='Layout changed. Apply to update this PDF.';$('pdf-layout-error').hidden=true;syncPdfLayoutBadge();
 });
-$('pdf-layout-reset').onclick=()=>{delete activeNote().pdfSettings;activeNote().updatedAt=now();generation++;persist();syncPDFControls();scheduleCompile(0);};
+$('pdf-layout-reset').onclick=()=>{
+  const note=activeNote();
+  delete note.pdfSettings;
+  if(note.documentIdentity?.author?.enabled){
+    note.documentIdentity.author.showTitle=true;
+    note.documentIdentity.author.titleSize=DEFAULT_DOCUMENT_IDENTITY.author.titleSize;
+  }
+  note.updatedAt=now();generation++;persist();syncPDFControls();scheduleCompile(0);
+};
 $('pdf-text-color-mode').addEventListener('change',()=>$('pdf-text-color').disabled=$('pdf-text-color-mode').value!=='manual');
 $('pdf-appearance-reset').onclick=()=>{delete activeNote().pdfAppearance;activeNote().updatedAt=now();generation++;persist();syncPDFControls();scheduleCompile(0);};
 $('pdf-export-button').onclick=()=>$('export-pdf').click();
@@ -2486,35 +2599,41 @@ $('export-backup').onclick=async()=>{
   }catch(error){if(!destroyed)toast(error.message);}
   finally{exportBackupBusy=false;}
 };
+let exportPdfBusy=false;
 $('export-pdf').onclick=async()=>{
-  flush();
-  if($('pdf-layout-toolbar').dataset.dirty==='true'&&!applyPDFLayout())return;
-  const n=activeNote(),token=store.info.token;
-  if(!n)return;
-  const exportRoot=isRender&&!hasDocumentClass(n.source)?(resolveRenderRootNote(store,n)||n):n;
-  if(!embedExportReady(expandStoreEmbeds({store,note:exportRoot,preamble:compilePreamble()})))return;
-  const targetFilename=await promptDownloadFilename(exportRoot.title,'.pdf');
-  if(!targetFilename||destroyed)return;
-  const current=()=>!destroyed&&token===store.info.token&&activeNote()?.id===n.id&&latestPDF&&latestPDFSource===n.source&&latestPDFTitle===n.title&&latestPDFPreamble===compilePreamble()&&latestPDFLayout===noteLayoutSignature(n)&&latestPDFCompiler===activeCompiler(n)&&latestPDFProjectRevision===effectiveProjectRevision()&&latestPDFEmbedSignature===getEmbedSignature(store,exportRoot)&&latestPDFAssetsEpoch===resourceInvalidationEpoch;
-  if(!current()){
-    if(activeCompiler(n)==='texyon'&&texyonPreviewIsCurrent()){
-      status('working','Preparing TeXyoN PDF for export…');
-      await materializeTeXyoNPDF({force:true});
-      if(!destroyed&&current())status('ready',readyStatusLabel());
-    }
-    if(!current()){
-      if(typesetting){toast('The PDF is still compiling. Export when the status is up to date.');return;}
-      if(!isRender&&!analyzeLiveSource(n.source,compilePreamble()).complete){toast('Close unfinished LaTeX before exporting this note.');return;}
-      await compileCurrent(true);
-    }
-  }
-  if(!current()){toast('Fix the LaTeX error before exporting the current PDF.');return;}
-  const bytes=latestPDF,source=n.source,highlights=JSON.stringify(n.pdfHighlights||[]);
+  if(exportPdfBusy||destroyed)return;
+  exportPdfBusy=true;
   try{
-    const exported=await highlighter.exportPDF(bytes,{source,id:n.id,highlights:n.pdfHighlights});
-    if(!current()||latestPDF!==bytes||source!==n.source||highlights!==JSON.stringify(n.pdfHighlights||[])){toast('The note changed during export. Export again to include the latest changes.');return;}
-    download(targetFilename,'application/pdf',exported);
-  }catch(error){if(!destroyed)toast(error.message||'Could not export the highlighted PDF.');}
+    flush();
+    if($('pdf-layout-toolbar').dataset.dirty==='true'&&!applyPDFLayout())return;
+    const n=activeNote(),token=store.info.token;
+    if(!n)return;
+    const resolveExportRoot=()=>isRender&&!hasDocumentClass(n.source)?(resolveRenderRootNote(store,n)||n):n;
+    const exportRoot=resolveExportRoot();
+    if(!embedExportReady(expandStoreEmbeds({store,note:exportRoot,preamble:compilePreamble()})))return;
+    const targetFilename=await promptDownloadFilename(exportRoot.title,'.pdf');
+    if(!targetFilename||destroyed)return;
+    const current=()=>!destroyed&&token===store.info.token&&activeNote()?.id===n.id&&latestPDF&&latestPDFSource===n.source&&latestPDFTargetId===resolveExportRoot().id&&latestPDFTargetSource===resolveExportRoot().source&&latestPDFTitle===n.title&&latestPDFPreamble===compilePreamble()&&latestPDFLayout===noteLayoutSignature(n)&&latestPDFCompiler===activeCompiler(n)&&latestPDFProjectRevision===effectiveProjectRevision()&&latestPDFEmbedSignature===getEmbedSignature(store,resolveExportRoot())&&latestPDFAssetsEpoch===resourceInvalidationEpoch;
+    if(!current()){
+      if(activeCompiler(n)==='texyon'&&texyonPreviewIsCurrent()){
+        status('working','Preparing TeXyoN PDF for export…');
+        await materializeTeXyoNPDF({force:true});
+        if(!destroyed&&current())status('ready',readyStatusLabel());
+      }
+      if(!current()){
+        if(typesetting){toast('The PDF is still compiling. Export when the status is up to date.');return;}
+        if(!isRender&&!analyzeLiveSource(n.source,compilePreamble()).complete){toast('Close unfinished LaTeX before exporting this note.');return;}
+        await compileCurrent(true);
+      }
+    }
+    if(!current()){toast('Fix the LaTeX error before exporting the current PDF.');return;}
+    const bytes=latestPDF,source=n.source,highlights=JSON.stringify(n.pdfHighlights||[]);
+    try{
+      const exported=await highlighter.exportPDF(bytes,{source,id:n.id,highlights:n.pdfHighlights});
+      if(!current()||latestPDF!==bytes||source!==n.source||highlights!==JSON.stringify(n.pdfHighlights||[])){toast('The note changed during export. Export again to include the latest changes.');return;}
+      download(targetFilename,'application/pdf',exported);
+    }catch(error){if(!destroyed)toast(error.message||'Could not export the highlighted PDF.');}
+  }finally{exportPdfBusy=false;}
 };
 
 $('import-notes').onclick=()=>window.Native?onImportRequest?.(api):$('browser-import').click();
@@ -2602,7 +2721,13 @@ async function importText(name,text){
       if(input.documentIdentity)added.documentIdentity=normalizeDocumentIdentity(input.documentIdentity);
       if(input.derivationReplays!==undefined)added.derivationReplays=checkedBackupReplays(input.derivationReplays);
       const deck=parseBeamerDeck(input.source,input.beamer);
-      if(input.kind==='render'){added.kind='render';delete added.preamble;}
+      if(input.kind==='render'){
+        added.kind='render';delete added.preamble;
+        if(added.renderProjectId&&title!==old&&!added.renderFileName){
+          const cleanRenderName=String(old||'').normalize('NFC').trim();
+          if(cleanRenderName&&cleanRenderName.length<=120&&!/[\[\]\r\n|\\/:]/.test(cleanRenderName))added.renderFileName=cleanRenderName;
+        }
+      }
       if(!['annotation','pdf','render'].includes(input.kind)&&(deck.isBeamer||input.kind==='beamer')){added.kind='beamer';added.beamer=deck.beamer;}
       if(title!==old)renames.push([old,title]);combined.push(added);noteIdMap.set(input.id,added.id);importedIds.add(added.id);last=added.id;count++;
     }
@@ -2611,10 +2736,13 @@ async function importText(name,text){
       if(vault.notes.some(n=>identical(n,input,importedPreamble))){noteIdMap.set(input.id,input.id);skipped.push(input);}else addImported(input);
     }
     // A note that was initially identical may still need its own imported copy
-    // when a linked note is renamed or a replay source receives a new ID.
+    // when a linked note is renamed, a replay source receives a new ID, or
+    // another file in the same isolated Render project was imported.
     // Promote it before rewriting, keeping every existing note untouched.
+    const importedRenderProjects=new Set();
+    for(const n of combined)if(importedIds.has(n.id)&&n.kind==='render'&&n.renderProjectId)importedRenderProjects.add(n.renderProjectId);
     let promoted=true;while(promoted){promoted=false;for(let i=skipped.length-1;i>=0;i--){const input=skipped[i],linkedCopy=checkedBackupReplays(input.derivationReplays).some(record=>!incomingIds.has(record.sourceTarget.noteId)||noteIdMap.get(record.sourceTarget.noteId)!==record.sourceTarget.noteId);
-      if(linkedCopy||portable.portableNoteNeedsCopy(input,noteIdMap)||renameWikiLinksBatch(input.source,renames)!==input.source){skipped.splice(i,1);addImported(input);promoted=true;}
+      if(linkedCopy||portable.portableNoteNeedsCopy(input,noteIdMap,{importedRenderProjects})||renameWikiLinksBatch(input.source,renames)!==input.source){skipped.splice(i,1);addImported(input);const added=combined.at(-1);if(added?.kind==='render'&&added.renderProjectId)importedRenderProjects.add(added.renderProjectId);promoted=true;}
     }}
     const newStart=vault.notes.length;
     // Rewrite imported notes only. Existing notes keep their current links.
@@ -2635,7 +2763,7 @@ async function importText(name,text){
         incomingDrawingAttachments=mergeDrawingAttachments(vault.settings.drawingAttachments,rawDrawingAttachments,{attachmentMap:mapping,drawingIdMap:composedDrawingIdMap,drawings:incomingDrawings??vault.settings.drawings});
       }
     }
-    const mergedGraphPins=incomingBackup?.settings?.graphPins!==undefined?portable.mergeBackupGraphPins(vault.settings.graphPins,incomingBackup.settings.graphPins,noteIdMap):undefined;
+    const mergedGraphPins=incomingBackup?.settings?.graphPins!==undefined?portable.mergeBackupGraphPins(vault.settings.graphPins,incomingBackup.settings.graphPins,noteIdMap,{renames}):undefined;
     const mergedRenderProjects=incomingRenderProjects!==undefined?portable.mergeBackupRenderProjects(vault.settings.renderProjects,incomingRenderProjects,{noteIdMap,attachmentMap:mapping,notes:combined,importedIds}):undefined;
     const settings={...vault.settings,...(incomingDrawings!==undefined?{drawings:incomingDrawings}:{}),...(incomingDrawingAttachments!==undefined?{drawingAttachments:incomingDrawingAttachments}:{}),...(incomingSavedSearches!==undefined?{savedSearches:incomingSavedSearches}:{}),...(incomingPresets?{appearancePresets:incomingPresets}:{}),...(mergedTracking!==undefined?{assumptionTracking:mergedTracking}:{}),...(mergedGraphPins!==undefined?{graphPins:mergedGraphPins}:{}),...(mergedRenderProjects!==undefined?{renderProjects:mergedRenderProjects}:{})};
     const proposed={...vault,notes:combined,settings};if(JSON.stringify(proposed).length>MAX_VAULT||combined.length>MAX_NOTES||combined.some(note=>sourceLimitError(note.source)))throw new Error('The combined notes exceed the vault size, 10,000-note, or 10,000-line source limit.');
@@ -2769,7 +2897,7 @@ if(!isRender)commands=createCommandPanel({root,container:$('preamble-tools'),get
     if(!persist()){Object.assign(note,previous);store.notify('commands-rollback');toast(store.error||'Could not save this definition.');return false;}
     if(previous.source!==note.source){sourceUndo.push({source:previous.source,callouts:previous.callouts});if(sourceUndo.length>100)sourceUndo.shift();sourceRedo=[];}
     $('source-editor').value=note.source;live.cache.clear();failedFragments.clear();setLiveSource(note.source,false);live.forcePaint();
-    persist();generation++;syncPackageControls();updateWordCount();refreshEditorPosition();language?.refresh();scheduleCompile(0);return true;
+    generation++;syncPackageControls();updateWordCount();refreshEditorPosition();language?.refresh();scheduleCompile(0);return true;
   }});
 sourceSyntax=bindTextareaSyntax($('source-editor'),{signal:componentEvents.signal});
 editorTools=createEditorTools({element:root,mount:root.querySelector('.formula-tools'),signal:componentEvents.signal,
@@ -2791,7 +2919,7 @@ editorTools=createEditorTools({element:root,mount:root.querySelector('.formula-t
 gutters=createEditorGutters({sourceElement:$('source-editor'),liveEditor:live,viewport:$('editor-scroll'),sourceSyntax,getSource:()=>activeNote().source,getMode:()=>mode,getSelection:()=>live.selection()||live.statusSelection,signal:componentEvents.signal});
 identityUI=createDocumentIdentityUI({root,getContext:()=>{const cur=activeNote();if(!cur)return {};return {vaultId:store.info.token,noteId:activeId,title:cur.title,isBeamer:isFrame,documentIdentity:resolveDocumentIdentity(cur),source:cur.source,paperColor:pdfAppearance(cur)?.paperColor||'#ffffff'};},onError:toast,
   apply:(identity,context)=>{
-    if(destroyed||context.vaultId!==store.info.token||context.noteId!==activeId||context.source!==activeNote().source){toast('The note changed. Reopen Document settings before applying.');return false;}
+    if(destroyed||context.vaultId!==store.info.token||context.noteId!==activeId||context.source!==activeNote()?.source)throw Error('The note changed. Reopen Document settings before applying.');
     const old=activeNote().documentIdentity,oldPdfSettings=activeNote().pdfSettings?structuredClone(activeNote().pdfSettings):undefined;
     const normalizedIdentity=normalizeDocumentIdentity(identity);
     activeNote().documentIdentity=normalizedIdentity;
@@ -2799,9 +2927,9 @@ identityUI=createDocumentIdentityUI({root,getContext:()=>{const cur=activeNote()
       activeNote().pdfSettings=normalizePDFSettings({...activeNote().pdfSettings,titleSize:normalizedIdentity.author.showTitle===false?'none':normalizedIdentity.author.titleSize});
     }
     const identityDelta=isFrame?JSON.stringify(activeNote().documentIdentity).length-JSON.stringify(old??null).length:0;
-    if(exceedsVaultLimit(identityDelta,{exact:true})){activeNote().documentIdentity=old;if(oldPdfSettings===undefined)delete activeNote().pdfSettings;else activeNote().pdfSettings=oldPdfSettings;toast('The vault is full. Move some notes before adding more settings.');return false;}
+    if(exceedsVaultLimit(identityDelta,{exact:true})){activeNote().documentIdentity=old;if(oldPdfSettings===undefined)delete activeNote().pdfSettings;else activeNote().pdfSettings=oldPdfSettings;throw Error('The vault is full. Move some notes before adding more settings.');}
     const updated=activeNote().updatedAt;activeNote().updatedAt=now();
-    if(!persist()){activeNote().documentIdentity=old;if(oldPdfSettings===undefined)delete activeNote().pdfSettings;else activeNote().pdfSettings=oldPdfSettings;activeNote().updatedAt=updated;store.notify('document-identity-rollback');toast(store.error||'Could not save document settings.');return false;}
+    if(!persist()){activeNote().documentIdentity=old;if(oldPdfSettings===undefined)delete activeNote().pdfSettings;else activeNote().pdfSettings=oldPdfSettings;activeNote().updatedAt=updated;store.notify('document-identity-rollback');throw Error(store.error||'Could not save document settings.');}
     syncPDFControls();generation++;scheduleCompile(0);return true;
   }});
 $('document-details').onclick=()=>identityUI.open();
@@ -2881,6 +3009,32 @@ let observedTitle=activeNote().title,observedPreamble=activeNote().preamble,obse
 // twice on every sibling save needlessly allocates copies of long documents.
 const contentMetadata=()=>JSON.stringify([activeNote()?.title,activeNote()?.preamble,activeNote()?.pdfSettings,activeNote()?.pdfAppearance,activeNote()?.documentIdentity,activeCompiler(),vault.settings.appearance,vault.settings.fontSize,effectiveProjectRevision()]);
 let observedMetadata=contentMetadata(),observedCalloutEdits=calloutEditSignature(currentCallouts());
+syncObservedNoteState=()=>{
+  const cur=activeNote();if(!cur)return;
+  const cards=currentCallouts();
+  observedSource=cur.source;
+  observedFrameId=cur.frameId;
+  observedUpdatedAt=cur.updatedAt;
+  observedTitle=cur.title;
+  observedPreamble=cur.preamble;
+  observedPdfSettingsRef=cur.pdfSettings;
+  observedPdfAppearanceRef=cur.pdfAppearance;
+  observedDocIdentityRef=cur.documentIdentity;
+  observedCompiler=activeCompiler(cur);
+  observedAutoCompile=isAutoCompileEnabled(cur);
+  observedAppearanceRef=vault.settings.appearance;
+  observedFontSizeVal=vault.settings.fontSize;
+  observedProjRev=effectiveProjectRevision();
+  observedBaseProjRev=projectFilesRevision(store);
+  observedTreeStructRev=isRender?renderTreeStructureRevision(store,activeRenderProjectId(cur)):'';
+  observedNoteCalloutsRef=cur.callouts;
+  observedNoteHighlightsRef=cur.pdfHighlights;
+  observedCallouts=JSON.stringify(cards);
+  observedCalloutEdits=calloutEditSignature(cards);
+  observedHighlights=JSON.stringify(cur.pdfHighlights||[]);
+  observedMetadata=contentMetadata();
+  observedEmbeds=currentEmbedWatchKey();
+};
 const unsubscribe=store.subscribe(({origin,saved,savedCurrent})=>{
   if(destroyed)return;
   if(origin==='flush'){$('saved-status').textContent=store.error||((store.realStore||store).historyWarning?'Saved · history needs attention':'Saved in '+store.info.name);}
@@ -2907,6 +3061,13 @@ const unsubscribe=store.subscribe(({origin,saved,savedCurrent})=>{
       observedCallouts=JSON.stringify(cards);
       observedCalloutEdits=calloutEditSignature(cards);
     }
+    if(isRender){
+      const nextTreeStructRev=renderTreeStructureRevision(store,activeRenderProjectId(curNote));
+      if(nextTreeStructRev!==observedTreeStructRev){
+        observedTreeStructRev=nextTreeStructRev;
+        void renderFileTree?.refresh();
+      }
+    }
     observedSource=curNote.source;observedUpdatedAt=curNote.updatedAt;observedNoteCalloutsRef=curNote.callouts;observedProjRev=nextProjRev;observedCompiler=nextCompiler;observedAutoCompile=nextAutoCompile;observedMetadata=contentMetadata();return;
   }
   // Fast-path: unchanged autosave acknowledgements and sibling edits to
@@ -2922,13 +3083,14 @@ const unsubscribe=store.subscribe(({origin,saved,savedCurrent})=>{
   const frameChanged=curNote.frameId!==observedFrameId,sourceChanged=curNote.source!==observedSource;
   // Sibling PDF fast-path: when this pane is strictly displaying PDF and only
   // source or a Render subfile body changed, skip Live/toolbar/file-tree churn.
-  if(origin!==paneId&&mode==='pdf'&&!frameChanged&&!treeStructChanged&&!autoCompileChanged&&nextCompiler===observedCompiler&&(sourceChanged||nextProjRev!==observedProjRev)&&curNote.callouts===observedNoteCalloutsRef&&curNote.title===observedTitle&&curNote.preamble===observedPreamble&&curNote.pdfSettings===observedPdfSettingsRef&&curNote.pdfAppearance===observedPdfAppearanceRef&&curNote.documentIdentity===observedDocIdentityRef&&vault.settings.appearance===observedAppearanceRef&&vault.settings.fontSize===observedFontSizeVal&&nextBaseProjRev===observedBaseProjRev){
+  const calloutsUnchanged=curNote.callouts===observedNoteCalloutsRef||(!curNote.callouts?.length&&!observedNoteCalloutsRef?.length);
+  if(origin!==paneId&&mode==='pdf'&&!frameChanged&&!treeStructChanged&&!autoCompileChanged&&nextCompiler===observedCompiler&&(sourceChanged||nextProjRev!==observedProjRev)&&calloutsUnchanged&&curNote.title===observedTitle&&curNote.preamble===observedPreamble&&curNote.pdfSettings===observedPdfSettingsRef&&curNote.pdfAppearance===observedPdfAppearanceRef&&curNote.documentIdentity===observedDocIdentityRef&&vault.settings.appearance===observedAppearanceRef&&vault.settings.fontSize===observedFontSizeVal&&nextBaseProjRev===observedBaseProjRev){
     if(sourceChanged){sourceUndo=[];sourceRedo=[];lastSelection=null;}
     generation++;failedFragments.clear();liveRefreshPending=true;deferredLiveDOM=null;
     updateWordCount();scheduleCompile();
     const nextHighlights=curNote.pdfHighlights===observedNoteHighlightsRef?observedHighlights:JSON.stringify(curNote.pdfHighlights||[]);
     if(nextHighlights!==observedHighlights){highlighter?.refresh();observedHighlights=nextHighlights;}
-    observedSource=curNote.source;observedUpdatedAt=curNote.updatedAt;observedNoteHighlightsRef=curNote.pdfHighlights;
+    observedSource=curNote.source;observedUpdatedAt=curNote.updatedAt;observedNoteCalloutsRef=curNote.callouts;observedNoteHighlightsRef=curNote.pdfHighlights;
     observedProjRev=nextProjRev;observedCompiler=nextCompiler;observedAutoCompile=nextAutoCompile;observedMetadata=contentMetadata();
     return;
   }
@@ -2937,7 +3099,7 @@ const unsubscribe=store.subscribe(({origin,saved,savedCurrent})=>{
   const sameContent=!sourceChanged&&!frameChanged&&metadata===observedMetadata,changed=!sameContent||callouts!==observedCallouts;
   const foldOnly=sameContent&&calloutEdits===observedCalloutEdits;
   if(origin!==paneId&&autoCompileChanged&&sameContent&&!changed){
-    if(!nextAutoCompile){clearTexyonTimers();detachTexyonObserver();if(texyonExportPromise&&!texyonExportPromise.forced&&texyonExportPromise.slotKey)renderer.cancelTeXyoN(texyonExportPromise.slotKey);}
+    if(!nextAutoCompile){clearTexyonTimers();detachTexyonObserver();if(texyonExportPromise&&!texyonExportPromise.forced&&!texyonExportPromise.cancelRequested&&texyonExportPromise.slotKey){texyonExportPromise.cancelRequested=true;renderer.cancelTeXyoN(texyonExportPromise.slotKey);}}
     syncHeaderBarForMode();syncCompilerControls();syncManualCompileUI();
     if(nextAutoCompile&&(!pdfIsCurrent()||latestNavigationPending))scheduleCompile(0);
   }else if(origin!==paneId&&changed&&foldOnly){
@@ -2991,7 +3153,7 @@ function showSourceSelection(selection){
   if(mode==='pdf')return false;
   if(mode==='live'&&live.analyzeSource().tokens.some(token=>token.hidden&&selection.start<token.end&&(selection.end>token.start||selection.start===selection.end&&selection.start>=token.start)))setMode('source');
   restoreEditorSelection(selection);refreshEditorPosition();
-  if(mode==='source')gutters?.revealOffset?.(selection.start);
+  if(mode==='source'){gutters?.revealOffset?.(selection.start,{center:true});sourceSyntax?.refresh?.();}
   const element=$(mode+'-editor');element.classList.add('sync-source-flash');clearTimeout(syncFlashTimer);syncFlashTimer=setTimeout(()=>element.classList.remove('sync-source-flash'),4000);
   return true;
 }
@@ -3023,7 +3185,16 @@ const api={root,paneId,openDrawingImage:payload=>{if(mode==='pdf')setMode(defaul
   setVisible,refreshLiveContext:()=>scheduleCompile(0),
   getSyncIdentity:()=>{const target=mode==='pdf'?pdfTargetNote():activeNote();return {documentId:target?.id||activeId,kind:isFrame?'beamer':isRender?'render':'note',role:mode==='pdf'?'pdf':'editor'};},
   getSourceSelection:()=>{const cur=activeNote();if(mode==='pdf'||!cur)return null;rememberSelection();return {...currentSelection(),documentId:activeId,source:cur.source,frameId:cur.frameId};},
-  getPDFSelection:()=>{if(!pdfIsCurrent()){toast('Wait for the current PDF to finish compiling, then select its text again.');return null;}if(latestNavigationPending&&!latestNavigation){scheduleCompile(0);}const range=pdfSync.captureSelection();return range?{...range,documentId:pdfTargetNote()?.id||activeId}:null;},
+  getPDFSelection:async()=>{
+    if(!pdfIsCurrent()){toast('Wait for the current PDF to finish compiling, then select its text again.');return null;}
+    if(latestNavigationPending&&!latestNavigation){
+      status('working','Locating source…');
+      await ensureNavigationNow();
+      if(destroyed||!pdfIsCurrent())return null;
+    }
+    const range=await pdfSync.captureSelectionAsync();
+    return range?{...range,documentId:pdfTargetNote()?.id||activeId}:null;
+  },
   highlightSourceSelection:async selection=>{const cur=activeNote(),target=pdfTargetNote(cur);if(!cur||!target||selection?.documentId!==target.id||selection.source!==target.source||!pdfIsCurrent()){toast('Wait for the current PDF to finish compiling, then locate the text again.');return false;}if(latestNavigationPending&&!latestNavigation){await ensureNavigationNow();}return pdfSync.highlightSourceRange(selection);},
   showSourceSelection,
   captureViewState:()=>{const cur=activeNote();if(!cur)return null;return {noteId:activeId,frameId:cur.frameId,source:cur.source,mode,

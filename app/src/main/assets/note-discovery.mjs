@@ -62,6 +62,20 @@ function noteEntries(note) {
   return [{noteId:note.id,noteTitle:note.title,frameId:null,title:note.title,source:note.source,kind:['beamer','pdf','annotation','render'].includes(note.kind)?note.kind:'note'}];
 }
 
+function resolveNoteFromMap(names,rawRef,selfTarget=null) {
+  const reference=text(rawRef).trim();
+  if(!reference)return null;
+  const exact=key(reference);
+  if(names.has(exact))return names.get(exact);
+  const split=splitWikiReference(reference);
+  if(!split.target&&split.anchor)return selfTarget;
+  for(let at=reference.lastIndexOf('#');at>0;at=reference.lastIndexOf('#',at-1)){
+    const prefix=key(reference.slice(0,at));
+    if(prefix&&names.has(prefix))return names.get(prefix);
+  }
+  return null;
+}
+
 /** Incremental, vault-local index. No content is sent to a server or written. */
 export class NoteDiscoveryIndex {
   constructor(){this.notes=new Map();}
@@ -86,7 +100,7 @@ export class NoteDiscoveryIndex {
     for(const note of this.notes.values()){
       const matches=[];
       for(const entry of note.entries)for(const link of entry.links){
-        const exact=key(link.reference||link.target),resolved=names.has(exact)?names.get(exact):!link.target&&link.anchor?note.id:names.get(key(link.target));
+        const resolved=resolveNoteFromMap(names,link.reference||link.target,note.id);
         if(resolved!==noteId)continue;
         matches.push({noteId:note.id,frameId:entry.frameId,frameIndex:entry.frameIndex,title:entry.title,kind:entry.kind,
           sourceKey:entry.sourceKey,start:link.start,end:link.end,matchText:entry.source.slice(link.start,link.end),
@@ -117,11 +131,12 @@ export class NoteDiscoveryIndex {
  * legacy title containing # before a section target; aliases never identify
  * targets, and ambiguous duplicate titles are not guessed. */
 export function resolveDiscoveryLink(notes,target,{fromNoteId}={}) {
-  const reference=splitWikiReference(typeof target==='object'?target?.reference||target?.target:target);
-  const exact=notes.filter(note=>key(note.title)===key(reference.reference));
-  if(exact.length)return exact.length===1?exact[0]:null;
-  if(!reference.target&&reference.anchor)return notes.find(note=>note.id===fromNoteId)||null;
-  const matches=notes.filter(note=>key(note.title)===key(reference.target));return matches.length===1?matches[0]:null;
+  const list=Array.isArray(notes)?notes:[];
+  const names=new Map();
+  for(const note of list){const name=key(note?.title);if(names.has(name))names.set(name,null);else names.set(name,note);}
+  const raw=typeof target==='object'?target?.reference||target?.target:target;
+  const selfNote=fromNoteId?list.find(note=>note?.id===fromNoteId)||null:null;
+  return resolveNoteFromMap(names,raw,selfNote);
 }
 
 export function findNoteBacklinks(vault,noteId) {

@@ -74,15 +74,25 @@ export function createResearchWorkspace({store,root=document.body,beforeApply=()
       }
       if(aText!==lastAssumptionText){lastAssumptionText=aText;dialog.querySelector('[data-assumption-summary]').textContent=aText;}
       if(rText!==lastReplayText){lastReplayText=rText;dialog.querySelector('[data-replay-summary]').textContent=rText;}
-      if(pending!==lastPending){
+      if(force||pending!==lastPending){
         lastPending=pending;
-        for(const button of doc.querySelectorAll('.research-tools-button')){
-          button.textContent=pending?'Research · '+pending:'Research';
-          button.title=pending?`${pending} research items need attention. Open Research to review.`:'Check notation, replay derivations, and track assumptions';
-          button.classList.toggle('research-needs-review',pending>0);
-        }
+        applyBadges(pending,doc);
       }
     }catch(error){report(error);}
+  }
+  function applyBadges(pending,scope=doc){
+    const target=scope&&typeof scope.querySelectorAll==='function'?scope:doc;
+    for(const button of target.querySelectorAll('.research-tools-button')){
+      button.textContent=pending?'Research · '+pending:'Research';
+      button.title=pending?`${pending} research items need attention. Open Research to review.`:'Check notation, replay derivations, and track assumptions';
+      button.classList.toggle('research-needs-review',pending>0);
+    }
+  }
+  function syncBadges(scope=doc){
+    if(disposed)return;
+    const token=store.info?.token??null;
+    if(lastPending<0||token!==lastToken){summary(true);return;}
+    applyBadges(lastPending,scope);
   }
   function scheduleSummary(){
     if(disposed)return;
@@ -98,14 +108,14 @@ export function createResearchWorkspace({store,root=document.body,beforeApply=()
       if(disposed||job!==generation)return;
       if(token!==store.info.token||vault!==store.current)throw Error('The vault changed. Open Research in the intended vault.');
       context=input?captureResearchContext(store.current,input,store.info.token):null;
-      summary();dialog.querySelector('[data-research-context]').textContent=context?`${context.title} · ${context.end>context.start?'Selected passage':'Current cursor position'}`:'Research tools for this vault';
+      summary();if(lastPending>=0)applyBadges(lastPending,doc);dialog.querySelector('[data-research-context]').textContent=context?`${context.title} · ${context.end>context.start?'Selected passage':'Current cursor position'}`:'Research tools for this vault';
       dialog.querySelector('[data-research-tool="notation"]').disabled=!context;
-      dialog.showModal();
+      if(!dialog.open)dialog.showModal();
     }catch(error){report(error);}
   }
   dialog.querySelector('[data-research-close]').onclick=()=>dialog.close();
   for(const button of dialog.querySelectorAll('[data-research-tool]'))button.onclick=()=>{dialog.close();const workflow={notation,derivation,assumptions}[button.dataset.researchTool];workflow.open(context);};
   const unsubscribe=store.subscribe?.(scheduleSummary);
-  return {open,close,refresh:summary,notation,derivation,assumptions,preview,
+  return {open,close,refresh:summary,syncBadges,notation,derivation,assumptions,preview,
     dispose(){if(disposed)return;disposed=true;clearTimeout(summaryTimer);summaryTimer=null;close();unsubscribe?.();notation.dispose();derivation.dispose();assumptions.dispose();dialog.remove();}};
 }

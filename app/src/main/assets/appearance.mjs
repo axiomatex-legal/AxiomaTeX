@@ -144,9 +144,20 @@ export function syncNativeTitleBarOverlay({root=globalThis.document?.documentEle
   if(root.dataset?.nativeTitlebar)delete root.dataset.nativeTitlebar;
   return false;
 }
+const BUILTIN_TOOLBAR_PAIRS=new Set(Object.values(APPEARANCE_PRESETS).map(p=>`${p.colors.surface}|${p.colors.background}|${p.colors.toolbar}`));
+const BUILTIN_TOOLBAR_BY_SCHEME={
+  dark:new Set(Object.values(APPEARANCE_PRESETS).filter(p=>relativeLuminance(p.colors.surface)<0.18).map(p=>p.colors.toolbar)),
+  light:new Set(Object.values(APPEARANCE_PRESETS).filter(p=>relativeLuminance(p.colors.surface)>=0.18).map(p=>p.colors.toolbar)),
+};
+function isCustomToolbarColor(a){
+  if(a.preset!=='custom')return false;
+  if(BUILTIN_TOOLBAR_PAIRS.has(`${a.colors.surface}|${a.colors.background}|${a.colors.toolbar}`))return false;
+  const scheme=relativeLuminance(a.colors.surface)<0.18?'dark':'light';
+  return !BUILTIN_TOOLBAR_BY_SCHEME[scheme].has(a.colors.toolbar);
+}
 export function applyAppearance(value,{root=globalThis.document?.documentElement,legacyReadingSize=21,native=globalThis.window?.Native}={}) {
   const a=normalizeAppearance(value,legacyReadingSize);if(!root)return a;
-  root.dataset.appearance=a.preset;root.dataset.themeColors=JSON.stringify(a.colors)===JSON.stringify(CLASSIC_DEFAULT_APPEARANCE.colors)?'original':'custom';root.dataset.uiFont=a.uiFont==='system-ui'?'original':'custom';root.dataset.uiSize=a.uiSize===12?'original':'custom';
+  root.dataset.appearance=a.preset;root.dataset.themeColors=JSON.stringify(a.colors)===JSON.stringify(CLASSIC_DEFAULT_APPEARANCE.colors)?'original':'custom';root.dataset.toolbarColor=isCustomToolbarColor(a)?'custom':'original';root.dataset.uiFont=a.uiFont==='system-ui'?'original':'custom';root.dataset.uiSize=a.uiSize===12?'original':'custom';
   root.dataset.colorScheme=relativeLuminance(a.colors.surface)<0.18?'dark':'light';root.style.colorScheme=root.dataset.colorScheme;
   const vars={'--bg':a.colors.background,'--paper':a.colors.surface,'--ink':a.colors.text,'--muted':a.colors.muted,'--line':a.colors.border,'--teal':a.colors.accent,'--appearance-toolbar':a.colors.toolbar,'--appearance-graph':a.colors.graph,'--appearance-accent-ink':readableTextColor(a.colors.accent),'--button-ink':readableTextColor(a.colors.accent),'--error-ink':root.dataset.colorScheme==='dark'?'#f0a38d':'#a34437','--ui-font':fontCSS(a.uiFont),'--ui-scale':String(a.uiSize/12),'--live-font':fontCSS(a.liveFont),'--live-ink':a.liveColor,'--reader':a.liveSize+'px','--pdf-paper':a.pdf.paperColor,'--pdf-ink':resolvePDFTextColor(a.pdf)};
   for(const [key,val] of Object.entries(vars))root.style.setProperty(key,val);
@@ -185,12 +196,12 @@ export function createAppearanceDialog({store,onChange=()=>{},onError=()=>{},nat
     try {
       mutate(vault);
       if(store.save('appearance')===false)throw Error(store.error||'Your appearance changes could not be saved.');
-      state=normalizeAppearance(vault.settings.appearance,vault.settings.fontSize);lastSignature=appearanceSignature(state);lastPresetsSignature=JSON.stringify(normalizeAppearancePresets(vault.settings.appearancePresets));applyAppearance(state);populateFonts();renderValues();
+      state=normalizeAppearance(vault.settings.appearance,vault.settings.fontSize);lastSignature=appearanceSignature(state);lastPresetsSignature=JSON.stringify(normalizeAppearancePresets(vault.settings.appearancePresets));lastAppearanceRef=vault.settings?.appearance;lastFontSizeVal=vault.settings?.fontSize;lastPresetsRef=vault.settings?.appearancePresets;applyAppearance(state);populateFonts();renderValues();
       status.textContent=message;delete status.dataset.error;onChange({appearance:state,preset});return true;
     } catch(error) {
       vault.settings ||= {};for(const key of Object.keys(vault.settings))delete vault.settings[key];Object.assign(vault.settings,settings);
       for(const override of overrides)if(override.present)override.note.pdfAppearance=override.value;else delete override.note.pdfAppearance;
-      state=normalizeAppearance(vault.settings.appearance,vault.settings.fontSize);lastSignature=appearanceSignature(state);applyAppearance(state);populateFonts();renderValues();store.notify?.('appearance-rollback');fail(error);return false;
+      state=normalizeAppearance(vault.settings.appearance,vault.settings.fontSize);lastSignature=appearanceSignature(state);lastPresetsSignature=JSON.stringify(normalizeAppearancePresets(vault.settings.appearancePresets));lastAppearanceRef=vault.settings?.appearance;lastFontSizeVal=vault.settings?.fontSize;lastPresetsRef=vault.settings?.appearancePresets;applyAppearance(state);populateFonts();renderValues();store.notify?.('appearance-rollback');fail(error);return false;
     } finally {saving=false;}
   }
   function persist({preset=false}={}) {
@@ -315,7 +326,7 @@ export function createAppearanceDialog({store,onChange=()=>{},onError=()=>{},nat
   function refresh(){
     if(disposed||saving)return;
     const settings=store.current.settings,nextToken=store.info?.token;
-    if(nextToken===lastToken&&settings?.appearance===lastAppearanceRef&&settings?.fontSize===lastFontSizeVal&&settings?.appearancePresets===lastPresetsRef)return;
+    if(lastSignature&&nextToken===lastToken&&settings?.appearance===lastAppearanceRef&&settings?.fontSize===lastFontSizeVal&&settings?.appearancePresets===lastPresetsRef)return;
     const signature=appearanceSignature(settings?.appearance,settings?.fontSize),presetsSignature=JSON.stringify(normalizeAppearancePresets(settings?.appearancePresets));
     if(nextToken!==lastToken){if(dialog.open)dialog.close();nameDialog.close();nameRequest=null;selectedPreset='';lastToken=nextToken;lastSignature='';}
     lastAppearanceRef=settings?.appearance;lastFontSizeVal=settings?.fontSize;lastPresetsRef=settings?.appearancePresets;

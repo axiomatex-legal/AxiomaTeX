@@ -30,11 +30,23 @@ process.stdout.write(JSON.stringify(result));
 """
 
 
+EXCLUDED_SOURCE_DIRS = frozenset({'node_modules', 'dist', '.git', '__pycache__', 'signing'})
+
+
 def verify(source, node='node'):
     source = Path(source).resolve()
     if source.is_dir():
-        names = {p.relative_to(source).as_posix() for p in source.rglob('*')
-                 if p.is_file() and 'node_modules' not in p.relative_to(source).parts}
+        names = set()
+        for dirpath, dirnames, filenames in os.walk(source):
+            dirnames[:] = [
+                d for d in dirnames
+                if d not in EXCLUDED_SOURCE_DIRS and not (Path(dirpath) / d).is_symlink()
+            ]
+            for filename in filenames:
+                full = Path(dirpath) / filename
+                if full.is_symlink() or not full.is_file():
+                    continue
+                names.add(full.relative_to(source).as_posix())
         modules = [(name, (source / name).read_text(encoding='utf-8')) for name in sorted(names) if name.endswith('.mjs')]
     else:
         with zipfile.ZipFile(source) as archive:

@@ -14,14 +14,14 @@ const {FontStore, FONT_WEBSITES} = require('./fonts.cjs');
 const {configureAppIdentity} = require('./app-identity.cjs');
 const {allowAppFullscreen} = require('./permissions.cjs');
 const {ProjectFileStore,PROJECT_LIMITS,readText} = require('./project-files.cjs');
-const {readMarkdownSelection} = require('./markdown-import.cjs');
+const {readMarkdownSelection, readMarkdownSelectionAsync} = require('./markdown-import.cjs');
 const {PDFStore} = require('./pdf-store.cjs');
 const {closeSearchIndex} = require('./search-index.cjs');
 
 const APP_ORIGIN = 'axiom://app';
 const ASSETS = path.join(__dirname, '..', 'app', 'src', 'main', 'assets');
 const MAX_FILE = 64 * 1024 * 1024;
-let win, vaultStore, mathpix, texPackages, texEngines, fontStore, projectFiles, pdfStore, closing = false;
+let win, vaultStore, mathpix, texPackages, texEngines, fontStore, projectFiles, pdfStore, closing = false, rendererGone = false;
 const MAX_PDF_FILE = 256 * 1024 * 1024;
 const MAX_LOCAL_IMAGE_FILE = 128 * 1024 * 1024;
 const isTest = process.env.AXIOM_SELF_TEST === '1';
@@ -102,8 +102,16 @@ async function shutdownWorkers() {
 }
 
 function allowedSender(event) {
-  const frame=event.senderFrame;
-  return win && event.sender===win.webContents && frame===win.webContents.mainFrame && frame.url.startsWith(APP_ORIGIN+'/');
+  try {
+    if (!win || win.isDestroyed()) return false;
+    const wc = win.webContents;
+    if (!wc || wc.isDestroyed() || event?.sender !== wc) return false;
+    const frame = event.senderFrame;
+    if (!frame || frame.isDestroyed?.() || frame !== wc.mainFrame) return false;
+    return typeof frame.url === 'string' && frame.url.startsWith(APP_ORIGIN + '/');
+  } catch {
+    return false;
+  }
 }
 function readVault() { return vaultStore.read(); }
 function saveVault(raw, token = vaultStore.info().token) { return vaultStore.save(raw, token); }
@@ -144,7 +152,8 @@ function installBridge() {
     if(typeof payload?.base64!=='string'||payload.base64.length>MAX_PDF_FILE*4/3+8)throw Error('The annotated PDF exceeds 256 MiB.');
     const bytes=Buffer.from(payload.base64,'base64');
     if(bytes.length>MAX_PDF_FILE||!bytes.subarray(0,1024).includes(Buffer.from('%PDF-')))throw Error('The annotated export is not a valid PDF or exceeds 256 MiB.');
-    const name=String(payload.filename||'Annotated.pdf').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,180).replace(/(?:\.pdf)?$/i,'.pdf');
+    const rawPdfBase=String(payload.filename||'Annotated.pdf').replace(/\.pdf$/i,'').trim()||'Annotated';
+    const name=sanitizeExportFilename(rawPdfBase+'.pdf').name;
     const choice=await dialog.showSaveDialog(win,{title:'Export annotated PDF',defaultPath:path.join(app.getPath('documents'),name),filters:[{name:'Annotated PDF',extensions:['pdf']}],properties:['showOverwriteConfirmation','createDirectory']});
     if(choice.canceled||!choice.filePath)return {ok:false,cancelled:true};
     vaultStore.assertToken(payload.vaultToken);
@@ -264,7 +273,7 @@ function installBridge() {
     const choice=await dialog.showOpenDialog(win,{title:folder?'Import a Markdown notes folder':'Import Markdown notes',properties:folder?['openDirectory']:['openFile','multiSelections'],...(folder?{}:{filters:[{name:'Markdown notes',extensions:['md']}]})});
     if(choice.canceled||!choice.filePaths.length)return {ok:false,cancelled:true};
     vaultStore.assertToken(token);
-    const result=readMarkdownSelection(folder?{folder:choice.filePaths[0]}:{files:choice.filePaths});
+    const result=await readMarkdownSelectionAsync(folder?{folder:choice.filePaths[0]}:{files:choice.filePaths});
     vaultStore.assertToken(token);return {...result,vaultToken:token};
   });
   handle('axiom:attachment-import',payload=>vaultStore.importAttachment(payload));
@@ -321,7 +330,7 @@ function installBridge() {
       if(choice.canceled||!choice.filePaths.length)return null;
       vaultStore.assertToken(token);
       const file=choice.filePaths[0],stat=await fsp.stat(file),limit=/\.json$/i.test(file)?MAX_PDF_FILE:MAX_FILE;if(!stat.isFile()||stat.size>limit)throw new Error('The file is not a regular file or is larger than '+limit/1024/1024+' MiB.');
-      if(/\.md$/i.test(file)){const markdown=readMarkdownSelection({files:[file]});vaultStore.assertToken(token);return {name:path.basename(file),markdown,vaultToken:token};}
+      if(/\.md$/i.test(file)){const markdown=await readMarkdownSelectionAsync({files:[file]});vaultStore.assertToken(token);return {name:path.basename(file),markdown,vaultToken:token};}
       const data=await fsp.readFile(file);vaultStore.assertToken(token);return {name:path.basename(file),base64:data.toString('base64'),vaultToken:token};
     }catch(error){return {error:'Could not open the file: '+error.message};}
   });
@@ -379,16 +388,32 @@ async function createWindow() {
   const initialWidth=Math.max(680,Math.min(1280,(workArea.width||1280)-24));
   const initialHeight=Math.max(480,Math.min(880,(workArea.height||880)-24));
   titleBarOverlayActive=USE_WIN_TITLEBAR_OVERLAY;
+  closing=false;
+  rendererGone=false;
   win=new BrowserWindow({width:initialWidth,height:initialHeight,minWidth:640,minHeight:460,show:false,title:'AxiomaTeX',backgroundColor:'#f3f1f3',autoHideMenuBar:true,...(titleBarOverlayActive?{titleBarStyle:'hidden',titleBarOverlay:{color:'#f6f5f6',symbolColor:'#2a212c',height:36}}:{}),icon:path.join(__dirname,'icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,spellcheck:false,devTools:!app.isPackaged}});
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   win.webContents.on('will-navigate',(event,url)=>{if(!url.startsWith(APP_ORIGIN+'/'))event.preventDefault();});
   win.webContents.on('will-attach-webview',event=>event.preventDefault());
+  win.webContents.on('did-finish-load',()=>{rendererGone=false;});
   win.webContents.on('render-process-gone',(_event,details)=>{
-    if(!closing)dialog.showMessageBox(win,{type:'error',title:'AxiomaTeX',message:'The editor stopped unexpectedly.',detail:'Your saved notes are kept. Close and reopen AxiomaTeX to continue. '+details.reason});
+    rendererGone=true;
+    if(!closing&&win&&!win.isDestroyed())dialog.showMessageBox(win,{type:'error',title:'AxiomaTeX',message:'The editor stopped unexpectedly.',detail:'Your saved notes are kept. Close and reopen AxiomaTeX to continue. '+details.reason});
   });
   win.once('ready-to-show',()=>win.show());
   win.on('close',async event=>{
     event.preventDefault();if(closing)return;closing=true;
+    const rendererDead=rendererGone||!win||win.isDestroyed()||win.webContents.isDestroyed()||Boolean(win.webContents.isCrashed?.());
+    if(rendererDead){
+      let finishTimer;
+      await Promise.race([
+        pdfStore?.flush?.({vaultToken:vaultStore?.info?.().token}).catch(()=>{}),
+        new Promise(resolve=>{finishTimer=setTimeout(resolve,4000);}),
+      ]);
+      clearTimeout(finishTimer);
+      await shutdownWorkers();
+      if(win&&!win.isDestroyed())win.destroy();
+      return;
+    }
     let timeout;
     const saved=await Promise.race([
       win.webContents.executeJavaScript('typeof window.flushVault === "function" ? window.flushVault() : false').catch(()=>false),
@@ -410,7 +435,7 @@ async function createWindow() {
       if(choice.response===1){destroying=true;await shutdownWorkers();if(win&&!win.isDestroyed())win.destroy();return;}
     }catch{}finally{if(!destroying)closing=false;}
   });
-  win.on('closed',()=>{titleBarOverlayActive=false;win=null;});
+  win.on('closed',()=>{titleBarOverlayActive=false;rendererGone=false;closing=false;win=null;});
   await win.loadURL(APP_ORIGIN+'/index.html');
   if(isTest&&!app.isPackaged){const {run}=require('./self-test.cjs');await run({app,win,readVault,saveVault,serveAsset});}
 }
@@ -439,6 +464,7 @@ if (lock) {
     session.defaultSession.webRequest.onBeforeRequest((details,callback)=>callback({cancel:!details.url.startsWith(APP_ORIGIN+'/')&&!details.url.startsWith('blob:'+APP_ORIGIN+'/')&&!details.url.startsWith('data:')}));
     installBridge();Menu.setApplicationMenu(null);await createWindow();
   }).catch(error=>{console.error(error);app.exit(1);});
-  app.on('before-quit',()=>{if(vaultStore)closeSearchIndex(vaultStore);pdfStore?.close?.().catch(()=>{});});
+  app.on('before-quit',()=>{if(!win||win.isDestroyed()){if(vaultStore)closeSearchIndex(vaultStore);pdfStore?.close?.().catch(()=>{});}});
+  app.on('will-quit',()=>{if(vaultStore)closeSearchIndex(vaultStore);pdfStore?.close?.().catch(()=>{});});
   app.on('window-all-closed',()=>app.quit());
 }

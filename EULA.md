@@ -1,7 +1,7 @@
 # AxiomaTeX Software License, Trademark & Distribution Terms
 
 **Effective Date:** December 2026  
-**Software:** AxiomaTeX Desktop Application (Version 1.22.0 and official updates)  
+**Software:** AxiomaTeX Desktop Application (Version 1.22.1 and official updates)  
 **Copyright & Trademark Owner:** Juan Samuel A. Ordonio (`SertackerTex`)  
 **Source Code License:** GNU Affero General Public License, Version 3.0 (`AGPL-3.0-only`) — see [`LICENSE`](LICENSE)  
 **Trademark & Brand Policy:** [`TRADEMARKS.md`](TRADEMARKS.md) & [`BRANDING-LICENSE.txt`](BRANDING-LICENSE.txt)  
@@ -36,7 +36,7 @@ While the **source code** is licensed under `GNU AGPL-3.0`, **Juan Samuel A. Ord
 As expressly permitted by **GNU AGPL-3.0 Section 4**, official signed and verified binaries of **AxiomaTeX** are offered for purchase by **Juan Samuel A. Ordonio (`SertackerTex`)** through the **Microsoft Store**, **Polar.sh**, **Gumroad**, and authorized official links on **GitHub Releases**:
 
 1. **Microsoft Store Purchases (`SertackerTex.AxiomaTeX`):** Your purchase funds ongoing development and provides the official Microsoft-signed, auto-updating Windows Store package with zero SmartScreen prompts. See [`docs/MICROSOFT-STORE-EULA.md`](docs/MICROSOFT-STORE-EULA.md) (live at https://axiomatex-legal.github.io/axiomatex-legal/MICROSOFT-STORE-EULA) for Store-specific terms harmonizing GNU AGPL-3.0 with the Microsoft Store Standard Application License Terms.
-2. **Direct Storefront Purchases (Polar.sh, Gumroad & Authorized Direct Channels):** Your purchase funds ongoing development and delivers the official signed/verified standalone Windows installer (`AxiomaTeX-Setup-1.22.0-x64.exe`), SHA-256 verification sums, and direct publisher support. Payments, taxes, and refunds are handled by the authorized storefront where you purchased your copy.
+2. **Direct Storefront Purchases (Polar.sh, Gumroad & Authorized Direct Channels):** Your purchase funds ongoing development and delivers the official signed/verified standalone Windows installer (`AxiomaTeX-Setup-1.22.1-x64.exe`), SHA-256 verification sums, and direct publisher support. Payments, taxes, and refunds are handled by the authorized storefront where you purchased your copy.
 3. **Zero Restriction on AGPL-3.0 Freedoms:** Purchasing an official build never limits or diminishes your rights under GNU AGPL-3.0 to inspect, modify, or build from the public source repository at https://github.com/axiomatex-legal/AxiomaTeX.
 
 ---

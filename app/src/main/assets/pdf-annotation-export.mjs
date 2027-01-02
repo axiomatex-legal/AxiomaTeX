@@ -17,11 +17,26 @@ function documentCopy(value){if(!value||!validPDFAnnotationId(value.id)||typeof 
 async function loadPDF(value,label){const {PDFDocument}=await library();try{return await PDFDocument.load(value,{updateMetadata:false,throwOnInvalidObject:true});}catch(error){if(error?.name==='EncryptedPDFError'||/encrypted/i.test(error?.message||''))throw Error(`${label} is encrypted. Save an unencrypted copy using a PDF application, then import that copy to add annotations. The original file was not changed.`);throw Error(`${label} could not be read as a PDF: ${error.message}`);}}
 const number=value=>Number(value.toFixed(5)).toString();
 const rgbValues=hex=>hex.slice(1).match(/../g).map(part=>parseInt(part,16)/255);
-const validProjectName=name=>typeof name==='string'&&name.length<=100&&/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/.test(name)&&!name.includes('..')&&!/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\./i.test(name);
+const validProjectName=name=>typeof name==='string'&&name.length<=100&&/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:sty|cls|bib|bst)$/.test(name)&&!name.includes('..')&&!/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\./i.test(name);
 const bounds=quads=>{const flat=quads.flat(),xs=flat.filter((_,i)=>i%2===0),ys=flat.filter((_,i)=>i%2===1);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];};
+function normalizeBox(raw){const x=Number(raw?.x)||0,y=Number(raw?.y)||0,w=Number(raw?.width)||0,h=Number(raw?.height)||0;return {x:Math.min(x,x+w),y:Math.min(y,y+h),width:Math.abs(w),height:Math.abs(h)};}
+function quadFitsPage(quad,cropBox,mediaBox){
+  let allInCrop=true,qx0=Infinity,qy0=Infinity,qx1=-Infinity,qy1=-Infinity;
+  const cx0=cropBox.x,cy0=cropBox.y,cx1=cropBox.x+cropBox.width,cy1=cropBox.y+cropBox.height;
+  for(let i=0;i<8;i+=2){
+    const x=quad[i],y=quad[i+1];
+    if(x<qx0)qx0=x;if(x>qx1)qx1=x;if(y<qy0)qy0=y;if(y>qy1)qy1=y;
+    if(x<cx0-2||x>cx1+2||y<cy0-2||y>cy1+2)allInCrop=false;
+  }
+  if(allInCrop)return true;
+  if(!(Math.min(qx1,cx1)>Math.max(qx0,cx0)+1e-4&&Math.min(qy1,cy1)>Math.max(qy0,cy0)+1e-4))return false;
+  const mx0=mediaBox.x,my0=mediaBox.y,mx1=mediaBox.x+mediaBox.width,my1=mediaBox.y+mediaBox.height;
+  const envX0=Math.min(mx0,cx0-24),envY0=Math.min(my0,cy0-24),envX1=Math.max(mx1,cx1+24),envY1=Math.max(my1,cy1+24);
+  return qx0>=envX0&&qx1<=envX1&&qy0>=envY0&&qy1<=envY1;
+}
 function checkPages(document,pages){
   if(pages.length!==document.pdfDocument.pageCount)throw Error('The original PDF page count no longer matches this document. Reopen the correct original before annotating.');
-  for(const record of document.pdfDocument.annotations)for(const segment of record.segments){const page=pages[segment.page-1],box=page.getCropBox();for(const quad of segment.quads)for(let i=0;i<8;i+=2)if(quad[i]<box.x-2||quad[i]>box.x+box.width+2||quad[i+1]<box.y-2||quad[i+1]>box.y+box.height+2)throw Error(`A selection on PDF page ${segment.page} lies outside its page. Select the text again before exporting.`);}
+  for(const record of document.pdfDocument.annotations)for(const segment of record.segments){const page=pages[segment.page-1],cropBox=normalizeBox(page.getCropBox()),mediaBox=normalizeBox(page.getMediaBox?.()||cropBox);for(const quad of segment.quads)if(!quadFitsPage(quad,cropBox,mediaBox))throw Error(`A selection on PDF page ${segment.page} lies outside its page. Select the text again before exporting.`);}
 }
 function addAnnotation(page,dict,lib){const {PDFName,PDFArray}=lib,context=page.doc.context;let annots=page.node.lookupMaybe(PDFName.of('Annots'),PDFArray);if(!annots){annots=context.obj([]);page.node.set(PDFName.of('Annots'),annots);}const ref=context.register(context.obj({...dict,P:page.ref}));annots.push(ref);return ref;}
 function highlight(page,record,segment,contents,lib){
@@ -30,7 +45,7 @@ function highlight(page,record,segment,contents,lib){
   const appearance=context.flateStream(`q /GS0 gs ${color.map(number).join(' ')} rg\n${paths}\nQ`,{Type:'XObject',Subtype:'Form',BBox:[0,0,rect[2]-rect[0],rect[3]-rect[1]],Resources:{ExtGState:{GS0:{Type:'ExtGState',BM:'Normal',CA:.35,ca:.35}}}});
   return addAnnotation(page,{Type:'Annot',Subtype:'Highlight',Rect:rect,QuadPoints:segment.quads.flat(),C:color,CA:.35,F:4,NM:PDFString.of('AxiomaTeX-'+record.id+'-'+segment.page),T:PDFHexString.fromText('AxiomaTeX'),Contents:PDFHexString.fromText(contents),AP:{N:context.register(appearance)}},lib);
 }
-function iconRect(page,rect,index=0){const box=page.getCropBox(),size=18,x=box.x+box.width-size-2,y=Math.max(box.y+2,Math.min(box.y+box.height-size-2,rect[3]-size-index*34));return [x,y,x+size,y+size];}
+function iconRect(page,rect,index=0){const box=normalizeBox(page.getCropBox()),size=18,x=box.x+box.width-size-2,y=Math.max(box.y+2,Math.min(box.y+box.height-size-2,rect[3]-size-index*34));return [x,y,x+size,y+size];}
 function comment(page,record,note,index,contents,lib){const {PDFString,PDFHexString}=lib,context=page.doc.context,rect=iconRect(page,bounds(record.segments[0].quads),index),color=rgbValues(record.color);
   const appearance=context.flateStream(`q ${color.map(number).join(' ')} rg .2 .24 .24 RG .8 w 1 4 m 1 17 l 17 17 l 17 4 l 7 4 l 3 1 l 3 4 l h B 4 13 m 14 13 l 4 10 m 14 10 l 4 7 m 11 7 l S Q`,{Type:'XObject',Subtype:'Form',BBox:[0,0,18,18]});
   return {rect,ref:addAnnotation(page,{Type:'Annot',Subtype:'Text',Rect:rect,C:color,F:4,Name:'Comment',Open:false,NM:PDFString.of('AxiomaTeX-note-'+note.id),T:PDFHexString.fromText(note.title),Subj:PDFHexString.fromText('LaTeX annotation note'),Contents:PDFHexString.fromText(contents),AP:{N:context.register(appearance)}},lib)};
@@ -78,7 +93,7 @@ export async function exportAnnotatedPDF({originalBytes,document:inputDocument,n
   if(pdf.getPageCount()>LIMITS.pages)throw Error('The PDF and annotation directory exceed 5,000 pages.');
   for(const record of document.pdfDocument.annotations){const attached=getPDFAnnotationNotes(notes,document.id,record.id),contents=record.quote+(attached.length?'\n\nAnnotation notes: '+attached.map(note=>note.title).join('; ')+'\nOpen the comment icons for exact LaTeX sources.':'');
     if(record.highlight)for(const segment of record.segments)highlight(pages[segment.page-1],record,segment,contents,lib);
-    for(let i=0;i<attached.length;i++){const note=attached[i],appendix=appendices.find(row=>row.noteId===note.id),origin=pages[record.segments[0].page-1],created=comment(origin,record,note,i,sourceComment(note,record,appendix),lib);if(appendix){const target=pdf.getPages()[appendix.startPage-1],box=origin.getCropBox(),x=created.rect[0]+4,y=Math.max(box.y+1,created.rect[1]-12);jumpLink(origin,[x,y,x+10,y+10],target,'Read typeset annotation: '+note.title,lib,{icon:true});}}
+    for(let i=0;i<attached.length;i++){const note=attached[i],appendix=appendices.find(row=>row.noteId===note.id),origin=pages[record.segments[0].page-1],created=comment(origin,record,note,i,sourceComment(note,record,appendix),lib);if(appendix){const target=pdf.getPages()[appendix.startPage-1],box=normalizeBox(origin.getCropBox()),x=created.rect[0]+4,y=Math.max(box.y+1,created.rect[1]-12);jumpLink(origin,[x,y,x+10,y+10],target,'Read typeset annotation: '+note.title,lib,{icon:true});}}
   }
   const writer=attachmentWriter(pdf,lib),prefix='AxiomaTeX-'+document.id,originalAttachment=writer.attach(original,prefix+'-original.pdf','application/pdf','Unmodified original PDF for lossless editing and recovery'),portableResources=await attachResources(resources,writer),noteSources=[];
   for(const note of notes){const source=writer.attach(encoder.encode(note.source),prefix+'-note-'+note.id+'.tex','text/plain','Exact LaTeX source: '+note.title);noteSources.push({noteId:note.id,attachmentName:source.name});if(portablePreamble(note))writer.attach(encoder.encode(portablePreamble(note)),prefix+'-note-'+note.id+'-preamble.tex','text/plain','LaTeX preamble: '+note.title);}

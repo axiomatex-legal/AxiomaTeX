@@ -37,7 +37,7 @@ function matchesSaveInput(vault,sources,metadata){
 
 export class VaultStore {
   constructor(native=window.Native) {
-    this.native=native;this.listeners=new Set();this.attachments=new Map();this.error='';this.blocked=false;
+    this.native=native;this.listeners=new Set();this.attachments=new Map();this.projectFilesRevision='';this.error='';this.blocked=false;
     this.info=native?.vaultInfo?.()||{id:'browser',token:'browser',name:'Personal vault',path:'',legacy:true};
     let raw='';
     try { raw=native?.readVault()||''; if(!raw&&(!native||this.info.legacy))raw=localStorage.getItem('axiom-vault-v1')||''; }
@@ -205,7 +205,7 @@ export class VaultStore {
   }
   replace(result) {
     if(!result?.ok)throw Error(result?.error||'The vault could not be opened.');
-    this.info=result.vault;this.blocked=false;this.error='';this.attachments.clear();this.setRaw(result.raw||'');
+    this.info=result.vault;this.blocked=false;this.error='';this.attachments.clear();this.projectFilesRevision='';this.setRaw(result.raw||'');
   }
   async filesFor(source) {
     const token=this.info.token, paths=attachmentPaths(source), missing=paths.filter(p=>!this.attachments.has(p));

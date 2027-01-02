@@ -153,17 +153,19 @@ function normalizeItems(source,{legacy=false,layers=[],defaultLayerId='layer-1'}
       if(item.opacity!==undefined){
         const opacity=Number(item.opacity);
         if(!Number.isFinite(opacity)||opacity<0.05||opacity>1)throw new Error('The drawing contains an invalid opacity value.');
-        if(Math.abs(opacity-1)>1e-6)clean.opacity=Math.round(opacity*1000)/1000;
+        const roundedOpacity=Math.round(opacity*1000)/1000;
+        if(roundedOpacity<1)clean.opacity=roundedOpacity;
       }
       if(item.rotation!==undefined){
         const rotation=Number(item.rotation);
         if(!Number.isFinite(rotation)||Math.abs(rotation)>36000)throw new Error('The drawing contains an invalid rotation angle.');
-        if(Math.abs(rotation)>1e-6)clean.rotation=Math.round(rotation*1000)/1000;
+        const roundedRotation=Math.round(rotation*1000)/1000;
+        if(Math.abs(roundedRotation)>0)clean.rotation=roundedRotation;
       }
       if(item.clip!==undefined){
         if(!Array.isArray(item.clip)||item.clip.length<3)throw new Error('A drawing clip region needs at least 3 points.');
         pointCount+=item.clip.length;if(pointCount>DRAWING_LIMITS.points)throw new Error('This drawing has too many stroke points. Export it before starting a new drawing.');
-        clean.clip=item.clip.map(point=>({x:finite(point.x),y:finite(point.y)}));
+        clean.clip=item.clip.map(point=>{if(!point||typeof point!=='object')throw new Error('A drawing point is invalid.');return {x:finite(point.x),y:finite(point.y)};});
       }
       if(DRAWING_ARROWABLE_TYPES.includes(item.type)){
         if(item.arrowStart!==undefined){
@@ -183,7 +185,8 @@ function normalizeItems(source,{legacy=false,layers=[],defaultLayerId='layer-1'}
         if(item.fillOpacity!==undefined){
           const fo=Number(item.fillOpacity);
           if(!Number.isFinite(fo)||fo<0.05||fo>1)throw new Error('The drawing contains an invalid fill opacity value.');
-          if(Math.abs(fo-1)>1e-6)clean.fillOpacity=Math.round(fo*1000)/1000;
+          const roundedFo=Math.round(fo*1000)/1000;
+          if(roundedFo<1)clean.fillOpacity=roundedFo;
         }
         if(item.hatch!==undefined){
           if(!DRAWING_HATCH_STYLES.includes(item.hatch))throw new Error('The drawing contains an unsupported hatch pattern.');
@@ -194,7 +197,7 @@ function normalizeItems(source,{legacy=false,layers=[],defaultLayerId='layer-1'}
     if(['pen','eraser','polyline'].includes(item.type)){
       if(!Array.isArray(item.points)||(item.type==='polyline'?item.points.length<2:!item.points.length))throw new Error(item.type==='polyline'?'A polyline needs at least 2 points.':'A drawing stroke has no points.');
       pointCount+=item.points.length;if(pointCount>DRAWING_LIMITS.points)throw new Error('This drawing has too many stroke points. Export it before starting a new drawing.');
-      clean.points=item.points.map(point=>({x:finite(point.x),y:finite(point.y)}));
+      clean.points=item.points.map(point=>{if(!point||typeof point!=='object')throw new Error('A drawing point is invalid.');return {x:finite(point.x),y:finite(point.y)};});
       if((item.type==='eraser'||item.type==='polyline')&&item.closed)clean.closed=true;
       if(item.type==='pen'&&!legacy&&item.smooth!==undefined){
         if(typeof item.smooth!=='boolean')throw new Error('A pen stroke has an invalid smooth flag.');
@@ -318,7 +321,14 @@ export function normalizeDrawingProject(value={}) {
     if(!layer||typeof layer!=='object')throw new Error('The drawing contains an invalid layer.');
     const id=identifier(layer.id,`layer-${index+1}`);
     if(!id||layerIds.has(id))throw new Error('Each drawing layer needs a unique identity.');layerIds.add(id);
-    return {id,name:String(layer.name||`Layer ${index+1}`).slice(0,100),visible:layer.visible!==false,locked:layer.locked===true};
+    let layerOpacity;
+    if(layer.opacity!==undefined){
+      const op=Number(layer.opacity);
+      if(!Number.isFinite(op)||op<0.05||op>1)throw new Error('The drawing contains an invalid layer opacity value.');
+      const rounded=Math.round(op*1000)/1000;
+      if(rounded<1)layerOpacity=rounded;
+    }
+    return {id,name:String(layer.name||`Layer ${index+1}`).slice(0,100),visible:layer.visible!==false,locked:layer.locked===true,...(layerOpacity!==undefined?{opacity:layerOpacity}:{})};
   });
   const activeLayerId=identifier(value.activeLayerId,layers[0].id);
   if(!layerIds.has(activeLayerId))throw new Error('The active drawing layer is missing.');
@@ -597,8 +607,8 @@ function pointInPolygon(point,polygon){
   }
   return inside;
 }
-function clipPolygonToRect(poly,rect){
-  if(!Array.isArray(poly)||poly.length<3||!rect)return poly;
+function clipPolygonToRect(poly,rect,{fallback=true}={}){
+  if(!Array.isArray(poly)||poly.length<3||!rect)return fallback?poly:null;
   const minX=rect.x,maxX=rect.x+rect.width,minY=rect.y,maxY=rect.y+rect.height;
   const clipEdge=(pts,inside,intersect)=>{
     const out=[];
@@ -619,7 +629,177 @@ function clipPolygonToRect(poly,rect){
   pts=clipEdge(pts,p=>p.x<=maxX,(a,b)=>({x:maxX,y:a.y+(b.y-a.y)*(maxX-a.x)/((b.x-a.x)||1e-9)}));
   pts=clipEdge(pts,p=>p.y>=minY,(a,b)=>({x:a.x+(b.x-a.x)*(minY-a.y)/((b.y-a.y)||1e-9),y:minY}));
   pts=clipEdge(pts,p=>p.y<=maxY,(a,b)=>({x:a.x+(b.x-a.x)*(maxY-a.y)/((b.y-a.y)||1e-9),y:maxY}));
-  return pts.length>=3?pts:poly;
+  return pts.length>=3?pts:(fallback?poly:null);
+}
+function cleanPolygon(poly){
+  if(!Array.isArray(poly))return [];
+  const out=[];
+  for(const p of poly){
+    if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;
+    const prev=out[out.length-1];
+    if(!prev||Math.hypot(p.x-prev.x,p.y-prev.y)>1e-6)out.push({x:p.x,y:p.y});
+  }
+  while(out.length>1&&Math.hypot(out[0].x-out[out.length-1].x,out[0].y-out[out.length-1].y)<=1e-6)out.pop();
+  return out;
+}
+function polygonSignedArea(poly){
+  if(!Array.isArray(poly)||poly.length<3)return 0;
+  let sum=0;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++)sum+=poly[j].x*poly[i].y-poly[i].x*poly[j].y;
+  return sum/2;
+}
+function isConvexPolygon(poly){
+  const pts=cleanPolygon(poly);
+  if(pts.length<3||Math.abs(polygonSignedArea(pts))<=1e-3)return false;
+  let sign=0;
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length],c=pts[(i+2)%pts.length];
+    const cross=(b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x);
+    if(Math.abs(cross)<=1e-6)continue;
+    const s=cross>0?1:-1;
+    if(sign&&s!==sign)return false;
+    sign=s;
+  }
+  return sign!==0;
+}
+function clipPolygonByConvex(subject,clip){
+  let pts=cleanPolygon(subject),c=cleanPolygon(clip);
+  if(pts.length<3||c.length<3)return null;
+  if(polygonSignedArea(c)<0)c=[...c].reverse();
+  for(let e=0;e<c.length&&pts.length>=3;e++){
+    const a=c[e],b=c[(e+1)%c.length],ex=b.x-a.x,ey=b.y-a.y;
+    const side=p=>ex*(p.y-a.y)-ey*(p.x-a.x);
+    const intersect=(p1,p2)=>{
+      const d1=side(p1),d2=side(p2),denom=d1-d2;
+      const t=Math.abs(denom)>1e-12?d1/denom:0.5;
+      return {x:p1.x+(p2.x-p1.x)*t,y:p1.y+(p2.y-p1.y)*t};
+    };
+    const out=[];
+    for(let i=0;i<pts.length;i++){
+      const curr=pts[i],prev=pts[(i+pts.length-1)%pts.length];
+      const currIn=side(curr)>=-1e-9,prevIn=side(prev)>=-1e-9;
+      if(currIn){
+        if(!prevIn)out.push(intersect(prev,curr));
+        out.push(curr);
+      }else if(prevIn){
+        out.push(intersect(prev,curr));
+      }
+    }
+    pts=out;
+  }
+  pts=cleanPolygon(pts);
+  return pts.length>=3&&Math.abs(polygonSignedArea(pts))>1e-3?pts:null;
+}
+function polygonConvexHull(points){
+  const pts=cleanPolygon(points).sort((a,b)=>a.x===b.x?a.y-b.y:a.x-b.x);
+  if(pts.length<3)return pts;
+  const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+  const lower=[],upper=[];
+  for(const p of pts){while(lower.length>=2&&cross(lower[lower.length-2],lower[lower.length-1],p)<=0)lower.pop();lower.push(p);}
+  for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(upper.length>=2&&cross(upper[upper.length-2],upper[upper.length-1],p)<=0)upper.pop();upper.push(p);}
+  lower.pop();upper.pop();
+  return lower.concat(upper);
+}
+function intersectRects(r1,r2){
+  if(!r1||!r2)return null;
+  const x=Math.max(r1.x,r2.x),y=Math.max(r1.y,r2.y);
+  const right=Math.min(r1.x+r1.width,r2.x+r2.width),bottom=Math.min(r1.y+r1.height,r2.y+r2.height);
+  if(right<=x||bottom<=y)return null;
+  return {x,y,width:right-x,height:bottom-y};
+}
+function tracePolygonIntersection(rawA,rawB){
+  let a=cleanPolygon(rawA),b=cleanPolygon(rawB);
+  if(a.length<3||b.length<3)return null;
+  if(polygonSignedArea(a)<0)a=[...a].reverse();
+  if(polygonSignedArea(b)<0)b=[...b].reverse();
+  const nearEdge=(pts,target)=>{
+    for(const p of pts)for(let i=0;i<target.length;i++)if(segmentDistance(p,target[i],target[(i+1)%target.length])<1e-4)return true;
+    return false;
+  };
+  if(nearEdge(a,b)||nearEdge(b,a))b=b.map(p=>({x:p.x+1.37e-4,y:p.y-1.91e-4}));
+  const segX=(p1,p2,p3,p4)=>{
+    const d1x=p2.x-p1.x,d1y=p2.y-p1.y,d2x=p4.x-p3.x,d2y=p4.y-p3.y;
+    const denom=d1x*d2y-d1y*d2x;
+    if(Math.abs(denom)<1e-12)return null;
+    const dx=p3.x-p1.x,dy=p3.y-p1.y;
+    const t=(dx*d2y-dy*d2x)/denom,u=(dx*d1y-dy*d1x)/denom;
+    if(t>1e-9&&t<1-1e-9&&u>1e-9&&u<1-1e-9)return {t,u,x:p1.x+t*d1x,y:p1.y+t*d1y};
+    return null;
+  };
+  const aEdgeCross=Array.from({length:a.length},()=>[]),bEdgeCross=Array.from({length:b.length},()=>[]);
+  let crossCount=0;
+  for(let i=0;i<a.length;i++){
+    const a1=a[i],a2=a[(i+1)%a.length];
+    for(let j=0;j<b.length;j++){
+      const b1=b[j],b2=b[(j+1)%b.length];
+      const hit=segX(a1,a2,b1,b2);
+      if(!hit)continue;
+      const nA={x:hit.x,y:hit.y,t:hit.t,isCross:true,visited:false,entry:false,twin:null,next:null};
+      const nB={x:hit.x,y:hit.y,t:hit.u,isCross:true,visited:false,entry:false,twin:nA,next:null};
+      nA.twin=nB;
+      aEdgeCross[i].push(nA);bEdgeCross[j].push(nB);crossCount++;
+    }
+  }
+  if(!crossCount){
+    if(pointInPolygon(a[0],b))return a;
+    if(pointInPolygon(b[0],a))return b;
+    return null;
+  }
+  const buildRing=(pts,edgeCross)=>{
+    const ring=[];
+    for(let i=0;i<pts.length;i++){
+      ring.push({x:pts[i].x,y:pts[i].y,isCross:false,visited:false,entry:false,twin:null,next:null});
+      edgeCross[i].sort((p,q)=>p.t-q.t);
+      for(const node of edgeCross[i])ring.push(node);
+    }
+    for(let i=0;i<ring.length;i++)ring[i].next=ring[(i+1)%ring.length];
+    return ring;
+  };
+  const ringA=buildRing(a,aEdgeCross),ringB=buildRing(b,bEdgeCross);
+  for(let i=0;i<ringA.length;i++){
+    const node=ringA[i];
+    if(!node.isCross)continue;
+    const prev=ringA[(i+ringA.length-1)%ringA.length];
+    node.entry=!pointInPolygon({x:(prev.x+node.x)/2,y:(prev.y+node.y)/2},b);
+  }
+  const maxSteps=(ringA.length+ringB.length)*2+16;
+  let best=null,bestArea=0;
+  for(const start of ringA){
+    if(!start.isCross||!start.entry||start.visited)continue;
+    const loop=[];
+    let cur=start,steps=0;
+    while(steps++<maxSteps){
+      cur.visited=true;
+      if(cur.twin)cur.twin.visited=true;
+      loop.push({x:cur.x,y:cur.y});
+      cur=cur.next;
+      if(cur===start||cur===start.twin)break;
+      if(cur.isCross&&cur.twin){
+        cur=cur.twin;
+        if(cur===start||cur===start.twin)break;
+      }
+    }
+    const cleaned=cleanPolygon(loop),area=Math.abs(polygonSignedArea(cleaned));
+    if(cleaned.length>=3&&area>bestArea&&cleaned.length<=2048){best=cleaned;bestArea=area;}
+  }
+  if(best&&bestArea>1e-3)return best;
+  const hullB=polygonConvexHull(b);
+  return hullB.length>=3?clipPolygonByConvex(a,hullB):null;
+}
+function intersectPolygons(polyA,polyB,{rectB=null}={}){
+  if(rectB){
+    const clipped=clipPolygonToRect(polyA,rectB,{fallback:false});
+    return clipped&&Math.abs(polygonSignedArea(clipped))>1e-3?cleanPolygon(clipped):null;
+  }
+  if(isConvexPolygon(polyB))return clipPolygonByConvex(polyA,polyB);
+  if(isConvexPolygon(polyA))return clipPolygonByConvex(polyB,polyA);
+  return tracePolygonIntersection(polyA,polyB);
+}
+function polylineArcLength(points){
+  if(!Array.isArray(points)||points.length<2)return 0;
+  let total=0;
+  for(let i=1;i<points.length;i++)total+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+  return total;
 }
 export function hitDrawingItem(item,point,tolerance=7) {
   const bounds=rawDrawingBounds(item);if(!bounds||item.type==='eraser')return false;
@@ -771,8 +951,15 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
   const cfg=typeof regionOrTest==='function'?options:{...options,...(regionOrTest||{})};
   const editableOnly=cfg.editableOnly!==false,sliceStrokes=cfg.sliceStrokes!==false;
   const createId=cfg.createId||cfg.idFactory;
+  const usedIds=new Set((project.items||[]).map(it=>it.id));
   let serial=0;
-  const nextId=base=>typeof createId==='function'?createId(base):`${base}-part-${++serial}`;
+  const nextId=base=>{
+    if(typeof createId==='function')return createId(base);
+    let candidate;
+    do{candidate=`${base}-part-${++serial}`;}while(usedIds.has(candidate));
+    usedIds.add(candidate);
+    return candidate;
+  };
   let regionPolygon=null;
   if(cfg.mode==='rect'&&cfg.rect){
     const r=cfg.rect;
@@ -800,13 +987,19 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
   };
   const editableLayers=new Set(drawingLayers(project).filter(l=>l.visible&&(!editableOnly||!l.locked)).map(l=>l.id));
   const selectedIds=[],byLayer=new Map();
-  for(const layer of drawingLayers(project))byLayer.set(layer.id,{entries:[],lastCutIndex:-1});
-  let sliced=false,addedCount=0;
+  for(const layer of drawingLayers(project))byLayer.set(layer.id,{entries:[]});
+  let basePoints=0;
+  for(const it of project.items){
+    if(Array.isArray(it.points))basePoints+=it.points.length;
+    if(Array.isArray(it.clip))basePoints+=it.clip.length;
+  }
+  let sliced=false,addedCount=0,addedPoints=0;
   for(const item of project.items){
     const layerId=item.layerId||'layer-1';
-    const bucket=byLayer.get(layerId)||{entries:[],lastCutIndex:-1};
+    const bucket=byLayer.get(layerId)||{entries:[]};
     if(!byLayer.has(layerId))byLayer.set(layerId,bucket);
-    if(!editableLayers.has(layerId)||item.type==='eraser'||item.type==='fill'){bucket.entries.push({kind:'untouched',item});continue;}
+    if(!editableLayers.has(layerId)){bucket.entries.push({kind:'untouched',item});continue;}
+    if(item.type==='eraser'||item.type==='fill'){bucket.entries.push({kind:'barrier',item});continue;}
     if((item.type==='pen'||item.type==='line'||(item.type==='polyline'&&!item.closed))&&sliceStrokes){
       const pts=item.points||[{x:item.x1,y:item.y1},{x:item.x2,y:item.y2}];
       if(Array.isArray(pts)&&pts.length>=2){
@@ -814,9 +1007,20 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
         const allIn=segments.every(s=>s.inside),noneIn=segments.every(s=>!s.inside);
         if(allIn){selectedIds.push(item.id);bucket.entries.push({kind:'selected',item});continue;}
         if(noneIn){bucket.entries.push({kind:'untouched',item});continue;}
-        if(project.items.length+addedCount+segments.length<=DRAWING_LIMITS.items){
+        const deltaSegPoints=(item.points?segments.reduce((sum,seg)=>sum+seg.points.length,0)-item.points.length:0)+(Array.isArray(item.clip)?item.clip.length*(segments.length-1):0);
+        if(project.items.length+addedCount+(segments.length-1)<=DRAWING_LIMITS.items&&basePoints+addedPoints+deltaSegPoints<=DRAWING_LIMITS.points){
           sliced=true;
+          addedPoints+=deltaSegPoints;
           const pieces=[];
+          const segLens=segments.map(seg=>polylineArcLength(seg.points));
+          const totalLen=segLens.reduce((sum,len)=>sum+len,0),halfLen=totalLen/2;
+          let midIdx=0,accLen=0;
+          if(totalLen>0){
+            for(let idx=0;idx<segLens.length;idx++){
+              if(accLen+segLens[idx]>=halfLen){midIdx=idx;break;}
+              accLen+=segLens[idx];
+            }
+          }
           segments.forEach((seg,idx)=>{
             const id=idx===0?item.id:nextId(item.id);
             if(idx>0)addedCount++;
@@ -824,6 +1028,11 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
               ?{...clone(item),id,points:seg.points}
               :{...clone(item),id,x1:seg.points[0].x,y1:seg.points[0].y,x2:seg.points.at(-1).x,y2:seg.points.at(-1).y};
             delete copy.groupId;
+            if(segments.length>1){
+              if(idx>0)delete copy.arrowStart;
+              if(idx<segments.length-1)delete copy.arrowEnd;
+              if(idx!==midIdx)delete copy.arrowMid;
+            }
             if(seg.inside)selectedIds.push(id);
             pieces.push({item:copy,inside:seg.inside});
           });
@@ -835,7 +1044,6 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
     const b=drawingBounds(item);
     if(!b){bucket.entries.push({kind:'untouched',item});continue;}
     const rawB=rawDrawingBounds(item)||b,pad=(item.thickness||2)+2;
-    const paddedB={x:rawB.x-pad,y:rawB.y-pad,width:rawB.width+pad*2,height:rawB.height+pad*2};
     const rawPoly=item.points||(DRAWING_SHAPE_TYPES.includes(item.type)?shapeGeometry(item).polyline:[
       {x:rawB.x,y:rawB.y},{x:rawB.x+rawB.width,y:rawB.y},{x:rawB.x+rawB.width,y:rawB.y+rawB.height},{x:rawB.x,y:rawB.y+rawB.height},{x:rawB.x,y:rawB.y}
     ]);
@@ -854,7 +1062,9 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
       }
     }
     const perimeterIn=densePerimeter.map(p=>Boolean(regionTest(p)));
-    const allPerimeterIn=perimeterIn.length>0&&perimeterIn.every(Boolean);
+    const hasExistingClip=Array.isArray(item.clip)&&item.clip.length>=3;
+    const allPerimeterIn=(perimeterIn.length>0&&perimeterIn.every(Boolean))
+      ||(perimeterIn.length===0&&hasExistingClip&&item.clip.every(p=>Boolean(regionTest(p))));
     let anyHit=perimeterIn.some(Boolean)||regionTest({x:b.x+b.width/2,y:b.y+b.height/2});
     if(!anyHit){
       for(let gy=1;gy<=4&&!anyHit;gy++)for(let gx=1;gx<=4&&!anyHit;gx++){
@@ -869,37 +1079,46 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
     if(allPerimeterIn||!sliceStrokes||item.type==='math'){
       selectedIds.push(item.id);bucket.entries.push({kind:'selected',item});continue;
     }
-    const poly=inferPolygonForBounds(paddedB);
+    const cutBox={x:b.x-pad,y:b.y-pad,width:b.width+pad*2,height:b.height+pad*2};
+    const poly=inferPolygonForBounds(cutBox);
     if(poly&&poly.length>=3&&project.items.length+addedCount+2<=DRAWING_LIMITS.items){
-      const clipTarget=Array.isArray(item.clip)&&item.clip.length>=3
-        ?(cfg.mode==='rect'&&cfg.rect?clipPolygonToRect(item.clip,cfg.rect):clipPolygonToRect(poly,b))
-        :clipPolygonToRect(poly,b);
+      const cutPoly=regionPolygon?clipPolygonToRect(poly,cutBox,{fallback:false}):poly;
+      const clipTarget=cutPoly&&cutPoly.length>=3
+        ?(hasExistingClip
+          ?intersectPolygons(item.clip,cutPoly,{rectB:cfg.mode==='rect'&&cfg.rect?intersectRects(cfg.rect,cutBox):null})
+          :cleanPolygon(cutPoly))
+        :null;
       if(clipTarget&&clipTarget.length>=3){
-        sliced=true;addedCount+=2;
-        const cutId=nextId(item.id);
-        const cutCopy={...clone(item),id:cutId,clip:clipTarget};
-        delete cutCopy.groupId;
-        bucket.lastCutIndex=bucket.entries.length;
-        bucket.entries.push({kind:'cut',original:item,copy:cutCopy,poly});
-        selectedIds.push(cutId);
-        continue;
+        const cutPolyOut=hasExistingClip?clipTarget:cutPoly;
+        const deltaCutPoints=(Array.isArray(item.points)?item.points.length:0)+clipTarget.length+(Array.isArray(cutPolyOut)?cutPolyOut.length:0);
+        if(basePoints+addedPoints+deltaCutPoints<=DRAWING_LIMITS.points){
+          sliced=true;addedCount+=2;addedPoints+=deltaCutPoints;
+          const cutId=nextId(item.id);
+          const cutCopy={...clone(item),id:cutId,clip:clipTarget};
+          delete cutCopy.groupId;
+          bucket.entries.push({kind:'cut',original:item,copy:cutCopy,poly:cutPolyOut});
+          selectedIds.push(cutId);
+          continue;
+        }
       }
     }
     selectedIds.push(item.id);bucket.entries.push({kind:'selected',item});
   }
   if(!sliced)return {project,items:project.items,selectedIds,sliced:false,changed:false};
   const nextItems=[];
-  for(const [layerId,bucket] of byLayer.entries()){
-    if(bucket.lastCutIndex<0){
-      for(const entry of bucket.entries){
+  const emitRun=(layerId,runEntries)=>{
+    let lastCutIndex=-1;
+    for(let i=0;i<runEntries.length;i++)if(runEntries[i].kind==='cut')lastCutIndex=i;
+    if(lastCutIndex<0){
+      for(const entry of runEntries){
         if(entry.kind==='segments')for(const piece of entry.pieces)nextItems.push(piece.item);
         else nextItems.push(entry.item);
       }
-      continue;
+      return;
     }
     const beforeCut=[],afterCut=[],cutPolys=[];
-    for(let i=0;i<=bucket.lastCutIndex;i++){
-      const entry=bucket.entries[i];
+    for(let i=0;i<=lastCutIndex;i++){
+      const entry=runEntries[i];
       if(entry.kind==='untouched')beforeCut.push(entry.item);
       else if(entry.kind==='selected')afterCut.push(entry.item);
       else if(entry.kind==='segments'){
@@ -907,7 +1126,7 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
       }else if(entry.kind==='cut'){
         beforeCut.push(entry.original);
         afterCut.push(entry.copy);
-        if(!regionPolygon||!cutPolys.length)cutPolys.push(entry.poly);
+        cutPolys.push(entry.poly);
       }
     }
     nextItems.push(...beforeCut);
@@ -925,11 +1144,23 @@ export function selectOrSliceDrawingItems(project,regionOrTest,options={}){
       }
     }
     nextItems.push(...afterCut);
-    for(let i=bucket.lastCutIndex+1;i<bucket.entries.length;i++){
-      const entry=bucket.entries[i];
+    for(let i=lastCutIndex+1;i<runEntries.length;i++){
+      const entry=runEntries[i];
       if(entry.kind==='segments')for(const piece of entry.pieces)nextItems.push(piece.item);
       else nextItems.push(entry.item);
     }
+  };
+  for(const [layerId,bucket] of byLayer.entries()){
+    let run=[];
+    for(const entry of bucket.entries){
+      if(entry.kind==='barrier'){
+        if(run.length){emitRun(layerId,run);run=[];}
+        nextItems.push(entry.item);
+      }else{
+        run.push(entry);
+      }
+    }
+    if(run.length)emitRun(layerId,run);
   }
   const nextProject={...project,items:nextItems};
   return {project:nextProject,items:nextItems,selectedIds,sliced,changed:sliced};
@@ -1120,6 +1351,42 @@ export function paintDrawingItem(context,item,{paintMath,paintImage,mathBounds,p
 // A renderer holds at most one full-size scratch canvas, independent of the
 // layer count. No 48 MB canvas is retained for every layer of a large project.
 const drawingSurfaces=new WeakMap();
+function expandBoundsWithCommands(acc,commands){
+  if(!Array.isArray(commands))return;
+  for(const cmd of commands){
+    if(!cmd)continue;
+    if(Number.isFinite(cmd.x)&&Number.isFinite(cmd.y)){
+      acc.left=Math.min(acc.left,cmd.x);acc.top=Math.min(acc.top,cmd.y);
+      acc.right=Math.max(acc.right,cmd.x);acc.bottom=Math.max(acc.bottom,cmd.y);
+    }
+    if(cmd.op==='C'){
+      if(Number.isFinite(cmd.x1)&&Number.isFinite(cmd.y1)){
+        acc.left=Math.min(acc.left,cmd.x1);acc.top=Math.min(acc.top,cmd.y1);
+        acc.right=Math.max(acc.right,cmd.x1);acc.bottom=Math.max(acc.bottom,cmd.y1);
+      }
+      if(Number.isFinite(cmd.x2)&&Number.isFinite(cmd.y2)){
+        acc.left=Math.min(acc.left,cmd.x2);acc.top=Math.min(acc.top,cmd.y2);
+        acc.right=Math.max(acc.right,cmd.x2);acc.bottom=Math.max(acc.bottom,cmd.y2);
+      }
+    }
+  }
+}
+function shapeGeometryInkBounds(geom){
+  if(!geom)return null;
+  const acc={left:Infinity,top:Infinity,right:-Infinity,bottom:-Infinity};
+  expandBoundsWithCommands(acc,geom.commands);
+  if(Array.isArray(geom.extraPaths))for(const sub of geom.extraPaths)expandBoundsWithCommands(acc,sub);
+  if(Array.isArray(geom.dashedPaths))for(const sub of geom.dashedPaths)expandBoundsWithCommands(acc,sub);
+  if(Array.isArray(geom.extraFilled))for(const sub of geom.extraFilled)expandBoundsWithCommands(acc,sub);
+  if(Array.isArray(geom.polyline)){
+    for(const p of geom.polyline){
+      if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;
+      acc.left=Math.min(acc.left,p.x);acc.top=Math.min(acc.top,p.y);
+      acc.right=Math.max(acc.right,p.x);acc.bottom=Math.max(acc.bottom,p.y);
+    }
+  }
+  return Number.isFinite(acc.left)?{x:acc.left,y:acc.top,width:Math.max(1,acc.right-acc.left),height:Math.max(1,acc.bottom-acc.top)}:null;
+}
 function primitiveLayerBounds(items,project){
   // Pixel fill and font glyph extents need a full surface. Plain vector
   // primitives can composite only their padded ink rectangle without changing
@@ -1127,7 +1394,22 @@ function primitiveLayerBounds(items,project){
   let left=project.width,top=project.height,right=0,bottom=0;
   for(const item of items){
     if(['fill','text','math','image'].includes(item.type)||item.rotation||item.clip||item.closed||item.brushType==='airbrush')return {x:0,y:0,width:project.width,height:project.height};
-    const geometry=drawingBounds(item),arrowPad=(item.arrowStart||item.arrowEnd||item.arrowMid)?Math.max(14,(item.thickness||3)*5):0,pad=(item.thickness||1)+4+arrowPad,b={x:geometry.x-pad,y:geometry.y-pad,right:geometry.x+geometry.width+pad,bottom:geometry.y+geometry.height+pad};
+    let geometry=drawingBounds(item);
+    if(!geometry)return {x:0,y:0,width:project.width,height:project.height};
+    if(!item.points&&!['line','rectangle','ellipse'].includes(item.type)){
+      const ink=shapeGeometryInkBounds(shapeGeometry(item));
+      if(ink){
+        const gx=Math.min(geometry.x,ink.x),gy=Math.min(geometry.y,ink.y);
+        const gr=Math.max(geometry.x+geometry.width,ink.x+ink.width),gb=Math.max(geometry.y+geometry.height,ink.y+ink.height);
+        geometry={x:gx,y:gy,width:gr-gx,height:gb-gy};
+      }
+    }
+    const style=drawingStrokeStyle(item);
+    const strokePad=style.lineJoin==='miter'?style.lineWidth*5:style.lineWidth/2;
+    const calligraphyPad=style.brush==='calligraphy'?style.thickness*0.6:0;
+    const arrowPad=(item.arrowStart||item.arrowEnd||item.arrowMid)?Math.max(16,style.lineWidth*5):0;
+    const pad=Math.ceil(strokePad+calligraphyPad+arrowPad)+4;
+    const b={x:geometry.x-pad,y:geometry.y-pad,right:geometry.x+geometry.width+pad,bottom:geometry.y+geometry.height+pad};
     left=Math.min(left,b.x);top=Math.min(top,b.y);right=Math.max(right,b.right);bottom=Math.max(bottom,b.bottom);
   }
   left=Math.max(0,Math.floor(left));top=Math.max(0,Math.floor(top));right=Math.min(project.width,Math.ceil(right));bottom=Math.min(project.height,Math.ceil(bottom));
@@ -1154,7 +1436,8 @@ export function renderDrawing(context,project,{background=true,paintMath,paintIm
     const visibleLayers=drawingLayers(project).filter(layer=>layer.visible),byLayer=new Map(visibleLayers.map(layer=>[layer.id,[]]));
     for(const item of project.items)byLayer.get(item.layerId||'layer-1')?.push(item);
     const layers=visibleLayers.filter(layer=>byLayer.get(layer.id).length);
-    if(layers.length===1){
+    const layerOpacityOf=layer=>layer?.opacity!=null&&Number.isFinite(Number(layer.opacity))?Math.max(0.05,Math.min(1,Number(layer.opacity))):1;
+    if(layers.length===1&&layerOpacityOf(layers[0])>=0.9999){
       applyTransform(context);
       for(const item of byLayer.get(layers[0].id))paintDrawingItem(context,item,{paintMath,paintImage,mathBounds,pixelScale,pixelOffset});
     }else if(layers.length){
@@ -1167,8 +1450,12 @@ export function renderDrawing(context,project,{background=true,paintMath,paintIm
         const previous=surface.inkBounds;if(previous)layerContext.clearRect(previous.x,previous.y,previous.width,previous.height);else layerContext.clearRect(0,0,targetW,targetH);
         applyTransform(layerContext);
         for(const item of items)paintDrawingItem(layerContext,item,{paintMath,paintImage,mathBounds,pixelScale,pixelOffset});
+        context.save();
         context.setTransform(1,0,0,1,0,0);
-        context.drawImage(surface.canvas,bounds.x,bounds.y,bounds.width,bounds.height,bounds.x,bounds.y,bounds.width,bounds.height);surface.inkBounds=bounds;
+        context.globalAlpha=layerOpacityOf(layer);
+        context.drawImage(surface.canvas,bounds.x,bounds.y,bounds.width,bounds.height,bounds.x,bounds.y,bounds.width,bounds.height);
+        context.restore();
+        surface.inkBounds=bounds;
       }
     }
     if(background&&project.background==='white'){context.setTransform(1,0,0,1,0,0);context.globalCompositeOperation='destination-over';context.fillStyle='#ffffff';context.fillRect(0,0,targetW,targetH);}
@@ -1226,14 +1513,17 @@ export function embedPngDPI(dataUrl,dpi=DEFAULT_DRAWING_DPI){
   let pos=0;for(const p of parts){out.set(p,pos);pos+=p.length;}
   return 'data:image/png;base64,'+bytesToBase64(out);
 }
+const MAX_PNG_PROJECT_BASE64=4_000_000;
+const MAX_PNG_DATA_URL_LENGTH=64*1024*1024;
 export function readPngDPI(input){
   let bytes=input;
   if(typeof input==='string'){
+    if(input.length>MAX_PNG_DATA_URL_LENGTH)return null;
     const m=input.match(/^data:image\/png;base64,([A-Za-z0-9+/=]+)$/);
     if(!m)return null;
-    bytes=Uint8Array.from(atob(m[1]),ch=>ch.charCodeAt(0));
-  }else if(!(bytes instanceof Uint8Array))bytes=new Uint8Array(bytes);
-  if(bytes.length<54||bytes[0]!==137)return null;
+    try{bytes=Uint8Array.from(atob(m[1]),ch=>ch.charCodeAt(0));}catch{return null;}
+  }else if(!(bytes instanceof Uint8Array)){try{bytes=new Uint8Array(bytes);}catch{return null;}}
+  if(!bytes||bytes.length<54||bytes[0]!==137)return null;
   let offset=8;const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   while(offset+12<=bytes.length){
     const len=view.getUint32(offset,false),type=String.fromCharCode(bytes[offset+4],bytes[offset+5],bytes[offset+6],bytes[offset+7]);
@@ -1254,7 +1544,7 @@ export function embedPngDrawingProject(dataUrl,project,{drawingId}={}){
   const payloadObj={v:DRAWING_VERSION,...(drawingId?{id:String(drawingId).slice(0,128)}:{}),project:cleanProject};
   const utf8=new TextEncoder().encode(JSON.stringify(payloadObj));
   const b64=bytesToBase64(utf8);
-  if(b64.length>4_000_000)return dataUrl;
+  if(b64.length>MAX_PNG_PROJECT_BASE64)return dataUrl;
   const binary=atob(match[1]),bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
   if(bytes.length<33||bytes[0]!==137||bytes[12]!==73||bytes[13]!==72||bytes[14]!==68||bytes[15]!==82)return dataUrl;
   const kwBytes=new TextEncoder().encode(PNG_PROJECT_KEYWORD);
@@ -1290,6 +1580,7 @@ export function embedPngDrawingProject(dataUrl,project,{drawingId}={}){
 export function readPngDrawingProject(input){
   let bytes=input;
   if(typeof input==='string'){
+    if(input.length>MAX_PNG_DATA_URL_LENGTH)return null;
     const m=input.match(/^data:image\/png;base64,([A-Za-z0-9+/=]+)$/);
     if(!m)return null;
     try{bytes=Uint8Array.from(atob(m[1]),ch=>ch.charCodeAt(0));}catch{return null;}
@@ -1306,13 +1597,21 @@ export function readPngDrawingProject(input){
       let match=true;
       for(let i=0;i<kwBytes.length;i++)if(bytes[offset+8+i]!==kwBytes[i]){match=false;break;}
       if(match){
+        const start=offset+9+kwBytes.length,textEnd=offset+8+len;
+        if(textEnd-start>MAX_PNG_PROJECT_BASE64)return null;
         try{
-          let b64='';const start=offset+9+kwBytes.length,textEnd=offset+8+len;
+          let b64='';
           for(let at=start;at<textEnd;at+=8192)b64+=String.fromCharCode(...bytes.subarray(at,Math.min(textEnd,at+8192)));
           const raw=atob(b64),utf8=Uint8Array.from(raw,ch=>ch.charCodeAt(0));
           const parsed=JSON.parse(new TextDecoder().decode(utf8));
-          const project=normalizeDrawingProject(parsed?.project);
-          return {drawingId:typeof parsed?.id==='string'&&parsed.id?parsed.id:null,project};
+          if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return null;
+          if(parsed.v!=null&&parsed.v!==1&&parsed.v!==DRAWING_VERSION)return null;
+          const rawProject=parsed.project;
+          if(!rawProject||typeof rawProject!=='object'||Array.isArray(rawProject))return null;
+          if(rawProject.version!==1&&rawProject.version!==DRAWING_VERSION)return null;
+          if(!Number.isInteger(rawProject.width)||!Number.isInteger(rawProject.height)||!Array.isArray(rawProject.items))return null;
+          const project=normalizeDrawingProject(rawProject);
+          return {drawingId:typeof parsed.id==='string'&&parsed.id?parsed.id:null,project};
         }catch{return null;}
       }
     }
